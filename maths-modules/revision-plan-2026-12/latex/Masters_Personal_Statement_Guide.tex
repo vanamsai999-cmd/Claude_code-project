@@ -1,0 +1,567 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=2cm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage[most]{tcolorbox}
+\usepackage{amssymb,amsmath}
+\usepackage{newunicodechar}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\definecolor{navy}{HTML}{123D6A}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.6em}{}[{\color{navy}\titlerule[1pt]}]
+\titleformat{\subsection}{\large\bfseries\color{navy!80}}{\thesubsection}{0.6em}{}
+\newcommand{\mkbox}[4]{\newtcolorbox{#1}{enhanced,breakable,colback=#2!6,colframe=#2!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,before skip=6pt,after skip=6pt,fontupper=\normalsize,title={#3},coltitle=#2!70!black,fonttitle=\bfseries\small,attach title to upper={\ \ },#4}}
+\mkbox{boxdefn}{blue}{Definition}{}
+\mkbox{boxthm}{violet}{Theorem / Result}{}
+\mkbox{boxex}{teal}{Worked example}{}
+\mkbox{boxtip}{orange}{Exam tip}{}
+\mkbox{boxwarn}{red}{Common mistake}{}
+\mkbox{boxproof}{gray}{Proof}{}
+\mkbox{boxq}{cyan}{Exam-style question}{}
+\mkbox{boxsol}{olive}{Model answer}{}
+\newunicodechar{→}{\ensuremath{\to}}
+\newunicodechar{∎}{\ensuremath{\blacksquare}}
+\newunicodechar{·}{\ensuremath{\cdot}}
+\newunicodechar{⇒}{\ensuremath{\Rightarrow}}
+\newunicodechar{⇐}{\ensuremath{\Leftarrow}}
+\newunicodechar{⟺}{\ensuremath{\Longleftrightarrow}}
+\newunicodechar{✓}{\ensuremath{\checkmark}}
+\newunicodechar{≡}{\ensuremath{\equiv}}
+\newunicodechar{ε}{\ensuremath{\varepsilon}}
+\newunicodechar{δ}{\ensuremath{\delta}}
+\newunicodechar{ρ}{\ensuremath{\rho}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{∩}{\ensuremath{\cap}}
+\newunicodechar{☐}{\ensuremath{\square}}
+\newunicodechar{⊆}{\ensuremath{\subseteq}}
+\newunicodechar{Σ}{\ensuremath{\Sigma}}
+\newunicodechar{⊕}{\ensuremath{\oplus}}
+\newunicodechar{•}{\textbullet}
+\newunicodechar{°}{\ensuremath{^\circ}}
+\newunicodechar{−}{\ensuremath{-}}
+\newcommand{\R}{\mathbb{R}}\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}
+\makeatletter\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\small\thepage}\fancyhead[L]{\small\color{gray}\@title}\renewcommand{\headrulewidth}{0.3pt}
+\makeatother\setlength{\parskip}{4pt}
+\mkbox{boxtpl}{teal}{Template}{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Master\textquotesingle s Personal Statement Guide},
+  colorlinks=true,
+  linkcolor={navy},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Master\textquotesingle s Personal Statement Guide}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{How to write a strong personal statement for a Master's in
+Mathematics (or a related field), with a seven-session plan that fits
+your two-week schedule}
+\author{}
+\date{2026/27}
+
+\begin{document}
+\maketitle
+
+{
+\hypersetup{linkcolor=navy}
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\hypertarget{what-admissions-tutors-are-actually-looking-for}{%
+\section{1. What admissions tutors are actually looking
+for}\label{what-admissions-tutors-are-actually-looking-for}}
+
+A Master's personal statement (sometimes called a ``statement of
+purpose'' or ``supporting statement'') answers four questions. Every
+paragraph should answer at least one of them.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.3382}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6618}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Question in the reader's mind
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What convinces them
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Can this person cope with the course?} & Specific, demanding
+modules you have done well in. Evidence of independent mathematical work
+(projects, coursework write-ups, LaTeX documents). Mathematical
+maturity: you talk about ideas, not just module titles. \\
+\textbf{Why \emph{this} subject?} & A genuine, specific intellectual
+motivation. A moment or problem that hooked you, and how your interest
+developed. \\
+\textbf{Why \emph{this} programme at \emph{this} university?} & Named
+modules, research groups, staff interests or programme features that
+match your interests. Evidence that you have read the course page
+carefully. \\
+\textbf{What will they do with it?} & A credible next step (PhD,
+industry role, a specific sector) that the Master's leads to. \\
+\end{longtable}
+
+\begin{boxtip}
+
+\textbf{Show, don't tell.} ``I am passionate about mathematics'' earns
+nothing. ``Proving that every Cauchy sequence in \(\ell^\infty(S;E)\)
+converges taught me to separate a pointwise argument from a uniform one,
+a distinction I now look for in every analysis problem'' shows a
+mathematician thinking. Each claim needs evidence: something you
+\emph{did}, \emph{learned} or \emph{found difficult and overcame}.
+
+\end{boxtip}
+
+\hypertarget{practical-rules-check-these-first}{%
+\section{2. Practical rules (check these
+first)}\label{practical-rules-check-these-first}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Length:} follow each university's instructions exactly. UK
+  Master's statements are typically \textbf{500--1,000 words} or
+  \textbf{one to two sides of A4}. Some application portals set a
+  \textbf{character} limit (counting spaces). Write to the strictest
+  limit, then expand for the others.
+\item
+  \textbf{One core statement, tailored copies.} About 75--80\% stays the
+  same everywhere. The ``why this programme'' paragraph (and sometimes
+  the opening) changes for each application.
+\item
+  \textbf{Tone:} professional, specific, confident, but not boastful.
+  Write in the first person. Use plain English with no clichés.
+\item
+  \textbf{Honesty:} everything must be true and in \textbf{your own
+  words}. Many universities run similarity and AI-detection checks on
+  statements, and you may be asked about anything you write at
+  interview. Use tools (including AI) for feedback and proofreading, not
+  for writing it.
+\item
+  \textbf{Format:} no headings or bullet points in the final statement
+  unless the university asks for them. Use 4--6 well-structured
+  paragraphs.
+\item
+  \textbf{Grades and transcripts} are already in your application.
+  Mention results only to support a point (``my strongest module,
+  MATH6321, \ldots{}''). Do not list them.
+\end{itemize}
+
+\hypertarget{brainstorm-worksheet-session-1-mon-30-nov-16151700}{%
+\section{3. Brainstorm worksheet (Session 1, Mon 30 Nov,
+16:15--17:00)}\label{brainstorm-worksheet-session-1-mon-30-nov-16151700}}
+
+Answer each question in rough notes. Write fast and do not edit.
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Target list.} Which programmes are you applying to? Note each
+  programme's name, deadline, word or character limit, and any specific
+  questions the portal asks.
+\item
+  \textbf{Origin.} When did mathematics become \emph{your} subject? Is
+  there one problem, result, lecture or moment you still remember?
+\item
+  \textbf{Third-year modules.} For each module, what is the one idea
+  that impressed or challenged you, and why?
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{MATH6310 Metric Spaces and Topology:} e.g.~abstraction, where
+    one definition (a metric) unifies distances between points,
+    functions and sets; Banach's fixed-point theorem solving integral
+    equations; the Cantor set being uncountable yet of length zero.
+  \item
+    \emph{MATH6321 Mathematical Cryptography:} e.g.~how security rests
+    on hard problems (factoring, discrete logs); why quantum computing
+    threatens RSA; lattice-based post-quantum schemes.
+  \item
+    \emph{MATH6342 Linear Systems:} e.g.~turning differential equations
+    into matrix systems \((A,B,C,D)\); stability through eigenvalues and
+    Nyquist; designing feedback controllers. \emph{(Choose the one or
+    two that connect best to the Master's you are applying for. Do not
+    discuss all of them equally.)}
+  \end{itemize}
+\item
+  \textbf{Independent work.} Coursework write-ups, projects (for
+  example, the MATH6342 project), LaTeX/Overleaf documents you produced,
+  MATLAB/Python/R work, reading beyond the syllabus, competitions,
+  summer work. What did \emph{you} do, and what did you learn?
+\item
+  \textbf{Skills.} Which skills are relevant (proof writing,
+  computation, programming, communicating mathematics)? What is your
+  evidence for each?
+\item
+  \textbf{Beyond the degree.} Leadership, teamwork or commitment. For
+  example, competitive badminton shows discipline, time management and
+  performing under pressure. Keep this to \textbf{one or two sentences}
+  and link it to postgraduate study.
+\item
+  \textbf{Future.} What do you want to do after the Master's (PhD area,
+  cryptography/cybersecurity, quantitative finance, data science,
+  engineering/control, teaching)? Why does this Master's get you there?
+\end{enumerate}
+
+\hypertarget{structure-outline-in-session-2-first-draft-in-session-3}{%
+\section{4. Structure (outline in Session 2; first draft in Session
+3)}\label{structure-outline-in-session-2-first-draft-in-session-3}}
+
+Use this five-paragraph structure. Approximate shares are for a
+700--800-word statement.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.0296}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2593}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.0444}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.6667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+¶
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Purpose
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Share
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What goes in it
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & \textbf{Hook and motivation} & 10--15\% & A specific mathematical
+idea or experience that explains why you want to study this field at
+Master's level. End with a sentence naming the programme. \\
+2 & \textbf{Academic preparation} & 30--35\% & Your most relevant
+modules and what you \emph{learned to do}. Go deep on one or two topics
+rather than listing many. Mention a result only if it adds evidence. \\
+3 & \textbf{Independent work and skills} & 20--25\% & A project,
+extended coursework, programming, LaTeX, reading: what you did, how you
+overcame a difficulty, what it shows. \\
+4 & \textbf{Why this programme / university} & 15--20\% & 2--3 specific
+modules, research groups or features, each tied to your interests.
+\textbf{Tailor this paragraph for every application.} \\
+5 & \textbf{Goals and close} & 10\% & Your career/research direction. A
+short, confident final sentence that links back to the opening. \\
+\end{longtable}
+
+\hypertarget{paragraph-templates-fill-in-with-your-own-content-do-not-copy-the-wording}{%
+\subsection{Paragraph templates (fill in with your own content; do not
+copy the
+wording)}\label{paragraph-templates-fill-in-with-your-own-content-do-not-copy-the-wording}}
+
+\begin{boxtpl}
+
+\textbf{¶1 Hook.} ``{[}Specific idea/problem{]} first showed me that
+{[}what it revealed about mathematics{]}. Since then, {[}how your
+interest developed through your degree{]}. I now want to {[}deepen/apply
+this{]} through the {[}Programme name{]} at {[}University{]},
+particularly in {[}area{]}.''
+
+\end{boxtpl}
+
+\begin{boxtpl}
+
+\textbf{¶2 Academic preparation.} ``In my third year at Lancaster,
+{[}Module{]} developed {[}skill/understanding{]}. For example,
+{[}concrete thing you did: a proof, a computation, a method{]}, which
+taught me {[}insight{]}. This complemented {[}second module{]}, where
+{[}link{]}. Together these gave me {[}ability relevant to the
+Master's{]}.''
+
+\end{boxtpl}
+
+\begin{boxtpl}
+
+\textbf{¶3 Independent work.} ``{[}Project/coursework/self-study{]}: I
+{[}action verbs: investigated, implemented, proved, wrote up in LaTeX,
+coded in MATLAB{]}. The hardest part was {[}difficulty{]}, which I
+resolved by {[}approach{]}. This experience showed me {[}what you
+learned about yourself as a mathematician{]}.''
+
+\end{boxtpl}
+
+\begin{boxtpl}
+
+\textbf{¶4 Why here.} ``The {[}Programme{]} appeals to me because
+{[}module A{]} would extend my work on {[}topic{]}, and {[}module B /
+research group / dissertation option{]} matches my interest in
+{[}area{]}. I am also drawn to {[}specific feature: industry placement,
+research seminar, staff member's area{]}.''
+
+\end{boxtpl}
+
+\begin{boxtpl}
+
+\textbf{¶5 Goals.} ``After the Master's, I aim to {[}specific goal{]}.
+{[}Programme{]} is the natural next step because {[}reason{]}.
+{[}Closing line linking back to the hook.{]}''
+
+\end{boxtpl}
+
+\hypertarget{writing-well-the-techniques}{%
+\section{5. Writing well: the
+techniques}\label{writing-well-the-techniques}}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Lead with specifics.} Name the theorem, the scheme or the
+  method. Specific detail is what makes a statement credible and
+  memorable.
+\item
+  \textbf{One idea per paragraph,} opened with a topic sentence. A
+  reader skimming the first sentences should still get your story.
+\item
+  \textbf{Use active verbs:} \emph{proved, implemented, derived,
+  analysed, designed, explained, compared}. Avoid \emph{I was involved
+  in}.
+\item
+  \textbf{Reflect, don't narrate.} Follow every ``what I did'' with
+  ``what it taught me / why it matters for this course''.
+\item
+  \textbf{Connect your modules to your target.} Applying for
+  cryptography or cybersecurity? Lead with MATH6321 and its algebraic
+  and number-theoretic content. Pure mathematics? Lead with MATH6310
+  (proofs, completeness, compactness). Applied mathematics, control or
+  data science? Lead with MATH6342 (modelling, stability, MATLAB).
+\item
+  \textbf{Cut ruthlessly.} Remove sentences that could appear in
+  anyone's statement. Remove adjectives like \emph{very, really,
+  extremely, passionate, fascinating} unless backed by evidence.
+\item
+  \textbf{End strong.} The final sentence should look forward and echo
+  your opening.
+\end{enumerate}
+
+\hypertarget{phrases-to-avoid-and-what-to-do-instead}{%
+\subsection{Phrases to avoid, and what to do
+instead}\label{phrases-to-avoid-and-what-to-do-instead}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3692}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2231}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4077}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Avoid
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Why
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Instead
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+``Ever since I was young, I have loved maths.'' & A cliché; adds nothing
+& Start with a specific idea from your degree \\
+``I am passionate about\ldots{}'' & It tells rather than shows &
+Describe what you \emph{did} because of that interest \\
+Famous quotations & Uses words that are not yours & Use your own
+experience \\
+Listing every module & Shallow; wastes words & Go deep on 1--2
+modules \\
+``I want to study at your prestigious university'' & Generic flattery &
+Name the specific modules/groups and why \\
+Apologising for weaker results & Draws attention to it & Mention only if
+asked, and briefly, with what changed \\
+\end{longtable}
+
+\hypertarget{revision-checklist-sessions-47}{%
+\section{6. Revision checklist (Sessions
+4--7)}\label{revision-checklist-sessions-47}}
+
+\textbf{Second draft (Sun 6 Dec):}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  Does the first paragraph name the programme and give a \emph{specific}
+  motivation?
+\item[$\square$]
+  Does every paragraph answer one of the four reader questions (§1)?
+\item[$\square$]
+  Is every claim backed by evidence?
+\item[$\square$]
+  Have you gone deep on one or two modules rather than listing them?
+\item[$\square$]
+  Is the ``why this programme'' paragraph specific to the university?
+\item[$\square$]
+  Is it within the word/character limit?
+\end{itemize}
+
+\textbf{Polish (Tue 8 Dec), then send it for feedback the same evening:}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  Read each paragraph's first sentence only: does it tell your story?
+\item[$\square$]
+  Is each sentence under about 30 words? Are there no repeated words in
+  adjacent sentences?
+\item[$\square$]
+  Is mathematical language correct (e.g.~``sequentially compact'',
+  ``discrete logarithm problem'')?
+\item[$\square$]
+  Ask your reader three questions: \emph{What is my main motivation?
+  What evidence convinced you? What would you cut?}
+\end{itemize}
+
+\textbf{Who to ask for feedback:} your personal tutor or academic
+adviser (they may also be your referee, so this keeps your story
+consistent); the \textbf{Lancaster University Careers service} (it
+offers application and statement reviews); and a friend outside maths,
+who can tell you whether it is clear.
+
+\textbf{Final proofread (Fri 11 Dec):}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  Read it \textbf{aloud} slowly, and backwards sentence by sentence, to
+  catch typos.
+\item[$\square$]
+  Check the university and programme names in \textbf{each} tailored
+  copy. Sending a statement with the wrong university name is the most
+  damaging mistake you can make.
+\item[$\square$]
+  Use British spelling consistently (\emph{analyse, programme,
+  modelling}).
+\item[$\square$]
+  Re-check the exact limit in the portal; paste it in to check the
+  character count.
+\item[$\square$]
+  Save final versions as \texttt{Surname\_PS\_University.pdf/.docx}.
+\end{itemize}
+
+\hypertarget{seven-session-plan-matches-your-schedule}{%
+\section{7. Seven-session plan (matches your
+schedule)}\label{seven-session-plan-matches-your-schedule}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.0614}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2018}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2895}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.4474}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Session
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+When
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Goal
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Output
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & Mon 30 Nov, 16:15--17:00 & Brainstorm (§3) & Rough notes; target
+list with limits and deadlines \\
+2 & Tue 1 Dec, 18:30--20:30 & Research programmes; outline (§4) & 2--3
+specific hooks per university; a 5-line outline \\
+3 & Fri 4 Dec, 13:30--16:30 & First full draft & \textasciitilde120\% of
+the word limit, no editing \\
+4 & Sun 6 Dec, 18:00--20:00 & Second draft & Within the limit; checklist
+§6 done \\
+5 & Tue 8 Dec, 18:30--20:30 & Polish; \textbf{send for feedback} & Clean
+draft sent to tutor/careers/friend \\
+6 & Thu 10 Dec, 09:00--10:45 & Use the feedback & Final draft \\
+7 & Fri 11 Dec, 13:30--15:30 & Proofread aloud; tailor each copy & Final
+files ready to upload \\
+\end{longtable}
+
+\hypertarget{related-tasks-to-start-in-parallel}{%
+\section{8. Related tasks to start in
+parallel}\label{related-tasks-to-start-in-parallel}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Referees:} most Master's applications need one or two academic
+  references. Ask your referees \textbf{now} (by early December), give
+  them your draft statement and your CV, and tell them each deadline.
+\item
+  \textbf{CV:} if the application asks for one, keep it to two pages and
+  make it consistent with the statement.
+\item
+  \textbf{Transcript and proof of identity:} have them downloaded and
+  ready.
+\item
+  \textbf{Funding and scholarship statements:} some scholarships ask for
+  a separate statement. Reuse paragraphs 1, 2 and 5, and adapt them.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,1512 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=2cm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage[most]{tcolorbox}
+\usepackage{amssymb,amsmath}
+\usepackage{newunicodechar}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\definecolor{navy}{HTML}{123D6A}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.6em}{}[{\color{navy}\titlerule[1pt]}]
+\titleformat{\subsection}{\large\bfseries\color{navy!80}}{\thesubsection}{0.6em}{}
+\newcommand{\mkbox}[4]{\newtcolorbox{#1}{enhanced,breakable,colback=#2!6,colframe=#2!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,before skip=6pt,after skip=6pt,fontupper=\normalsize,title={#3},coltitle=#2!70!black,fonttitle=\bfseries\small,attach title to upper={\ \ },#4}}
+\mkbox{boxdefn}{blue}{Definition}{}
+\mkbox{boxthm}{violet}{Theorem / Result}{}
+\mkbox{boxex}{teal}{Worked example}{}
+\mkbox{boxtip}{orange}{Exam tip}{}
+\mkbox{boxwarn}{red}{Common mistake}{}
+\mkbox{boxproof}{gray}{Proof}{}
+\mkbox{boxq}{cyan}{Exam-style question}{}
+\mkbox{boxsol}{olive}{Model answer}{}
+\newunicodechar{→}{\ensuremath{\to}}
+\newunicodechar{∎}{\ensuremath{\blacksquare}}
+\newunicodechar{·}{\ensuremath{\cdot}}
+\newunicodechar{⇒}{\ensuremath{\Rightarrow}}
+\newunicodechar{⇐}{\ensuremath{\Leftarrow}}
+\newunicodechar{⟺}{\ensuremath{\Longleftrightarrow}}
+\newunicodechar{✓}{\ensuremath{\checkmark}}
+\newunicodechar{≡}{\ensuremath{\equiv}}
+\newunicodechar{ε}{\ensuremath{\varepsilon}}
+\newunicodechar{δ}{\ensuremath{\delta}}
+\newunicodechar{ρ}{\ensuremath{\rho}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{∩}{\ensuremath{\cap}}
+\newunicodechar{☐}{\ensuremath{\square}}
+\newunicodechar{⊆}{\ensuremath{\subseteq}}
+\newunicodechar{Σ}{\ensuremath{\Sigma}}
+\newunicodechar{⊕}{\ensuremath{\oplus}}
+\newunicodechar{•}{\textbullet}
+\newunicodechar{°}{\ensuremath{^\circ}}
+\newunicodechar{−}{\ensuremath{-}}
+\newcommand{\R}{\mathbb{R}}\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}
+\makeatletter\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\small\thepage}\fancyhead[L]{\small\color{gray}\@title}\renewcommand{\headrulewidth}{0.3pt}
+\makeatother\setlength{\parskip}{4pt}
+\mkbox{boxtpl}{teal}{Template}{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={MATH6342 Linear Systems -\/- Revision Guide},
+  colorlinks=true,
+  linkcolor={navy},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{MATH6342 Linear Systems -\/- Revision Guide}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Exam-style revision guide · Gordon Blower's lecture
+notes/beamer 2026/7 (frames 6--218) · all five chapters}
+\author{}
+\date{2026/27}
+
+\begin{document}
+\maketitle
+
+{
+\hypersetup{linkcolor=navy}
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\hypertarget{how-to-use-this-guide}{%
+\section{How to use this guide}\label{how-to-use-this-guide}}
+
+The course has five chapters (frame numbers from the lecture notes):
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3264}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.0486}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.6250}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Chapter
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Frames
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Core exam skills
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 Linear systems and their description & 6--30 & block diagrams (no
+differentiators), ODE → \((A,B,C,D)\), companion matrix \\
+2 Solving linear systems by matrix theory & 31--85 & \(\det\),
+\(\chi_A\), \((sI-A)^{-1}\), matrix norms, diagonalisation,
+\(\exp(tA)\), solution formula, transfer function, realisation \\
+3 Laplace transforms & 86--134 & transforms from the definition,
+properties, convolution, integral equations, IVPs, Jordan form, partial
+fractions \\
+4 Transfer functions, realisation and stability & 135--161 & frequency
+response, gain and phase, Nyquist and Bode, damped oscillator cases,
+BIBO stability \\
+5 Feedback control & 162--218 & stable polynomials/rationals, Nyquist
+criterion, simple feedback loop, PID, Euclid/Bezout, coprime
+factorisation, internal stability, Youla, positive definite matrices,
+Lyapunov, Sylvester \\
+\end{longtable}
+
+\textbf{Question style} (judging from the assessed exercises AE1--AE3):
+mostly \textbf{computational with short proofs}. Typical tasks: draw
+block diagrams; write an ODE in \((A,B,C,D)\) form; compute
+\((sI-A)^{-1}\) and \(T(s)\); find eigenvalues and \(\exp(tA)\); take
+Laplace transforms from the definition; solve IVPs and integral
+equations; decide stability; design a stabilising controller; check
+positive definiteness; prove a short standard result (Cauchy--Schwarz,
+the companion-matrix determinant, positive necessary condition for
+stable polynomials, Lyapunov).
+
+\begin{boxtip}
+
+\textbf{Sign conventions in this course (examiners check them):}
+\(\chi_A(\lambda)=\det(\lambda I-A)\) (not \(\det(A-\lambda I)\)). The
+transfer function is \(T(s)=D+C(sI-A)^{-1}B\). The companion matrix has
+\textbf{1s on the superdiagonal} and \textbf{last row
+\(-a_0,-a_1,\dots,-a_{n-1}\)}. The adjoint \(A'\) is the conjugate
+transpose.
+
+\end{boxtip}
+
+\hypertarget{chapter-1-linear-systems-and-their-description}{%
+\section{Chapter 1 --- Linear systems and their
+description}\label{chapter-1-linear-systems-and-their-description}}
+
+\hypertarget{building-blocks-frames-79}{%
+\subsection{Building blocks (frames
+7--9)}\label{building-blocks-frames-79}}
+
+A system has input \(u(t)\), state \(x(t)\) and output \(y(t)\), for
+time \(t>0\). The components are linear operators:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1684}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.7474}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.0842}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Block
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Action
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Symbol
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+amplifier & \(u\mapsto au\) (\(a\in\mathbb C\); ``amplifier'' even if
+\(\lvert a\rvert<1\)) & \([a]\) \\
+integrator & \(u\mapsto\int_0^tu\) & \([\int]\) \\
+differentiator & \(u\mapsto du/dt\) & \([d/dt]\) \\
+multiplier & \(u\mapsto h(t)u(t)\) & \([h]\) \\
+summing junction & \((u_1,u_2)\mapsto u_1+u_2\) (signs marked \(\pm\)) &
+\(\oplus\) \\
+tap & copies a signal to several wires (it does \textbf{not} split it) &
+• \\
+\end{longtable}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Open loop:} signals flow forward only. \textbf{Feedback:} the
+  output is fed back into an earlier summing junction. \textbf{Negative
+  feedback} (subtracting the output) stabilises. \textbf{Positive
+  feedback} amplifies (e.g.~microphone howl).
+\item
+  \textbf{Black's amplifier} (frame 15): forward gain \(A\), feedback
+  fraction \(\theta\), giving \(y=A(u-\theta y)\), so
+  \(y=\dfrac{A}{1+A\theta}u\approx\dfrac1\theta u\) when \(A\theta\) is
+  large. The overall gain becomes insensitive to \(A\).
+\item
+  \textbf{Matrix amplifier} (frame 18): a vector signal \(U\mapsto MU\).
+\end{itemize}
+
+\hypertarget{differential-equations-as-feedback-systems-frames-1922}{%
+\subsection{Differential equations as feedback systems (frames
+19--22)}\label{differential-equations-as-feedback-systems-frames-1922}}
+
+\begin{boxthm}
+
+\textbf{Prop 0.1.} The constant-coefficient equation
+\(a_ny^{(n)}+\dots+a_0y=b_mu^{(m)}+\dots+b_0u\) can be realised as a
+feedback system of taps, amplifiers, summing junctions, integrators and
+differentiators. \textbf{Method:} if \(a_n\ne0\), integrate \(n\) times
+and divide by \(a_n\):
+\[y=-\frac{a_{n-1}}{a_n}\int y-\dots-\frac{a_0}{a_n}\int^{(n)}y+\frac{b_m}{a_n}\int^{(n)}u^{(m)}+\dots+\frac{b_0}{a_n}\int^{(n)}u.\]
+If \(m\le n\), the terms \(\int^{(n)}u^{(m)}=\int^{(n-m)}u\) need
+\textbf{no differentiators}.
+
+\end{boxthm}
+
+\begin{boxex}
+
+\textbf{Block diagram (AE1 style).} \(y''+4y'+3y=2u\). Integrate twice:
+\(y=-4\int y-3\int\!\!\int y+2\int\!\!\int u\). \emph{Construction:} set
+\(v=y'\). Then \(v'=-3y-4v+2u\) and \(y'=v\). Chain:
+\(\Sigma\to\int\to v\to\int\to y\), with feedback \([-4]\) from \(v\)
+and \([-3]\) from \(y\) into \(\Sigma\), and \([2]\) from \(u\) into
+\(\Sigma\). \textbf{No differentiators.}
+
+\end{boxex}
+
+\begin{boxtip}
+
+AE1-type questions say ``with no differentiators''. Always route through
+integrators. For an integral equation like
+\(y=4\frac{d^2u}{dt^2}+3\int u+6u\), the \(u''\) term genuinely needs
+differentiators (two \([d/dt]\) blocks in series), and that is allowed
+when the question does not forbid it. Label every signal on the wires.
+Neatness earns marks.
+
+\end{boxtip}
+
+\hypertarget{damped-harmonic-oscillator-frames-2325}{%
+\subsection{Damped harmonic oscillator (frames
+23--25)}\label{damped-harmonic-oscillator-frames-2325}}
+
+\(y''+\beta y'+\gamma y=u\) (car suspension: spring \(-\gamma y\),
+damper \(-\beta y'\), road force \(u\)). With velocity \(v=y'\):
+\[\frac{d}{dt}\begin{bmatrix}y\\v\end{bmatrix}=\underbrace{\begin{bmatrix}0&1\\-\gamma&-\beta\end{bmatrix}}_{A}\begin{bmatrix}y\\v\end{bmatrix}+\underbrace{\begin{bmatrix}0\\1\end{bmatrix}}_{B}u,\qquad y=\underbrace{\begin{bmatrix}1&0\end{bmatrix}}_{C}X,\ D=0.\]
+
+\hypertarget{reduction-of-order-and-the-companion-matrix-frames-2630}{%
+\subsection{Reduction of order and the companion matrix (frames
+26--30)}\label{reduction-of-order-and-the-companion-matrix-frames-2630}}
+
+\begin{boxthm}
+
+\textbf{Lemma 0.2.} \(y^{(n)}+a_{n-1}y^{(n-1)}+\dots+a_0y=u\) is
+equivalent to \(\dfrac{dX}{dt}=AX+Bu\) with
+\[X=\begin{bmatrix}y\\y'\\\vdots\\y^{(n-1)}\end{bmatrix},\quad A=A_c=\begin{bmatrix}0&1&0&\cdots&0\\0&0&1&\cdots&0\\\vdots&&&\ddots&\vdots\\0&0&0&\cdots&1\\-a_0&-a_1&-a_2&\cdots&-a_{n-1}\end{bmatrix},\quad B=\begin{bmatrix}0\\\vdots\\0\\1\end{bmatrix}.\]
+
+\end{boxthm}
+
+\begin{boxex}
+
+\textbf{AE1.3:} \(mx''+kx=u\). With \(v=x'\): \(x'=v\) and
+\(v'=-\frac kmx+\frac1mu\). So
+\(A=\begin{bmatrix}0&1\\-k/m&0\end{bmatrix}\),
+\(B=\begin{bmatrix}0\\1/m\end{bmatrix}\), \(C=[1\ \ 0]\), \(D=0\).
+
+\end{boxex}
+
+\begin{boxex}
+
+\textbf{First-order coupled system (AE1.2).} \(x'=ax+bu\), \(y'=cx+du\).
+State \(X=(x,y)^\top\): \(A=\begin{bmatrix}a&0\\c&0\end{bmatrix}\),
+\(B=\begin{bmatrix}b\\d\end{bmatrix}\). Block diagram:
+\(u\to[b]\to\Sigma_1\to\int\to x\) with \(x\to[a]\to\Sigma_1\); and
+\(x\to[c]\to\Sigma_2\), \(u\to[d]\to\Sigma_2\), then
+\(\Sigma_2\to\int\to y\). No differentiators.
+
+\end{boxex}
+
+\hypertarget{chapter-2-solving-linear-systems-by-matrix-theory}{%
+\section{Chapter 2 --- Solving linear systems by matrix
+theory}\label{chapter-2-solving-linear-systems-by-matrix-theory}}
+
+\hypertarget{determinants-cofactors-characteristic-polynomial-frames-3135}{%
+\subsection{Determinants, cofactors, characteristic polynomial (frames
+31--35)}\label{determinants-cofactors-characteristic-polynomial-frames-3135}}
+
+\begin{itemize}
+\tightlist
+\item
+  Cofactor \(A_{jk}=(-1)^{j+k}\times\)(minor).
+  \(\det A=\sum_ja_{jk}A_{jk}\) (expansion along column \(k\)). The
+  adjugate is \(\operatorname{adj}A=[A_{jk}]^\top\), and
+  \textbf{\(A\operatorname{adj}(A)=(\det A)I\)}.
+\item
+  A triangular matrix has determinant equal to the product of its
+  diagonal entries.
+\item
+  \(\chi_A(\lambda)=\det(\lambda I-A)=\lambda^n-\operatorname{tr}(A)\lambda^{n-1}+\dots+(-1)^n\det A\)
+  (monic, degree \(n\)).
+\item
+  \textbf{Resolvent:}
+  \((sI-A)^{-1}=\dfrac{\operatorname{adj}(sI-A)}{\det(sI-A)}\), which
+  exists except at the eigenvalues. Its entries are \textbf{strictly
+  proper} rational functions.
+\end{itemize}
+
+\begin{boxthm}
+
+\textbf{Prop 0.5 (companion matrix).}
+\(\det(\lambda I-A_c)=\lambda^n+a_{n-1}\lambda^{n-1}+\dots+a_1\lambda+a_0\).
+So every monic polynomial is a characteristic polynomial.
+
+\end{boxthm}
+
+\begin{boxproof}
+
+Induction on \(n\). Expand \(\det(\lambda I-A_c)\) down the first
+column. The \((1,1)\) entry \(\lambda\) multiplies the same determinant
+of size \(n-1\) with coefficients \(a_1,\dots,a_{n-1}\); by induction
+this is \(\lambda^{n-1}+a_{n-1}\lambda^{n-2}+\dots+a_1\). The \((n,1)\)
+entry \(a_0\) multiplies, with sign \((-1)^{n+1}\), a
+\textbf{lower-triangular} minor with diagonal \(-1,\dots,-1\), which has
+determinant \((-1)^{n-1}\). So that term is \(a_0\). In total,
+\(\lambda(\lambda^{n-1}+\dots+a_1)+a_0\). ∎
+
+\end{boxproof}
+
+\begin{boxex}
+
+\textbf{AE2.2:} a matrix with characteristic polynomial
+\(s^4+2s^3+s^2+4s+2\) is
+\(A=\begin{bmatrix}0&1&0&0\\0&0&1&0\\0&0&0&1\\-2&-4&-1&-2\end{bmatrix}\).
+(Find the eigenvalues numerically, e.g.~with \texttt{roots} or
+\texttt{eig} in MATLAB.)
+
+\end{boxex}
+
+\begin{boxex}
+
+\textbf{Resolvent of a triangular matrix (AE1.4 style).}
+\(A=\begin{bmatrix}1&2&0\\0&3&1\\0&0&-1\end{bmatrix}\). Then \(sI-A\) is
+upper triangular and
+\[(sI-A)^{-1}=\begin{bmatrix}\frac1{s-1}&\frac{2}{(s-1)(s-3)}&\frac{2}{(s-1)(s-3)(s+1)}\\0&\frac1{s-3}&\frac{1}{(s-3)(s+1)}\\0&0&\frac1{s+1}\end{bmatrix}.\]
+\emph{Method:} back-substitution, or the adjugate. Check one entry by
+multiplying out.
+
+\end{boxex}
+
+\hypertarget{norms-frames-3643}{%
+\subsection{Norms (frames 36--43)}\label{norms-frames-3643}}
+
+\begin{itemize}
+\tightlist
+\item
+  On \(\mathbb C^{n\times1}\): \(\langle z,w\rangle=\sum_jz_j\bar w_j\)
+  and \(\lVert z\rVert=\langle z,z\rangle^{1/2}\).
+\item
+  \textbf{Cauchy--Schwarz}
+  \(|\langle z,w\rangle|\le\lVert z\rVert\lVert w\rVert\) and the
+  triangle inequality
+  \(\lVert z+w\rVert\le\lVert z\rVert+\lVert w\rVert\).
+\end{itemize}
+
+\begin{boxproof}
+
+\textbf{Cauchy--Schwarz (frame 38, could be asked).} If
+\(\langle z,w\rangle=0\) there is nothing to prove. Otherwise choose
+\(|u|=1\) with \(u\langle z,w\rangle=|\langle z,w\rangle|\). For real
+\(t\):
+\(0\le\lVert tw+uz\rVert^2=t^2\lVert w\rVert^2+2t|\langle z,w\rangle|+\lVert z\rVert^2\).
+A real quadratic that is never negative has discriminant \(\le0\):
+\(4|\langle z,w\rangle|^2\le4\lVert z\rVert^2\lVert w\rVert^2\).
+Triangle inequality:
+\(\lVert z+w\rVert^2=\lVert z\rVert^2+2\operatorname{Re}\langle z,w\rangle+\lVert w\rVert^2\le(\lVert z\rVert+\lVert w\rVert)^2\).
+∎
+
+\end{boxproof}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Matrix (operator) norm:}
+  \(\lVert A\rVert=\sup\{\lVert Av\rVert:\lVert v\rVert\le1\}\).
+  Properties (Lemma 0.8):
+  \(\lVert A+B\rVert\le\lVert A\rVert+\lVert B\rVert\) and
+  \(\lVert AB\rVert\le\lVert A\rVert\lVert B\rVert\). \textbf{Estimates
+  (Prop 0.7):} for diagonal \(\Delta\),
+  \(\lVert\Delta\rVert=\max_j|\delta_j|\); and
+  \(\lVert A\rVert\le\big(\sum_{j,k}|a_{jk}|^2\big)^{1/2}\) (an
+  overestimate, but it shows \(\lVert A\rVert<\infty\)).
+\item
+  \textbf{Adjoint} \(A'=\bar A^\top\), with
+  \(\langle Ax,y\rangle=\langle x,A'y\rangle\). \textbf{Rank} = number
+  of independent columns = number of independent rows (row rank = column
+  rank), so \(\operatorname{rank}A=\operatorname{rank}A^\top\) (used in
+  AE2.3).
+\end{itemize}
+
+\begin{boxex}
+
+\textbf{AE2.3 (observability-type rank).}
+\(Q=\begin{bmatrix}C\\CA\\\vdots\\CA^{n-1}\end{bmatrix}\) and
+\(R=[C^\top\ A^\top C^\top\ \cdots\ (A^\top)^{n-1}C^\top]\). Since
+\((CA^k)^\top=(A^\top)^kC^\top\), we get \(Q^\top=R\), so
+\(\operatorname{rank}Q=\operatorname{rank}R\). If \(C^\top\) is an
+eigenvector of \(A^\top\) (\(A^\top C^\top=\mu C^\top\)), every column
+of \(R\) is a multiple of \(C^\top\):
+\(R=[C^\top\ \mu C^\top\ \cdots\ \mu^{n-1}C^\top]\), so
+\textbf{\(\operatorname{rank}R=1\)} (as \(C\ne0\)).
+
+\end{boxex}
+
+\hypertarget{diagonalisation-and-functions-of-matrices-frames-4451}{%
+\subsection{Diagonalisation and functions of matrices (frames
+44--51)}\label{diagonalisation-and-functions-of-matrices-frames-4451}}
+
+\begin{itemize}
+\tightlist
+\item
+  The eigenvalues are the roots of \(\chi_A\). \textbf{Lemma 0.11:}
+  \(A\) is diagonalisable ⟺ it has \(n\) linearly independent
+  eigenvectors. \textbf{Prop 0.12:} \(n\) \textbf{distinct} eigenvalues
+  ⇒ diagonalisable, \(A=S\Delta S^{-1}\) with \(S=[v_1\ \cdots\ v_n]\)
+  (eigenvectors as columns).
+\item
+  Then \(p(A)=Sp(\Delta)S^{-1}\) for polynomials \(p\), and likewise
+  \(g(A)=S\,g(\Delta)S^{-1}\) for \(g=\exp(t\,\cdot)\) or
+  \(g=1/(s-\cdot)\).
+\item
+  \textbf{Cayley--Hamilton (Thm 0.13):} \(\chi_A(A)=0\). Use it to
+  reduce powers: for \(2\times2\),
+  \(A^2=\operatorname{tr}(A)A-\det(A)I\).
+\item
+  \textbf{Real symmetric (self-adjoint) matrices:} real eigenvalues,
+  orthogonal eigenvectors, and \(A=U\Delta U^\top\) with \(U^\top U=I\)
+  (AE3.3).
+\end{itemize}
+
+\hypertarget{the-matrix-exponential-frames-5259}{%
+\subsection{The matrix exponential (frames
+52--59)}\label{the-matrix-exponential-frames-5259}}
+
+\begin{boxdefn}
+
+\(\exp(A)=I+A+\frac{A^2}{2!}+\frac{A^3}{3!}+\cdots\) (it always
+converges, since \(\lVert A^m\rVert\le\lVert A\rVert^m\)).
+
+\end{boxdefn}
+
+\begin{boxthm}
+
+\textbf{Prop 0.14 (Wedderburn).} (1) The series converges and
+\(\lVert\exp(zA)\rVert\le e^{|z|\lVert A\rVert}\). (2)
+\(\exp(zA)\exp(wA)=\exp((z+w)A)\). (3) \(\exp(zA)^{-1}=\exp(-zA)\). (4)
+If \(Av=\lambda v\), then \(\exp(zA)v=e^{z\lambda}v\). (5)
+\(\frac{d}{dz}\exp(zA)=A\exp(zA)\). \textbf{Warning:}
+\(\exp(A+B)=\exp A\exp B\) needs \(AB=BA\).
+
+\end{boxthm}
+
+\textbf{Computing \(\exp(tA)\): three methods.}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Diagonalise:}
+  \(\exp(tA)=S\operatorname{diag}(e^{\lambda_1t},\dots,e^{\lambda_nt})S^{-1}\).
+\item
+  \textbf{Jordan block:} \(J=\lambda I+N\) with \(N\) nilpotent and
+  \(\lambda I\) commuting with \(N\), so
+  \(\exp(tJ)=e^{\lambda t}(I+tN+\frac{t^2N^2}{2!}+\dots)\) (the series
+  stops).
+\item
+  \textbf{Laplace:} \(\exp(tA)=\mathcal L^{-1}\{(sI-A)^{-1}\}\) (Prop
+  0.34), using partial fractions entry by entry.
+\end{enumerate}
+
+\begin{boxex}
+
+\(A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\):
+\(\chi_A=\lambda^2+3\lambda+2=(\lambda+1)(\lambda+2)\). The eigenvectors
+are \((1,\lambda)^\top\) (frame 150 pattern): \((1,-1)^\top\) and
+\((1,-2)^\top\). \(S=\begin{bmatrix}1&1\\-1&-2\end{bmatrix}\),
+\(S^{-1}=\begin{bmatrix}2&1\\-1&-1\end{bmatrix}\), so
+\[\exp(tA)=S\begin{bmatrix}e^{-t}&0\\0&e^{-2t}\end{bmatrix}S^{-1}=\begin{bmatrix}2e^{-t}-e^{-2t}&e^{-t}-e^{-2t}\\-2e^{-t}+2e^{-2t}&-e^{-t}+2e^{-2t}\end{bmatrix}.\]
+\textbf{Check:} at \(t=0\) this is \(I\) ✓. Also
+\(\frac{d}{dt}\big|_{0}=\begin{bmatrix}-2+2&-1+2\\2-4&1-4\end{bmatrix}=A\)
+✓. \emph{(Always do this check. It earns marks and catches errors.)}
+
+\end{boxex}
+
+\begin{boxex}
+
+\(J=\begin{bmatrix}-1&1\\0&-1\end{bmatrix}=-I+N\) with \(N^2=0\):
+\(\exp(tJ)=e^{-t}(I+tN)=\begin{bmatrix}e^{-t}&te^{-t}\\0&e^{-t}\end{bmatrix}\).
+
+\end{boxex}
+
+\begin{boxex}
+
+\textbf{Symmetric (AE3.3 style).}
+\(A=\begin{bmatrix}1&2\\2&1\end{bmatrix}\) has eigenvalues \(3,-1\) with
+unit eigenvectors \(\frac1{\sqrt2}(1,1)\) and \(\frac1{\sqrt2}(1,-1)\).
+With \(U=\frac1{\sqrt2}\begin{bmatrix}1&1\\1&-1\end{bmatrix}\) we get
+\(U^\top AU=\operatorname{diag}(3,-1)\), and
+\(\exp(tA)=U\exp(t\Delta)U^\top=\frac12\begin{bmatrix}e^{3t}+e^{-t}&e^{3t}-e^{-t}\\e^{3t}-e^{-t}&e^{3t}+e^{-t}\end{bmatrix}\).
+
+\end{boxex}
+
+\textbf{Bounds (Prop 0.16, Lemma 0.33):} if every eigenvalue has
+\(\operatorname{Re}\lambda\le\kappa\) and \(A\) is diagonalisable, then
+\(\lVert\exp(tA)\rVert\le Me^{\kappa t}\). In general, the entries of
+\(\exp(tA)\) are combinations of \(t^ke^{\lambda_jt}\), with \(k<\)
+(Jordan block size), so \(\lVert\exp(tA)\rVert\le Me^{\beta t}\) for any
+\(\beta>\max\operatorname{Re}\lambda_j\).
+
+\hypertarget{abcd-systems-and-their-solution-frames-6069}{%
+\subsection{\texorpdfstring{\((A,B,C,D)\) systems and their solution
+(frames
+60--69)}{(A,B,C,D) systems and their solution (frames 60--69)}}\label{abcd-systems-and-their-solution-frames-6069}}
+
+\begin{boxdefn}
+
+\textbf{\((A,B,C,D)\):} \(\dfrac{dX}{dt}=AX+BU\), \(Y=CX+DU\), with
+\(A\) (\(n\times n\), state matrix), \(B\) (\(n\times k\), input), \(C\)
+(\(m\times n\), output), \(D\) (\(m\times k\), straight-through). \(k\)
+inputs, \(n\) states, \(m\) outputs. \textbf{SISO} if \(k=m=1\),
+otherwise \textbf{MIMO}. Block array:
+\(\begin{bmatrix}A&B\\C&D\end{bmatrix}\). The transposed system
+\((A^\top,C^\top,B^\top,D^\top)\) has the same characteristic
+polynomial.
+
+\end{boxdefn}
+
+\begin{boxthm}
+
+\textbf{Thm 0.17 / Cor 0.18 (variation of constants).} The unique
+solution with \(X(0)=X_0\) is
+\[X(t)=\exp(tA)X_0+\int_0^t\exp((t-v)A)BU(v)\,dv,\qquad Y(t)=C\exp(tA)X_0+\int_0^tC\exp((t-v)A)BU(v)\,dv+DU(t).\]
+The first term is the \textbf{complementary function} (it solves
+\(X'=AX\)). The integral is a \textbf{particular integral}.
+
+\end{boxthm}
+
+\begin{boxproof}
+
+\textbf{Integrating factor.}
+\(\frac{d}{dt}\big(\exp(-tA)X\big)=\exp(-tA)(X'-AX)=\exp(-tA)BU\).
+Integrate from \(0\) to \(t\):
+\(\exp(-tA)X(t)-X_0=\int_0^t\exp(-vA)BU(v)\,dv\). Multiply by
+\(\exp(tA)\). This argument also proves uniqueness: any solution must
+satisfy this identity. ∎
+
+\end{boxproof}
+
+\begin{boxex}
+
+\(X'=AX+Bu\) with \(A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\),
+\(B=(0,1)^\top\), \(X_0=0\), \(u\equiv1\). Then
+\(X(t)=\int_0^t\exp((t-v)A)B\,dv\). The second column of
+\(\exp(\tau A)\) is
+\((e^{-\tau}-e^{-2\tau},\ -e^{-\tau}+2e^{-2\tau})^\top\). Integrating
+over \(\tau\in[0,t]\) gives
+\(y(t)=X_1(t)=\tfrac12-e^{-t}+\tfrac12e^{-2t}\). (Check:
+\(y''+3y'+2y=1\) and \(y(0)=y'(0)=0\) ✓.)
+
+\end{boxex}
+
+\hypertarget{rational-functions-transfer-function-realisation-frames-7085}{%
+\subsection{Rational functions, transfer function, realisation (frames
+70--85)}\label{rational-functions-transfer-function-realisation-frames-7085}}
+
+\begin{itemize}
+\tightlist
+\item
+  \(f=g/h\) is \textbf{proper} if \(\deg g\le\deg h\), and
+  \textbf{strictly proper} if \(\deg g<\deg h\). \textbf{Poles} are the
+  zeros of \(h\), and \textbf{zeros} are the zeros of \(g\) (after
+  cancelling common factors).
+\end{itemize}
+
+\begin{boxdefn}
+
+The \textbf{transfer function} is \(T(s)=D+C(sI-A)^{-1}B\).
+
+\end{boxdefn}
+
+\begin{boxthm}
+
+\textbf{Prop 0.20 / Cor 0.21.} \(T(s)\) is a (matrix of) \textbf{proper}
+rational function(s), and every pole is an eigenvalue of \(A\).
+\emph{(Proof: \((sI-A)^{-1}=\operatorname{adj}/\det\). The cofactors
+have degree \(\le n-1\) and \(\det\) has degree \(n\), so the entries
+are strictly proper. \(B,C,D\) are constant.)} The converse need not
+hold, because cancellation can hide an eigenvalue. \textbf{Lemma 0.19:}
+\(T(s)\) can be found by row reduction:
+\(\begin{bmatrix}A-sI&B\\C&D\end{bmatrix}\sim\begin{bmatrix}I&(A-sI)^{-1}B\\0&T(s)\end{bmatrix}\).
+
+\end{boxthm}
+
+\begin{boxex}
+
+\(A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\),
+\(B=\begin{bmatrix}0\\1\end{bmatrix}\), \(C=[1\ 0]\), \(D=0\).
+\((sI-A)^{-1}=\dfrac1{s^2+3s+2}\begin{bmatrix}s+3&1\\-2&s\end{bmatrix}\).
+So \(T(s)=C(sI-A)^{-1}B=\) (the \((1,2)\) entry)
+\(=\dfrac1{s^2+3s+2}=\dfrac1{(s+1)(s+2)}\). The poles \(-1,-2\) are the
+eigenvalues ✓.
+
+\end{boxex}
+
+\begin{boxthm}
+
+\textbf{Prop 0.22 (realisation).} The strictly proper
+\(T(s)=\dfrac{\gamma_{n-1}s^{n-1}+\dots+\gamma_0}{s^n+\alpha_{n-1}s^{n-1}+\dots+\alpha_0}\)
+is the transfer function of
+\[A=A_c\ \text{(last row }-\alpha_0,\dots,-\alpha_{n-1}),\quad B=\begin{bmatrix}0\\\vdots\\0\\1\end{bmatrix},\quad C=[\gamma_0\ \gamma_1\ \cdots\ \gamma_{n-1}],\quad D=0.\]
+For a \textbf{proper} \(T\), take \(D=\lim_{s\to\infty}T(s)\) and
+realise the strictly proper part \(T-D\).
+
+\end{boxthm}
+
+\begin{boxproof}
+
+\emph{Key step.} The last column of \(\operatorname{adj}(sI-A_c)\) is
+\((1,s,\dots,s^{n-1})^\top\) (check it on \(3\times3\); this is frame
+80). So
+\((sI-A_c)^{-1}B=\dfrac{(1,s,\dots,s^{n-1})^\top}{\det(sI-A_c)}\), and
+\(C(sI-A_c)^{-1}B=\dfrac{\gamma_0+\gamma_1s+\dots}{s^n+\dots+\alpha_0}\),
+using Prop 0.5 for the determinant. ∎
+
+\end{boxproof}
+
+\begin{boxex}
+
+\textbf{Realise \(T(s)=\dfrac{2s^2+s+4}{s^3+2s^2+3s+1}\):}
+\(A=\begin{bmatrix}0&1&0\\0&0&1\\-1&-3&-2\end{bmatrix}\),
+\(B=\begin{bmatrix}0\\0\\1\end{bmatrix}\), \(C=[4\ 1\ 2]\), \(D=0\).
+(Notes frame 79: \(\frac{2s^2+3s+1}{s^3+6s^2+8s-2}\) gives last row
+\([2\ -8\ -6]\) and \(C=[1\ 3\ 2]\).) \textbf{Proper case:}
+\(T=\dfrac{s^2+1}{s^2+3s+2}=1+\dfrac{-3s-1}{s^2+3s+2}\). So \(D=1\),
+\(A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\),
+\(B=\begin{bmatrix}0\\1\end{bmatrix}\), \(C=[-1\ -3]\).
+
+\end{boxex}
+
+\begin{boxwarn}
+
+The order of \(C\) is \([\gamma_0,\gamma_1,\dots]\) (constant term
+\textbf{first}). Flipping it is the commonest error. Check by computing
+the \(s^0\) coefficient. Also: the denominator must be \textbf{monic},
+so divide through first.
+
+\end{boxwarn}
+
+\textbf{MIMO as feedback (frames 83--85):} \(X=\int(AX+BU)\), so the
+system is the block diagram
+\(U\to[B]\to\Sigma\to[\int]\to X\to[C]\to\Sigma\to Y\), with \(X\to[A]\)
+fed back into the first \(\Sigma\) and \(U\to[D]\) into the second.
+
+\hypertarget{chapter-3-laplace-transforms}{%
+\section{Chapter 3 --- Laplace
+transforms}\label{chapter-3-laplace-transforms}}
+
+\begin{boxdefn}
+
+For \(f\) satisfying \textbf{(E)}: \(|f(x)|\le Me^{\beta x}\) for
+\(x>0\), define
+\(\mathcal L(f)(s)=\hat f(s)=\int_0^\infty e^{-sx}f(x)\,dx\) for
+\(s>\beta\).
+
+\end{boxdefn}
+
+\hypertarget{table-frame-87.-learn-it.}{%
+\subsection{Table (frame 87). Learn
+it.}\label{table-frame-87.-learn-it.}}
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\(f(x)\) & \(\mathcal L(f)(s)\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(1\) & \(1/s\) \\
+\(x^n\) & \(n!/s^{n+1}\) \\
+\(e^{ax}\) & \(1/(s-a)\), \(s>a\) \\
+\(x^\alpha\) (\(\alpha>-1\)) & \(\Gamma(\alpha+1)/s^{\alpha+1}\) \\
+\(\sin ax\) & \(a/(s^2+a^2)\) \\
+\(\cos ax\) & \(s/(s^2+a^2)\) \\
+\(\delta_b\) (Dirac at \(b\)) & \(e^{-bs}\) \\
+\(H(x-b)\) (Heaviside step) & \(e^{-bs}/s\) \\
+\(\exp(tA)\) & \((sI-A)^{-1}\) \\
+\end{longtable}
+
+\hypertarget{properties-prop-0.25-frames-9199}{%
+\subsection{Properties (Prop 0.25, frames
+91--99)}\label{properties-prop-0.25-frames-9199}}
+
+\begin{enumerate}
+\tightlist
+\item
+  \(|\hat f(s)|\le\frac M{s-\beta}\) (so \(\hat f(s)\to0\) as
+  \(s\to\infty\)).
+\item
+  \textbf{Shift:} \(\mathcal L(e^{ax}f)(s)=\hat f(s-a)\).
+\item
+  \textbf{Linearity.}
+\item
+  \(\mathcal L(xf(x))(s)=-\frac{d}{ds}\hat f(s)\).
+\item
+  \textbf{Derivative:} \(\mathcal L(f')(s)=s\hat f(s)-f(0)\). Hence
+  \(\mathcal L(f'')=s^2\hat f-sf(0)-f'(0)\), and
+  \(\mathcal L(f''')=s^3\hat f-s^2f(0)-sf'(0)-f''(0)\).
+\item
+  \textbf{Integral:} \(\mathcal L\big(\int_0^xf\big)=\hat f(s)/s\).
+\end{enumerate}
+
+\begin{boxex}
+
+\textbf{From the definition (AE3.1 style).}
+\(\mathcal L(\cos2\omega t)(s)=\int_0^\infty e^{-st}\cos2\omega t\,dt=\operatorname{Re}\int_0^\infty e^{-(s-2i\omega)t}dt=\operatorname{Re}\dfrac1{s-2i\omega}=\dfrac{s}{s^2+4\omega^2}\)
+(for \(s>0\)). Alternatively, integrate by parts twice and solve for the
+integral. Then \(\sin^2\omega t=\frac12(1-\cos2\omega t)\), so
+\(\mathcal L(\sin^2\omega t)=\dfrac1{2s}-\dfrac{s}{2(s^2+4\omega^2)}=\dfrac{2\omega^2}{s(s^2+4\omega^2)}\).
+
+\end{boxex}
+
+\begin{boxex}
+
+\textbf{Frame 88:} \(\mathcal L(x^2)=2/s^3\) by integrating by parts
+twice. The boundary terms vanish since \(R^ke^{-sR}\to0\) for \(s>0\).
+
+\end{boxex}
+
+\hypertarget{convolution-and-lerch-frames-100106}{%
+\subsection{Convolution and Lerch (frames
+100--106)}\label{convolution-and-lerch-frames-100106}}
+
+\begin{boxthm}
+
+\(f*g(x)=\int_0^xf(x-y)g(y)\,dy\) is commutative, linear and
+associative, and \textbf{\(\mathcal L(f*g)=\hat f\,\hat g\)} (Prop
+0.28). \textbf{Lerch's uniqueness theorem (Thm 0.29):} if
+\(\hat f=\hat g\) for \(s>s_0\), then \(f=g\) on \(x>0\). \emph{(This is
+why inverting with the table is legitimate. Say ``by Lerch's theorem''
+when you invert.)}
+
+\end{boxthm}
+
+\begin{boxproof}
+
+\textbf{Convolution theorem.}
+\(\mathcal L(f*g)(s)=\int_0^\infty\!\!\int_0^xe^{-sx}f(x-y)g(y)\,dy\,dx\).
+Swap the order of integration (region \(0<y<x\)) and substitute
+\(u=x-y\):
+\(=\int_0^\infty e^{-sy}g(y)\Big(\int_0^\infty e^{-su}f(u)\,du\Big)dy=\hat f\hat g\).
+(Condition (E) for \(f*g\): \(|f*g(x)|\le xM^2e^{\beta x}\).) ∎
+
+\end{boxproof}
+
+\begin{boxex}
+
+\textbf{Integral equation.} Solve
+\(y(t)=t+\int_0^t\sin(t-u)\,y(u)\,du\). The integral is \(\sin*y\), so
+\(\hat y=\frac1{s^2}+\frac{\hat y}{s^2+1}\),
+i.e.~\(\hat y\cdot\frac{s^2}{s^2+1}=\frac1{s^2}\). So
+\(\hat y=\frac{s^2+1}{s^4}=\frac1{s^2}+\frac1{s^4}\), and by Lerch
+\textbf{\(y(t)=t+\dfrac{t^3}{6}\)}. \textbf{Notes frame 105:}
+\(y=2e^{at}+\int_0^te^{b(t-u)}y(u)\,du\) gives
+\(\hat y=\dfrac{2(s-b)}{(s-a)(s-b-1)}\), so
+\(y=\dfrac{2(a-b)e^{at}-2e^{(b+1)t}}{a-b-1}\).
+
+\end{boxex}
+
+\hypertarget{odes-by-laplace-frames-107115}{%
+\subsection{ODEs by Laplace (frames
+107--115)}\label{odes-by-laplace-frames-107115}}
+
+\begin{boxthm}
+
+\textbf{Prop 0.30.} \(y^{(n)}+a_{n-1}y^{(n-1)}+\dots+a_0y=u\) with
+initial data \(p_k=y^{(k)}(0)\) transforms to
+\(\chi(s)\hat y(s)+q_{n-1}(s)=\hat u(s)\), where \(\chi\) is the
+characteristic polynomial and \(q_{n-1}\) has degree \(\le n-1\) and is
+built from the \(p_k\). \textbf{Thm 0.31.} For \((A,B,C,D)\) with
+\(X(0)=0\): \(\hat Y(s)=T(s)\hat U(s)\), with \(T=D+C(sI-A)^{-1}B\).
+\emph{(Transform \(X'=AX+BU\) to get \(s\hat X=A\hat X+B\hat U\), so
+\(\hat X=(sI-A)^{-1}B\hat U\).)} For a block diagram, transforming turns
+each integrator into \(1/s\) and each differentiator into \(s\).
+
+\end{boxthm}
+
+\begin{boxex}
+
+\textbf{IVP.} \(y''+3y'+2y=e^{-3t}\), \(y(0)=1\), \(y'(0)=0\).
+\((s^2\hat y-s)+3(s\hat y-1)+2\hat y=\frac1{s+3}\), so
+\(\hat y=\dfrac{s+3+\frac1{s+3}}{(s+1)(s+2)}=\dfrac{s^2+6s+10}{(s+1)(s+2)(s+3)}\).
+Partial fractions (cover-up): at \(s=-1\):
+\(\frac{1-6+10}{(1)(2)}=\frac52\); at \(s=-2\):
+\(\frac{4-12+10}{(-1)(1)}=-2\); at \(s=-3\):
+\(\frac{9-18+10}{(-2)(-1)}=\frac12\).
+\textbf{\(y(t)=\tfrac52e^{-t}-2e^{-2t}+\tfrac12e^{-3t}\).} Check:
+\(y(0)=\frac52-2+\frac12=1\) ✓ and \(y'(0)=-\frac52+4-\frac32=0\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\textbf{AE3.2 style.} \(y'-2y=\cos t\), \(y(0)=0\):
+\(\hat y=\dfrac{s}{(s^2+1)(s-2)}=\dfrac{2/5}{s-2}-\dfrac{\frac25s-\frac15}{s^2+1}\),
+so \textbf{\(y=\tfrac25e^{2t}-\tfrac25\cos t+\tfrac15\sin t\)}.
+
+\end{boxex}
+
+\begin{boxex}
+
+\textbf{Frame 109:} \(y'''+2y''-y'+y=u\) with \(y(0)=7\), \(y'(0)=-1\),
+\(y''(0)=5\) gives \((s^3+2s^2-s+1)\hat y-7s^2-13s+4=\hat u\).
+
+\end{boxex}
+
+\hypertarget{jordan-form-exponentials-and-inverses-frames-116128}{%
+\subsection{Jordan form, exponentials and inverses (frames
+116--128)}\label{jordan-form-exponentials-and-inverses-frames-116128}}
+
+\begin{itemize}
+\tightlist
+\item
+  A \textbf{Jordan block} \(J_k(\lambda)\) has \(\lambda\) on the
+  diagonal and 1s on the superdiagonal. \textbf{JCF (Thm 0.32):}
+  \(A=S\operatorname{diag}(J_{k_1}(\lambda_1),\dots)S^{-1}\).
+\item
+  \textbf{Algebraic multiplicity} = total size of the blocks for
+  \(\lambda\). \textbf{Geometric multiplicity} = \textbf{number} of
+  blocks for \(\lambda\) (= dimension of the eigenspace).
+\item
+  \(\exp(tJ_k(\lambda))=e^{\lambda t}\Big[\dfrac{t^{j-i}}{(j-i)!}\Big]_{j\ge i}\)
+  (upper triangular). E.g. for \(k=3\):
+  \(e^{\lambda t}\begin{bmatrix}1&t&t^2/2\\0&1&t\\0&0&1\end{bmatrix}\).
+\item
+  \textbf{Prop 0.34:} for \(s>\lVert A\rVert\),
+  \((sI-A)^{-1}=\int_0^\infty e^{-st}\exp(tA)\,dt\),
+  i.e.~\(\mathcal L(\exp(tA))=(sI-A)^{-1}\).
+\end{itemize}
+
+\begin{boxex}
+
+\textbf{Find \(\exp(tA)\) by Laplace.} For
+\(A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\):
+\((sI-A)^{-1}=\frac1{(s+1)(s+2)}\begin{bmatrix}s+3&1\\-2&s\end{bmatrix}\).
+Entry by entry: \(\frac{s+3}{(s+1)(s+2)}=\frac2{s+1}-\frac1{s+2}\),
+giving \(2e^{-t}-e^{-2t}\) ✓. This matches the diagonalisation answer.
+
+\end{boxex}
+
+\hypertarget{partial-fractions-and-stable-rationals-frames-129134}{%
+\subsection{Partial fractions and stable rationals (frames
+129--134)}\label{partial-fractions-and-stable-rationals-frames-129134}}
+
+Every rational function is a polynomial plus
+\(\sum_{j}\sum_{k\le m_j}\frac{c_{jk}}{(s-\lambda_j)^k}\). Since
+\(\mathcal L^{-1}\frac{1}{(s-\lambda)^k}=\frac{t^{k-1}}{(k-1)!}e^{\lambda t}\),
+a \textbf{strictly proper} rational transform inverts to a sum of
+\(t^ke^{\lambda t}\) terms. \textbf{All poles in
+\(\operatorname{Re}s<0\) ⟺ \(f(t)\to0\) exponentially.}
+
+\hypertarget{chapter-4-transfer-functions-realisation-and-stability}{%
+\section{Chapter 4 --- Transfer functions, realisation and
+stability}\label{chapter-4-transfer-functions-realisation-and-stability}}
+
+\hypertarget{frequency-response-gain-phase-frames-138148}{%
+\subsection{Frequency response, gain, phase (frames
+138--148)}\label{frequency-response-gain-phase-frames-138148}}
+
+\begin{boxdefn}
+
+The \textbf{frequency response} is \(T(i\omega)\),
+\(\omega\in\mathbb R\). In polar form
+\(T(i\omega)=\Gamma(\omega)e^{i\phi(\omega)}\): the \textbf{gain} is
+\(\Gamma(\omega)=|T(i\omega)|\) and the \textbf{phase} is
+\(\phi(\omega)=\arg T(i\omega)\). The \textbf{Nyquist locus} is
+\(\{T(i\omega):-\infty\le\omega\le\infty\}\). A \textbf{Bode plot} shows
+the gain in dB (\(20\log_{10}\Gamma\)) against \(\omega\) on a log
+scale, together with a phase plot (degrees against \(\log\omega\)).
+
+\end{boxdefn}
+
+Interpretation: input \(e^{i\omega t}\) gives steady-state output
+\(\Gamma(\omega)e^{i(\omega t+\phi)}\). \(\Gamma>1\) amplifies.
+\(\phi>0\) is a \textbf{phase lead} (the output runs ahead), \(\phi<0\)
+a \textbf{phase lag}, \(\phi=0\) \textbf{in phase}, \(\phi=\pi\)
+\textbf{anti-phase} (used in noise-cancelling headphones).
+
+\begin{boxthm}
+
+\textbf{Prop 0.40 (Nyquist locus).} If \(R\) is proper with all its
+poles in \(\operatorname{Re}s<0\), then \(\omega\mapsto R(i\omega)\)
+traces a closed contour of finite length, starting and ending at
+\(c=\lim_{s\to\infty}R(s)\). (Proof idea:
+\(|R'(i\omega)|\le M/(1+\omega^2)\), which is integrable.)
+
+\end{boxthm}
+
+\begin{boxex}
+
+\textbf{Frame 145.} \(ay''+by'+y=u\) gives \(T=\frac1{as^2+bs+1}\), so
+\(T(i\omega)=\dfrac{1-a\omega^2-ib\omega}{(1-a\omega^2)^2+b^2\omega^2}\).
+Gain \(\Gamma=\dfrac{1}{\sqrt{(1-a\omega^2)^2+b^2\omega^2}}\). Phase
+\(\phi=\arg(1-a\omega^2-ib\omega)\), with
+\(\tan\phi=\dfrac{b\omega}{a\omega^2-1}\). \(\phi(0)=0\), and
+\(\phi=\mp\pi/2\) at \(\omega=\pm1/\sqrt a\). \textbf{Simple case:}
+\(T=\frac1{s+1}\) gives \(\Gamma=\frac1{\sqrt{1+\omega^2}}\) and
+\(\phi=-\arctan\omega\). At \(\omega=1\): gain
+\(\frac1{\sqrt2}\approx-3\) dB and phase \(-45^\circ\). Its Nyquist
+locus is the circle \(|z-\frac12|=\frac12\).
+
+\end{boxex}
+
+\begin{boxtip}
+
+To find the phase, simplify \(T(i\omega)\) to
+\(\dfrac{\text{(complex number)}}{\text{(positive real)}}\); the phase
+is the argument of the numerator. \textbf{Pick the correct quadrant} (do
+not just take \(\arctan\)). Do this by checking the signs of the real
+and imaginary parts.
+
+\end{boxtip}
+
+\hypertarget{damped-harmonic-oscillator-stability-cases-frames-149152}{%
+\subsection{Damped harmonic oscillator: stability cases (frames
+149--152)}\label{damped-harmonic-oscillator-stability-cases-frames-149152}}
+
+\(\chi_A(\lambda)=\lambda^2+\beta\lambda+\gamma\), with
+\(\lambda_\pm=\frac12(-\beta\pm\sqrt{\beta^2-4\gamma})\) and
+eigenvectors \((1,\lambda_\pm)^\top\).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1277}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3723}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1809}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3191}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+(\(\gamma>0\))
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\Delta=\beta^2-4\gamma<0\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\Delta=0\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\Delta>0\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\beta>0\) & decaying oscillations (underdamped) & critically damped &
+exponential decay (overdamped) \\
+\(\beta=0\) & periodic (undamped) & --- & --- \\
+\(\beta<0\) & growing oscillations & growth & growth \\
+\end{longtable}
+
+\textbf{Stability of \(X'=AX\) (frame 152):} (1) \textbf{Exponentially
+stable} (\(\lVert X(t)\rVert\le Me^{-\delta t}\)) ⟺ all
+\(\operatorname{Re}\lambda<0\). (2) \textbf{Marginally stable} (bounded,
+not decaying) ⟺ all \(\operatorname{Re}\lambda\le0\), and every
+eigenvalue with \(\operatorname{Re}\lambda=0\) has only \(1\times1\)
+Jordan blocks. (3) \textbf{Unstable} otherwise: some
+\(\operatorname{Re}\lambda>0\), or \(\operatorname{Re}\lambda=0\) with a
+Jordan block of size \(\ge2\) (giving \(t\,e^{i\omega t}\) growth).
+
+\hypertarget{bibo-stability-and-resonance-frames-153161}{%
+\subsection{BIBO stability and resonance (frames
+153--161)}\label{bibo-stability-and-resonance-frames-153161}}
+
+\begin{boxdefn}
+
+\((A,B,C,D)\) is \textbf{BIBO stable} if every bounded input \(U\) on
+\((0,\infty)\) gives a bounded output \(Y\) (with \(X_0=0\)).
+
+\end{boxdefn}
+
+\begin{boxthm}
+
+\textbf{Thm 0.42.} If every eigenvalue of \(A\) has
+\(\operatorname{Re}\lambda_j<0\), then \((A,B,C,D)\) is BIBO stable.
+
+\end{boxthm}
+
+\begin{boxproof}
+
+By Lemma 0.41, \(\lVert\exp(tA)\rVert\le Me^{-\delta t}\) for some
+\(\delta>0\) (choose \(-\delta>\max\operatorname{Re}\lambda_j\)). If
+\(\lVert U\rVert\le K\):
+\(\lVert Y(t)\rVert\le\lVert C\rVert\int_0^tMe^{-\delta(t-v)}\lVert B\rVert K\,dv+\lVert D\rVert K\le\lVert C\rVert\lVert B\rVert\frac{MK}{\delta}+\lVert D\rVert K\).
+This bound is independent of \(t\). ∎
+
+\end{boxproof}
+
+\textbf{Resonance (frames 154--157).} The undamped oscillator
+\(y''+\omega^2y=U_0\cos\nu t\) is marginally stable (eigenvalues
+\(\pm i\omega\)), but \textbf{not BIBO stable}. Driving it at its
+natural frequency \(\nu=\omega\) gives the particular solution
+\(\frac{U_0}{2\omega}t\sin\omega t\), which is unbounded although the
+input is bounded. That is why marginal stability counts as BIBO
+unstable. (Maxwell noticed the need for the strict inequality
+\(\operatorname{Re}\lambda<0\).)
+
+\hypertarget{chapter-5-feedback-control}{%
+\section{Chapter 5 --- Feedback
+control}\label{chapter-5-feedback-control}}
+
+\hypertarget{stable-polynomials-and-stable-rational-functions-frames-163171}{%
+\subsection{Stable polynomials and stable rational functions (frames
+163--171)}\label{stable-polynomials-and-stable-rational-functions-frames-163171}}
+
+\begin{boxdefn}
+
+A polynomial is \textbf{stable} if all its zeros lie in
+\(\operatorname{LHP}=\{\operatorname{Re}s<0\}\). A rational \(f=g/h\) is
+\textbf{stable} (\(f\in\mathcal S\)) if (i) it is \textbf{proper} and
+(ii) all its \textbf{poles} lie in the LHP.
+
+\end{boxdefn}
+
+\begin{boxthm}
+
+\textbf{Prop 0.43 (necessary condition).} A monic \textbf{real} stable
+polynomial has \textbf{all coefficients positive}.
+
+\end{boxthm}
+
+\begin{boxproof}
+
+The real roots \(\mu_j<0\) give factors \((s-\mu_j)\) with \(-\mu_j>0\).
+Complex roots come in conjugate pairs and give
+\((s-\lambda)(s-\bar\lambda)=s^2-2\operatorname{Re}\lambda\,s+|\lambda|^2\)
+with \(-2\operatorname{Re}\lambda>0\) and \(|\lambda|^2>0\). A product
+of polynomials with positive coefficients has positive coefficients. ∎
+
+\end{boxproof}
+
+\begin{itemize}
+\tightlist
+\item
+  The condition is \textbf{not sufficient}: \(s^3+s^2+s+1=(s+1)(s^2+1)\)
+  has positive coefficients but roots \(\pm i\). (Routh's extension
+  gives sufficiency. For a cubic \(s^3+a_2s^2+a_1s+a_0\), stable ⟺
+  \(a_2,a_1,a_0>0\) and \(a_2a_1>a_0\). For a quadratic \(s^2+bs+c\),
+  stable ⟺ \(b,c>0\).)
+\item
+  \textbf{Prop 0.44:} \(\mathcal S\) is a \textbf{ring} (closed under
+  \(+\) and \(\times\)) and closed under \(d/ds\) (a differential ring).
+\item
+  \textbf{Thm 0.45:} a rational \(T\) is stable ⟺ \(T\) is the transfer
+  function of some BIBO-stable \((A,B,C,D)\).
+\end{itemize}
+
+\begin{boxex}
+
+Is \(s^3+2s^2+3s+1\) stable? All coefficients are positive and
+\(2\cdot3=6>1\), so it is \textbf{stable} (numerically, the roots are
+\(-0.43\) and \(-0.78\pm1.31i\)). Is \(\dfrac{s^2+5}{s^2-s+1}\) stable?
+No: the denominator has a negative coefficient (poles
+\(\frac12\pm\frac{\sqrt3}2i\) in the RHP). Is \(\dfrac{s^3}{s^2+2s+1}\)
+stable? No: it is not proper.
+
+\end{boxex}
+
+\hypertarget{nyquists-criterion-frames-174178}{%
+\subsection{Nyquist's criterion (frames
+174--178)}\label{nyquists-criterion-frames-174178}}
+
+\begin{boxthm}
+
+\textbf{Nyquist's criterion.} Let \(R\) (the plant) be \textbf{stable}.
+If the Nyquist contour \(R(i\omega)\), \(-\infty\le\omega\le\infty\),
+\textbf{does not pass through or wind around \(-1\)}, then
+\(T=\dfrac{R}{1+R}\) (the unit negative-feedback loop) is stable.
+
+\end{boxthm}
+
+\begin{boxproof}
+
+\emph{Sketch.} \(T\) is proper because \(c=\lim R\ne-1\). The poles of
+\(T\) are the zeros of \(1+R\). By the \textbf{argument principle} on a
+large right-half-plane semicircle, \(N=Z-P\), where \(N\) is the
+clockwise windings about \(-1\), \(Z\) the RHP zeros of \(1+R\), and
+\(P\) the RHP poles of \(1+R\), which are the poles of \(R\), so
+\(P=0\). If \(N=0\) then \(Z=0\), so \(T\) has no RHP poles. ∎
+
+\end{boxproof}
+
+\begin{boxex}
+
+\(R=\frac1{(s+1)^2}\): \(|R(i\omega)|=\frac1{1+\omega^2}\le1\), with
+equality only at \(\omega=0\), where \(R=1\ne-1\). So the contour never
+reaches or encircles \(-1\), and \(T\) is stable. Directly:
+\(T=\frac1{s^2+2s+2}\), with poles \(-1\pm i\) ✓.
+
+\end{boxex}
+
+\hypertarget{the-simple-feedback-loop-and-pid-controllers-frames-179185}{%
+\subsection{The simple feedback loop and PID controllers (frames
+179--185)}\label{the-simple-feedback-loop-and-pid-controllers-frames-179185}}
+
+\begin{boxdefn}
+
+Plant \(G\) (\(k\) inputs, \(m\) outputs), controller \(-K\) (\(m\)
+inputs, \(k\) outputs) in negative feedback. \textbf{SFL transfer
+function} \(T=(I+GK)^{-1}G\); in SISO, \(T=\dfrac{G}{1+GK}\).
+\textbf{Open-loop poles} are the poles of \(G\); \textbf{closed-loop
+poles} are the poles of \(T\). \textbf{PID:} \(K(s)=a+\dfrac bs+cs\) (P,
+I, D parts).
+
+\end{boxdefn}
+
+\textbf{Recipe: design a stabilising P/PI/PD controller.} Write
+\(G=p/q\). Then \(T=\dfrac{G}{1+GK}=\dfrac{p}{q+Kp}\), so clear
+denominators. Demand that the closed-loop denominator is a stable
+polynomial (positive coefficients for degree \(\le2\); Routh for degree
+3) and that \(T\) is proper.
+
+\begin{boxex}
+
+\textbf{Proportional (frame 184).} \(G=\dfrac{s^2}{bs+c}\) (improper),
+\(K=k>0\): \(T=\dfrac{s^2}{ks^2+bs+c}\). This is proper, with poles
+\(\dfrac{-b\pm\sqrt{b^2-4ck}}{2k}\) in the LHP when \(b,c>0\). So it is
+stable.
+
+\end{boxex}
+
+\begin{boxex}
+
+\textbf{PI controller.} Stabilise \(G=\dfrac1{s-2}\) (open-loop pole at
+2, unstable) with \(K=a+\dfrac bs\):
+\(T=\dfrac{G}{1+GK}=\dfrac{1}{(s-2)+a+\frac bs}=\dfrac{s}{s^2+(a-2)s+b}\).
+Stable ⟺ \(a>2\) and \(b>0\). E.g. \(a=4\), \(b=1\):
+\(T=\dfrac{s}{(s+1)^2}\). \textbf{Notes frame 185:}
+\(G=\dfrac s{(s-1)(s+3)}\) with controller \(-(a+b/s)\) gives the
+denominator \(s^2+(2-a)s-(b+3)\); \(a=0\), \(b=-4\) gives
+\(\dfrac{s}{(s+1)^2}\).
+
+\end{boxex}
+
+\hypertarget{euclid-bezout-matrix-completion-frames-186193}{%
+\subsection{Euclid, Bezout, matrix completion (frames
+186--193)}\label{euclid-bezout-matrix-completion-frames-186193}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Euclidean algorithm} for polynomials: repeated long division
+  \(P_{k-1}=Q_kP_k+P_{k+1}\). The last non-zero remainder is the hcf.
+  \textbf{Bezout:} back-substitute to get \(\text{hcf}=MP_0+NP_1\).
+  (MATLAB: \texttt{{[}g,M,N{]}=gcd(P,Q)}.)
+\item
+  \textbf{Lemma 0.47:} \(P,Q\) have \textbf{no common zeros} ⟺ there
+  exist polynomials \(M,N\) with \(PM+QN=1\).
+\item
+  \textbf{Prop 0.48:} \(\begin{bmatrix}f&g\\h&k\end{bmatrix}\) can be
+  completed to a matrix invertible over \(\mathbb C[s]\) ⟺
+  \(fk-gh=\Delta\in\mathbb C\setminus\{0\}\) ⟺
+  \(\operatorname{hcf}(f,g)=1\) ⟺ \(f,g\) have no common zeros. (Over
+  \(\mathbb Z\): \(\begin{bmatrix}a&b\\c&d\end{bmatrix}\) completes ⟺
+  \(\gcd(a,b)=1\), i.e.~\(ad-bc=\pm1\).)
+\end{itemize}
+
+\begin{boxex}
+
+\(P=s^2+3s+2\), \(Q=s+3\): \(P=s\cdot Q+2\). So the hcf is 1 (a
+constant) and \(1=\tfrac12P-\tfrac s2Q\). They have no common zeros
+(indeed \(P(-3)=2\ne0\)).
+
+\end{boxex}
+
+\hypertarget{coprime-factorisation-over-mathcal-s-frames-194199}{%
+\subsection{\texorpdfstring{Coprime factorisation over \(\mathcal S\)
+(frames
+194--199)}{Coprime factorisation over \textbackslash mathcal S (frames 194--199)}}\label{coprime-factorisation-over-mathcal-s-frames-194199}}
+
+\begin{boxdefn}
+
+\(P,Q\in\mathcal S\) are \textbf{coprime} if \(PX+QY=1\) for some
+\(X,Y\in\mathcal S\).
+
+\end{boxdefn}
+
+\begin{boxthm}
+
+\textbf{Prop 0.49.} Every rational \(G\) can be written \(G=P/Q\) with
+\(P,Q\in\mathcal S\) coprime. \textbf{Algorithm:} (1) write \(G=M/N\)
+with no common zeros. (2) Substitute \(s=\frac{1-\lambda}\lambda\) and
+multiply by \(\lambda^m\), \(m=\max\deg\), to get polynomials
+\(\tilde M(\lambda),\tilde N(\lambda)\). (3) Euclid gives
+\(\tilde M\tilde X+\tilde N\tilde Y=1\). (4) Substitute back
+\(\lambda=\frac1{1+s}\): \(P=\tilde M(\frac1{1+s})\), etc. Everything is
+proper with only a pole at \(-1\), so it lies in \(\mathcal S\).
+
+\end{boxthm}
+
+\begin{boxex}
+
+\(G=\dfrac1{s-1}\). With \(s=\frac{1-\lambda}\lambda\):
+\(G=\dfrac{\lambda}{1-2\lambda}\), so \(\tilde M=\lambda\) and
+\(\tilde N=1-2\lambda\). Bezout: \(2\cdot\lambda+1\cdot(1-2\lambda)=1\),
+so \(\tilde X=2\), \(\tilde Y=1\). Back-substitute: \(P=\dfrac1{s+1}\),
+\(Q=1-\dfrac2{s+1}=\dfrac{s-1}{s+1}\), \(X=2\), \(Y=1\). Check:
+\(PX+QY=\frac{2+s-1}{s+1}=1\) ✓ and \(P/Q=\frac1{s-1}\) ✓. \textbf{Notes
+frame 196:} \(G=\frac{s^2+5}{s^2-s+1}\) becomes
+\(\frac{6\lambda^2-2\lambda+1}{3\lambda^2-3\lambda+1}\), and Euclid
+gives the Bezout identity shown there.
+
+\end{boxex}
+
+\hypertarget{well-posedness-internal-stability-youla-frames-200206}{%
+\subsection{Well-posedness, internal stability, Youla (frames
+200--206)}\label{well-posedness-internal-stability-youla-frames-200206}}
+
+The SFL with external inputs \(r,d,n\) and internal signals \(x=r-z\),
+\(y=d+Kx\), \(z=n+Gy\):
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Well posed} (the inputs determine the states uniquely) ⟺
+  \(1+GK\ne0\) (Lemma 0.51). Then
+  \[\begin{bmatrix}x\\y\\z\end{bmatrix}=\frac1{1+GK}\begin{bmatrix}1&-G&-1\\K&1&-K\\GK&G&1\end{bmatrix}\begin{bmatrix}r\\d\\n\end{bmatrix}.\]
+\item
+  \textbf{Internally stable} ⟺ all of
+  \(\dfrac1{1+GK},\ \dfrac G{1+GK},\ \dfrac K{1+GK},\ \dfrac{GK}{1+GK}\)
+  lie in \(\mathcal S\). \emph{(Checking \(T=G/(1+GK)\) alone is not
+  enough: an unstable pole--zero cancellation can hide an instability.)}
+\end{itemize}
+
+\begin{boxthm}
+
+\textbf{Youla (Thm 0.52 / Prop 0.50).} If \(G=P/Q\) with \(PX+QY=1\)
+(\(P,Q,X,Y\in\mathcal S\)), then \textbf{\(K=X/Y\) internally stabilises
+the SFL}.
+
+\end{boxthm}
+
+\begin{boxproof}
+
+\(1+GK=1+\dfrac{PX}{QY}=\dfrac{QY+PX}{QY}=\dfrac1{QY}\). Hence
+\(\dfrac1{1+GK}=QY\), \(\dfrac G{1+GK}=PY\), \(\dfrac K{1+GK}=XQ\) and
+\(\dfrac{GK}{1+GK}=PX\), all products of elements of \(\mathcal S\),
+hence in \(\mathcal S\) (a ring). ∎
+
+\end{boxproof}
+
+\begin{boxex}
+
+Continuing \(G=\frac1{s-1}\): \(K=X/Y=2\). Then
+\(\frac1{1+GK}=\frac{s-1}{s+1}\), \(\frac G{1+GK}=\frac1{s+1}\),
+\(\frac K{1+GK}=\frac{2(s-1)}{s+1}\) and
+\(\frac{GK}{1+GK}=\frac2{s+1}\). \textbf{All are stable}, so the loop is
+internally stable.
+
+\end{boxex}
+
+\hypertarget{positive-definite-matrices-lyapunov-sylvester-frames-207218}{%
+\subsection{Positive definite matrices, Lyapunov, Sylvester (frames
+207--218)}\label{positive-definite-matrices-lyapunov-sylvester-frames-207218}}
+
+\begin{boxthm}
+
+\textbf{Self-adjoint} (\(A=A'\)): real eigenvalues, and \(A=U\Delta U'\)
+with \(U\) unitary (Prop 0.53). \textbf{Positive definite} \(K\)
+(\(K=K'\), \(\langle Kz,z\rangle>0\) for \(z\ne0\)) ⟺ all eigenvalues
+\(>0\) ⟺ all \textbf{leading principal minors} \(\Delta_j>0\) (Lemma
+0.54).
+
+\end{boxthm}
+
+\begin{boxex}
+
+\(K=\begin{bmatrix}2&1&0\\1&2&1\\0&1&2\end{bmatrix}\): \(\Delta_1=2\),
+\(\Delta_2=4-1=3\), \(\Delta_3=2(4-1)-1(2-0)=4\). All positive, so
+\textbf{positive definite} (eigenvalues \(2,2\pm\sqrt2\)). \textbf{AE3.4
+facts.} (i) If \(Kv=\kappa v\), then
+\(\kappa\lVert v\rVert^2=\langle Kv,v\rangle>0\), so \(\kappa>0\). (ii)
+Hence \(\det K=\prod\kappa_j>0\) and
+\(\operatorname{tr}K=\sum\kappa_j>0\). (iii) For invertible \(S\),
+\(\langle S'KSz,z\rangle=\langle K(Sz),Sz\rangle>0\) since \(Sz\ne0\),
+so \(S'KS\) is positive definite. (iv) \(\exp(A)\) is invertible, so
+\(\exp(A')K\exp(A)=\exp(A)'K\exp(A)\) is positive definite. (v)
+\(\langle(K+L)z,z\rangle=\langle Kz,z\rangle+\langle Lz,z\rangle>0\).
+\textbf{Warning:} a product of positive definite matrices need not be
+positive definite.
+
+\end{boxex}
+
+\begin{boxthm}
+
+\textbf{Lyapunov's criterion (Thm 0.55).} If there is a positive
+definite \(K\) with \(Q=-(A'K+KA)\) positive definite, then every
+solution of \(X'=AX\) is \textbf{bounded} on \((0,\infty)\).
+
+\end{boxthm}
+
+\begin{boxproof}
+
+Let \(V(t)=\langle KX,X\rangle\ge0\). Then
+\(V'=\langle KAX,X\rangle+\langle KX,AX\rangle=\langle(KA+A'K)X,X\rangle=-\langle QX,X\rangle\le0\),
+so \(V\) is decreasing. With \(\kappa_n>0\) the least eigenvalue of
+\(K\): \(\kappa_n\lVert X(t)\rVert^2\le V(t)\le V(0)\), so
+\(\lVert X(t)\rVert\le\sqrt{V(0)/\kappa_n}\). ∎
+
+\end{boxproof}
+
+\begin{boxex}
+
+\(A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\). Solve \(A^\top K+KA=-I\)
+with \(K=\begin{bmatrix}k_1&k_2\\k_2&k_3\end{bmatrix}\). Comparing
+entries gives \(-4k_2=-1\), \(k_1-3k_2-2k_3=0\) and \(2k_2-6k_3=-1\). So
+\(k_2=\frac14\), \(k_3=\frac14\), \(k_1=\frac54\). Minors: \(\frac54>0\)
+and \(\det K=\frac5{16}-\frac1{16}=\frac14>0\), so \(K\) is positive
+definite and every solution is bounded (indeed decays: eigenvalues
+\(-1,-2\)).
+
+\end{boxex}
+
+\textbf{Sylvester's equation} \(AY+YB=-C\) (MATLAB:
+\texttt{lyap(A,B,C)}): it is a linear system of \(n^2\) equations in
+\(n^2\) unknowns, so there is a unique solution for all \(C\),
+infinitely many for some \(C\), or none for some \(C\) (Prop 0.56).
+\textbf{Prop 0.57:} there is a unique solution for every \(C\) ⟺ \(A\)
+and \(-B\) have \textbf{no common eigenvalue}. \textbf{Prop 0.58:} if
+all eigenvalues of \(A\) and \(B\) lie in the LHP, then
+\(Y=\int_0^\infty\exp(tA)\,C\exp(tB)\,dt\) is the unique solution.
+(Lyapunov's equation is the case \(B=A\) with \(A'\) in place of \(A\).)
+
+\hypertarget{mock-exam-model-answers-follow}{%
+\section{Mock exam (model answers
+follow)}\label{mock-exam-model-answers-follow}}
+
+\begin{boxq}
+
+\textbf{Q1.} (a) Draw a block diagram with no differentiators for
+\(y''+5y'+6y=u'+2u\). (b) Write it as a SISO \((A,B,C,D)\) and find
+\(T(s)\). (c) Find the poles and zeros, and say whether \(T\) is stable.
+
+\end{boxq}
+
+\begin{boxsol}
+
+(b) \(T(s)=\dfrac{s+2}{s^2+5s+6}\) (zero initial conditions). Realise it
+with the companion form: \(A=\begin{bmatrix}0&1\\-6&-5\end{bmatrix}\),
+\(B=\begin{bmatrix}0\\1\end{bmatrix}\), \(C=[2\ \ 1]\), \(D=0\). (a) The
+diagram is exactly this realisation:
+\(u\to\Sigma\to\int\to x_2\to\int\to x_1\), with \(x_2\to[-5]\to\Sigma\)
+and \(x_1\to[-6]\to\Sigma\); output \(y=2x_1+x_2\) through amplifiers
+into an output junction. No differentiators. (c)
+\(T=\frac{s+2}{(s+2)(s+3)}=\frac1{s+3}\) after cancelling. So there is
+no zero, a pole at \(-3\), and \(T\) is \textbf{stable}. Note that the
+eigenvalue \(-2\) of \(A\) is cancelled. Poles ⊆ eigenvalues, with
+possible strict inclusion.
+
+\end{boxsol}
+
+\begin{boxq}
+
+\textbf{Q2.} Let \(A=\begin{bmatrix}-1&1\\0&-2\end{bmatrix}\). (a) Find
+\(\exp(tA)\) two ways. (b) Solve \(X'=AX\), \(X(0)=(1,1)^\top\). (c) Is
+\((A,B,C,0)\) BIBO stable for every \(B\), \(C\)?
+
+\end{boxq}
+
+\begin{boxsol}
+
+(a) \textbf{Laplace:}
+\((sI-A)^{-1}=\begin{bmatrix}\frac1{s+1}&\frac1{(s+1)(s+2)}\\0&\frac1{s+2}\end{bmatrix}\)
+and \(\frac1{(s+1)(s+2)}=\frac1{s+1}-\frac1{s+2}\), so
+\(\exp(tA)=\begin{bmatrix}e^{-t}&e^{-t}-e^{-2t}\\0&e^{-2t}\end{bmatrix}\).
+\textbf{Diagonalisation:} eigenvalues \(-1\) (eigenvector \((1,0)\)) and
+\(-2\) (eigenvector \((1,-1)\)), giving the same answer. (b)
+\(X(t)=\exp(tA)X_0=(2e^{-t}-e^{-2t},\ e^{-2t})^\top\). (c) Yes: both
+eigenvalues have negative real part (Thm 0.42).
+
+\end{boxsol}
+
+\begin{boxq}
+
+\textbf{Q3.} (a) Prove \(\mathcal L(f*g)=\hat f\hat g\). (b) Solve
+\(y(t)=1-\int_0^t(t-u)\,y(u)\,du\). (c) Find the gain and phase of
+\(T(s)=\frac{1}{s(s+1)}\) at \(\omega=1\).
+
+\end{boxq}
+
+\begin{boxsol}
+
+(b) \(\hat y=\frac1s-\frac1{s^2}\hat y\), so \(\hat y=\frac{s}{s^2+1}\)
+and \textbf{\(y=\cos t\)} (by Lerch). Check:
+\(1-\int_0^t(t-u)\cos u\,du=1-(1-\cos t)=\cos t\) ✓. (c)
+\(T(i)=\frac1{i(1+i)}=\frac1{i-1}=\frac{-1-i}{2}\). Gain
+\(\frac{\sqrt2}2\approx0.707\) (\(-3\) dB). Phase
+\(\arg(-1-i)=-\frac{3\pi}4=-135^\circ\) (third quadrant).
+
+\end{boxsol}
+
+\begin{boxq}
+
+\textbf{Q4.} \(G(s)=\dfrac{1}{s(s-1)}\). (a) Explain why constant gain
+\(K=k\) cannot stabilise \(G\). (b) Find a PD controller \(K=a+cs\) that
+does. (c) Define internal stability and check it for your controller.
+
+\end{boxq}
+
+\begin{boxsol}
+
+(a) \(1+GK=0\iff s^2-s+k=0\). The \(s\)-coefficient is \(-1<0\), so the
+polynomial is never stable (Prop 0.43). (b) \(s^2-s+a+cs=s^2+(c-1)s+a\),
+stable ⟺ \(c>1\) and \(a>0\). E.g. \(a=1\), \(c=3\): closed-loop
+denominator \(s^2+2s+1=(s+1)^2\). (c) With \(K=1+3s\):
+\(\frac1{1+GK}=\frac{s(s-1)}{(s+1)^2}\),
+\(\frac G{1+GK}=\frac1{(s+1)^2}\) and
+\(\frac{GK}{1+GK}=\frac{1+3s}{(s+1)^2}\) are all stable. But
+\(\frac K{1+GK}=\frac{(1+3s)s(s-1)}{(s+1)^2}\) is \textbf{not proper},
+so strictly it is not internally stable in \(\mathcal S\). Fix this with
+a proper controller, e.g.~from Youla, or the filtered PD
+\(K=\frac{a+cs}{1+\tau s}\). \emph{(This is a good discussion point.
+Examiners like it when you notice it.)}
+
+\end{boxsol}
+
+\begin{boxq}
+
+\textbf{Q5.} (a) State and prove Lyapunov's criterion. (b) Show that
+\(K=\begin{bmatrix}3&1\\1&1\end{bmatrix}\) is positive definite, and use
+it to show that solutions of \(X'=AX\) with
+\(A=\begin{bmatrix}-1&0\\0&-1\end{bmatrix}\) are bounded. (c) When does
+\(AY+YB=-C\) have a unique solution for every \(C\)?
+
+\end{boxq}
+
+\begin{boxsol}
+
+(b) The minors are \(3>0\) and \(3-1=2>0\). \(-(A^\top K+KA)=2K\) is
+positive definite, so by Lyapunov's criterion the solutions are bounded.
+(c) Iff \(A\) and \(-B\) have no common eigenvalue (Prop 0.57).
+
+\end{boxsol}
+
+\hypertarget{formula-sheet-write-it-out-from-memory-twice}{%
+\section{Formula sheet (write it out from memory
+twice)}\label{formula-sheet-write-it-out-from-memory-twice}}
+
+\(\chi_A(\lambda)=\det(\lambda I-A)\) ·
+\((sI-A)^{-1}=\operatorname{adj}/\det\) · \(T=D+C(sI-A)^{-1}B\) ·
+\(X(t)=e^{tA}X_0+\int_0^te^{(t-v)A}BU(v)\,dv\) ·
+\(\mathcal L(e^{tA})=(sI-A)^{-1}\) · \(\mathcal L(f')=s\hat f-f(0)\) ·
+\(\mathcal L(f*g)=\hat f\hat g\) · \(\mathcal L(e^{ax}f)=\hat f(s-a)\) ·
+\(\mathcal L(xf)=-\hat f'\) ·
+\(\exp(tJ_k(\lambda))=e^{\lambda t}\sum\frac{t^jN^j}{j!}\) ·
+\(\Gamma=|T(i\omega)|\), \(\phi=\arg T(i\omega)\) · BIBO ⇐ all
+\(\operatorname{Re}\lambda<0\) · SFL: \(T=G/(1+GK)\) · internal
+stability: four transfer functions in \(\mathcal S\) · Youla: \(K=X/Y\)
+· positive definite ⟺ minors \(>0\) · Lyapunov:
+\(V=\langle KX,X\rangle\).
+
+\end{document}
