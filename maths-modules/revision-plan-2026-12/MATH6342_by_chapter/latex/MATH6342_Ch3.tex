@@ -1,0 +1,354 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=2cm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage[most]{tcolorbox}
+\usepackage{amssymb,amsmath}
+\usepackage{newunicodechar}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\definecolor{navy}{HTML}{123D6A}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.6em}{}[{\color{navy}\titlerule[1pt]}]
+\titleformat{\subsection}{\large\bfseries\color{navy!80}}{\thesubsection}{0.6em}{}
+\newcommand{\mkbox}[4]{\newtcolorbox{#1}{enhanced,breakable,colback=#2!6,colframe=#2!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,before skip=6pt,after skip=6pt,fontupper=\normalsize,title={#3},coltitle=#2!70!black,fonttitle=\bfseries\small,attach title to upper={\ \ },#4}}
+\mkbox{boxdefn}{blue}{Definition}{}
+\mkbox{boxthm}{violet}{Theorem / Result}{}
+\mkbox{boxex}{teal}{Worked example}{}
+\mkbox{boxtip}{orange}{Exam tip}{}
+\mkbox{boxwarn}{red}{Common mistake}{}
+\mkbox{boxproof}{gray}{Proof}{}
+\mkbox{boxq}{cyan}{Exam-style question}{}
+\mkbox{boxsol}{olive}{Model answer}{}
+\newunicodechar{→}{\ensuremath{\to}}
+\newunicodechar{∎}{\ensuremath{\blacksquare}}
+\newunicodechar{·}{\ensuremath{\cdot}}
+\newunicodechar{⇒}{\ensuremath{\Rightarrow}}
+\newunicodechar{⇐}{\ensuremath{\Leftarrow}}
+\newunicodechar{⟺}{\ensuremath{\Longleftrightarrow}}
+\newunicodechar{✓}{\ensuremath{\checkmark}}
+\newunicodechar{≡}{\ensuremath{\equiv}}
+\newunicodechar{ε}{\ensuremath{\varepsilon}}
+\newunicodechar{δ}{\ensuremath{\delta}}
+\newunicodechar{ρ}{\ensuremath{\rho}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{∩}{\ensuremath{\cap}}
+\newunicodechar{☐}{\ensuremath{\square}}
+\newunicodechar{⊆}{\ensuremath{\subseteq}}
+\newunicodechar{Σ}{\ensuremath{\Sigma}}
+\newunicodechar{⊕}{\ensuremath{\oplus}}
+\newunicodechar{•}{\textbullet}
+\newunicodechar{°}{\ensuremath{^\circ}}
+\newunicodechar{−}{\ensuremath{-}}
+\newcommand{\R}{\mathbb{R}}\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}
+\makeatletter\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\small\thepage}\fancyhead[L]{\small\color{gray}\@title}\renewcommand{\headrulewidth}{0.3pt}
+\makeatother\setlength{\parskip}{4pt}
+\mkbox{boxtpl}{teal}{Template}{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={MATH6342 Chapter 3 -\/- Laplace transforms},
+  colorlinks=true,
+  linkcolor={navy},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{MATH6342 Chapter 3 -\/- Laplace transforms}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{MATH6342 Linear Systems · Chapter 3 --- Laplace transforms ·
+lecture-note frames 86--134}
+\author{}
+\date{2026/27}
+
+\begin{document}
+\maketitle
+
+{
+\hypersetup{linkcolor=navy}
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\begin{boxtip}
+
+\textbf{Sign conventions in this course (examiners check them):}
+\(\chi_A(\lambda)=\det(\lambda I-A)\) (not \(\det(A-\lambda I)\)). The
+transfer function is \(T(s)=D+C(sI-A)^{-1}B\). The companion matrix has
+\textbf{1s on the superdiagonal} and \textbf{last row
+\(-a_0,-a_1,\dots,-a_{n-1}\)}. The adjoint \(A'\) is the conjugate
+transpose.
+
+\end{boxtip}
+
+\hypertarget{chapter-3-laplace-transforms}{%
+\section{Chapter 3 --- Laplace
+transforms}\label{chapter-3-laplace-transforms}}
+
+\begin{boxdefn}
+
+For \(f\) satisfying \textbf{(E)}: \(|f(x)|\le Me^{\beta x}\) for
+\(x>0\), define
+\(\mathcal L(f)(s)=\hat f(s)=\int_0^\infty e^{-sx}f(x)\,dx\) for
+\(s>\beta\).
+
+\end{boxdefn}
+
+\hypertarget{table-frame-87.-learn-it.}{%
+\subsection{Table (frame 87). Learn
+it.}\label{table-frame-87.-learn-it.}}
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\(f(x)\) & \(\mathcal L(f)(s)\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(1\) & \(1/s\) \\
+\(x^n\) & \(n!/s^{n+1}\) \\
+\(e^{ax}\) & \(1/(s-a)\), \(s>a\) \\
+\(x^\alpha\) (\(\alpha>-1\)) & \(\Gamma(\alpha+1)/s^{\alpha+1}\) \\
+\(\sin ax\) & \(a/(s^2+a^2)\) \\
+\(\cos ax\) & \(s/(s^2+a^2)\) \\
+\(\delta_b\) (Dirac at \(b\)) & \(e^{-bs}\) \\
+\(H(x-b)\) (Heaviside step) & \(e^{-bs}/s\) \\
+\(\exp(tA)\) & \((sI-A)^{-1}\) \\
+\end{longtable}
+
+\hypertarget{properties-prop-0.25-frames-9199}{%
+\subsection{Properties (Prop 0.25, frames
+91--99)}\label{properties-prop-0.25-frames-9199}}
+
+\begin{enumerate}
+\tightlist
+\item
+  \(|\hat f(s)|\le\frac M{s-\beta}\) (so \(\hat f(s)\to0\) as
+  \(s\to\infty\)).
+\item
+  \textbf{Shift:} \(\mathcal L(e^{ax}f)(s)=\hat f(s-a)\).
+\item
+  \textbf{Linearity.}
+\item
+  \(\mathcal L(xf(x))(s)=-\frac{d}{ds}\hat f(s)\).
+\item
+  \textbf{Derivative:} \(\mathcal L(f')(s)=s\hat f(s)-f(0)\). Hence
+  \(\mathcal L(f'')=s^2\hat f-sf(0)-f'(0)\), and
+  \(\mathcal L(f''')=s^3\hat f-s^2f(0)-sf'(0)-f''(0)\).
+\item
+  \textbf{Integral:} \(\mathcal L\big(\int_0^xf\big)=\hat f(s)/s\).
+\end{enumerate}
+
+\begin{boxex}
+
+\textbf{From the definition (AE3.1 style).}
+\(\mathcal L(\cos2\omega t)(s)=\int_0^\infty e^{-st}\cos2\omega t\,dt=\operatorname{Re}\int_0^\infty e^{-(s-2i\omega)t}dt=\operatorname{Re}\dfrac1{s-2i\omega}=\dfrac{s}{s^2+4\omega^2}\)
+(for \(s>0\)). Alternatively, integrate by parts twice and solve for the
+integral. Then \(\sin^2\omega t=\frac12(1-\cos2\omega t)\), so
+\(\mathcal L(\sin^2\omega t)=\dfrac1{2s}-\dfrac{s}{2(s^2+4\omega^2)}=\dfrac{2\omega^2}{s(s^2+4\omega^2)}\).
+
+\end{boxex}
+
+\begin{boxex}
+
+\textbf{Frame 88:} \(\mathcal L(x^2)=2/s^3\) by integrating by parts
+twice. The boundary terms vanish since \(R^ke^{-sR}\to0\) for \(s>0\).
+
+\end{boxex}
+
+\hypertarget{convolution-and-lerch-frames-100106}{%
+\subsection{Convolution and Lerch (frames
+100--106)}\label{convolution-and-lerch-frames-100106}}
+
+\begin{boxthm}
+
+\(f*g(x)=\int_0^xf(x-y)g(y)\,dy\) is commutative, linear and
+associative, and \textbf{\(\mathcal L(f*g)=\hat f\,\hat g\)} (Prop
+0.28). \textbf{Lerch's uniqueness theorem (Thm 0.29):} if
+\(\hat f=\hat g\) for \(s>s_0\), then \(f=g\) on \(x>0\). \emph{(This is
+why inverting with the table is legitimate. Say ``by Lerch's theorem''
+when you invert.)}
+
+\end{boxthm}
+
+\begin{boxproof}
+
+\textbf{Convolution theorem.}
+\(\mathcal L(f*g)(s)=\int_0^\infty\!\!\int_0^xe^{-sx}f(x-y)g(y)\,dy\,dx\).
+Swap the order of integration (region \(0<y<x\)) and substitute
+\(u=x-y\):
+\(=\int_0^\infty e^{-sy}g(y)\Big(\int_0^\infty e^{-su}f(u)\,du\Big)dy=\hat f\hat g\).
+(Condition (E) for \(f*g\): \(|f*g(x)|\le xM^2e^{\beta x}\).) ∎
+
+\end{boxproof}
+
+\begin{boxex}
+
+\textbf{Integral equation.} Solve
+\(y(t)=t+\int_0^t\sin(t-u)\,y(u)\,du\). The integral is \(\sin*y\), so
+\(\hat y=\frac1{s^2}+\frac{\hat y}{s^2+1}\),
+i.e.~\(\hat y\cdot\frac{s^2}{s^2+1}=\frac1{s^2}\). So
+\(\hat y=\frac{s^2+1}{s^4}=\frac1{s^2}+\frac1{s^4}\), and by Lerch
+\textbf{\(y(t)=t+\dfrac{t^3}{6}\)}. \textbf{Notes frame 105:}
+\(y=2e^{at}+\int_0^te^{b(t-u)}y(u)\,du\) gives
+\(\hat y=\dfrac{2(s-b)}{(s-a)(s-b-1)}\), so
+\(y=\dfrac{2(a-b)e^{at}-2e^{(b+1)t}}{a-b-1}\).
+
+\end{boxex}
+
+\hypertarget{odes-by-laplace-frames-107115}{%
+\subsection{ODEs by Laplace (frames
+107--115)}\label{odes-by-laplace-frames-107115}}
+
+\begin{boxthm}
+
+\textbf{Prop 0.30.} \(y^{(n)}+a_{n-1}y^{(n-1)}+\dots+a_0y=u\) with
+initial data \(p_k=y^{(k)}(0)\) transforms to
+\(\chi(s)\hat y(s)+q_{n-1}(s)=\hat u(s)\), where \(\chi\) is the
+characteristic polynomial and \(q_{n-1}\) has degree \(\le n-1\) and is
+built from the \(p_k\). \textbf{Thm 0.31.} For \((A,B,C,D)\) with
+\(X(0)=0\): \(\hat Y(s)=T(s)\hat U(s)\), with \(T=D+C(sI-A)^{-1}B\).
+\emph{(Transform \(X'=AX+BU\) to get \(s\hat X=A\hat X+B\hat U\), so
+\(\hat X=(sI-A)^{-1}B\hat U\).)} For a block diagram, transforming turns
+each integrator into \(1/s\) and each differentiator into \(s\).
+
+\end{boxthm}
+
+\begin{boxex}
+
+\textbf{IVP.} \(y''+3y'+2y=e^{-3t}\), \(y(0)=1\), \(y'(0)=0\).
+\((s^2\hat y-s)+3(s\hat y-1)+2\hat y=\frac1{s+3}\), so
+\(\hat y=\dfrac{s+3+\frac1{s+3}}{(s+1)(s+2)}=\dfrac{s^2+6s+10}{(s+1)(s+2)(s+3)}\).
+Partial fractions (cover-up): at \(s=-1\):
+\(\frac{1-6+10}{(1)(2)}=\frac52\); at \(s=-2\):
+\(\frac{4-12+10}{(-1)(1)}=-2\); at \(s=-3\):
+\(\frac{9-18+10}{(-2)(-1)}=\frac12\).
+\textbf{\(y(t)=\tfrac52e^{-t}-2e^{-2t}+\tfrac12e^{-3t}\).} Check:
+\(y(0)=\frac52-2+\frac12=1\) ✓ and \(y'(0)=-\frac52+4-\frac32=0\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\textbf{AE3.2 style.} \(y'-2y=\cos t\), \(y(0)=0\):
+\(\hat y=\dfrac{s}{(s^2+1)(s-2)}=\dfrac{2/5}{s-2}-\dfrac{\frac25s-\frac15}{s^2+1}\),
+so \textbf{\(y=\tfrac25e^{2t}-\tfrac25\cos t+\tfrac15\sin t\)}.
+
+\end{boxex}
+
+\begin{boxex}
+
+\textbf{Frame 109:} \(y'''+2y''-y'+y=u\) with \(y(0)=7\), \(y'(0)=-1\),
+\(y''(0)=5\) gives \((s^3+2s^2-s+1)\hat y-7s^2-13s+4=\hat u\).
+
+\end{boxex}
+
+\hypertarget{jordan-form-exponentials-and-inverses-frames-116128}{%
+\subsection{Jordan form, exponentials and inverses (frames
+116--128)}\label{jordan-form-exponentials-and-inverses-frames-116128}}
+
+\begin{itemize}
+\tightlist
+\item
+  A \textbf{Jordan block} \(J_k(\lambda)\) has \(\lambda\) on the
+  diagonal and 1s on the superdiagonal. \textbf{JCF (Thm 0.32):}
+  \(A=S\operatorname{diag}(J_{k_1}(\lambda_1),\dots)S^{-1}\).
+\item
+  \textbf{Algebraic multiplicity} = total size of the blocks for
+  \(\lambda\). \textbf{Geometric multiplicity} = \textbf{number} of
+  blocks for \(\lambda\) (= dimension of the eigenspace).
+\item
+  \(\exp(tJ_k(\lambda))=e^{\lambda t}\Big[\dfrac{t^{j-i}}{(j-i)!}\Big]_{j\ge i}\)
+  (upper triangular). E.g. for \(k=3\):
+  \(e^{\lambda t}\begin{bmatrix}1&t&t^2/2\\0&1&t\\0&0&1\end{bmatrix}\).
+\item
+  \textbf{Prop 0.34:} for \(s>\lVert A\rVert\),
+  \((sI-A)^{-1}=\int_0^\infty e^{-st}\exp(tA)\,dt\),
+  i.e.~\(\mathcal L(\exp(tA))=(sI-A)^{-1}\).
+\end{itemize}
+
+\begin{boxex}
+
+\textbf{Find \(\exp(tA)\) by Laplace.} For
+\(A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\):
+\((sI-A)^{-1}=\frac1{(s+1)(s+2)}\begin{bmatrix}s+3&1\\-2&s\end{bmatrix}\).
+Entry by entry: \(\frac{s+3}{(s+1)(s+2)}=\frac2{s+1}-\frac1{s+2}\),
+giving \(2e^{-t}-e^{-2t}\) ✓. This matches the diagonalisation answer.
+
+\end{boxex}
+
+\hypertarget{partial-fractions-and-stable-rationals-frames-129134}{%
+\subsection{Partial fractions and stable rationals (frames
+129--134)}\label{partial-fractions-and-stable-rationals-frames-129134}}
+
+Every rational function is a polynomial plus
+\(\sum_{j}\sum_{k\le m_j}\frac{c_{jk}}{(s-\lambda_j)^k}\). Since
+\(\mathcal L^{-1}\frac{1}{(s-\lambda)^k}=\frac{t^{k-1}}{(k-1)!}e^{\lambda t}\),
+a \textbf{strictly proper} rational transform inverts to a sum of
+\(t^ke^{\lambda t}\) terms. \textbf{All poles in
+\(\operatorname{Re}s<0\) ⟺ \(f(t)\to0\) exponentially.}
+
+\end{document}

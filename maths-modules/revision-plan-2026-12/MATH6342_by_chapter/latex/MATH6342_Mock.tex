@@ -1,0 +1,265 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=2cm]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage[most]{tcolorbox}
+\usepackage{amssymb,amsmath}
+\usepackage{newunicodechar}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\definecolor{navy}{HTML}{123D6A}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.6em}{}[{\color{navy}\titlerule[1pt]}]
+\titleformat{\subsection}{\large\bfseries\color{navy!80}}{\thesubsection}{0.6em}{}
+\newcommand{\mkbox}[4]{\newtcolorbox{#1}{enhanced,breakable,colback=#2!6,colframe=#2!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,before skip=6pt,after skip=6pt,fontupper=\normalsize,title={#3},coltitle=#2!70!black,fonttitle=\bfseries\small,attach title to upper={\ \ },#4}}
+\mkbox{boxdefn}{blue}{Definition}{}
+\mkbox{boxthm}{violet}{Theorem / Result}{}
+\mkbox{boxex}{teal}{Worked example}{}
+\mkbox{boxtip}{orange}{Exam tip}{}
+\mkbox{boxwarn}{red}{Common mistake}{}
+\mkbox{boxproof}{gray}{Proof}{}
+\mkbox{boxq}{cyan}{Exam-style question}{}
+\mkbox{boxsol}{olive}{Model answer}{}
+\newunicodechar{→}{\ensuremath{\to}}
+\newunicodechar{∎}{\ensuremath{\blacksquare}}
+\newunicodechar{·}{\ensuremath{\cdot}}
+\newunicodechar{⇒}{\ensuremath{\Rightarrow}}
+\newunicodechar{⇐}{\ensuremath{\Leftarrow}}
+\newunicodechar{⟺}{\ensuremath{\Longleftrightarrow}}
+\newunicodechar{✓}{\ensuremath{\checkmark}}
+\newunicodechar{≡}{\ensuremath{\equiv}}
+\newunicodechar{ε}{\ensuremath{\varepsilon}}
+\newunicodechar{δ}{\ensuremath{\delta}}
+\newunicodechar{ρ}{\ensuremath{\rho}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{∩}{\ensuremath{\cap}}
+\newunicodechar{☐}{\ensuremath{\square}}
+\newunicodechar{⊆}{\ensuremath{\subseteq}}
+\newunicodechar{Σ}{\ensuremath{\Sigma}}
+\newunicodechar{⊕}{\ensuremath{\oplus}}
+\newunicodechar{•}{\textbullet}
+\newunicodechar{°}{\ensuremath{^\circ}}
+\newunicodechar{−}{\ensuremath{-}}
+\newcommand{\R}{\mathbb{R}}\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}
+\makeatletter\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\small\thepage}\fancyhead[L]{\small\color{gray}\@title}\renewcommand{\headrulewidth}{0.3pt}
+\makeatother\setlength{\parskip}{4pt}
+\mkbox{boxtpl}{teal}{Template}{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={MATH6342 Mock Exam and Formula Sheet},
+  colorlinks=true,
+  linkcolor={navy},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{MATH6342 Mock Exam and Formula Sheet}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{MATH6342 Linear Systems · mixed questions covering Chapters
+1--5, with model answers}
+\author{}
+\date{2026/27}
+
+\begin{document}
+\maketitle
+
+{
+\hypersetup{linkcolor=navy}
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\begin{boxtip}
+
+\textbf{Sign conventions in this course (examiners check them):}
+\(\chi_A(\lambda)=\det(\lambda I-A)\) (not \(\det(A-\lambda I)\)). The
+transfer function is \(T(s)=D+C(sI-A)^{-1}B\). The companion matrix has
+\textbf{1s on the superdiagonal} and \textbf{last row
+\(-a_0,-a_1,\dots,-a_{n-1}\)}. The adjoint \(A'\) is the conjugate
+transpose.
+
+\end{boxtip}
+
+\hypertarget{mock-exam-model-answers-follow}{%
+\section{Mock exam (model answers
+follow)}\label{mock-exam-model-answers-follow}}
+
+\begin{boxq}
+
+\textbf{Q1.} (a) Draw a block diagram with no differentiators for
+\(y''+5y'+6y=u'+2u\). (b) Write it as a SISO \((A,B,C,D)\) and find
+\(T(s)\). (c) Find the poles and zeros, and say whether \(T\) is stable.
+
+\end{boxq}
+
+\begin{boxsol}
+
+(b) \(T(s)=\dfrac{s+2}{s^2+5s+6}\) (zero initial conditions). Realise it
+with the companion form: \(A=\begin{bmatrix}0&1\\-6&-5\end{bmatrix}\),
+\(B=\begin{bmatrix}0\\1\end{bmatrix}\), \(C=[2\ \ 1]\), \(D=0\). (a) The
+diagram is exactly this realisation:
+\(u\to\Sigma\to\int\to x_2\to\int\to x_1\), with \(x_2\to[-5]\to\Sigma\)
+and \(x_1\to[-6]\to\Sigma\); output \(y=2x_1+x_2\) through amplifiers
+into an output junction. No differentiators. (c)
+\(T=\frac{s+2}{(s+2)(s+3)}=\frac1{s+3}\) after cancelling. So there is
+no zero, a pole at \(-3\), and \(T\) is \textbf{stable}. Note that the
+eigenvalue \(-2\) of \(A\) is cancelled. Poles ⊆ eigenvalues, with
+possible strict inclusion.
+
+\end{boxsol}
+
+\begin{boxq}
+
+\textbf{Q2.} Let \(A=\begin{bmatrix}-1&1\\0&-2\end{bmatrix}\). (a) Find
+\(\exp(tA)\) two ways. (b) Solve \(X'=AX\), \(X(0)=(1,1)^\top\). (c) Is
+\((A,B,C,0)\) BIBO stable for every \(B\), \(C\)?
+
+\end{boxq}
+
+\begin{boxsol}
+
+(a) \textbf{Laplace:}
+\((sI-A)^{-1}=\begin{bmatrix}\frac1{s+1}&\frac1{(s+1)(s+2)}\\0&\frac1{s+2}\end{bmatrix}\)
+and \(\frac1{(s+1)(s+2)}=\frac1{s+1}-\frac1{s+2}\), so
+\(\exp(tA)=\begin{bmatrix}e^{-t}&e^{-t}-e^{-2t}\\0&e^{-2t}\end{bmatrix}\).
+\textbf{Diagonalisation:} eigenvalues \(-1\) (eigenvector \((1,0)\)) and
+\(-2\) (eigenvector \((1,-1)\)), giving the same answer. (b)
+\(X(t)=\exp(tA)X_0=(2e^{-t}-e^{-2t},\ e^{-2t})^\top\). (c) Yes: both
+eigenvalues have negative real part (Thm 0.42).
+
+\end{boxsol}
+
+\begin{boxq}
+
+\textbf{Q3.} (a) Prove \(\mathcal L(f*g)=\hat f\hat g\). (b) Solve
+\(y(t)=1-\int_0^t(t-u)\,y(u)\,du\). (c) Find the gain and phase of
+\(T(s)=\frac{1}{s(s+1)}\) at \(\omega=1\).
+
+\end{boxq}
+
+\begin{boxsol}
+
+(b) \(\hat y=\frac1s-\frac1{s^2}\hat y\), so \(\hat y=\frac{s}{s^2+1}\)
+and \textbf{\(y=\cos t\)} (by Lerch). Check:
+\(1-\int_0^t(t-u)\cos u\,du=1-(1-\cos t)=\cos t\) ✓. (c)
+\(T(i)=\frac1{i(1+i)}=\frac1{i-1}=\frac{-1-i}{2}\). Gain
+\(\frac{\sqrt2}2\approx0.707\) (\(-3\) dB). Phase
+\(\arg(-1-i)=-\frac{3\pi}4=-135^\circ\) (third quadrant).
+
+\end{boxsol}
+
+\begin{boxq}
+
+\textbf{Q4.} \(G(s)=\dfrac{1}{s(s-1)}\). (a) Explain why constant gain
+\(K=k\) cannot stabilise \(G\). (b) Find a PD controller \(K=a+cs\) that
+does. (c) Define internal stability and check it for your controller.
+
+\end{boxq}
+
+\begin{boxsol}
+
+(a) \(1+GK=0\iff s^2-s+k=0\). The \(s\)-coefficient is \(-1<0\), so the
+polynomial is never stable (Prop 0.43). (b) \(s^2-s+a+cs=s^2+(c-1)s+a\),
+stable ⟺ \(c>1\) and \(a>0\). E.g. \(a=1\), \(c=3\): closed-loop
+denominator \(s^2+2s+1=(s+1)^2\). (c) With \(K=1+3s\):
+\(\frac1{1+GK}=\frac{s(s-1)}{(s+1)^2}\),
+\(\frac G{1+GK}=\frac1{(s+1)^2}\) and
+\(\frac{GK}{1+GK}=\frac{1+3s}{(s+1)^2}\) are all stable. But
+\(\frac K{1+GK}=\frac{(1+3s)s(s-1)}{(s+1)^2}\) is \textbf{not proper},
+so strictly it is not internally stable in \(\mathcal S\). Fix this with
+a proper controller, e.g.~from Youla, or the filtered PD
+\(K=\frac{a+cs}{1+\tau s}\). \emph{(This is a good discussion point.
+Examiners like it when you notice it.)}
+
+\end{boxsol}
+
+\begin{boxq}
+
+\textbf{Q5.} (a) State and prove Lyapunov's criterion. (b) Show that
+\(K=\begin{bmatrix}3&1\\1&1\end{bmatrix}\) is positive definite, and use
+it to show that solutions of \(X'=AX\) with
+\(A=\begin{bmatrix}-1&0\\0&-1\end{bmatrix}\) are bounded. (c) When does
+\(AY+YB=-C\) have a unique solution for every \(C\)?
+
+\end{boxq}
+
+\begin{boxsol}
+
+(b) The minors are \(3>0\) and \(3-1=2>0\). \(-(A^\top K+KA)=2K\) is
+positive definite, so by Lyapunov's criterion the solutions are bounded.
+(c) Iff \(A\) and \(-B\) have no common eigenvalue (Prop 0.57).
+
+\end{boxsol}
+
+\hypertarget{formula-sheet-write-it-out-from-memory-twice}{%
+\section{Formula sheet (write it out from memory
+twice)}\label{formula-sheet-write-it-out-from-memory-twice}}
+
+\(\chi_A(\lambda)=\det(\lambda I-A)\) ·
+\((sI-A)^{-1}=\operatorname{adj}/\det\) · \(T=D+C(sI-A)^{-1}B\) ·
+\(X(t)=e^{tA}X_0+\int_0^te^{(t-v)A}BU(v)\,dv\) ·
+\(\mathcal L(e^{tA})=(sI-A)^{-1}\) · \(\mathcal L(f')=s\hat f-f(0)\) ·
+\(\mathcal L(f*g)=\hat f\hat g\) · \(\mathcal L(e^{ax}f)=\hat f(s-a)\) ·
+\(\mathcal L(xf)=-\hat f'\) ·
+\(\exp(tJ_k(\lambda))=e^{\lambda t}\sum\frac{t^jN^j}{j!}\) ·
+\(\Gamma=|T(i\omega)|\), \(\phi=\arg T(i\omega)\) · BIBO ⇐ all
+\(\operatorname{Re}\lambda<0\) · SFL: \(T=G/(1+GK)\) · internal
+stability: four transfer functions in \(\mathcal S\) · Youla: \(K=X/Y\)
+· positive definite ⟺ minors \(>0\) · Lyapunov:
+\(V=\langle KX,X\rangle\).
+
+\end{document}

@@ -1,0 +1,463 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=2cm]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage[most]{tcolorbox}
+\usepackage{amssymb,amsmath}
+\usepackage{newunicodechar}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\definecolor{navy}{HTML}{123D6A}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.6em}{}[{\color{navy}\titlerule[1pt]}]
+\titleformat{\subsection}{\large\bfseries\color{navy!80}}{\thesubsection}{0.6em}{}
+\newcommand{\mkbox}[4]{\newtcolorbox{#1}{enhanced,breakable,colback=#2!6,colframe=#2!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,before skip=6pt,after skip=6pt,fontupper=\normalsize,title={#3},coltitle=#2!70!black,fonttitle=\bfseries\small,attach title to upper={\ \ },#4}}
+\mkbox{boxdefn}{blue}{Definition}{}
+\mkbox{boxthm}{violet}{Theorem / Result}{}
+\mkbox{boxex}{teal}{Worked example}{}
+\mkbox{boxtip}{orange}{Exam tip}{}
+\mkbox{boxwarn}{red}{Common mistake}{}
+\mkbox{boxproof}{gray}{Proof}{}
+\mkbox{boxq}{cyan}{Exam-style question}{}
+\mkbox{boxsol}{olive}{Model answer}{}
+\newunicodechar{→}{\ensuremath{\to}}
+\newunicodechar{∎}{\ensuremath{\blacksquare}}
+\newunicodechar{·}{\ensuremath{\cdot}}
+\newunicodechar{⇒}{\ensuremath{\Rightarrow}}
+\newunicodechar{⇐}{\ensuremath{\Leftarrow}}
+\newunicodechar{⟺}{\ensuremath{\Longleftrightarrow}}
+\newunicodechar{✓}{\ensuremath{\checkmark}}
+\newunicodechar{≡}{\ensuremath{\equiv}}
+\newunicodechar{ε}{\ensuremath{\varepsilon}}
+\newunicodechar{δ}{\ensuremath{\delta}}
+\newunicodechar{ρ}{\ensuremath{\rho}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{∩}{\ensuremath{\cap}}
+\newunicodechar{☐}{\ensuremath{\square}}
+\newunicodechar{⊆}{\ensuremath{\subseteq}}
+\newunicodechar{Σ}{\ensuremath{\Sigma}}
+\newunicodechar{⊕}{\ensuremath{\oplus}}
+\newunicodechar{•}{\textbullet}
+\newunicodechar{°}{\ensuremath{^\circ}}
+\newunicodechar{−}{\ensuremath{-}}
+\newcommand{\R}{\mathbb{R}}\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}
+\makeatletter\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\small\thepage}\fancyhead[L]{\small\color{gray}\@title}\renewcommand{\headrulewidth}{0.3pt}
+\makeatother\setlength{\parskip}{4pt}
+\mkbox{boxtpl}{teal}{Template}{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={MATH6342 Chapter 5 -\/- Feedback control},
+  colorlinks=true,
+  linkcolor={navy},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{MATH6342 Chapter 5 -\/- Feedback control}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{MATH6342 Linear Systems · Chapter 5 --- Feedback control ·
+lecture-note frames 162--218}
+\author{}
+\date{2026/27}
+
+\begin{document}
+\maketitle
+
+{
+\hypersetup{linkcolor=navy}
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\begin{boxtip}
+
+\textbf{Sign conventions in this course (examiners check them):}
+\(\chi_A(\lambda)=\det(\lambda I-A)\) (not \(\det(A-\lambda I)\)). The
+transfer function is \(T(s)=D+C(sI-A)^{-1}B\). The companion matrix has
+\textbf{1s on the superdiagonal} and \textbf{last row
+\(-a_0,-a_1,\dots,-a_{n-1}\)}. The adjoint \(A'\) is the conjugate
+transpose.
+
+\end{boxtip}
+
+\hypertarget{chapter-5-feedback-control}{%
+\section{Chapter 5 --- Feedback
+control}\label{chapter-5-feedback-control}}
+
+\hypertarget{stable-polynomials-and-stable-rational-functions-frames-163171}{%
+\subsection{Stable polynomials and stable rational functions (frames
+163--171)}\label{stable-polynomials-and-stable-rational-functions-frames-163171}}
+
+\begin{boxdefn}
+
+A polynomial is \textbf{stable} if all its zeros lie in
+\(\operatorname{LHP}=\{\operatorname{Re}s<0\}\). A rational \(f=g/h\) is
+\textbf{stable} (\(f\in\mathcal S\)) if (i) it is \textbf{proper} and
+(ii) all its \textbf{poles} lie in the LHP.
+
+\end{boxdefn}
+
+\begin{boxthm}
+
+\textbf{Prop 0.43 (necessary condition).} A monic \textbf{real} stable
+polynomial has \textbf{all coefficients positive}.
+
+\end{boxthm}
+
+\begin{boxproof}
+
+The real roots \(\mu_j<0\) give factors \((s-\mu_j)\) with \(-\mu_j>0\).
+Complex roots come in conjugate pairs and give
+\((s-\lambda)(s-\bar\lambda)=s^2-2\operatorname{Re}\lambda\,s+|\lambda|^2\)
+with \(-2\operatorname{Re}\lambda>0\) and \(|\lambda|^2>0\). A product
+of polynomials with positive coefficients has positive coefficients. ∎
+
+\end{boxproof}
+
+\begin{itemize}
+\tightlist
+\item
+  The condition is \textbf{not sufficient}: \(s^3+s^2+s+1=(s+1)(s^2+1)\)
+  has positive coefficients but roots \(\pm i\). (Routh's extension
+  gives sufficiency. For a cubic \(s^3+a_2s^2+a_1s+a_0\), stable ⟺
+  \(a_2,a_1,a_0>0\) and \(a_2a_1>a_0\). For a quadratic \(s^2+bs+c\),
+  stable ⟺ \(b,c>0\).)
+\item
+  \textbf{Prop 0.44:} \(\mathcal S\) is a \textbf{ring} (closed under
+  \(+\) and \(\times\)) and closed under \(d/ds\) (a differential ring).
+\item
+  \textbf{Thm 0.45:} a rational \(T\) is stable ⟺ \(T\) is the transfer
+  function of some BIBO-stable \((A,B,C,D)\).
+\end{itemize}
+
+\begin{boxex}
+
+Is \(s^3+2s^2+3s+1\) stable? All coefficients are positive and
+\(2\cdot3=6>1\), so it is \textbf{stable} (numerically, the roots are
+\(-0.43\) and \(-0.78\pm1.31i\)). Is \(\dfrac{s^2+5}{s^2-s+1}\) stable?
+No: the denominator has a negative coefficient (poles
+\(\frac12\pm\frac{\sqrt3}2i\) in the RHP). Is \(\dfrac{s^3}{s^2+2s+1}\)
+stable? No: it is not proper.
+
+\end{boxex}
+
+\hypertarget{nyquists-criterion-frames-174178}{%
+\subsection{Nyquist's criterion (frames
+174--178)}\label{nyquists-criterion-frames-174178}}
+
+\begin{boxthm}
+
+\textbf{Nyquist's criterion.} Let \(R\) (the plant) be \textbf{stable}.
+If the Nyquist contour \(R(i\omega)\), \(-\infty\le\omega\le\infty\),
+\textbf{does not pass through or wind around \(-1\)}, then
+\(T=\dfrac{R}{1+R}\) (the unit negative-feedback loop) is stable.
+
+\end{boxthm}
+
+\begin{boxproof}
+
+\emph{Sketch.} \(T\) is proper because \(c=\lim R\ne-1\). The poles of
+\(T\) are the zeros of \(1+R\). By the \textbf{argument principle} on a
+large right-half-plane semicircle, \(N=Z-P\), where \(N\) is the
+clockwise windings about \(-1\), \(Z\) the RHP zeros of \(1+R\), and
+\(P\) the RHP poles of \(1+R\), which are the poles of \(R\), so
+\(P=0\). If \(N=0\) then \(Z=0\), so \(T\) has no RHP poles. ∎
+
+\end{boxproof}
+
+\begin{boxex}
+
+\(R=\frac1{(s+1)^2}\): \(|R(i\omega)|=\frac1{1+\omega^2}\le1\), with
+equality only at \(\omega=0\), where \(R=1\ne-1\). So the contour never
+reaches or encircles \(-1\), and \(T\) is stable. Directly:
+\(T=\frac1{s^2+2s+2}\), with poles \(-1\pm i\) ✓.
+
+\end{boxex}
+
+\hypertarget{the-simple-feedback-loop-and-pid-controllers-frames-179185}{%
+\subsection{The simple feedback loop and PID controllers (frames
+179--185)}\label{the-simple-feedback-loop-and-pid-controllers-frames-179185}}
+
+\begin{boxdefn}
+
+Plant \(G\) (\(k\) inputs, \(m\) outputs), controller \(-K\) (\(m\)
+inputs, \(k\) outputs) in negative feedback. \textbf{SFL transfer
+function} \(T=(I+GK)^{-1}G\); in SISO, \(T=\dfrac{G}{1+GK}\).
+\textbf{Open-loop poles} are the poles of \(G\); \textbf{closed-loop
+poles} are the poles of \(T\). \textbf{PID:} \(K(s)=a+\dfrac bs+cs\) (P,
+I, D parts).
+
+\end{boxdefn}
+
+\textbf{Recipe: design a stabilising P/PI/PD controller.} Write
+\(G=p/q\). Then \(T=\dfrac{G}{1+GK}=\dfrac{p}{q+Kp}\), so clear
+denominators. Demand that the closed-loop denominator is a stable
+polynomial (positive coefficients for degree \(\le2\); Routh for degree
+3) and that \(T\) is proper.
+
+\begin{boxex}
+
+\textbf{Proportional (frame 184).} \(G=\dfrac{s^2}{bs+c}\) (improper),
+\(K=k>0\): \(T=\dfrac{s^2}{ks^2+bs+c}\). This is proper, with poles
+\(\dfrac{-b\pm\sqrt{b^2-4ck}}{2k}\) in the LHP when \(b,c>0\). So it is
+stable.
+
+\end{boxex}
+
+\begin{boxex}
+
+\textbf{PI controller.} Stabilise \(G=\dfrac1{s-2}\) (open-loop pole at
+2, unstable) with \(K=a+\dfrac bs\):
+\(T=\dfrac{G}{1+GK}=\dfrac{1}{(s-2)+a+\frac bs}=\dfrac{s}{s^2+(a-2)s+b}\).
+Stable ⟺ \(a>2\) and \(b>0\). E.g. \(a=4\), \(b=1\):
+\(T=\dfrac{s}{(s+1)^2}\). \textbf{Notes frame 185:}
+\(G=\dfrac s{(s-1)(s+3)}\) with controller \(-(a+b/s)\) gives the
+denominator \(s^2+(2-a)s-(b+3)\); \(a=0\), \(b=-4\) gives
+\(\dfrac{s}{(s+1)^2}\).
+
+\end{boxex}
+
+\hypertarget{euclid-bezout-matrix-completion-frames-186193}{%
+\subsection{Euclid, Bezout, matrix completion (frames
+186--193)}\label{euclid-bezout-matrix-completion-frames-186193}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Euclidean algorithm} for polynomials: repeated long division
+  \(P_{k-1}=Q_kP_k+P_{k+1}\). The last non-zero remainder is the hcf.
+  \textbf{Bezout:} back-substitute to get \(\text{hcf}=MP_0+NP_1\).
+  (MATLAB: \texttt{{[}g,M,N{]}=gcd(P,Q)}.)
+\item
+  \textbf{Lemma 0.47:} \(P,Q\) have \textbf{no common zeros} ⟺ there
+  exist polynomials \(M,N\) with \(PM+QN=1\).
+\item
+  \textbf{Prop 0.48:} \(\begin{bmatrix}f&g\\h&k\end{bmatrix}\) can be
+  completed to a matrix invertible over \(\mathbb C[s]\) ⟺
+  \(fk-gh=\Delta\in\mathbb C\setminus\{0\}\) ⟺
+  \(\operatorname{hcf}(f,g)=1\) ⟺ \(f,g\) have no common zeros. (Over
+  \(\mathbb Z\): \(\begin{bmatrix}a&b\\c&d\end{bmatrix}\) completes ⟺
+  \(\gcd(a,b)=1\), i.e.~\(ad-bc=\pm1\).)
+\end{itemize}
+
+\begin{boxex}
+
+\(P=s^2+3s+2\), \(Q=s+3\): \(P=s\cdot Q+2\). So the hcf is 1 (a
+constant) and \(1=\tfrac12P-\tfrac s2Q\). They have no common zeros
+(indeed \(P(-3)=2\ne0\)).
+
+\end{boxex}
+
+\hypertarget{coprime-factorisation-over-mathcal-s-frames-194199}{%
+\subsection{\texorpdfstring{Coprime factorisation over \(\mathcal S\)
+(frames
+194--199)}{Coprime factorisation over \textbackslash mathcal S (frames 194--199)}}\label{coprime-factorisation-over-mathcal-s-frames-194199}}
+
+\begin{boxdefn}
+
+\(P,Q\in\mathcal S\) are \textbf{coprime} if \(PX+QY=1\) for some
+\(X,Y\in\mathcal S\).
+
+\end{boxdefn}
+
+\begin{boxthm}
+
+\textbf{Prop 0.49.} Every rational \(G\) can be written \(G=P/Q\) with
+\(P,Q\in\mathcal S\) coprime. \textbf{Algorithm:} (1) write \(G=M/N\)
+with no common zeros. (2) Substitute \(s=\frac{1-\lambda}\lambda\) and
+multiply by \(\lambda^m\), \(m=\max\deg\), to get polynomials
+\(\tilde M(\lambda),\tilde N(\lambda)\). (3) Euclid gives
+\(\tilde M\tilde X+\tilde N\tilde Y=1\). (4) Substitute back
+\(\lambda=\frac1{1+s}\): \(P=\tilde M(\frac1{1+s})\), etc. Everything is
+proper with only a pole at \(-1\), so it lies in \(\mathcal S\).
+
+\end{boxthm}
+
+\begin{boxex}
+
+\(G=\dfrac1{s-1}\). With \(s=\frac{1-\lambda}\lambda\):
+\(G=\dfrac{\lambda}{1-2\lambda}\), so \(\tilde M=\lambda\) and
+\(\tilde N=1-2\lambda\). Bezout: \(2\cdot\lambda+1\cdot(1-2\lambda)=1\),
+so \(\tilde X=2\), \(\tilde Y=1\). Back-substitute: \(P=\dfrac1{s+1}\),
+\(Q=1-\dfrac2{s+1}=\dfrac{s-1}{s+1}\), \(X=2\), \(Y=1\). Check:
+\(PX+QY=\frac{2+s-1}{s+1}=1\) ✓ and \(P/Q=\frac1{s-1}\) ✓. \textbf{Notes
+frame 196:} \(G=\frac{s^2+5}{s^2-s+1}\) becomes
+\(\frac{6\lambda^2-2\lambda+1}{3\lambda^2-3\lambda+1}\), and Euclid
+gives the Bezout identity shown there.
+
+\end{boxex}
+
+\hypertarget{well-posedness-internal-stability-youla-frames-200206}{%
+\subsection{Well-posedness, internal stability, Youla (frames
+200--206)}\label{well-posedness-internal-stability-youla-frames-200206}}
+
+The SFL with external inputs \(r,d,n\) and internal signals \(x=r-z\),
+\(y=d+Kx\), \(z=n+Gy\):
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Well posed} (the inputs determine the states uniquely) ⟺
+  \(1+GK\ne0\) (Lemma 0.51). Then
+  \[\begin{bmatrix}x\\y\\z\end{bmatrix}=\frac1{1+GK}\begin{bmatrix}1&-G&-1\\K&1&-K\\GK&G&1\end{bmatrix}\begin{bmatrix}r\\d\\n\end{bmatrix}.\]
+\item
+  \textbf{Internally stable} ⟺ all of
+  \(\dfrac1{1+GK},\ \dfrac G{1+GK},\ \dfrac K{1+GK},\ \dfrac{GK}{1+GK}\)
+  lie in \(\mathcal S\). \emph{(Checking \(T=G/(1+GK)\) alone is not
+  enough: an unstable pole--zero cancellation can hide an instability.)}
+\end{itemize}
+
+\begin{boxthm}
+
+\textbf{Youla (Thm 0.52 / Prop 0.50).} If \(G=P/Q\) with \(PX+QY=1\)
+(\(P,Q,X,Y\in\mathcal S\)), then \textbf{\(K=X/Y\) internally stabilises
+the SFL}.
+
+\end{boxthm}
+
+\begin{boxproof}
+
+\(1+GK=1+\dfrac{PX}{QY}=\dfrac{QY+PX}{QY}=\dfrac1{QY}\). Hence
+\(\dfrac1{1+GK}=QY\), \(\dfrac G{1+GK}=PY\), \(\dfrac K{1+GK}=XQ\) and
+\(\dfrac{GK}{1+GK}=PX\), all products of elements of \(\mathcal S\),
+hence in \(\mathcal S\) (a ring). ∎
+
+\end{boxproof}
+
+\begin{boxex}
+
+Continuing \(G=\frac1{s-1}\): \(K=X/Y=2\). Then
+\(\frac1{1+GK}=\frac{s-1}{s+1}\), \(\frac G{1+GK}=\frac1{s+1}\),
+\(\frac K{1+GK}=\frac{2(s-1)}{s+1}\) and
+\(\frac{GK}{1+GK}=\frac2{s+1}\). \textbf{All are stable}, so the loop is
+internally stable.
+
+\end{boxex}
+
+\hypertarget{positive-definite-matrices-lyapunov-sylvester-frames-207218}{%
+\subsection{Positive definite matrices, Lyapunov, Sylvester (frames
+207--218)}\label{positive-definite-matrices-lyapunov-sylvester-frames-207218}}
+
+\begin{boxthm}
+
+\textbf{Self-adjoint} (\(A=A'\)): real eigenvalues, and \(A=U\Delta U'\)
+with \(U\) unitary (Prop 0.53). \textbf{Positive definite} \(K\)
+(\(K=K'\), \(\langle Kz,z\rangle>0\) for \(z\ne0\)) ⟺ all eigenvalues
+\(>0\) ⟺ all \textbf{leading principal minors} \(\Delta_j>0\) (Lemma
+0.54).
+
+\end{boxthm}
+
+\begin{boxex}
+
+\(K=\begin{bmatrix}2&1&0\\1&2&1\\0&1&2\end{bmatrix}\): \(\Delta_1=2\),
+\(\Delta_2=4-1=3\), \(\Delta_3=2(4-1)-1(2-0)=4\). All positive, so
+\textbf{positive definite} (eigenvalues \(2,2\pm\sqrt2\)). \textbf{AE3.4
+facts.} (i) If \(Kv=\kappa v\), then
+\(\kappa\lVert v\rVert^2=\langle Kv,v\rangle>0\), so \(\kappa>0\). (ii)
+Hence \(\det K=\prod\kappa_j>0\) and
+\(\operatorname{tr}K=\sum\kappa_j>0\). (iii) For invertible \(S\),
+\(\langle S'KSz,z\rangle=\langle K(Sz),Sz\rangle>0\) since \(Sz\ne0\),
+so \(S'KS\) is positive definite. (iv) \(\exp(A)\) is invertible, so
+\(\exp(A')K\exp(A)=\exp(A)'K\exp(A)\) is positive definite. (v)
+\(\langle(K+L)z,z\rangle=\langle Kz,z\rangle+\langle Lz,z\rangle>0\).
+\textbf{Warning:} a product of positive definite matrices need not be
+positive definite.
+
+\end{boxex}
+
+\begin{boxthm}
+
+\textbf{Lyapunov's criterion (Thm 0.55).} If there is a positive
+definite \(K\) with \(Q=-(A'K+KA)\) positive definite, then every
+solution of \(X'=AX\) is \textbf{bounded} on \((0,\infty)\).
+
+\end{boxthm}
+
+\begin{boxproof}
+
+Let \(V(t)=\langle KX,X\rangle\ge0\). Then
+\(V'=\langle KAX,X\rangle+\langle KX,AX\rangle=\langle(KA+A'K)X,X\rangle=-\langle QX,X\rangle\le0\),
+so \(V\) is decreasing. With \(\kappa_n>0\) the least eigenvalue of
+\(K\): \(\kappa_n\lVert X(t)\rVert^2\le V(t)\le V(0)\), so
+\(\lVert X(t)\rVert\le\sqrt{V(0)/\kappa_n}\). ∎
+
+\end{boxproof}
+
+\begin{boxex}
+
+\(A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\). Solve \(A^\top K+KA=-I\)
+with \(K=\begin{bmatrix}k_1&k_2\\k_2&k_3\end{bmatrix}\). Comparing
+entries gives \(-4k_2=-1\), \(k_1-3k_2-2k_3=0\) and \(2k_2-6k_3=-1\). So
+\(k_2=\frac14\), \(k_3=\frac14\), \(k_1=\frac54\). Minors: \(\frac54>0\)
+and \(\det K=\frac5{16}-\frac1{16}=\frac14>0\), so \(K\) is positive
+definite and every solution is bounded (indeed decays: eigenvalues
+\(-1,-2\)).
+
+\end{boxex}
+
+\textbf{Sylvester's equation} \(AY+YB=-C\) (MATLAB:
+\texttt{lyap(A,B,C)}): it is a linear system of \(n^2\) equations in
+\(n^2\) unknowns, so there is a unique solution for all \(C\),
+infinitely many for some \(C\), or none for some \(C\) (Prop 0.56).
+\textbf{Prop 0.57:} there is a unique solution for every \(C\) ⟺ \(A\)
+and \(-B\) have \textbf{no common eigenvalue}. \textbf{Prop 0.58:} if
+all eigenvalues of \(A\) and \(B\) lie in the LHP, then
+\(Y=\int_0^\infty\exp(tA)\,C\exp(tB)\,dt\) is the unique solution.
+(Lyapunov's equation is the case \(B=A\) with \(A'\) in place of \(A\).)
+
+\end{document}

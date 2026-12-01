@@ -1,0 +1,519 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=2cm]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage[most]{tcolorbox}
+\usepackage{amssymb,amsmath}
+\usepackage{newunicodechar}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\definecolor{navy}{HTML}{123D6A}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.6em}{}[{\color{navy}\titlerule[1pt]}]
+\titleformat{\subsection}{\large\bfseries\color{navy!80}}{\thesubsection}{0.6em}{}
+\newcommand{\mkbox}[4]{\newtcolorbox{#1}{enhanced,breakable,colback=#2!6,colframe=#2!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,before skip=6pt,after skip=6pt,fontupper=\normalsize,title={#3},coltitle=#2!70!black,fonttitle=\bfseries\small,attach title to upper={\ \ },#4}}
+\mkbox{boxdefn}{blue}{Definition}{}
+\mkbox{boxthm}{violet}{Theorem / Result}{}
+\mkbox{boxex}{teal}{Worked example}{}
+\mkbox{boxtip}{orange}{Exam tip}{}
+\mkbox{boxwarn}{red}{Common mistake}{}
+\mkbox{boxproof}{gray}{Proof}{}
+\mkbox{boxq}{cyan}{Exam-style question}{}
+\mkbox{boxsol}{olive}{Model answer}{}
+\newunicodechar{→}{\ensuremath{\to}}
+\newunicodechar{∎}{\ensuremath{\blacksquare}}
+\newunicodechar{·}{\ensuremath{\cdot}}
+\newunicodechar{⇒}{\ensuremath{\Rightarrow}}
+\newunicodechar{⇐}{\ensuremath{\Leftarrow}}
+\newunicodechar{⟺}{\ensuremath{\Longleftrightarrow}}
+\newunicodechar{✓}{\ensuremath{\checkmark}}
+\newunicodechar{≡}{\ensuremath{\equiv}}
+\newunicodechar{ε}{\ensuremath{\varepsilon}}
+\newunicodechar{δ}{\ensuremath{\delta}}
+\newunicodechar{ρ}{\ensuremath{\rho}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{∩}{\ensuremath{\cap}}
+\newunicodechar{☐}{\ensuremath{\square}}
+\newunicodechar{⊆}{\ensuremath{\subseteq}}
+\newunicodechar{Σ}{\ensuremath{\Sigma}}
+\newunicodechar{⊕}{\ensuremath{\oplus}}
+\newunicodechar{•}{\textbullet}
+\newunicodechar{°}{\ensuremath{^\circ}}
+\newunicodechar{−}{\ensuremath{-}}
+\newcommand{\R}{\mathbb{R}}\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}
+\makeatletter\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\small\thepage}\fancyhead[L]{\small\color{gray}\@title}\renewcommand{\headrulewidth}{0.3pt}
+\makeatother\setlength{\parskip}{4pt}
+\mkbox{boxtpl}{teal}{Template}{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={MATH6342 Chapter 2 -\/- Solving linear systems by matrix theory},
+  colorlinks=true,
+  linkcolor={navy},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{MATH6342 Chapter 2 -\/- Solving linear systems by matrix theory}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{MATH6342 Linear Systems · Chapter 2 --- Solving linear systems
+by matrix theory · lecture-note frames 31--85}
+\author{}
+\date{2026/27}
+
+\begin{document}
+\maketitle
+
+{
+\hypersetup{linkcolor=navy}
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\begin{boxtip}
+
+\textbf{Sign conventions in this course (examiners check them):}
+\(\chi_A(\lambda)=\det(\lambda I-A)\) (not \(\det(A-\lambda I)\)). The
+transfer function is \(T(s)=D+C(sI-A)^{-1}B\). The companion matrix has
+\textbf{1s on the superdiagonal} and \textbf{last row
+\(-a_0,-a_1,\dots,-a_{n-1}\)}. The adjoint \(A'\) is the conjugate
+transpose.
+
+\end{boxtip}
+
+\hypertarget{chapter-2-solving-linear-systems-by-matrix-theory}{%
+\section{Chapter 2 --- Solving linear systems by matrix
+theory}\label{chapter-2-solving-linear-systems-by-matrix-theory}}
+
+\hypertarget{determinants-cofactors-characteristic-polynomial-frames-3135}{%
+\subsection{Determinants, cofactors, characteristic polynomial (frames
+31--35)}\label{determinants-cofactors-characteristic-polynomial-frames-3135}}
+
+\begin{itemize}
+\tightlist
+\item
+  Cofactor \(A_{jk}=(-1)^{j+k}\times\)(minor).
+  \(\det A=\sum_ja_{jk}A_{jk}\) (expansion along column \(k\)). The
+  adjugate is \(\operatorname{adj}A=[A_{jk}]^\top\), and
+  \textbf{\(A\operatorname{adj}(A)=(\det A)I\)}.
+\item
+  A triangular matrix has determinant equal to the product of its
+  diagonal entries.
+\item
+  \(\chi_A(\lambda)=\det(\lambda I-A)=\lambda^n-\operatorname{tr}(A)\lambda^{n-1}+\dots+(-1)^n\det A\)
+  (monic, degree \(n\)).
+\item
+  \textbf{Resolvent:}
+  \((sI-A)^{-1}=\dfrac{\operatorname{adj}(sI-A)}{\det(sI-A)}\), which
+  exists except at the eigenvalues. Its entries are \textbf{strictly
+  proper} rational functions.
+\end{itemize}
+
+\begin{boxthm}
+
+\textbf{Prop 0.5 (companion matrix).}
+\(\det(\lambda I-A_c)=\lambda^n+a_{n-1}\lambda^{n-1}+\dots+a_1\lambda+a_0\).
+So every monic polynomial is a characteristic polynomial.
+
+\end{boxthm}
+
+\begin{boxproof}
+
+Induction on \(n\). Expand \(\det(\lambda I-A_c)\) down the first
+column. The \((1,1)\) entry \(\lambda\) multiplies the same determinant
+of size \(n-1\) with coefficients \(a_1,\dots,a_{n-1}\); by induction
+this is \(\lambda^{n-1}+a_{n-1}\lambda^{n-2}+\dots+a_1\). The \((n,1)\)
+entry \(a_0\) multiplies, with sign \((-1)^{n+1}\), a
+\textbf{lower-triangular} minor with diagonal \(-1,\dots,-1\), which has
+determinant \((-1)^{n-1}\). So that term is \(a_0\). In total,
+\(\lambda(\lambda^{n-1}+\dots+a_1)+a_0\). ∎
+
+\end{boxproof}
+
+\begin{boxex}
+
+\textbf{AE2.2:} a matrix with characteristic polynomial
+\(s^4+2s^3+s^2+4s+2\) is
+\(A=\begin{bmatrix}0&1&0&0\\0&0&1&0\\0&0&0&1\\-2&-4&-1&-2\end{bmatrix}\).
+(Find the eigenvalues numerically, e.g.~with \texttt{roots} or
+\texttt{eig} in MATLAB.)
+
+\end{boxex}
+
+\begin{boxex}
+
+\textbf{Resolvent of a triangular matrix (AE1.4 style).}
+\(A=\begin{bmatrix}1&2&0\\0&3&1\\0&0&-1\end{bmatrix}\). Then \(sI-A\) is
+upper triangular and
+\[(sI-A)^{-1}=\begin{bmatrix}\frac1{s-1}&\frac{2}{(s-1)(s-3)}&\frac{2}{(s-1)(s-3)(s+1)}\\0&\frac1{s-3}&\frac{1}{(s-3)(s+1)}\\0&0&\frac1{s+1}\end{bmatrix}.\]
+\emph{Method:} back-substitution, or the adjugate. Check one entry by
+multiplying out.
+
+\end{boxex}
+
+\hypertarget{norms-frames-3643}{%
+\subsection{Norms (frames 36--43)}\label{norms-frames-3643}}
+
+\begin{itemize}
+\tightlist
+\item
+  On \(\mathbb C^{n\times1}\): \(\langle z,w\rangle=\sum_jz_j\bar w_j\)
+  and \(\lVert z\rVert=\langle z,z\rangle^{1/2}\).
+\item
+  \textbf{Cauchy--Schwarz}
+  \(|\langle z,w\rangle|\le\lVert z\rVert\lVert w\rVert\) and the
+  triangle inequality
+  \(\lVert z+w\rVert\le\lVert z\rVert+\lVert w\rVert\).
+\end{itemize}
+
+\begin{boxproof}
+
+\textbf{Cauchy--Schwarz (frame 38, could be asked).} If
+\(\langle z,w\rangle=0\) there is nothing to prove. Otherwise choose
+\(|u|=1\) with \(u\langle z,w\rangle=|\langle z,w\rangle|\). For real
+\(t\):
+\(0\le\lVert tw+uz\rVert^2=t^2\lVert w\rVert^2+2t|\langle z,w\rangle|+\lVert z\rVert^2\).
+A real quadratic that is never negative has discriminant \(\le0\):
+\(4|\langle z,w\rangle|^2\le4\lVert z\rVert^2\lVert w\rVert^2\).
+Triangle inequality:
+\(\lVert z+w\rVert^2=\lVert z\rVert^2+2\operatorname{Re}\langle z,w\rangle+\lVert w\rVert^2\le(\lVert z\rVert+\lVert w\rVert)^2\).
+∎
+
+\end{boxproof}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Matrix (operator) norm:}
+  \(\lVert A\rVert=\sup\{\lVert Av\rVert:\lVert v\rVert\le1\}\).
+  Properties (Lemma 0.8):
+  \(\lVert A+B\rVert\le\lVert A\rVert+\lVert B\rVert\) and
+  \(\lVert AB\rVert\le\lVert A\rVert\lVert B\rVert\). \textbf{Estimates
+  (Prop 0.7):} for diagonal \(\Delta\),
+  \(\lVert\Delta\rVert=\max_j|\delta_j|\); and
+  \(\lVert A\rVert\le\big(\sum_{j,k}|a_{jk}|^2\big)^{1/2}\) (an
+  overestimate, but it shows \(\lVert A\rVert<\infty\)).
+\item
+  \textbf{Adjoint} \(A'=\bar A^\top\), with
+  \(\langle Ax,y\rangle=\langle x,A'y\rangle\). \textbf{Rank} = number
+  of independent columns = number of independent rows (row rank = column
+  rank), so \(\operatorname{rank}A=\operatorname{rank}A^\top\) (used in
+  AE2.3).
+\end{itemize}
+
+\begin{boxex}
+
+\textbf{AE2.3 (observability-type rank).}
+\(Q=\begin{bmatrix}C\\CA\\\vdots\\CA^{n-1}\end{bmatrix}\) and
+\(R=[C^\top\ A^\top C^\top\ \cdots\ (A^\top)^{n-1}C^\top]\). Since
+\((CA^k)^\top=(A^\top)^kC^\top\), we get \(Q^\top=R\), so
+\(\operatorname{rank}Q=\operatorname{rank}R\). If \(C^\top\) is an
+eigenvector of \(A^\top\) (\(A^\top C^\top=\mu C^\top\)), every column
+of \(R\) is a multiple of \(C^\top\):
+\(R=[C^\top\ \mu C^\top\ \cdots\ \mu^{n-1}C^\top]\), so
+\textbf{\(\operatorname{rank}R=1\)} (as \(C\ne0\)).
+
+\end{boxex}
+
+\hypertarget{diagonalisation-and-functions-of-matrices-frames-4451}{%
+\subsection{Diagonalisation and functions of matrices (frames
+44--51)}\label{diagonalisation-and-functions-of-matrices-frames-4451}}
+
+\begin{itemize}
+\tightlist
+\item
+  The eigenvalues are the roots of \(\chi_A\). \textbf{Lemma 0.11:}
+  \(A\) is diagonalisable ⟺ it has \(n\) linearly independent
+  eigenvectors. \textbf{Prop 0.12:} \(n\) \textbf{distinct} eigenvalues
+  ⇒ diagonalisable, \(A=S\Delta S^{-1}\) with \(S=[v_1\ \cdots\ v_n]\)
+  (eigenvectors as columns).
+\item
+  Then \(p(A)=Sp(\Delta)S^{-1}\) for polynomials \(p\), and likewise
+  \(g(A)=S\,g(\Delta)S^{-1}\) for \(g=\exp(t\,\cdot)\) or
+  \(g=1/(s-\cdot)\).
+\item
+  \textbf{Cayley--Hamilton (Thm 0.13):} \(\chi_A(A)=0\). Use it to
+  reduce powers: for \(2\times2\),
+  \(A^2=\operatorname{tr}(A)A-\det(A)I\).
+\item
+  \textbf{Real symmetric (self-adjoint) matrices:} real eigenvalues,
+  orthogonal eigenvectors, and \(A=U\Delta U^\top\) with \(U^\top U=I\)
+  (AE3.3).
+\end{itemize}
+
+\hypertarget{the-matrix-exponential-frames-5259}{%
+\subsection{The matrix exponential (frames
+52--59)}\label{the-matrix-exponential-frames-5259}}
+
+\begin{boxdefn}
+
+\(\exp(A)=I+A+\frac{A^2}{2!}+\frac{A^3}{3!}+\cdots\) (it always
+converges, since \(\lVert A^m\rVert\le\lVert A\rVert^m\)).
+
+\end{boxdefn}
+
+\begin{boxthm}
+
+\textbf{Prop 0.14 (Wedderburn).} (1) The series converges and
+\(\lVert\exp(zA)\rVert\le e^{|z|\lVert A\rVert}\). (2)
+\(\exp(zA)\exp(wA)=\exp((z+w)A)\). (3) \(\exp(zA)^{-1}=\exp(-zA)\). (4)
+If \(Av=\lambda v\), then \(\exp(zA)v=e^{z\lambda}v\). (5)
+\(\frac{d}{dz}\exp(zA)=A\exp(zA)\). \textbf{Warning:}
+\(\exp(A+B)=\exp A\exp B\) needs \(AB=BA\).
+
+\end{boxthm}
+
+\textbf{Computing \(\exp(tA)\): three methods.}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Diagonalise:}
+  \(\exp(tA)=S\operatorname{diag}(e^{\lambda_1t},\dots,e^{\lambda_nt})S^{-1}\).
+\item
+  \textbf{Jordan block:} \(J=\lambda I+N\) with \(N\) nilpotent and
+  \(\lambda I\) commuting with \(N\), so
+  \(\exp(tJ)=e^{\lambda t}(I+tN+\frac{t^2N^2}{2!}+\dots)\) (the series
+  stops).
+\item
+  \textbf{Laplace:} \(\exp(tA)=\mathcal L^{-1}\{(sI-A)^{-1}\}\) (Prop
+  0.34), using partial fractions entry by entry.
+\end{enumerate}
+
+\begin{boxex}
+
+\(A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\):
+\(\chi_A=\lambda^2+3\lambda+2=(\lambda+1)(\lambda+2)\). The eigenvectors
+are \((1,\lambda)^\top\) (frame 150 pattern): \((1,-1)^\top\) and
+\((1,-2)^\top\). \(S=\begin{bmatrix}1&1\\-1&-2\end{bmatrix}\),
+\(S^{-1}=\begin{bmatrix}2&1\\-1&-1\end{bmatrix}\), so
+\[\exp(tA)=S\begin{bmatrix}e^{-t}&0\\0&e^{-2t}\end{bmatrix}S^{-1}=\begin{bmatrix}2e^{-t}-e^{-2t}&e^{-t}-e^{-2t}\\-2e^{-t}+2e^{-2t}&-e^{-t}+2e^{-2t}\end{bmatrix}.\]
+\textbf{Check:} at \(t=0\) this is \(I\) ✓. Also
+\(\frac{d}{dt}\big|_{0}=\begin{bmatrix}-2+2&-1+2\\2-4&1-4\end{bmatrix}=A\)
+✓. \emph{(Always do this check. It earns marks and catches errors.)}
+
+\end{boxex}
+
+\begin{boxex}
+
+\(J=\begin{bmatrix}-1&1\\0&-1\end{bmatrix}=-I+N\) with \(N^2=0\):
+\(\exp(tJ)=e^{-t}(I+tN)=\begin{bmatrix}e^{-t}&te^{-t}\\0&e^{-t}\end{bmatrix}\).
+
+\end{boxex}
+
+\begin{boxex}
+
+\textbf{Symmetric (AE3.3 style).}
+\(A=\begin{bmatrix}1&2\\2&1\end{bmatrix}\) has eigenvalues \(3,-1\) with
+unit eigenvectors \(\frac1{\sqrt2}(1,1)\) and \(\frac1{\sqrt2}(1,-1)\).
+With \(U=\frac1{\sqrt2}\begin{bmatrix}1&1\\1&-1\end{bmatrix}\) we get
+\(U^\top AU=\operatorname{diag}(3,-1)\), and
+\(\exp(tA)=U\exp(t\Delta)U^\top=\frac12\begin{bmatrix}e^{3t}+e^{-t}&e^{3t}-e^{-t}\\e^{3t}-e^{-t}&e^{3t}+e^{-t}\end{bmatrix}\).
+
+\end{boxex}
+
+\textbf{Bounds (Prop 0.16, Lemma 0.33):} if every eigenvalue has
+\(\operatorname{Re}\lambda\le\kappa\) and \(A\) is diagonalisable, then
+\(\lVert\exp(tA)\rVert\le Me^{\kappa t}\). In general, the entries of
+\(\exp(tA)\) are combinations of \(t^ke^{\lambda_jt}\), with \(k<\)
+(Jordan block size), so \(\lVert\exp(tA)\rVert\le Me^{\beta t}\) for any
+\(\beta>\max\operatorname{Re}\lambda_j\).
+
+\hypertarget{abcd-systems-and-their-solution-frames-6069}{%
+\subsection{\texorpdfstring{\((A,B,C,D)\) systems and their solution
+(frames
+60--69)}{(A,B,C,D) systems and their solution (frames 60--69)}}\label{abcd-systems-and-their-solution-frames-6069}}
+
+\begin{boxdefn}
+
+\textbf{\((A,B,C,D)\):} \(\dfrac{dX}{dt}=AX+BU\), \(Y=CX+DU\), with
+\(A\) (\(n\times n\), state matrix), \(B\) (\(n\times k\), input), \(C\)
+(\(m\times n\), output), \(D\) (\(m\times k\), straight-through). \(k\)
+inputs, \(n\) states, \(m\) outputs. \textbf{SISO} if \(k=m=1\),
+otherwise \textbf{MIMO}. Block array:
+\(\begin{bmatrix}A&B\\C&D\end{bmatrix}\). The transposed system
+\((A^\top,C^\top,B^\top,D^\top)\) has the same characteristic
+polynomial.
+
+\end{boxdefn}
+
+\begin{boxthm}
+
+\textbf{Thm 0.17 / Cor 0.18 (variation of constants).} The unique
+solution with \(X(0)=X_0\) is
+\[X(t)=\exp(tA)X_0+\int_0^t\exp((t-v)A)BU(v)\,dv,\qquad Y(t)=C\exp(tA)X_0+\int_0^tC\exp((t-v)A)BU(v)\,dv+DU(t).\]
+The first term is the \textbf{complementary function} (it solves
+\(X'=AX\)). The integral is a \textbf{particular integral}.
+
+\end{boxthm}
+
+\begin{boxproof}
+
+\textbf{Integrating factor.}
+\(\frac{d}{dt}\big(\exp(-tA)X\big)=\exp(-tA)(X'-AX)=\exp(-tA)BU\).
+Integrate from \(0\) to \(t\):
+\(\exp(-tA)X(t)-X_0=\int_0^t\exp(-vA)BU(v)\,dv\). Multiply by
+\(\exp(tA)\). This argument also proves uniqueness: any solution must
+satisfy this identity. ∎
+
+\end{boxproof}
+
+\begin{boxex}
+
+\(X'=AX+Bu\) with \(A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\),
+\(B=(0,1)^\top\), \(X_0=0\), \(u\equiv1\). Then
+\(X(t)=\int_0^t\exp((t-v)A)B\,dv\). The second column of
+\(\exp(\tau A)\) is
+\((e^{-\tau}-e^{-2\tau},\ -e^{-\tau}+2e^{-2\tau})^\top\). Integrating
+over \(\tau\in[0,t]\) gives
+\(y(t)=X_1(t)=\tfrac12-e^{-t}+\tfrac12e^{-2t}\). (Check:
+\(y''+3y'+2y=1\) and \(y(0)=y'(0)=0\) ✓.)
+
+\end{boxex}
+
+\hypertarget{rational-functions-transfer-function-realisation-frames-7085}{%
+\subsection{Rational functions, transfer function, realisation (frames
+70--85)}\label{rational-functions-transfer-function-realisation-frames-7085}}
+
+\begin{itemize}
+\tightlist
+\item
+  \(f=g/h\) is \textbf{proper} if \(\deg g\le\deg h\), and
+  \textbf{strictly proper} if \(\deg g<\deg h\). \textbf{Poles} are the
+  zeros of \(h\), and \textbf{zeros} are the zeros of \(g\) (after
+  cancelling common factors).
+\end{itemize}
+
+\begin{boxdefn}
+
+The \textbf{transfer function} is \(T(s)=D+C(sI-A)^{-1}B\).
+
+\end{boxdefn}
+
+\begin{boxthm}
+
+\textbf{Prop 0.20 / Cor 0.21.} \(T(s)\) is a (matrix of) \textbf{proper}
+rational function(s), and every pole is an eigenvalue of \(A\).
+\emph{(Proof: \((sI-A)^{-1}=\operatorname{adj}/\det\). The cofactors
+have degree \(\le n-1\) and \(\det\) has degree \(n\), so the entries
+are strictly proper. \(B,C,D\) are constant.)} The converse need not
+hold, because cancellation can hide an eigenvalue. \textbf{Lemma 0.19:}
+\(T(s)\) can be found by row reduction:
+\(\begin{bmatrix}A-sI&B\\C&D\end{bmatrix}\sim\begin{bmatrix}I&(A-sI)^{-1}B\\0&T(s)\end{bmatrix}\).
+
+\end{boxthm}
+
+\begin{boxex}
+
+\(A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\),
+\(B=\begin{bmatrix}0\\1\end{bmatrix}\), \(C=[1\ 0]\), \(D=0\).
+\((sI-A)^{-1}=\dfrac1{s^2+3s+2}\begin{bmatrix}s+3&1\\-2&s\end{bmatrix}\).
+So \(T(s)=C(sI-A)^{-1}B=\) (the \((1,2)\) entry)
+\(=\dfrac1{s^2+3s+2}=\dfrac1{(s+1)(s+2)}\). The poles \(-1,-2\) are the
+eigenvalues ✓.
+
+\end{boxex}
+
+\begin{boxthm}
+
+\textbf{Prop 0.22 (realisation).} The strictly proper
+\(T(s)=\dfrac{\gamma_{n-1}s^{n-1}+\dots+\gamma_0}{s^n+\alpha_{n-1}s^{n-1}+\dots+\alpha_0}\)
+is the transfer function of
+\[A=A_c\ \text{(last row }-\alpha_0,\dots,-\alpha_{n-1}),\quad B=\begin{bmatrix}0\\\vdots\\0\\1\end{bmatrix},\quad C=[\gamma_0\ \gamma_1\ \cdots\ \gamma_{n-1}],\quad D=0.\]
+For a \textbf{proper} \(T\), take \(D=\lim_{s\to\infty}T(s)\) and
+realise the strictly proper part \(T-D\).
+
+\end{boxthm}
+
+\begin{boxproof}
+
+\emph{Key step.} The last column of \(\operatorname{adj}(sI-A_c)\) is
+\((1,s,\dots,s^{n-1})^\top\) (check it on \(3\times3\); this is frame
+80). So
+\((sI-A_c)^{-1}B=\dfrac{(1,s,\dots,s^{n-1})^\top}{\det(sI-A_c)}\), and
+\(C(sI-A_c)^{-1}B=\dfrac{\gamma_0+\gamma_1s+\dots}{s^n+\dots+\alpha_0}\),
+using Prop 0.5 for the determinant. ∎
+
+\end{boxproof}
+
+\begin{boxex}
+
+\textbf{Realise \(T(s)=\dfrac{2s^2+s+4}{s^3+2s^2+3s+1}\):}
+\(A=\begin{bmatrix}0&1&0\\0&0&1\\-1&-3&-2\end{bmatrix}\),
+\(B=\begin{bmatrix}0\\0\\1\end{bmatrix}\), \(C=[4\ 1\ 2]\), \(D=0\).
+(Notes frame 79: \(\frac{2s^2+3s+1}{s^3+6s^2+8s-2}\) gives last row
+\([2\ -8\ -6]\) and \(C=[1\ 3\ 2]\).) \textbf{Proper case:}
+\(T=\dfrac{s^2+1}{s^2+3s+2}=1+\dfrac{-3s-1}{s^2+3s+2}\). So \(D=1\),
+\(A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\),
+\(B=\begin{bmatrix}0\\1\end{bmatrix}\), \(C=[-1\ -3]\).
+
+\end{boxex}
+
+\begin{boxwarn}
+
+The order of \(C\) is \([\gamma_0,\gamma_1,\dots]\) (constant term
+\textbf{first}). Flipping it is the commonest error. Check by computing
+the \(s^0\) coefficient. Also: the denominator must be \textbf{monic},
+so divide through first.
+
+\end{boxwarn}
+
+\textbf{MIMO as feedback (frames 83--85):} \(X=\int(AX+BU)\), so the
+system is the block diagram
+\(U\to[B]\to\Sigma\to[\int]\to X\to[C]\to\Sigma\to Y\), with \(X\to[A]\)
+fed back into the first \(\Sigma\) and \(U\to[D]\) into the second.
+
+\end{document}

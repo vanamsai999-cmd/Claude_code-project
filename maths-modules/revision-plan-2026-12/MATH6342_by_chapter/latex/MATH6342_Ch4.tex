@@ -1,0 +1,289 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=2cm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage[most]{tcolorbox}
+\usepackage{amssymb,amsmath}
+\usepackage{newunicodechar}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\definecolor{navy}{HTML}{123D6A}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.6em}{}[{\color{navy}\titlerule[1pt]}]
+\titleformat{\subsection}{\large\bfseries\color{navy!80}}{\thesubsection}{0.6em}{}
+\newcommand{\mkbox}[4]{\newtcolorbox{#1}{enhanced,breakable,colback=#2!6,colframe=#2!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,before skip=6pt,after skip=6pt,fontupper=\normalsize,title={#3},coltitle=#2!70!black,fonttitle=\bfseries\small,attach title to upper={\ \ },#4}}
+\mkbox{boxdefn}{blue}{Definition}{}
+\mkbox{boxthm}{violet}{Theorem / Result}{}
+\mkbox{boxex}{teal}{Worked example}{}
+\mkbox{boxtip}{orange}{Exam tip}{}
+\mkbox{boxwarn}{red}{Common mistake}{}
+\mkbox{boxproof}{gray}{Proof}{}
+\mkbox{boxq}{cyan}{Exam-style question}{}
+\mkbox{boxsol}{olive}{Model answer}{}
+\newunicodechar{→}{\ensuremath{\to}}
+\newunicodechar{∎}{\ensuremath{\blacksquare}}
+\newunicodechar{·}{\ensuremath{\cdot}}
+\newunicodechar{⇒}{\ensuremath{\Rightarrow}}
+\newunicodechar{⇐}{\ensuremath{\Leftarrow}}
+\newunicodechar{⟺}{\ensuremath{\Longleftrightarrow}}
+\newunicodechar{✓}{\ensuremath{\checkmark}}
+\newunicodechar{≡}{\ensuremath{\equiv}}
+\newunicodechar{ε}{\ensuremath{\varepsilon}}
+\newunicodechar{δ}{\ensuremath{\delta}}
+\newunicodechar{ρ}{\ensuremath{\rho}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{∩}{\ensuremath{\cap}}
+\newunicodechar{☐}{\ensuremath{\square}}
+\newunicodechar{⊆}{\ensuremath{\subseteq}}
+\newunicodechar{Σ}{\ensuremath{\Sigma}}
+\newunicodechar{⊕}{\ensuremath{\oplus}}
+\newunicodechar{•}{\textbullet}
+\newunicodechar{°}{\ensuremath{^\circ}}
+\newunicodechar{−}{\ensuremath{-}}
+\newcommand{\R}{\mathbb{R}}\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}
+\makeatletter\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\small\thepage}\fancyhead[L]{\small\color{gray}\@title}\renewcommand{\headrulewidth}{0.3pt}
+\makeatother\setlength{\parskip}{4pt}
+\mkbox{boxtpl}{teal}{Template}{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={MATH6342 Chapter 4 -\/- Transfer functions, realisation and stability},
+  colorlinks=true,
+  linkcolor={navy},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{MATH6342 Chapter 4 -\/- Transfer functions, realisation and
+stability}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{MATH6342 Linear Systems · Chapter 4 --- Transfer functions,
+realisation and stability · lecture-note frames 135--161}
+\author{}
+\date{2026/27}
+
+\begin{document}
+\maketitle
+
+{
+\hypersetup{linkcolor=navy}
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\begin{boxtip}
+
+\textbf{Sign conventions in this course (examiners check them):}
+\(\chi_A(\lambda)=\det(\lambda I-A)\) (not \(\det(A-\lambda I)\)). The
+transfer function is \(T(s)=D+C(sI-A)^{-1}B\). The companion matrix has
+\textbf{1s on the superdiagonal} and \textbf{last row
+\(-a_0,-a_1,\dots,-a_{n-1}\)}. The adjoint \(A'\) is the conjugate
+transpose.
+
+\end{boxtip}
+
+\hypertarget{chapter-4-transfer-functions-realisation-and-stability}{%
+\section{Chapter 4 --- Transfer functions, realisation and
+stability}\label{chapter-4-transfer-functions-realisation-and-stability}}
+
+\hypertarget{frequency-response-gain-phase-frames-138148}{%
+\subsection{Frequency response, gain, phase (frames
+138--148)}\label{frequency-response-gain-phase-frames-138148}}
+
+\begin{boxdefn}
+
+The \textbf{frequency response} is \(T(i\omega)\),
+\(\omega\in\mathbb R\). In polar form
+\(T(i\omega)=\Gamma(\omega)e^{i\phi(\omega)}\): the \textbf{gain} is
+\(\Gamma(\omega)=|T(i\omega)|\) and the \textbf{phase} is
+\(\phi(\omega)=\arg T(i\omega)\). The \textbf{Nyquist locus} is
+\(\{T(i\omega):-\infty\le\omega\le\infty\}\). A \textbf{Bode plot} shows
+the gain in dB (\(20\log_{10}\Gamma\)) against \(\omega\) on a log
+scale, together with a phase plot (degrees against \(\log\omega\)).
+
+\end{boxdefn}
+
+Interpretation: input \(e^{i\omega t}\) gives steady-state output
+\(\Gamma(\omega)e^{i(\omega t+\phi)}\). \(\Gamma>1\) amplifies.
+\(\phi>0\) is a \textbf{phase lead} (the output runs ahead), \(\phi<0\)
+a \textbf{phase lag}, \(\phi=0\) \textbf{in phase}, \(\phi=\pi\)
+\textbf{anti-phase} (used in noise-cancelling headphones).
+
+\begin{boxthm}
+
+\textbf{Prop 0.40 (Nyquist locus).} If \(R\) is proper with all its
+poles in \(\operatorname{Re}s<0\), then \(\omega\mapsto R(i\omega)\)
+traces a closed contour of finite length, starting and ending at
+\(c=\lim_{s\to\infty}R(s)\). (Proof idea:
+\(|R'(i\omega)|\le M/(1+\omega^2)\), which is integrable.)
+
+\end{boxthm}
+
+\begin{boxex}
+
+\textbf{Frame 145.} \(ay''+by'+y=u\) gives \(T=\frac1{as^2+bs+1}\), so
+\(T(i\omega)=\dfrac{1-a\omega^2-ib\omega}{(1-a\omega^2)^2+b^2\omega^2}\).
+Gain \(\Gamma=\dfrac{1}{\sqrt{(1-a\omega^2)^2+b^2\omega^2}}\). Phase
+\(\phi=\arg(1-a\omega^2-ib\omega)\), with
+\(\tan\phi=\dfrac{b\omega}{a\omega^2-1}\). \(\phi(0)=0\), and
+\(\phi=\mp\pi/2\) at \(\omega=\pm1/\sqrt a\). \textbf{Simple case:}
+\(T=\frac1{s+1}\) gives \(\Gamma=\frac1{\sqrt{1+\omega^2}}\) and
+\(\phi=-\arctan\omega\). At \(\omega=1\): gain
+\(\frac1{\sqrt2}\approx-3\) dB and phase \(-45^\circ\). Its Nyquist
+locus is the circle \(|z-\frac12|=\frac12\).
+
+\end{boxex}
+
+\begin{boxtip}
+
+To find the phase, simplify \(T(i\omega)\) to
+\(\dfrac{\text{(complex number)}}{\text{(positive real)}}\); the phase
+is the argument of the numerator. \textbf{Pick the correct quadrant} (do
+not just take \(\arctan\)). Do this by checking the signs of the real
+and imaginary parts.
+
+\end{boxtip}
+
+\hypertarget{damped-harmonic-oscillator-stability-cases-frames-149152}{%
+\subsection{Damped harmonic oscillator: stability cases (frames
+149--152)}\label{damped-harmonic-oscillator-stability-cases-frames-149152}}
+
+\(\chi_A(\lambda)=\lambda^2+\beta\lambda+\gamma\), with
+\(\lambda_\pm=\frac12(-\beta\pm\sqrt{\beta^2-4\gamma})\) and
+eigenvectors \((1,\lambda_\pm)^\top\).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1277}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3723}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1809}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3191}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+(\(\gamma>0\))
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\Delta=\beta^2-4\gamma<0\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\Delta=0\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\Delta>0\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\beta>0\) & decaying oscillations (underdamped) & critically damped &
+exponential decay (overdamped) \\
+\(\beta=0\) & periodic (undamped) & --- & --- \\
+\(\beta<0\) & growing oscillations & growth & growth \\
+\end{longtable}
+
+\textbf{Stability of \(X'=AX\) (frame 152):} (1) \textbf{Exponentially
+stable} (\(\lVert X(t)\rVert\le Me^{-\delta t}\)) ⟺ all
+\(\operatorname{Re}\lambda<0\). (2) \textbf{Marginally stable} (bounded,
+not decaying) ⟺ all \(\operatorname{Re}\lambda\le0\), and every
+eigenvalue with \(\operatorname{Re}\lambda=0\) has only \(1\times1\)
+Jordan blocks. (3) \textbf{Unstable} otherwise: some
+\(\operatorname{Re}\lambda>0\), or \(\operatorname{Re}\lambda=0\) with a
+Jordan block of size \(\ge2\) (giving \(t\,e^{i\omega t}\) growth).
+
+\hypertarget{bibo-stability-and-resonance-frames-153161}{%
+\subsection{BIBO stability and resonance (frames
+153--161)}\label{bibo-stability-and-resonance-frames-153161}}
+
+\begin{boxdefn}
+
+\((A,B,C,D)\) is \textbf{BIBO stable} if every bounded input \(U\) on
+\((0,\infty)\) gives a bounded output \(Y\) (with \(X_0=0\)).
+
+\end{boxdefn}
+
+\begin{boxthm}
+
+\textbf{Thm 0.42.} If every eigenvalue of \(A\) has
+\(\operatorname{Re}\lambda_j<0\), then \((A,B,C,D)\) is BIBO stable.
+
+\end{boxthm}
+
+\begin{boxproof}
+
+By Lemma 0.41, \(\lVert\exp(tA)\rVert\le Me^{-\delta t}\) for some
+\(\delta>0\) (choose \(-\delta>\max\operatorname{Re}\lambda_j\)). If
+\(\lVert U\rVert\le K\):
+\(\lVert Y(t)\rVert\le\lVert C\rVert\int_0^tMe^{-\delta(t-v)}\lVert B\rVert K\,dv+\lVert D\rVert K\le\lVert C\rVert\lVert B\rVert\frac{MK}{\delta}+\lVert D\rVert K\).
+This bound is independent of \(t\). ∎
+
+\end{boxproof}
+
+\textbf{Resonance (frames 154--157).} The undamped oscillator
+\(y''+\omega^2y=U_0\cos\nu t\) is marginally stable (eigenvalues
+\(\pm i\omega\)), but \textbf{not BIBO stable}. Driving it at its
+natural frequency \(\nu=\omega\) gives the particular solution
+\(\frac{U_0}{2\omega}t\sin\omega t\), which is unbounded although the
+input is bounded. That is why marginal stability counts as BIBO
+unstable. (Maxwell noticed the need for the strict inequality
+\(\operatorname{Re}\lambda<0\).)
+
+\end{document}
