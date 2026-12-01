@@ -52,7 +52,7 @@
 \setlength{\emergencystretch}{3em} % prevent overfull lines
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\setcounter{secnumdepth}{5}
 \usepackage[most]{tcolorbox}
 \usepackage{amssymb,amsmath}
 \usepackage{newunicodechar}
@@ -105,7 +105,7 @@
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
 \hypersetup{
-  pdftitle={MATH6342 Linear Systems -\/- Revision Guide},
+  pdftitle={MATH6342 Linear Systems -\/- Revision Guide (subchapter by subchapter)},
   colorlinks=true,
   linkcolor={navy},
   filecolor={Maroon},
@@ -113,7 +113,8 @@
   urlcolor={Blue},
   pdfcreator={LaTeX via pandoc}}
 
-\title{MATH6342 Linear Systems -\/- Revision Guide}
+\title{MATH6342 Linear Systems -\/- Revision Guide (subchapter by
+subchapter)}
 \usepackage{etoolbox}
 \makeatletter
 \providecommand{\subtitle}[1]{% add subtitle to \maketitle
@@ -134,7 +135,8 @@ notes/beamer 2026/7 (frames 6--218) · all five chapters}
 \tableofcontents
 }
 \hypertarget{how-to-use-this-guide}{%
-\section{How to use this guide}\label{how-to-use-this-guide}}
+\section*{How to use this guide}\label{how-to-use-this-guide}}
+\addcontentsline{toc}{section}{How to use this guide}
 
 The course has five chapters (frame numbers from the lecture notes):
 
@@ -192,9 +194,9 @@ transpose.
 
 \end{boxtip}
 
-\hypertarget{chapter-1-linear-systems-and-their-description}{%
-\section{Chapter 1 --- Linear systems and their
-description}\label{chapter-1-linear-systems-and-their-description}}
+\hypertarget{linear-systems-and-their-description}{%
+\section{Linear systems and their
+description}\label{linear-systems-and-their-description}}
 
 \hypertarget{building-blocks-frames-79}{%
 \subsection{Building blocks (frames
@@ -230,8 +232,16 @@ tap & copies a signal to several wires (it does \textbf{not} split it) &
 • \\
 \end{longtable}
 
+\hypertarget{block-diagrams-feedback-and-blacks-amplifier-frames-1018}{%
+\subsection{Block diagrams, feedback and Black's amplifier (frames
+10--18)}\label{block-diagrams-feedback-and-blacks-amplifier-frames-1018}}
+
 \begin{itemize}
 \tightlist
+\item
+  \textbf{Producing block diagrams:} write each equation as ``signal =
+  sum of operators applied to signals'', then wire the blocks so that
+  every signal is computed exactly once.
 \item
   \textbf{Open loop:} signals flow forward only. \textbf{Feedback:} the
   output is fed back into an earlier summing junction. \textbf{Negative
@@ -325,9 +335,9 @@ State \(X=(x,y)^\top\): \(A=\begin{bmatrix}a&0\\c&0\end{bmatrix}\),
 
 \end{boxex}
 
-\hypertarget{chapter-2-solving-linear-systems-by-matrix-theory}{%
-\section{Chapter 2 --- Solving linear systems by matrix
-theory}\label{chapter-2-solving-linear-systems-by-matrix-theory}}
+\hypertarget{solving-linear-systems-by-matrix-theory}{%
+\section{Solving linear systems by matrix
+theory}\label{solving-linear-systems-by-matrix-theory}}
 
 \hypertarget{determinants-cofactors-characteristic-polynomial-frames-3135}{%
 \subsection{Determinants, cofactors, characteristic polynomial (frames
@@ -615,9 +625,9 @@ over \(\tau\in[0,t]\) gives
 
 \end{boxex}
 
-\hypertarget{rational-functions-transfer-function-realisation-frames-7085}{%
-\subsection{Rational functions, transfer function, realisation (frames
-70--85)}\label{rational-functions-transfer-function-realisation-frames-7085}}
+\hypertarget{rational-functions-and-the-transfer-function-frames-7073}{%
+\subsection{Rational functions and the transfer function (frames
+70--73)}\label{rational-functions-and-the-transfer-function-frames-7073}}
 
 \begin{itemize}
 \tightlist
@@ -657,6 +667,10 @@ So \(T(s)=C(sI-A)^{-1}B=\) (the \((1,2)\) entry)
 eigenvalues ✓.
 
 \end{boxex}
+
+\hypertarget{realisation-of-proper-rational-functions-frames-7485}{%
+\subsection{Realisation of proper rational functions (frames
+74--85)}\label{realisation-of-proper-rational-functions-frames-7485}}
 
 \begin{boxthm}
 
@@ -707,9 +721,8 @@ system is the block diagram
 \(U\to[B]\to\Sigma\to[\int]\to X\to[C]\to\Sigma\to Y\), with \(X\to[A]\)
 fed back into the first \(\Sigma\) and \(U\to[D]\) into the second.
 
-\hypertarget{chapter-3-laplace-transforms}{%
-\section{Chapter 3 --- Laplace
-transforms}\label{chapter-3-laplace-transforms}}
+\hypertarget{laplace-transforms}{%
+\section{Laplace transforms}\label{laplace-transforms}}
 
 \begin{boxdefn}
 
@@ -720,9 +733,9 @@ For \(f\) satisfying \textbf{(E)}: \(|f(x)|\le Me^{\beta x}\) for
 
 \end{boxdefn}
 
-\hypertarget{table-frame-87.-learn-it.}{%
-\subsection{Table (frame 87). Learn
-it.}\label{table-frame-87.-learn-it.}}
+\hypertarget{laplace-transform-table-frame-87}{%
+\subsection{Laplace transform table (frame
+87)}\label{laplace-transform-table-frame-87}}
 
 \begin{longtable}[]{@{}ll@{}}
 \toprule\noalign{}
@@ -742,9 +755,9 @@ it.}\label{table-frame-87.-learn-it.}}
 \(\exp(tA)\) & \((sI-A)^{-1}\) \\
 \end{longtable}
 
-\hypertarget{properties-prop-0.25-frames-9199}{%
-\subsection{Properties (Prop 0.25, frames
-91--99)}\label{properties-prop-0.25-frames-9199}}
+\hypertarget{properties-of-the-laplace-transform-frames-8899}{%
+\subsection{Properties of the Laplace transform (frames
+88--99)}\label{properties-of-the-laplace-transform-frames-8899}}
 
 \begin{enumerate}
 \tightlist
@@ -914,9 +927,27 @@ a \textbf{strictly proper} rational transform inverts to a sum of
 \(t^ke^{\lambda t}\) terms. \textbf{All poles in
 \(\operatorname{Re}s<0\) ⟺ \(f(t)\to0\) exponentially.}
 
-\hypertarget{chapter-4-transfer-functions-realisation-and-stability}{%
-\section{Chapter 4 --- Transfer functions, realisation and
-stability}\label{chapter-4-transfer-functions-realisation-and-stability}}
+\hypertarget{transfer-functions-realisation-and-stability}{%
+\section{Transfer functions, realisation and
+stability}\label{transfer-functions-realisation-and-stability}}
+
+\hypertarget{transfer-functions-of-laplace-transformed-systems-frames-135137}{%
+\subsection{Transfer functions of Laplace-transformed systems (frames
+135--137)}\label{transfer-functions-of-laplace-transformed-systems-frames-135137}}
+
+\begin{itemize}
+\tightlist
+\item
+  For \((A,B,C,D)\) with \(X(0)=0\), the Laplace transform gives
+  \(\hat Y(s)=T(s)\hat U(s)\) with \(T(s)=D+C(sI-A)^{-1}B\) (Thm 0.31,
+  proved in Chapter 3). For MIMO, \(T(s)\) is an \(m\times k\) matrix of
+  proper rational functions.
+\item
+  \textbf{Realisation} (the converse) was proved in Chapter 2: every
+  proper rational \(T\) is \(D+C(sI-A)^{-1}B\) for the companion-form
+  system. So ``proper rational functions'' and ``transfer functions of
+  \((A,B,C,D)\) systems'' are the same thing.
+\end{itemize}
 
 \hypertarget{frequency-response-gain-phase-frames-138148}{%
 \subsection{Frequency response, gain, phase (frames
@@ -1055,9 +1086,8 @@ input is bounded. That is why marginal stability counts as BIBO
 unstable. (Maxwell noticed the need for the strict inequality
 \(\operatorname{Re}\lambda<0\).)
 
-\hypertarget{chapter-5-feedback-control}{%
-\section{Chapter 5 --- Feedback
-control}\label{chapter-5-feedback-control}}
+\hypertarget{feedback-control}{%
+\section{Feedback control}\label{feedback-control}}
 
 \hypertarget{stable-polynomials-and-stable-rational-functions-frames-163171}{%
 \subsection{Stable polynomials and stable rational functions (frames
@@ -1309,9 +1339,9 @@ internally stable.
 
 \end{boxex}
 
-\hypertarget{positive-definite-matrices-lyapunov-sylvester-frames-207218}{%
-\subsection{Positive definite matrices, Lyapunov, Sylvester (frames
-207--218)}\label{positive-definite-matrices-lyapunov-sylvester-frames-207218}}
+\hypertarget{self-adjoint-and-positive-definite-matrices-frames-207209}{%
+\subsection{Self-adjoint and positive definite matrices (frames
+207--209)}\label{self-adjoint-and-positive-definite-matrices-frames-207209}}
 
 \begin{boxthm}
 
@@ -1340,6 +1370,10 @@ so \(S'KS\) is positive definite. (iv) \(\exp(A)\) is invertible, so
 positive definite.
 
 \end{boxex}
+
+\hypertarget{lyapunovs-criterion-frames-210211}{%
+\subsection{Lyapunov's criterion (frames
+210--211)}\label{lyapunovs-criterion-frames-210211}}
 
 \begin{boxthm}
 
@@ -1371,6 +1405,10 @@ definite and every solution is bounded (indeed decays: eigenvalues
 
 \end{boxex}
 
+\hypertarget{sylvesters-equation-frames-212218}{%
+\subsection{Sylvester's equation (frames
+212--218)}\label{sylvesters-equation-frames-212218}}
+
 \textbf{Sylvester's equation} \(AY+YB=-C\) (MATLAB:
 \texttt{lyap(A,B,C)}): it is a linear system of \(n^2\) equations in
 \(n^2\) unknowns, so there is a unique solution for all \(C\),
@@ -1382,8 +1420,9 @@ all eigenvalues of \(A\) and \(B\) lie in the LHP, then
 (Lyapunov's equation is the case \(B=A\) with \(A'\) in place of \(A\).)
 
 \hypertarget{mock-exam-model-answers-follow}{%
-\section{Mock exam (model answers
+\section*{Mock exam (model answers
 follow)}\label{mock-exam-model-answers-follow}}
+\addcontentsline{toc}{section}{Mock exam (model answers follow)}
 
 \begin{boxq}
 
@@ -1493,8 +1532,10 @@ positive definite, so by Lyapunov's criterion the solutions are bounded.
 \end{boxsol}
 
 \hypertarget{formula-sheet-write-it-out-from-memory-twice}{%
-\section{Formula sheet (write it out from memory
+\section*{Formula sheet (write it out from memory
 twice)}\label{formula-sheet-write-it-out-from-memory-twice}}
+\addcontentsline{toc}{section}{Formula sheet (write it out from memory
+twice)}
 
 \(\chi_A(\lambda)=\det(\lambda I-A)\) ·
 \((sI-A)^{-1}=\operatorname{adj}/\det\) · \(T=D+C(sI-A)^{-1}B\) ·
