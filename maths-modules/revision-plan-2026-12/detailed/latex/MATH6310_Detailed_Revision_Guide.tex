@@ -100,6 +100,7 @@
 \makeatletter\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\small\thepage}\fancyhead[L]{\small\color{gray}\@title}\renewcommand{\headrulewidth}{0.3pt}
 \makeatother\setlength{\parskip}{4pt}
 \mkbox{boxtpl}{teal}{Template}{}
+\mkbox{boxnut}{magenta}{This chapter in a nutshell}{}
 \ifLuaTeX
   \usepackage{selnolig}  % disable illegal ligatures
 \fi
@@ -107,7 +108,7 @@
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
 \hypersetup{
-  pdftitle={MATH6310 Metric Spaces and Topology -\/- Detailed Revision Guide},
+  pdftitle={MATH6310 Metric Spaces and Topology -\/- Step-by-Step Revision Guide},
   colorlinks=true,
   linkcolor={navy},
   filecolor={Maroon},
@@ -115,7 +116,8 @@
   urlcolor={Blue},
   pdfcreator={LaTeX via pandoc}}
 
-\title{MATH6310 Metric Spaces and Topology -\/- Detailed Revision Guide}
+\title{MATH6310 Metric Spaces and Topology -\/- Step-by-Step Revision
+Guide}
 \usepackage{etoolbox}
 \makeatletter
 \providecommand{\subtitle}[1]{% add subtitle to \maketitle
@@ -210,9 +212,109 @@ example; it satisfies the hypotheses; it fails the conclusion.
 
 \end{boxtip}
 
+\hypertarget{start-here-a-beginners-map-of-the-module}{%
+\section*{Start here: a beginner's map of the
+module}\label{start-here-a-beginners-map-of-the-module}}
+\addcontentsline{toc}{section}{Start here: a beginner's map of the
+module}
+
+\textbf{What this module is about, in one paragraph.} A \emph{metric
+space} is any set with a sensible notion of distance: points in the
+plane, functions, strings, sets. Once you have distance, you can talk
+about convergence, continuity, open and closed sets, ``no holes''
+(completeness) and ``nothing escapes'' (compactness), all in one
+language. Sections 0--2 set up the language and the tools. Section 3
+covers distance itself, Section 4 topology (open and closed sets,
+continuity), Section 5 completeness and Banach's fixed-point theorem,
+and Section 6 compactness.
+
+\textbf{This module is proof-based.} Most marks come from (1) stating
+definitions exactly, (2) reproducing standard proofs and (3) giving
+counterexamples. So for every proof:
+
+\begin{enumerate}
+\tightlist
+\item
+  Read the statement and underline the \textbf{hypotheses} (what you are
+  given) and the \textbf{conclusion} (what you must show).
+\item
+  Write down the \textbf{definition} of the conclusion, with its
+  quantifiers (``for all \(\varepsilon>0\) there exists \(\delta>0\)
+  \ldots{}'').
+\item
+  Follow the proof line by line, checking which hypothesis each step
+  uses.
+\item
+  Close the guide and \textbf{rewrite the proof from memory}. Then
+  compare.
+\end{enumerate}
+
+\textbf{Symbols and notation decoder}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2959}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1716}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5325}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Symbol
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Read it as
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Meaning
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\forall\), \(\exists\) & ``for all'', ``there exists'' & quantifiers:
+their order matters \\
+\(d(x,y)\) & ``distance from \(x\) to \(y\)'' & the metric \\
+\(B_r(a)\), \(B_r[a]\) & ``open / closed ball'' & points at distance
+\(<r\) (open) or \(\le r\) (closed) from \(a\) \\
+\(x_n\to a\) & ``\(x_n\) converges to \(a\)'' & \(d(x_n,a)\to0\) \\
+\(\operatorname{Int}A\), \(\overline A\), \(\partial A\) & ``interior,
+closure, boundary'' & the largest open set inside \(A\); the smallest
+closed set containing \(A\); closure minus interior \\
+\(f[X]\), \(f^{-1}[Y]\) & ``image, preimage'' & \(\{f(x):x\in X\}\);
+\(\{a:f(a)\in Y\}\) \\
+\(\sup\), \(\inf\) & ``supremum, infimum'' & least upper bound, greatest
+lower bound \\
+\(\ell^\infty(S;E)\) & ``bounded maps'' & bounded functions \(S\to E\)
+with \(d_{\sup}(f,g)=\sup_s d(f(s),g(s))\) \\
+\(C[a,b]\), \(C_b(E;E')\) & ``continuous functions'' & continuous maps
+on \([a,b]\); bounded continuous maps \(E\to E'\) \\
+\(\operatorname{Lip}f\) & ``Lipschitz constant'' & the smallest \(M\)
+with \(d(f(x),f(y))\le M\,d(x,y)\) \\
+\(\phi^{\circ n}\) & ``\(\phi\) iterated \(n\) times'' &
+\(\phi\circ\cdots\circ\phi\) \\
+\end{longtable}
+
+\textbf{What you need to know beforehand:} basic real analysis
+(\(\varepsilon\)--\(N\) limits, continuity) and sets and functions.
+Sections 1--2 revise both.
+
 \hypertarget{section-0-what-is-a-metric-space}{%
 \section{Section 0 --- What is a metric
 space?}\label{section-0-what-is-a-metric-space}}
+
+\begin{boxnut}
+
+\begin{itemize}
+\tightlist
+\item
+  A metric is a distance function with three rules: \(d(x,y)=0\) iff
+  \(x=y\); symmetry; the triangle inequality.
+\item
+  Examples: the usual distance, \(d_1,d_2,d_\infty\) on \(\mathbb R^N\),
+  the discrete metric, Hamming distance, \(d_1\) and \(d_{\sup}\) on
+  functions, Hausdorff distance on sets.
+\item
+  \textbf{Exam skill:} check the axioms (MS3 is the hard one), or break
+  one with a single counterexample.
+\end{itemize}
+
+\end{boxnut}
 
 \hypertarget{the-definition}{%
 \subsection{0.1 The definition}\label{the-definition}}
@@ -243,9 +345,16 @@ Cauchy--Schwarz, Minkowski, subadditivity).
 \textbf{Question.} Show that \(d(x,y)=|y-x|\) is a metric on
 \(\mathbb R\).
 
-\textbf{Solution.} \textbf{Standard metric on \(\mathbb R\)},
-\(d(x,y)=|y-x|\). MS1: \(|a|=0\iff a=0\). MS2: \(|-a|=|a|\). MS3:
-\(|a+b|\le|a|+|b|\) with \(a=y-x\) and \(b=z-y\).
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Standard metric on \(\mathbb R\)}, \(d(x,y)=|y-x|\). MS1:
+  \(|a|=0\iff a=0\). MS2: \(|-a|=|a|\).
+\item
+  MS3: \(|a+b|\le|a|+|b|\) with \(a=y-x\) and \(b=z-y\).
+\end{enumerate}
 
 \end{boxex}
 
@@ -296,11 +405,21 @@ So all the \(d_p\) on \(\mathbb R^N\) are \textbf{Lipschitz equivalent}.
 \(\lVert A\rVert=\max_{i,j}|a_{ij}|\) is a norm on \(N\times N\)
 matrices, so that \(d(A,B)=\lVert A-B\rVert\) is a metric.
 
-\textbf{Solution.} On \(N\times N\) matrices,
-\(\lVert A\rVert=\max_{i,j}|a_{ij}|\) is a norm. It is zero iff \(A=0\);
-\(\lVert\lambda A\rVert=|\lambda|\lVert A\rVert\); and
-\(|a_{ij}+b_{ij}|\le|a_{ij}|+|b_{ij}|\le\lVert A\rVert+\lVert B\rVert\),
-then take the max. So \(d(A,B)=\lVert A-B\rVert\) is a metric.
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  On \(N\times N\) matrices, \(\lVert A\rVert=\max_{i,j}|a_{ij}|\) is a
+  norm.
+\item
+  It is zero iff \(A=0\);
+  \(\lVert\lambda A\rVert=|\lambda|\lVert A\rVert\); and
+  \(|a_{ij}+b_{ij}|\le|a_{ij}|+|b_{ij}|\le\lVert A\rVert+\lVert B\rVert\),
+  then take the max.
+\item
+  So \(d(A,B)=\lVert A-B\rVert\) is a metric.
+\end{enumerate}
 
 \end{boxex}
 
@@ -313,11 +432,23 @@ metrics}\label{discrete-hamming-and-other-metrics}}
 \textbf{Question.} Prove that the discrete metric (\(d(s,t)=1\) if
 \(s\ne t\), and \(0\) if \(s=t\)) is a metric on any set \(S\).
 
-\textbf{Solution.} \textbf{The discrete metric} \(d(s,t)=1\) for
-\(s\ne t\), \(d(s,s)=0\), is a metric. MS0: its values are 0 or 1. MS1:
-by definition. MS2: ``\(s\neq t\)'' is symmetric. MS3: if \(x=z\) the
-left side is 0. If \(x\ne z\), then \(y\) differs from at least one of
-\(x,z\), so the right side is at least 1. ∎
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{The discrete metric} \(d(s,t)=1\) for \(s\ne t\),
+  \(d(s,s)=0\), is a metric.
+\item
+  MS0: its values are 0 or 1. MS1: by definition.
+\item
+  MS2: ``\(s\neq t\)'' is symmetric.
+\item
+  MS3: if \(x=z\) the left side is 0.
+\item
+  If \(x\ne z\), then \(y\) differs from at least one of \(x,z\), so the
+  right side is at least 1. ∎
+\end{enumerate}
 
 \end{boxex}
 
@@ -360,13 +491,25 @@ the set of \textbf{bounded} maps \(S\to E\), with
 \textbf{Question.} Prove that \(d_1(f,g)=\int_0^1|f-g|\) is a metric on
 \(C([0,1])\), and show that it fails on Riemann-integrable functions.
 
-\textbf{Solution.} Finiteness: \(|f-g|\) is continuous, hence bounded,
-on \([0,1]\). MS1: suppose \((|f-g|)(t_0)=c>0\). By continuity there is
-an interval of length \(\delta>0\) around \(t_0\) on which
-\(|f-g|>c/2\), so \(\int|f-g|\ge c\delta/2>0\). Contrapositively,
-\(d_1=0\) forces \(f=g\). MS3: \(|f-h|\le|f-g|+|g-h|\) pointwise;
-integrate. ∎ On \emph{Riemann-integrable} functions MS1 fails: \(f=0\)
-and \(g=\mathbf 1_{\{1/2\}}\) have \(d_1(f,g)=0\) but \(f\ne g\).
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  Finiteness: \(|f-g|\) is continuous, hence bounded, on \([0,1]\).
+\item
+  MS1: suppose \((|f-g|)(t_0)=c>0\).
+\item
+  By continuity there is an interval of length \(\delta>0\) around
+  \(t_0\) on which \(|f-g|>c/2\), so \(\int|f-g|\ge c\delta/2>0\).
+\item
+  Contrapositively, \(d_1=0\) forces \(f=g\).
+\item
+  MS3: \(|f-h|\le|f-g|+|g-h|\) pointwise; integrate. ∎
+\item
+  On \emph{Riemann-integrable} functions MS1 fails: \(f=0\) and
+  \(g=\mathbf 1_{\{1/2\}}\) have \(d_1(f,g)=0\) but \(f\ne g\).
+\end{enumerate}
 
 \end{boxex}
 
@@ -375,11 +518,19 @@ and \(g=\mathbf 1_{\{1/2\}}\) have \(d_1(f,g)=0\) but \(f\ne g\).
 \textbf{Question.} Prove that \(d_{\sup}(f,g)=\sup_sd(f(s),g(s))\) is a
 (finite) metric on \(\ell^\infty(S;E)\).
 
-\textbf{Solution.} Finite:
-\(d(f(s),g(s))\le d(f(s),f(s_0))+d(f(s_0),g(s_0))+d(g(s_0),g(s))\le\operatorname{diam}f[S]+d(f(s_0),g(s_0))+\operatorname{diam}g[S]\),
-which is a bound independent of \(s\). MS3: for each \(s\),
-\(d(f(s),h(s))\le d(f(s),g(s))+d(g(s),h(s))\le d_{\sup}(f,g)+d_{\sup}(g,h)\);
-take the sup over \(s\). ∎
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  Finite:
+  \(d(f(s),g(s))\le d(f(s),f(s_0))+d(f(s_0),g(s_0))+d(g(s_0),g(s))\le\operatorname{diam}f[S]+d(f(s_0),g(s_0))+\operatorname{diam}g[S]\),
+  which is a bound independent of \(s\).
+\item
+  MS3: for each \(s\),
+  \(d(f(s),h(s))\le d(f(s),g(s))+d(g(s),h(s))\le d_{\sup}(f,g)+d_{\sup}(g,h)\);
+  take the sup over \(s\). ∎
+\end{enumerate}
 
 \end{boxex}
 
@@ -388,10 +539,19 @@ take the sup over \(s\). ∎
 \textbf{Question.} Let \(f_n(t)=t^n\) on \([0,1]\). Compute
 \(d_1(f_n,0)\) and \(d_{\sup}(f_n,0)\), and comment.
 
-\textbf{Solution.} \(f_n(t)=t^n\) on \([0,1]\) and \(g=0\):
-\(d_1(f_n,0)=\frac1{n+1}\to0\), but \(d_{\sup}(f_n,0)=1\) for every
-\(n\). Small area does not mean a small worst-case gap. (Always
-\(d_1\le(b-a)d_{\sup}\).)
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \(f_n(t)=t^n\) on \([0,1]\) and \(g=0\):
+  \(d_1(f_n,0)=\frac1{n+1}\to0\), but \(d_{\sup}(f_n,0)=1\) for every
+  \(n\).
+\item
+  Small area does not mean a small worst-case gap.
+\item
+  (Always \(d_1\le(b-a)d_{\sup}\).)
+\end{enumerate}
 
 \end{boxex}
 
@@ -412,10 +572,17 @@ within \(\varepsilon\) of the other.
 \textbf{Question.} Compute the Hausdorff distance between (a)
 \(A=[0,1]\) and \(B=\{0\}\), and (b) \(A=[0,1]\) and \(B=[0,2]\).
 
-\textbf{Solution.} \(A=[0,1]\) and \(B=\{0\}\) in \(\mathbb R\):
-\(\sup_{a}\operatorname{dist}(a,B)=1\) and
-\(\sup_b\operatorname{dist}(b,A)=0\), so \(d_H=1\). \(A=[0,1]\),
-\(B=[0,2]\): \(d_H=1\), attained by the point \(2\in B\).
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \(A=[0,1]\) and \(B=\{0\}\) in \(\mathbb R\):
+  \(\sup_{a}\operatorname{dist}(a,B)=1\) and
+  \(\sup_b\operatorname{dist}(b,A)=0\), so \(d_H=1\).
+\item
+  \(A=[0,1]\), \(B=[0,2]\): \(d_H=1\), attained by the point \(2\in B\).
+\end{enumerate}
 
 \end{boxex}
 
@@ -476,21 +643,50 @@ gives \(4>1+1\). \(d(x,y)=|x^2-y^2|\) fails MS1: \(d(1,-1)=0\).
 
 \begin{boxsol}
 
-(a) \(\alpha(s)=\frac s{1+s}=1-\frac1{1+s}\) is increasing and zero only
-at 0. Subadditive:
-\(\alpha(s+t)=\frac s{1+s+t}+\frac t{1+s+t}\le\frac s{1+s}+\frac t{1+t}\).
-So \(\alpha\circ|\cdot|\) is a metric by §0.6. (b) Yes:
-\(\sqrt{s+t}\le\sqrt s+\sqrt t\) (square both sides), and
-\(\sqrt{\phantom{s}}\) is increasing and zero only at 0. (c) It is
-bounded by 1. It is a metric: \(\min\{s,1\}\) is increasing, zero only
-at 0, and \(\min\{s+t,1\}\le\min\{s,1\}+\min\{t,1\}\) (if either term on
-the right is 1 this is clear; otherwise both sides are \(s+t\) or less).
+\textbf{Step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  (a) \(\alpha(s)=\frac s{1+s}=1-\frac1{1+s}\) is increasing and zero
+  only at 0.
+\item
+  Subadditive:
+  \(\alpha(s+t)=\frac s{1+s+t}+\frac t{1+s+t}\le\frac s{1+s}+\frac t{1+t}\).
+\item
+  So \(\alpha\circ|\cdot|\) is a metric by §0.6.
+\item
+  (b) Yes: \(\sqrt{s+t}\le\sqrt s+\sqrt t\) (square both sides), and
+  \(\sqrt{\phantom{s}}\) is increasing and zero only at 0. (c) It is
+  bounded by 1.
+\item
+  It is a metric: \(\min\{s,1\}\) is increasing, zero only at 0, and
+  \(\min\{s+t,1\}\le\min\{s,1\}+\min\{t,1\}\) (if either term on the
+  right is 1 this is clear; otherwise both sides are \(s+t\) or less).
+\end{enumerate}
 
 \end{boxsol}
 
 \hypertarget{section-1-sets-functions-and-countability}{%
 \section{Section 1 --- Sets, functions and
 countability}\label{section-1-sets-functions-and-countability}}
+
+\begin{boxnut}
+
+\begin{itemize}
+\tightlist
+\item
+  Images and preimages: preimages respect every set operation; images
+  only respect unions.
+\item
+  Countable means ``can be listed''. \(\mathbb Q\) is countable;
+  \(\mathbb R\) and \(\{0,1\}^{\mathbb N}\) are not (Cantor's diagonal
+  argument).
+\item
+  \textbf{Exam skill:} the diagonal proof (2025 Q2).
+\end{itemize}
+
+\end{boxnut}
 
 \hypertarget{sets-and-the-axiom-of-choice}{%
 \subsection{1.1 Sets and the axiom of
@@ -555,10 +751,17 @@ and \(y\in f[X']\). ∎
 \(f[X\cap X']\subsetneq f[X]\cap f[X']\), \(f^{-1}[f[X]]\supsetneq X\)
 and \(f[f^{-1}[Y]]\subsetneq Y\) are all possible.
 
-\textbf{Solution.} \(f(x)=x^2\) on \(\mathbb R\), \(X=\{-1\}\),
-\(X'=\{1\}\): \(f[X\cap X']=\varnothing\) but \(f[X]\cap f[X']=\{1\}\).
-Also \(f^{-1}[f[\{1\}]]=\{-1,1\}\supsetneq\{1\}\), and
-\(f[f^{-1}[[-1,1]]]=[0,1]\subsetneq[-1,1]\).
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \(f(x)=x^2\) on \(\mathbb R\), \(X=\{-1\}\), \(X'=\{1\}\):
+  \(f[X\cap X']=\varnothing\) but \(f[X]\cap f[X']=\{1\}\).
+\item
+  Also \(f^{-1}[f[\{1\}]]=\{-1,1\}\supsetneq\{1\}\), and
+  \(f[f^{-1}[[-1,1]]]=[0,1]\subsetneq[-1,1]\).
+\end{enumerate}
 
 \end{boxex}
 
@@ -629,14 +832,27 @@ Given \(f:S\to\mathcal P(S)\), let \(D=\{s\in S:s\notin f(s)\}\). If
 \textbf{Question.} (2025 Q2.) Prove that \(\{0,1\}^{\mathbb N}\) is
 uncountable, and deduce that \(\mathbb R\) is uncountable.
 
-\textbf{Solution.} \emph{Claim:} \(\{0,1\}^{\mathbb N}\) is uncountable.
-Take any \(n\mapsto x^{(n)}\) from \(\mathbb N\) into
-\(\{0,1\}^{\mathbb N}\). Define \(y_n=1-x^{(n)}_n\). For every \(n\),
-\(y\) differs from \(x^{(n)}\) in coordinate \(n\), so \(y\ne x^{(n)}\).
-Hence no map \(\mathbb N\to\{0,1\}^{\mathbb N}\) is surjective. ∎
-\textbf{\(\mathbb R\) is uncountable:} \(x\mapsto\sum_n2x_n3^{-n}\)
-injects \(\{0,1\}^{\mathbb N}\) into \([0,1]\) (§6.6), and a set
-containing an uncountable subset is uncountable.
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \emph{Claim:} \(\{0,1\}^{\mathbb N}\) is uncountable.
+\item
+  Take any \(n\mapsto x^{(n)}\) from \(\mathbb N\) into
+  \(\{0,1\}^{\mathbb N}\).
+\item
+  Define \(y_n=1-x^{(n)}_n\).
+\item
+  For every \(n\), \(y\) differs from \(x^{(n)}\) in coordinate \(n\),
+  so \(y\ne x^{(n)}\).
+\item
+  Hence no map \(\mathbb N\to\{0,1\}^{\mathbb N}\) is surjective. ∎
+\item
+  \textbf{\(\mathbb R\) is uncountable:} \(x\mapsto\sum_n2x_n3^{-n}\)
+  injects \(\{0,1\}^{\mathbb N}\) into \([0,1]\) (§6.6), and a set
+  containing an uncountable subset is uncountable.
+\end{enumerate}
 
 \end{boxex}
 
@@ -653,11 +869,21 @@ the set of finite subsets of \(\mathbb N\) is countable, but
 
 \begin{boxsol}
 
-(a) Let \(A\subseteq S\) and let \(g:S\to\mathbb N\) be injective. Then
-\(g|_A\) is injective, so \(A\) is countable. (b) Finite subsets:
-\(F\mapsto\sum_{n\in F}2^n\) is injective into \(\mathbb N\) (binary
-expansions are unique). \(\mathcal P(\mathbb N)\): by Cantor's theorem
-there is no surjection \(\mathbb N\to\mathcal P(\mathbb N)\).
+\textbf{Step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  (a) Let \(A\subseteq S\) and let \(g:S\to\mathbb N\) be injective.
+\item
+  Then \(g|_A\) is injective, so \(A\) is countable.
+\item
+  (b) Finite subsets: \(F\mapsto\sum_{n\in F}2^n\) is injective into
+  \(\mathbb N\) (binary expansions are unique).
+\item
+  \(\mathcal P(\mathbb N)\): by Cantor's theorem there is no surjection
+  \(\mathbb N\to\mathcal P(\mathbb N)\).
+\end{enumerate}
 
 \end{boxsol}
 
@@ -672,6 +898,22 @@ element exists. It is equivalent to AC. You do not need it for the exam.
 \hypertarget{section-2-real-analysis-and-linear-algebra-the-toolkit}{%
 \section{Section 2 --- Real analysis and linear algebra (the
 toolkit)}\label{section-2-real-analysis-and-linear-algebra-the-toolkit}}
+
+\begin{boxnut}
+
+\begin{itemize}
+\tightlist
+\item
+  Sup and inf, Archimedes, Bolzano--Weierstrass, Cauchy ⟺ convergent in
+  \(\mathbb R\).
+\item
+  Continuous vs uniformly continuous vs Lipschitz; the extreme value
+  theorem and the IVT on \([a,b]\).
+\item
+  These are tools you will use in every later section.
+\end{itemize}
+
+\end{boxnut}
 
 \hypertarget{subsets-of-mathbb-r}{%
 \subsection{\texorpdfstring{2.1 Subsets of
@@ -700,11 +942,21 @@ there is a rational (and an irrational).
 \textbf{Question.} Find \(\sup A\), \(\inf A\), \(\max A\) and
 \(\min A\) for \(A=\{1-\frac1n:n\in\mathbb N\}\), with proof.
 
-\textbf{Solution.} \(A=\{1-\frac1n:n\in\mathbb N\}\) has \(\sup A=1\).
-It is an upper bound since \(1-\frac1n<1\). Approximation: given
-\(\varepsilon\), Archimedes gives \(n>\frac1\varepsilon\), so
-\(1-\frac1n>1-\varepsilon\). The supremum is not attained, so there is
-no maximum. \(\inf A=0=\min A\).
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \(A=\{1-\frac1n:n\in\mathbb N\}\) has \(\sup A=1\).
+\item
+  It is an upper bound since \(1-\frac1n<1\).
+\item
+  Approximation: given \(\varepsilon\), Archimedes gives
+  \(n>\frac1\varepsilon\), so \(1-\frac1n>1-\varepsilon\).
+\item
+  The supremum is not attained, so there is no maximum.
+  \(\inf A=0=\min A\).
+\end{enumerate}
 
 \end{boxex}
 
@@ -822,15 +1074,28 @@ intermediate value (IVT), and is uniformly continuous.
 \(p\in\mathbb R\). (b) Show that it is not uniformly continuous on
 \(\mathbb R\). (c) Show that \(\sqrt x\) is not Lipschitz on \([0,1]\).
 
-\textbf{Solution.} \(|x^2-p^2|=|x-p||x+p|\). If \(|x-p|<1\) then
-\(|x+p|\le2|p|+1\). So take
-\(\delta=\min\{1,\frac{\varepsilon}{2|p|+1}\}\). Then
-\(|x^2-p^2|<\delta(2|p|+1)\le\varepsilon\). \textbf{Not uniformly
-continuous on \(\mathbb R\):} with \(\varepsilon=1\) and any \(\delta\),
-let \(x=\frac1\delta\) and \(y=x+\frac\delta2\). Then
-\(|y^2-x^2|=\frac\delta2(2x+\frac\delta2)>1\). \textbf{\(\sqrt x\) is
-not Lipschitz on \([0,1]\):}
-\(\frac{\sqrt x-0}{x-0}=\frac1{\sqrt x}\to\infty\) as \(x\to0^+\).
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \(|x^2-p^2|=|x-p||x+p|\).
+\item
+  If \(|x-p|<1\) then \(|x+p|\le2|p|+1\).
+\item
+  So take \(\delta=\min\{1,\frac{\varepsilon}{2|p|+1}\}\).
+\item
+  Then \(|x^2-p^2|<\delta(2|p|+1)\le\varepsilon\).
+\item
+  \textbf{Not uniformly continuous on \(\mathbb R\):} with
+  \(\varepsilon=1\) and any \(\delta\), let \(x=\frac1\delta\) and
+  \(y=x+\frac\delta2\).
+\item
+  Then \(|y^2-x^2|=\frac\delta2(2x+\frac\delta2)>1\).
+\item
+  \textbf{\(\sqrt x\) is not Lipschitz on \([0,1]\):}
+  \(\frac{\sqrt x-0}{x-0}=\frac1{\sqrt x}\to\infty\) as \(x\to0^+\).
+\end{enumerate}
 
 \end{boxex}
 
@@ -852,19 +1117,46 @@ Prove that the IVT holds using the supremum: if \(f\) is continuous on
 
 \begin{boxsol}
 
-Let \(c=\sup\{x\in[a,b]:f(x)<0\}\); the set contains \(a\) and is
-bounded by \(b\). If \(f(c)<0\), continuity gives a neighbourhood of
-\(c\) where \(f<0\); it extends past \(c\) (note \(c<b\) since
-\(f(b)>0\)), contradicting that \(c\) is an upper bound. If \(f(c)>0\),
-then \(f>0\) on some \(]c-\delta,c]\), so \(c-\delta\) is a smaller
-upper bound, contradicting that \(c\) is the \emph{least} upper bound.
-Hence \(f(c)=0\).
+\textbf{Step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  Let \(c=\sup\{x\in[a,b]:f(x)<0\}\); the set contains \(a\) and is
+  bounded by \(b\).
+\item
+  If \(f(c)<0\), continuity gives a neighbourhood of \(c\) where
+  \(f<0\); it extends past \(c\) (note \(c<b\) since \(f(b)>0\)),
+  contradicting that \(c\) is an upper bound.
+\item
+  If \(f(c)>0\), then \(f>0\) on some \(]c-\delta,c]\), so \(c-\delta\)
+  is a smaller upper bound, contradicting that \(c\) is the \emph{least}
+  upper bound. Hence \(f(c)=0\).
+\end{enumerate}
 
 \end{boxsol}
 
 \hypertarget{section-3-metric-space-fundamentals}{%
 \section{Section 3 --- Metric space
 fundamentals}\label{section-3-metric-space-fundamentals}}
+
+\begin{boxnut}
+
+\begin{itemize}
+\tightlist
+\item
+  Balls, boundedness, the distance to a set, and the four-point
+  estimate.
+\item
+  Sequences: convergence, Cauchy, and uniqueness of limits.
+\item
+  Product metrics: convergence ⟺ convergence in every coordinate.
+\item
+  \textbf{Exam skill:} triangle-inequality estimates and the
+  discrete-metric facts.
+\end{itemize}
+
+\end{boxnut}
 
 \hypertarget{subspaces-isometries-and-lipschitz-maps}{%
 \subsection{3.1 Subspaces, isometries and Lipschitz
@@ -903,10 +1195,18 @@ Let \(g=f^{-1}\): \(d(g(u),g(v))=d(f(g(u)),f(g(v)))=d(u,v)\). ∎
 \textbf{Question.} Give a Lipschitz bijection whose inverse is not
 Lipschitz.
 
-\textbf{Solution.} \(f(x)=x^2\) on \(I=[0,1]\) is Lipschitz with
-constant 2, since \(\frac{|y^2-x^2|}{|y-x|}=|y+x|\le2\). Its inverse
-\(\sqrt x\) is not Lipschitz (§2.4). So \(f\) is a Lipschitz bijection
-whose inverse is not Lipschitz.
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \(f(x)=x^2\) on \(I=[0,1]\) is Lipschitz with constant 2, since
+  \(\frac{|y^2-x^2|}{|y-x|}=|y+x|\le2\).
+\item
+  Its inverse \(\sqrt x\) is not Lipschitz (§2.4).
+\item
+  So \(f\) is a Lipschitz bijection whose inverse is not Lipschitz.
+\end{enumerate}
 
 \end{boxex}
 
@@ -916,14 +1216,26 @@ whose inverse is not Lipschitz.
 at distance 1 in (a) \((\mathbb R^2,d_2)\), (b)
 \((\mathbb R^2,d_\infty)\), (c) a discrete space?
 
-\textbf{Solution.} In \((\mathbb R^2,d_2)\), at most \textbf{three}
-points can be pairwise at distance 1. Three such points form an
-equilateral triangle, and the only points at distance 1 from two
-vertices are the third vertex and its reflection, which is at distance
-\(\sqrt3\) from it. In \((\mathbb R^2,d_\infty)\), \textbf{four} are
-possible: \((0,0),(1,0),(0,1),(1,1)\). In a discrete space, any number
-of points are pairwise at distance 1. \emph{Moral:} ``the plane'' means
-different things under different metrics.
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  In \((\mathbb R^2,d_2)\), at most \textbf{three} points can be
+  pairwise at distance 1.
+\item
+  Three such points form an equilateral triangle, and the only points at
+  distance 1 from two vertices are the third vertex and its reflection,
+  which is at distance \(\sqrt3\) from it.
+\item
+  In \((\mathbb R^2,d_\infty)\), \textbf{four} are possible:
+  \((0,0),(1,0),(0,1),(1,1)\).
+\item
+  In a discrete space, any number of points are pairwise at distance 1.
+\item
+  \emph{Moral:} ``the plane'' means different things under different
+  metrics.
+\end{enumerate}
 
 \end{boxex}
 
@@ -1004,14 +1316,25 @@ without compactness (§6.2).
 in a discrete space, and the open balls in \((\mathbb R^2,d_\infty)\)
 and in \((C[0,1],d_{\sup})\).
 
-\textbf{Solution.} \(B_r(a)=\{a\}\) if \(0<r\le1\), and \(E\) if
-\(r>1\). \(B_r[a]=\{a\}\) if \(0<r<1\), and \(E\) if \(r\ge1\).
-\(S_1(a)=E\setminus\{a\}\). \textbf{\((\mathbb R^2,d_\infty)\):}
-\(B_1(0)\) is the open square \(]-1,1[^2\).
-\textbf{\((C[0,1],d_{\sup})\):} \(B_\varepsilon(f)\) is the set of
-functions inside the open band of half-width \(\varepsilon\) around the
-graph of \(f\) (strictly inside, with uniform room to spare, since the
-sup must be \(<\varepsilon\)).
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \(B_r(a)=\{a\}\) if \(0<r\le1\), and \(E\) if \(r>1\).
+\item
+  \(B_r[a]=\{a\}\) if \(0<r<1\), and \(E\) if \(r\ge1\).
+\item
+  \(S_1(a)=E\setminus\{a\}\).
+\item
+  \textbf{\((\mathbb R^2,d_\infty)\):} \(B_1(0)\) is the open square
+  \(]-1,1[^2\).
+\item
+  \textbf{\((C[0,1],d_{\sup})\):} \(B_\varepsilon(f)\) is the set of
+  functions inside the open band of half-width \(\varepsilon\) around
+  the graph of \(f\) (strictly inside, with uniform room to spare, since
+  the sup must be \(<\varepsilon\)).
+\end{enumerate}
 
 \end{boxex}
 
@@ -1021,11 +1344,18 @@ sup must be \(<\varepsilon\)).
 \(B_{D/2}(a)\) and \(B_{D/2}(b)\) are disjoint, and deduce that every
 metric space with at least two points has a non-trivial open set.
 
-\textbf{Solution.} If \(d(a,b)=D>0\), then
-\(B_{D/2}(a)\cap B_{D/2}(b)=\varnothing\): a common point \(x\) would
-give \(D\le d(a,x)+d(x,b)<D\). Consequently every metric space with at
-least two points has an open set other than \(\varnothing\) and \(E\)
-(take \(B_{D/2}(a)\), which misses \(b\)).
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  If \(d(a,b)=D>0\), then \(B_{D/2}(a)\cap B_{D/2}(b)=\varnothing\): a
+  common point \(x\) would give \(D\le d(a,x)+d(x,b)<D\).
+\item
+  Consequently every metric space with at least two points has an open
+  set other than \(\varnothing\) and \(E\) (take \(B_{D/2}(a)\), which
+  misses \(b\)).
+\end{enumerate}
 
 \end{boxex}
 
@@ -1071,10 +1401,19 @@ Given \(\varepsilon\), choose \(N\) from the Cauchy condition, then
 \(x_n\to a\) iff \((x_n)\) is eventually equal to \(a\). Deduce that
 every discrete space is complete.
 
-\textbf{Solution.} \(x_n\to a\) iff \((x_n)\) is eventually equal to
-\(a\). (⇒) Take \(\varepsilon=\frac12\): \(d(x_n,a)<\frac12\) forces
-\(x_n=a\). (⇐) Trivial. Likewise, Cauchy sequences are eventually
-constant, so \textbf{every discrete space is complete}.
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \(x_n\to a\) iff \((x_n)\) is eventually equal to \(a\).
+\item
+  (⇒) Take \(\varepsilon=\frac12\): \(d(x_n,a)<\frac12\) forces
+  \(x_n=a\). (⇐) Trivial.
+\item
+  Likewise, Cauchy sequences are eventually constant, so \textbf{every
+  discrete space is complete}.
+\end{enumerate}
 
 \end{boxex}
 
@@ -1111,9 +1450,16 @@ Equivalently, some subsequence stays at distance \(\ge\varepsilon\) from
 \(d=d_1+d_2\), show that \((x_n,y_n)\to(x,y)\) iff \(x_n\to x\) and
 \(y_n\to y\).
 
-\textbf{Solution.} \((x_n,y_n)\to(x,y)\) ⟺ \(x_n\to x\) and
-\(y_n\to y\). Indeed \(d_i\le d\le d_1+d_2\): (⇒) each coordinate
-distance is at most \(d\); (⇐) add the two coordinate distances.
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \((x_n,y_n)\to(x,y)\) ⟺ \(x_n\to x\) and \(y_n\to y\).
+\item
+  Indeed \(d_i\le d\le d_1+d_2\): (⇒) each coordinate distance is at
+  most \(d\); (⇐) add the two coordinate distances.
+\end{enumerate}
 
 \end{boxex}
 
@@ -1128,19 +1474,34 @@ every \(k\).
 
 \begin{boxsol}
 
-\emph{Metric:} every term is at most \(\frac12\), so \(\rho\) is finite.
-MS1: if \(\rho=0\) then every \(\min\{|x_k-y_k|,1\}=0\), so \(x=y\). MS2
-is clear. MS3: \(m_k=\min\{|\cdot|,1\}\) is a metric on \(\mathbb R\),
-so
-\(2^{-k}m_k(x,z)\le2^{-k}m_k(x,y)+2^{-k}m_k(y,z)\le\rho(x,y)+\rho(y,z)\).
-Take the sup over \(k\). \emph{(⇒)}
-\(\min\{|x^{(n)}_k-a_k|,1\}\le2^k\rho(x^{(n)},a)\to0\); once the left
-side is below 1 it equals \(|x^{(n)}_k-a_k|\). \emph{(⇐) Head/tail
-split:} given \(\varepsilon\), choose \(K\) with \(2^{-K}<\varepsilon\),
-so every term with \(k>K\) is \(<\varepsilon\). For the finitely many
-\(k\le K\), choose \(N_k\) with \(|x^{(n)}_k-a_k|<\varepsilon\) for
-\(n\ge N_k\). For \(n\ge\max_kN_k\) every term is \(<\varepsilon\), so
-\(\rho(x^{(n)},a)\le\varepsilon\). ∎
+\textbf{Step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \emph{Metric:} every term is at most \(\frac12\), so \(\rho\) is
+  finite.
+\item
+  MS1: if \(\rho=0\) then every \(\min\{|x_k-y_k|,1\}=0\), so \(x=y\).
+  MS2 is clear.
+\item
+  MS3: \(m_k=\min\{|\cdot|,1\}\) is a metric on \(\mathbb R\), so
+  \(2^{-k}m_k(x,z)\le2^{-k}m_k(x,y)+2^{-k}m_k(y,z)\le\rho(x,y)+\rho(y,z)\).
+  Take the sup over \(k\).
+\item
+  \emph{(⇒)} \(\min\{|x^{(n)}_k-a_k|,1\}\le2^k\rho(x^{(n)},a)\to0\);
+  once the left side is below 1 it equals \(|x^{(n)}_k-a_k|\).
+\item
+  \emph{(⇐) Head/tail split:} given \(\varepsilon\), choose \(K\) with
+  \(2^{-K}<\varepsilon\), so every term with \(k>K\) is
+  \(<\varepsilon\).
+\item
+  For the finitely many \(k\le K\), choose \(N_k\) with
+  \(|x^{(n)}_k-a_k|<\varepsilon\) for \(n\ge N_k\).
+\item
+  For \(n\ge\max_kN_k\) every term is \(<\varepsilon\), so
+  \(\rho(x^{(n)},a)\le\varepsilon\). ∎
+\end{enumerate}
 
 \end{boxsol}
 
@@ -1157,6 +1518,25 @@ convergence. For example, \(t^n\) converges pointwise on \([0,1]\) to
 \hypertarget{section-4-metric-space-topology}{%
 \section{Section 4 --- Metric space
 topology}\label{section-4-metric-space-topology}}
+
+\begin{boxnut}
+
+\begin{itemize}
+\tightlist
+\item
+  Open = every point has a ball inside; closed = contains all its
+  limits.
+\item
+  Continuity has four equivalent forms (\(\varepsilon\)--\(\delta\),
+  sequences, open preimages, closed preimages).
+\item
+  Density, subspaces, homeomorphisms, equivalent metrics.
+\item
+  \textbf{Exam skill:} ``open balls are open'', ``open preimages ⟺
+  continuous'', closure rules, counterexamples.
+\end{itemize}
+
+\end{boxnut}
 
 \hypertarget{open-sets-and-interior}{%
 \subsection{4.1 Open sets and interior}\label{open-sets-and-interior}}
@@ -1220,12 +1600,21 @@ be open, and that a union of open balls is open. (Exercise 4.2.) Show
 that removing finitely many points from an open set in \(\mathbb R^N\)
 leaves an open set.
 
-\textbf{Solution.} \(\bigcup_{n}B_{1-1/n}[0]=B_1(0)\) in
-\(\mathbb R^2\): a union of \textbf{closed} balls that is open. Also
-\(\bigcup_nB_1(n)\) in \(\mathbb R\) is open (a union of open sets).
-\textbf{Exercise 4.2:} removing finitely many points from an open subset
-of \(\mathbb R^N\) leaves an open set, because each removed point
-\(\{x\}\) is closed.
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \(\bigcup_{n}B_{1-1/n}[0]=B_1(0)\) in \(\mathbb R^2\): a union of
+  \textbf{closed} balls that is open.
+\item
+  Also \(\bigcup_nB_1(n)\) in \(\mathbb R\) is open (a union of open
+  sets).
+\item
+  \textbf{Exercise 4.2:} removing finitely many points from an open
+  subset of \(\mathbb R^N\) leaves an open set, because each removed
+  point \(\{x\}\) is closed.
+\end{enumerate}
 
 \end{boxex}
 
@@ -1289,13 +1678,22 @@ are closed. \(\overline{A\cup B}=\overline A\cup\overline B\), but only
 \(\overline{A\cup B}=\overline A\cup\overline B\), and give an example
 where \(\overline{A\cap B}\ne\overline A\cap\overline B\).
 
-\textbf{Solution.} \emph{Proof of the union rule:}
-\(\overline A\cup\overline B\) is closed and contains \(A\cup B\), so it
-contains \(\overline{A\cup B}\). Conversely,
-\(\overline A\subseteq\overline{A\cup B}\) and
-\(\overline B\subseteq\overline{A\cup B}\). \emph{Intersections:}
-\(A=\mathbb Q\), \(B=\mathbb R\setminus\mathbb Q\) give
-\(\overline{A\cap B}=\varnothing\ne\mathbb R=\overline A\cap\overline B\).
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \emph{Proof of the union rule:} \(\overline A\cup\overline B\) is
+  closed and contains \(A\cup B\), so it contains
+  \(\overline{A\cup B}\).
+\item
+  Conversely, \(\overline A\subseteq\overline{A\cup B}\) and
+  \(\overline B\subseteq\overline{A\cup B}\).
+\item
+  \emph{Intersections:} \(A=\mathbb Q\),
+  \(B=\mathbb R\setminus\mathbb Q\) give
+  \(\overline{A\cap B}=\varnothing\ne\mathbb R=\overline A\cap\overline B\).
+\end{enumerate}
 
 \end{boxex}
 
@@ -1305,12 +1703,21 @@ contains \(\overline{A\cup B}\). Conversely,
 \(A=[0,1[\,\cup\{2\}\) in \(\mathbb R\), (b) \(\mathbb Q\) in
 \(\mathbb R\), (c) any subset of a discrete space.
 
-\textbf{Solution.} \(A=[0,1[\,\cup\{2\}\subseteq\mathbb R\):
-\(\operatorname{Int}A=]0,1[\); \(\overline A=[0,1]\cup\{2\}\);
-\(\partial A=\{0,1,2\}\). For \(\mathbb Q\):
-\(\operatorname{Int}=\varnothing\), \(\overline{\mathbb Q}=\mathbb R\),
-\(\partial\mathbb Q=\mathbb R\). In a discrete space every set is open
-\textbf{and} closed, so \(\partial A=\varnothing\).
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \(A=[0,1[\,\cup\{2\}\subseteq\mathbb R\):
+  \(\operatorname{Int}A=]0,1[\); \(\overline A=[0,1]\cup\{2\}\);
+  \(\partial A=\{0,1,2\}\).
+\item
+  For \(\mathbb Q\): \(\operatorname{Int}=\varnothing\),
+  \(\overline{\mathbb Q}=\mathbb R\), \(\partial\mathbb Q=\mathbb R\).
+\item
+  In a discrete space every set is open \textbf{and} closed, so
+  \(\partial A=\varnothing\).
+\end{enumerate}
 
 \end{boxex}
 
@@ -1320,11 +1727,18 @@ contains \(\overline{A\cup B}\). Conversely,
 space \(V\ne\{0\}\), but not in a discrete space with at least two
 points.
 
-\textbf{Solution.} In a normed space \(V\ne\{0\}\),
-\(\overline{B_r(a)}=B_r[a]\): for \(\lVert x-a\rVert=r\), the points
-\(a+(1-\frac1n)(x-a)\) lie in the open ball and converge to \(x\). In a
-discrete space with at least two points this fails:
-\(\overline{B_1(a)}=\{a\}\) but \(B_1[a]=E\).
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  In a normed space \(V\ne\{0\}\), \(\overline{B_r(a)}=B_r[a]\): for
+  \(\lVert x-a\rVert=r\), the points \(a+(1-\frac1n)(x-a)\) lie in the
+  open ball and converge to \(x\).
+\item
+  In a discrete space with at least two points this fails:
+  \(\overline{B_1(a)}=\{a\}\) but \(B_1[a]=E\).
+\end{enumerate}
 
 \end{boxex}
 
@@ -1368,14 +1782,22 @@ each \(p\in U\) choose \(r_p\) with \(B^A_{r_p}(p)\subseteq U\), and let
 \(A\subseteq\mathbb R\) that is open and closed in \(A\), but neither
 open nor closed in \(\mathbb R\).
 
-\textbf{Solution.} In \(A=\mathbb Q\), the set
-\(U=\mathbb Q\cap]\sqrt2,\pi[\) is relatively open
-(\(=A\cap]\sqrt2,\pi[\)) and relatively closed (\(=A\cap[\sqrt2,\pi]\)),
-since \(\sqrt2,\pi\notin\mathbb Q\). In \(\mathbb R\) it is
-\textbf{neither}: it contains no interval, so it is not open, and
-rationals inside it converge to \(\sqrt2\notin U\), so it is not closed.
-In \(A=[0,1]\cup[2,3]\), the set \([0,1]\) is relatively clopen:
-\(A\cap]-1,1.5[\) and \(A\cap[0,1]\).
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  In \(A=\mathbb Q\), the set \(U=\mathbb Q\cap]\sqrt2,\pi[\) is
+  relatively open (\(=A\cap]\sqrt2,\pi[\)) and relatively closed
+  (\(=A\cap[\sqrt2,\pi]\)), since \(\sqrt2,\pi\notin\mathbb Q\).
+\item
+  In \(\mathbb R\) it is \textbf{neither}: it contains no interval, so
+  it is not open, and rationals inside it converge to
+  \(\sqrt2\notin U\), so it is not closed.
+\item
+  In \(A=[0,1]\cup[2,3]\), the set \([0,1]\) is relatively clopen:
+  \(A\cap]-1,1.5[\) and \(A\cap[0,1]\).
+\end{enumerate}
 
 \end{boxex}
 
@@ -1413,10 +1835,18 @@ with \(d(x_n,p)<\delta\) for \(n\ge N\). \textbf{(b)⇒(a)}
 \textbf{Question.} (2023 Q2(c)(iii).) Show that a continuous map need
 not send open sets to open sets, nor closed sets to closed sets.
 
-\textbf{Solution.} A continuous map need not send open sets to open
-sets: a constant \(f:\mathbb R\to\mathbb R\) has \(f[\mathbb R]=\{c\}\),
-which is not open. Nor closed sets to closed sets:
-\(\arctan[\mathbb R]=]-\frac\pi2,\frac\pi2[\).
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  A continuous map need not send open sets to open sets: a constant
+  \(f:\mathbb R\to\mathbb R\) has \(f[\mathbb R]=\{c\}\), which is not
+  open.
+\item
+  Nor closed sets to closed sets:
+  \(\arctan[\mathbb R]=]-\frac\pi2,\frac\pi2[\).
+\end{enumerate}
 
 \end{boxex}
 
@@ -1426,10 +1856,18 @@ which is not open. Nor closed sets to closed sets:
 \(\{(x,y):x^2+y^2<1,\ y>x\}\) is open in \(\mathbb R^2\) and that
 \(\{x:d(x,a)=d(x,b)\}\) is closed.
 
-\textbf{Solution.} \(\{(x,y):x^2+y^2<1,\ y>x\}\) is open: it is the
-preimage of an open set under a continuous map into \(\mathbb R^2\). The
-equidistance set \(\{x:d(x,a)=d(x,b)\}\) is closed: it is the preimage
-of \(\{0\}\) under the continuous map \(x\mapsto d(x,a)-d(x,b)\).
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \(\{(x,y):x^2+y^2<1,\ y>x\}\) is open: it is the preimage of an open
+  set under a continuous map into \(\mathbb R^2\).
+\item
+  The equidistance set \(\{x:d(x,a)=d(x,b)\}\) is closed: it is the
+  preimage of \(\{0\}\) under the continuous map
+  \(x\mapsto d(x,a)-d(x,b)\).
+\end{enumerate}
 
 \end{boxex}
 
@@ -1535,12 +1973,21 @@ topologically or Lipschitz equivalent to \(d\)? Is
 \(d''(x,y)=|\arctan x-\arctan y|\) equivalent to the usual metric on
 \(\mathbb R\), and is \((\mathbb R,d'')\) complete?
 
-\textbf{Solution.} \(d'=\min\{d,1\}\) is topologically equivalent to
-\(d\), and Lipschitz equivalent iff \(d\) is bounded. On \(\mathbb R\),
-\(d''(x,y)=|\arctan x-\arctan y|\) is topologically equivalent to
-\(|\cdot|\), but \(x_n=n\) is \(d''\)-Cauchy and not \(|\cdot|\)-Cauchy.
-So the two metrics are not Lipschitz equivalent, and \((\mathbb R,d'')\)
-is \textbf{not complete}.
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \(d'=\min\{d,1\}\) is topologically equivalent to \(d\), and Lipschitz
+  equivalent iff \(d\) is bounded.
+\item
+  On \(\mathbb R\), \(d''(x,y)=|\arctan x-\arctan y|\) is topologically
+  equivalent to \(|\cdot|\), but \(x_n=n\) is \(d''\)-Cauchy and not
+  \(|\cdot|\)-Cauchy.
+\item
+  So the two metrics are not Lipschitz equivalent, and
+  \((\mathbb R,d'')\) is \textbf{not complete}.
+\end{enumerate}
 
 \end{boxex}
 
@@ -1576,19 +2023,49 @@ closed in \(\mathbb R\)? Is it open?
 
 \begin{boxsol}
 
-(a) \(d_{\sup}\): if \(f\in U\), then \(m=\min f>0\) by the EVT, and
-\(B_m(f)\subseteq U\), since \(g(t)>f(t)-m\ge0\). \(d_1\): \(f=1\in U\),
-but \(g_n=1-\phi_n\), where \(\phi_n\) is a tent of height 2 and base
-width \(\frac1n\) at \(\frac12\), has \(g_n(\frac12)=-1\) and
-\(d_1(g_n,1)=\frac1n\to0\). So no \(d_1\)-ball around \(1\) lies in
-\(U\). (b) Closed: its complement \(\bigcup_n]n,n+1[\) is open. Not
-open: no ball around 0 lies inside \(\mathbb Z\).
+\textbf{Step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  (a) \(d_{\sup}\): if \(f\in U\), then \(m=\min f>0\) by the EVT, and
+  \(B_m(f)\subseteq U\), since \(g(t)>f(t)-m\ge0\).
+\item
+  \(d_1\): \(f=1\in U\), but \(g_n=1-\phi_n\), where \(\phi_n\) is a
+  tent of height 2 and base width \(\frac1n\) at \(\frac12\), has
+  \(g_n(\frac12)=-1\) and \(d_1(g_n,1)=\frac1n\to0\).
+\item
+  So no \(d_1\)-ball around \(1\) lies in \(U\).
+\item
+  (b) Closed: its complement \(\bigcup_n]n,n+1[\) is open.
+\item
+  Not open: no ball around 0 lies inside \(\mathbb Z\).
+\end{enumerate}
 
 \end{boxsol}
 
 \hypertarget{section-5-complete-metric-spaces}{%
 \section{Section 5 --- Complete metric
 spaces}\label{section-5-complete-metric-spaces}}
+
+\begin{boxnut}
+
+\begin{itemize}
+\tightlist
+\item
+  Complete = every Cauchy sequence converges (no holes).
+\item
+  Inside a complete space, complete ⟺ closed. \(\ell^\infty\), \(C_b\)
+  and \(C[a,b]\) (with \(d_{\sup}\)) are complete.
+\item
+  Banach's theorem: a strict contraction on a complete space has exactly
+  one fixed point.
+\item
+  \textbf{Exam skill:} the 3-step completeness proof, applying Banach
+  (check all hypotheses), Cantor intersection.
+\end{itemize}
+
+\end{boxnut}
 
 \hypertarget{completeness-and-closed-subspaces}{%
 \subsection{5.1 Completeness and closed
@@ -1716,11 +2193,19 @@ proof. ∎
 
 \textbf{Question.} Show that \((C[0,1],d_1)\) is not complete.
 
-\textbf{Solution.} Let \(f_n\) be 0 on \([0,\frac12]\), rise linearly to
-1 at \(\frac12+\frac1n\), and equal 1 after that. Then
-\(d_1(f_n,f_m)\le\frac1{\min(m,n)}\), so the sequence is Cauchy. Its
-only possible \(d_1\)-limit is the step function
-\(\mathbf 1_{]1/2,1]}\), which is not continuous.
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  Let \(f_n\) be 0 on \([0,\frac12]\), rise linearly to 1 at
+  \(\frac12+\frac1n\), and equal 1 after that.
+\item
+  Then \(d_1(f_n,f_m)\le\frac1{\min(m,n)}\), so the sequence is Cauchy.
+\item
+  Its only possible \(d_1\)-limit is the step function
+  \(\mathbf 1_{]1/2,1]}\), which is not continuous.
+\end{enumerate}
 
 \end{boxex}
 
@@ -1838,10 +2323,18 @@ quote the error bound if asked.
 \textbf{Question.} Show that \(x=\frac12\cos x\) has exactly one real
 solution, and give an error bound for the iterates from \(x_0=0\).
 
-\textbf{Solution.} \(E=\mathbb R\) is complete.
-\(|\phi'(x)|=\frac12|\sin x|\le\frac12\), so \(L=\frac12\). From
-\(x_0=0\): \(x_1=\frac12\), and
-\(d(x_n,a)\le\frac{(1/2)^n}{1/2}\cdot\frac12=2^{-n}\).
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \(E=\mathbb R\) is complete.
+\item
+  \(|\phi'(x)|=\frac12|\sin x|\le\frac12\), so \(L=\frac12\).
+\item
+  From \(x_0=0\): \(x_1=\frac12\), and
+  \(d(x_n,a)\le\frac{(1/2)^n}{1/2}\cdot\frac12=2^{-n}\).
+\end{enumerate}
 
 \end{boxex}
 
@@ -1850,11 +2343,21 @@ solution, and give an error bound for the iterates from \(x_0=0\).
 \textbf{Question.} Show that \(x=\sqrt{2+x}\) has a unique solution in
 \([0,\infty[\), and find it.
 
-\textbf{Solution.} \(E\) is closed in \(\mathbb R\), hence complete, and
-\(\phi(x)=\sqrt{2+x}\ge\sqrt2\ge0\), so \(\phi(E)\subseteq E\).
-\(|\phi'(x)|=\frac1{2\sqrt{2+x}}\le\frac1{2\sqrt2}<1\). So there is a
-unique fixed point: \(a=\sqrt{2+a}\) gives \(a^2-a-2=0\), so \(a=2\).
-Every iteration \(x_{n+1}=\sqrt{2+x_n}\) converges to 2.
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \(E\) is closed in \(\mathbb R\), hence complete, and
+  \(\phi(x)=\sqrt{2+x}\ge\sqrt2\ge0\), so \(\phi(E)\subseteq E\).
+\item
+  \(|\phi'(x)|=\frac1{2\sqrt{2+x}}\le\frac1{2\sqrt2}<1\).
+\item
+  So there is a unique fixed point: \(a=\sqrt{2+a}\) gives
+  \(a^2-a-2=0\), so \(a=2\).
+\item
+  Every iteration \(x_{n+1}=\sqrt{2+x_n}\) converges to 2.
+\end{enumerate}
 
 \end{boxex}
 
@@ -1863,10 +2366,18 @@ Every iteration \(x_{n+1}=\sqrt{2+x_n}\) converges to 2.
 \textbf{Question.} Explain how the choice of domain lets Banach's
 theorem apply to \(\phi(x)=x^2\), and find the fixed point it gives.
 
-\textbf{Solution.} \(\phi(x)=x^2\) on \(\mathbb R\) is not a
-contraction. On \(E=[0,\frac13]\): \(\phi(E)=[0,\frac19]\subseteq E\)
-and \(|\phi'|\le\frac23\), so the unique fixed point in \(E\) is 0. (The
-fixed point 1 is outside \(E\).)
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \(\phi(x)=x^2\) on \(\mathbb R\) is not a contraction.
+\item
+  On \(E=[0,\frac13]\): \(\phi(E)=[0,\frac19]\subseteq E\) and
+  \(|\phi'|\le\frac23\), so the unique fixed point in \(E\) is 0.
+\item
+  (The fixed point 1 is outside \(E\).)
+\end{enumerate}
 
 \end{boxex}
 
@@ -1923,12 +2434,22 @@ that \(d(\phi^{\circ n}x,\phi^{\circ n}y)\le\alpha_n\,d(x,y)\) with
 \textbf{Question.} Show that \(\phi(f)(t)=t+\frac12\int_0^tf\) has a
 unique fixed point in \(C[0,1]\), and find it.
 
-\textbf{Solution.} \(\phi(f)(t)=t+\frac12\int_0^tf\) on \(C[0,1]\):
-\(|\phi f(t)-\phi g(t)|\le\frac12\int_0^t|f-g|\le\frac12d_{\sup}(f,g)\),
-so \(L=\frac12\). The unique fixed point satisfies
-\(y=t+\frac12\int_0^ty\), so \(y'=1+\frac y2\) with \(y(0)=0\). Hence
-\textbf{\(y=2(e^{t/2}-1)\)}. Check:
-\(t+\frac12\int_0^t2(e^{s/2}-1)\,ds=t+2e^{t/2}-2-t\) ✓.
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \(\phi(f)(t)=t+\frac12\int_0^tf\) on \(C[0,1]\):
+  \(|\phi f(t)-\phi g(t)|\le\frac12\int_0^t|f-g|\le\frac12d_{\sup}(f,g)\),
+  so \(L=\frac12\).
+\item
+  The unique fixed point satisfies \(y=t+\frac12\int_0^ty\), so
+  \(y'=1+\frac y2\) with \(y(0)=0\).
+\item
+  Hence \textbf{\(y=2(e^{t/2}-1)\)}.
+\item
+  Check: \(t+\frac12\int_0^t2(e^{s/2}-1)\,ds=t+2e^{t/2}-2-t\) ✓.
+\end{enumerate}
 
 \end{boxex}
 
@@ -1994,19 +2515,54 @@ unique fixed point, and find it. (b) Explain why
 
 \begin{boxsol}
 
-(a) \(E\) is closed in \(\mathbb R\), hence complete. By AM--GM,
-\(\phi(x)\ge2\sqrt{\frac12}=\sqrt2\ge1\), so \(\phi(E)\subseteq E\).
-\(\phi'(x)=\frac12-\frac1{x^2}\in[-\frac12,\frac12[\) for \(x\ge1\), so
-\(L=\frac12\). The unique fixed point satisfies \(\frac x2=\frac1x\), so
-\(x=\sqrt2\). (b) For \(0<x\le\frac12\): \(\phi(x)\ge\frac1x\ge2>x\), so
-\(\phi(x)\ne x\). (Also \(\phi\) does not map \(]0,\frac12]\) into
-itself, so the CMT does not apply.)
+\textbf{Step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  (a) \(E\) is closed in \(\mathbb R\), hence complete.
+\item
+  By AM--GM, \(\phi(x)\ge2\sqrt{\frac12}=\sqrt2\ge1\), so
+  \(\phi(E)\subseteq E\).
+\item
+  \(\phi'(x)=\frac12-\frac1{x^2}\in[-\frac12,\frac12[\) for \(x\ge1\),
+  so \(L=\frac12\).
+\item
+  The unique fixed point satisfies \(\frac x2=\frac1x\), so
+  \(x=\sqrt2\).
+\item
+  (b) For \(0<x\le\frac12\): \(\phi(x)\ge\frac1x\ge2>x\), so
+  \(\phi(x)\ne x\).
+\item
+  (Also \(\phi\) does not map \(]0,\frac12]\) into itself, so the CMT
+  does not apply.)
+\end{enumerate}
 
 \end{boxsol}
 
 \hypertarget{section-6-sequential-compactness}{%
 \section{Section 6 --- Sequential
 compactness}\label{section-6-sequential-compactness}}
+
+\begin{boxnut}
+
+\begin{itemize}
+\tightlist
+\item
+  Sequentially compact = every sequence has a subsequence converging
+  inside the set.
+\item
+  Compact ⇒ closed, bounded and complete; continuous images of compact
+  sets are compact (giving the EVT).
+\item
+  In \(\mathbb R^N\): compact ⟺ closed and bounded (Heine--Borel). In
+  general: compact ⟺ complete and totally bounded.
+\item
+  \textbf{Exam skill:} these proofs, classifying sets, and the Cantor
+  set.
+\end{itemize}
+
+\end{boxnut}
 
 \hypertarget{definition-and-first-consequences}{%
 \subsection{6.1 Definition and first
@@ -2053,13 +2609,21 @@ sequence in \(F\) has a subsequence converging to some \(p\in K\), and
 \textbf{Question.} (Exercise 6.5.) If \(x_n\to a\), show that
 \(K=\{a\}\cup\{x_n:n\in\mathbb N\}\) is sequentially compact.
 
-\textbf{Solution.} if \(x_n\to a\), then
-\(K=\{a\}\cup\{x_n:n\in\mathbb N\}\) is sequentially compact (hence
-closed). Given a sequence \((y_k)\) in \(K\): if some single point
-occurs infinitely often, take that constant subsequence. Otherwise the
-sequence visits infinitely many distinct \(x_n\); pick those with
-increasing indices \(n\), which form a subsequence converging to
-\(a\in K\).
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  if \(x_n\to a\), then \(K=\{a\}\cup\{x_n:n\in\mathbb N\}\) is
+  sequentially compact (hence closed).
+\item
+  Given a sequence \((y_k)\) in \(K\): if some single point occurs
+  infinitely often, take that constant subsequence.
+\item
+  Otherwise the sequence visits infinitely many distinct \(x_n\); pick
+  those with increasing indices \(n\), which form a subsequence
+  converging to \(a\in K\).
+\end{enumerate}
 
 \end{boxex}
 
@@ -2136,12 +2700,21 @@ is compact, hence closed. Since \(g^{-1}[C]=f[C]\), \(g\) is continuous.
 \textbf{Question.} (2022 Q4(c).) Prove that an isometry \(f:K\to K\) of
 a sequentially compact space is surjective.
 
-\textbf{Solution.} Suppose \(y\notin f[K]\). \(f[K]\) is compact, hence
-closed, so \(\varepsilon=\operatorname{dist}(y,f[K])>0\). Let \(y_0=y\)
-and \(y_{n+1}=f(y_n)\). For \(m<n\), \(d(y_m,y_n)=d(y_0,y_{n-m})\)
-(apply the isometry \(m\) times), and \(y_{n-m}\in f[K]\), so this is at
-least \(\varepsilon\). So \((y_n)\) has no Cauchy subsequence,
-contradicting compactness. ∎
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \(f[K]\) is compact, hence closed, so
+  \(\varepsilon=\operatorname{dist}(y,f[K])>0\).
+\item
+  Let \(y_0=y\) and \(y_{n+1}=f(y_n)\).
+\item
+  For \(m<n\), \(d(y_m,y_n)=d(y_0,y_{n-m})\) (apply the isometry \(m\)
+  times), and \(y_{n-m}\in f[K]\), so this is at least \(\varepsilon\).
+\item
+  So \((y_n)\) has no Cauchy subsequence, contradicting compactness. ∎
+\end{enumerate}
 
 \end{boxex}
 
@@ -2151,13 +2724,20 @@ contradicting compactness. ∎
 continuous map preserve? Give counterexamples for those it doesn't, and
 show why compactness of the domain matters for inverse continuity.
 
-\textbf{Solution.} They preserve \textbf{compactness}, but not
-closedness (\(e^x\) maps \(\mathbb R\) onto \(]0,\infty[\)), not
-boundedness (\(\frac1x\) maps \(]0,1]\) onto \([1,\infty[\)) and not
-openness (constant maps). \textbf{Compactness of the domain matters:}
-\(t\mapsto(\cos t,\sin t)\) from \([0,2\pi[\) onto the circle is a
-continuous bijection, but not a homeomorphism (its inverse jumps at
-\((1,0)\)); \([0,2\pi[\) is not compact.
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  They preserve \textbf{compactness}, but not closedness (\(e^x\) maps
+  \(\mathbb R\) onto \(]0,\infty[\)), not boundedness (\(\frac1x\) maps
+  \(]0,1]\) onto \([1,\infty[\)) and not openness (constant maps).
+\item
+  \textbf{Compactness of the domain matters:}
+  \(t\mapsto(\cos t,\sin t)\) from \([0,2\pi[\) onto the circle is a
+  continuous bijection, but not a homeomorphism (its inverse jumps at
+  \((1,0)\)); \([0,2\pi[\) is not compact.
+\end{enumerate}
 
 \end{boxex}
 
@@ -2263,10 +2843,18 @@ on the closed unit disc attains its maximum \(\sqrt5\).
 \textbf{Question.} (2024 Q4(b) idea.) If the closed unit ball of a
 normed space is compact, show that every closed bounded set is compact.
 
-\textbf{Solution.} If the closed unit ball of a normed space \(V\) is
-compact, then every closed bounded set is compact. A closed bounded
-\(A\subseteq B_R[0]=R\cdot B_1[0]\); scaling by \(R\) is continuous, so
-\(B_R[0]\) is compact, and \(A\) is a closed subset of it.
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  If the closed unit ball of a normed space \(V\) is compact, then every
+  closed bounded set is compact.
+\item
+  A closed bounded \(A\subseteq B_R[0]=R\cdot B_1[0]\); scaling by \(R\)
+  is continuous, so \(B_R[0]\) is compact, and \(A\) is a closed subset
+  of it.
+\end{enumerate}
 
 \end{boxex}
 
@@ -2388,11 +2976,21 @@ and \(\rho=\frac d{1+d}\). Prove that \(\rho\) is a metric bounded by 1.
 
 \begin{boxsol}
 
-(b) §0.6 with \(\alpha(s)=\frac s{1+s}\): it is definite, increasing
-(\(\alpha(s)=1-\frac1{1+s}\)) and subadditive, and \(\alpha<1\). (c)
-\(\rho\le d\) gives one direction. Conversely,
-\(d=\frac\rho{1-\rho}\to0\) when \(\rho\to0\). (d) No: \(\rho\le1\)
-while \(d(0,n)=n\), so \(d\le C\rho\) fails for every \(C\).
+\textbf{Step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  (b) §0.6 with \(\alpha(s)=\frac s{1+s}\): it is definite, increasing
+  (\(\alpha(s)=1-\frac1{1+s}\)) and subadditive, and \(\alpha<1\).
+\item
+  (c) \(\rho\le d\) gives one direction.
+\item
+  Conversely, \(d=\frac\rho{1-\rho}\to0\) when \(\rho\to0\).
+\item
+  (d) No: \(\rho\le1\) while \(d(0,n)=n\), so \(d\le C\rho\) fails for
+  every \(C\).
+\end{enumerate}
 
 \end{boxsol}
 
@@ -2410,8 +3008,16 @@ are open.
 
 \begin{boxsol}
 
-(b), (c), (e): §4.2 and §4.4. (d) \(B_1(a)=\{a\}\), which is closed, so
-its closure is \(\{a\}\); but \(B_1[a]=E\).
+\textbf{Step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  (b), (c), (e): §4.2 and §4.4.
+\item
+  (d) \(B_1(a)=\{a\}\), which is closed, so its closure is \(\{a\}\);
+  but \(B_1[a]=E\).
+\end{enumerate}
 
 \end{boxsol}
 
@@ -2427,8 +3033,15 @@ fixed point in \(C[0,1]\), and find it.
 
 \begin{boxsol}
 
-(b) §5.1. (c) §5.2: sup-space completeness, then \(C_b\) is closed. (d)
-§5.5: \(L=\frac12\), and \(y=2(e^{t/2}-1)\).
+\textbf{Step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  (c) §5.2: sup-space completeness, then \(C_b\) is closed.
+\item
+  (d) §5.5: \(L=\frac12\), and \(y=2(e^{t/2}-1)\).
+\end{enumerate}
 
 \end{boxsol}
 
@@ -2445,8 +3058,15 @@ a compact space into itself is surjective.
 
 \begin{boxsol}
 
-§6.1--6.4 and the 2022 Q4(c) example. Counterexample for (c):
-\(\mathbb N\) with the discrete metric.
+\textbf{Step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  §6.1--6.4 and the 2022 Q4(c) example.
+\item
+  Counterexample for (c): \(\mathbb N\) with the discrete metric.
+\end{enumerate}
 
 \end{boxsol}
 
@@ -2478,5 +3098,375 @@ open preimages) · uniformly continuous · dense, separable ·
 homeomorphism · topologically and Lipschitz equivalent metrics ·
 complete · completion · fixed point · sequentially compact · totally
 bounded · countable · Cantor set and Cantor space.
+
+\hypertarget{final-self-test-can-you-answer-every-question}{%
+\section*{Final self-test: can you answer every
+question?}\label{final-self-test-can-you-answer-every-question}}
+\addcontentsline{toc}{section}{Final self-test: can you answer every
+question?}
+
+Work through this list at the end of the week. \textbf{Proof} items:
+close the guide, write the full proof, then compare. Cover the solution
+in the guide, answer each question on paper, then check. \textbf{Tick a
+box only when your answer matches the model answer without looking.}
+When every box is ticked, you have answered every question in this guide
+and covered every examinable topic.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{§0.1} (worked example): Show that \(d(x,y)=|y-x|\) is a metric
+  on \(\mathbb R\).
+\item[$\square$]
+  \textbf{§0.2} (proof to reproduce): \textbf{Cauchy--Schwarz:}
+  \(\big|\sum x_iy_i\big|\le\big(\sum x_i^2\big)^{1/2}\big(\sum y_i^2\big)^{1/2}\).
+  This gives MS3 for \(d_2\). \textbf{Minkowski:}
+  \(\lVert x+y\rVert_p\le\lVert x\rVert_p+\lVert y\rVert_p\) gives MS3
+  for \(d_p\) (proof non-examinable).
+\item[$\square$]
+  \textbf{§0.2} (worked example): (2023 Q2(a) idea.) Show that
+  \(\lVert A\rVert=\max_{i,j}|a_{ij}|\) is a norm on \(N\times N\)
+  matrices, so that \(d(A,B)=\lVert A-B\rVert\) is a metric.
+\item[$\square$]
+  \textbf{§0.3} (worked example): Prove that the discrete metric
+  (\(d(s,t)=1\) if \(s\ne t\), and \(0\) if \(s=t\)) is a metric on any
+  set \(S\).
+\item[$\square$]
+  \textbf{§0.4} (worked example): Prove that \(d_1(f,g)=\int_0^1|f-g|\)
+  is a metric on \(C([0,1])\), and show that it fails on
+  Riemann-integrable functions.
+\item[$\square$]
+  \textbf{§0.4} (worked example): Prove that
+  \(d_{\sup}(f,g)=\sup_sd(f(s),g(s))\) is a (finite) metric on
+  \(\ell^\infty(S;E)\).
+\item[$\square$]
+  \textbf{§0.4} (worked example): Let \(f_n(t)=t^n\) on \([0,1]\).
+  Compute \(d_1(f_n,0)\) and \(d_{\sup}(f_n,0)\), and comment.
+\item[$\square$]
+  \textbf{§0.5} (worked example): Compute the Hausdorff distance between
+  (a) \(A=[0,1]\) and \(B=\{0\}\), and (b) \(A=[0,1]\) and \(B=[0,2]\).
+\item[$\square$]
+  \textbf{§0.6} (exam-style question): (a) Show that
+  \(d(x,y)=\frac{|x-y|}{1+|x-y|}\) is a metric on \(\mathbb R\). (b) Is
+  \(d(x,y)=|x-y|^{1/2}\) a metric? (c) Is \(d(x,y)=\min\{|x-y|,1\}\)
+  bounded? Is it a metric?
+\item[$\square$]
+  \textbf{§1.2} (proof to reproduce): \textbf{Preimages respect
+  everything:} \(f^{-1}[\bigcup Y_i]=\bigcup f^{-1}[Y_i]\),
+  \(f^{-1}[\bigcap Y_i]=\bigcap f^{-1}[Y_i]\),
+  \(f^{-1}[B\setminus Y]=A\setminus f^{-1}[Y]\). \textbf{Images respect
+  only unions:} \(f[\bigcup X_i]=\bigcup f[X_i]\), but \ldots{}
+\item[$\square$]
+  \textbf{§1.2} (worked example): Using \(f(x)=x^2\) on \(\mathbb R\),
+  show that \(f[X\cap X']\subsetneq f[X]\cap f[X']\),
+  \(f^{-1}[f[X]]\supsetneq X\) and \(f[f^{-1}[Y]]\subsetneq Y\) are all
+  possible.
+\item[$\square$]
+  \textbf{§1.4} (proof to reproduce): Subsets and images of countable
+  sets are countable. \(\mathbb N\times\mathbb N\) is countable:
+  \((m,n)\mapsto2^m3^n\) is injective. A \textbf{countable union of
+  countable sets is countable} (this uses AC). Hence \(\mathbb Z\),
+  \(\mathbb Q\) and \(\mathbb Q^N\) are countable.
+\item[$\square$]
+  \textbf{§1.4} (proof to reproduce): \textbf{Cantor's theorem.} For
+  every set \(S\) there is \textbf{no surjection} \(S\to\mathcal P(S)\).
+  Consequently \(\mathcal P(\mathbb N)\), \(\{0,1\}^{\mathbb N}\) and
+  \(\mathbb R\) are uncountable.
+\item[$\square$]
+  \textbf{§1.4} (worked example): (2025 Q2.) Prove that
+  \(\{0,1\}^{\mathbb N}\) is uncountable, and deduce that \(\mathbb R\)
+  is uncountable.
+\item[$\square$]
+  \textbf{§1.4} (exam-style question): (a) Prove that a subset of a
+  countable set is countable. (b) Show that the set of finite subsets of
+  \(\mathbb N\) is countable, but \(\mathcal P(\mathbb N)\) is not.
+\item[$\square$]
+  \textbf{§2.1} (worked example): Find \(\sup A\), \(\inf A\),
+  \(\max A\) and \(\min A\) for \(A=\{1-\frac1n:n\in\mathbb N\}\), with
+  proof.
+\item[$\square$]
+  \textbf{§2.4} (worked example): (a) Prove that \(f(x)=x^2\) is
+  continuous at every \(p\in\mathbb R\). (b) Show that it is not
+  uniformly continuous on \(\mathbb R\). (c) Show that \(\sqrt x\) is
+  not Lipschitz on \([0,1]\).
+\item[$\square$]
+  \textbf{§2.5} (exam-style question): Prove that the IVT holds using
+  the supremum: if \(f\) is continuous on \([a,b]\) with
+  \(f(a)<0<f(b)\), then \(f(c)=0\) for some \(c\).
+\item[$\square$]
+  \textbf{§3.1} (proof to reproduce): (a) An isometry is injective. (b)
+  A bijective isometry has an isometric inverse. (c) Lipschitz maps are
+  (uniformly) continuous. (d) A composition of Lipschitz maps is
+  Lipschitz, with
+  \(\operatorname{Lip}(g\circ f)\le\operatorname{Lip}g\cdot\operatorname{Lip}f\).
+\item[$\square$]
+  \textbf{§3.1} (worked example): Give a Lipschitz bijection whose
+  inverse is not Lipschitz.
+\item[$\square$]
+  \textbf{§3.1} (worked example): (2022 Q1 / 2023 Q1.) How many points
+  can be pairwise at distance 1 in (a) \((\mathbb R^2,d_2)\), (b)
+  \((\mathbb R^2,d_\infty)\), (c) a discrete space?
+\item[$\square$]
+  \textbf{§3.2} (proof to reproduce): \textbf{Re-arranged triangle
+  inequality:} \(|d(x,z)-d(y,z)|\le d(x,y)\). \textbf{Four-point
+  estimate (2025 Q1):}
+  \(|d(a_1,b_1)-d(a_2,b_2)|\le d(a_1,a_2)+d(b_1,b_2)\).
+\item[$\square$]
+  \textbf{§3.2} (proof to reproduce): (a) \(\operatorname{dist}_A\) is
+  1-Lipschitz. (b) \(A\) is bounded ⟺ \(A\subseteq B_R[p]\) for some
+  \(R\), for any fixed \(p\). (c)
+  \(\operatorname{diam}(A\cup B)\le\operatorname{diam}A+\operatorname{dist}(A,B)+\operatorname{diam}B\).
+\item[$\square$]
+  \textbf{§3.3} (worked example): Describe the open and closed balls
+  (and \(S_1(a)\)) in a discrete space, and the open balls in
+  \((\mathbb R^2,d_\infty)\) and in \((C[0,1],d_{\sup})\).
+\item[$\square$]
+  \textbf{§3.3} (worked example): (2025 Q3(c)--(d).) Let \(d(a,b)=D>0\).
+  Show that \(B_{D/2}(a)\) and \(B_{D/2}(b)\) are disjoint, and deduce
+  that every metric space with at least two points has a non-trivial
+  open set.
+\item[$\square$]
+  \textbf{§3.4} (proof to reproduce): (a) Limits are unique. (b)
+  Convergent ⇒ Cauchy ⇒ bounded. (c) A Cauchy sequence with a convergent
+  subsequence converges, to the same limit. (d) If \(x_n\to x\) and
+  \(y_n\to y\), then \(d(x_n,y_n)\to d(x,y)\).
+\item[$\square$]
+  \textbf{§3.4} (worked example): (2024 Q1(c).) In a discrete space,
+  show that \(x_n\to a\) iff \((x_n)\) is eventually equal to \(a\).
+  Deduce that every discrete space is complete.
+\item[$\square$]
+  \textbf{§3.5} (worked example): (Exercise 3.13.) On \(S_1\times S_2\)
+  with \(d=d_1+d_2\), show that \((x_n,y_n)\to(x,y)\) iff \(x_n\to x\)
+  and \(y_n\to y\).
+\item[$\square$]
+  \textbf{§3.5} (exam-style question): \textbf{2023 Q4(b).} On
+  \(\mathbb R^{\mathbb N}\) let
+  \(\rho(x,y)=\sup_k2^{-k}\min\{|x_k-y_k|,1\}\). Prove that \(\rho\) is
+  a metric, and that \(\rho(x^{(n)},a)\to0\) iff \(x^{(n)}_k\to a_k\)
+  for every \(k\).
+\item[$\square$]
+  \textbf{§4.1} (proof to reproduce): \textbf{Open balls are open} (the
+  most examined proof: 2022, 2025).
+\item[$\square$]
+  \textbf{§4.1} (proof to reproduce): (a) \(\varnothing\) and \(E\) are
+  open. (b) Arbitrary unions of open sets are open. (c) Finite
+  intersections of open sets are open. (d) \(\operatorname{Int}A\) is
+  open, and it is the largest open subset of \(A\). (e) \(U\) is open ⟺
+  \(U\) is a union of open balls.
+\item[$\square$]
+  \textbf{§4.1} (worked example): (2022 Q2(b).) Show that a union of
+  closed balls can be open, and that a union of open balls is open.
+  (Exercise 4.2.) Show that removing finitely many points from an open
+  set in \(\mathbb R^N\) leaves an open set.
+\item[$\square$]
+  \textbf{§4.2} (proof to reproduce): \textbf{Three descriptions of
+  closure:} \(p\in\overline A\) ⟺ some sequence in \(A\) converges to
+  \(p\) ⟺ \(\operatorname{dist}_A(p)=0\). \textbf{Sequential
+  characterisation:} \(F\) is closed ⟺ \(F\) contains the limit of every
+  convergent sequence in \(F\) ⟺ \(F=\overline F\). \ldots{}
+\item[$\square$]
+  \textbf{§4.2} (proof to reproduce): \textbf{2025 Q3(e) / 2024 Q2(b):
+  closed balls are closed.}
+\item[$\square$]
+  \textbf{§4.2} (worked example): (2023 Q2(b).) Prove
+  \(\overline{A\cup B}=\overline A\cup\overline B\), and give an example
+  where \(\overline{A\cap B}\ne\overline A\cap\overline B\).
+\item[$\square$]
+  \textbf{§4.2} (worked example): Find the interior, closure and
+  boundary of (a) \(A=[0,1[\,\cup\{2\}\) in \(\mathbb R\), (b)
+  \(\mathbb Q\) in \(\mathbb R\), (c) any subset of a discrete space.
+\item[$\square$]
+  \textbf{§4.2} (worked example): Show that \(\overline{B_r(a)}=B_r[a]\)
+  in a normed space \(V\ne\{0\}\), but not in a discrete space with at
+  least two points.
+\item[$\square$]
+  \textbf{§4.3} (proof to reproduce): \textbf{Relative-open-set theorem
+  (2022 Q2(d)).} For \(A\subseteq E\) with the induced metric:
+  \(U\subseteq A\) is open in \(A\) ⟺ \(U=V\cap A\) for some \(V\) open
+  in \(E\). The same holds for closed sets.
+\item[$\square$]
+  \textbf{§4.3} (worked example): (2024 Q2(c)(ii).) Find a subset of a
+  metric subspace \(A\subseteq\mathbb R\) that is open and closed in
+  \(A\), but neither open nor closed in \(\mathbb R\).
+\item[$\square$]
+  \textbf{§4.4} (proof to reproduce): For \(f:E\to F\), the following
+  are equivalent: (a) \(\varepsilon\)--\(\delta\) at every point; (b)
+  \(x_n\to p\Rightarrow f(x_n)\to f(p)\); (c) \(V\) open ⇒ \(f^{-1}[V]\)
+  open; (d) \(C\) closed ⇒ \(f^{-1}[C]\) closed.
+\item[$\square$]
+  \textbf{§4.4} (worked example): (2023 Q2(c)(iii).) Show that a
+  continuous map need not send open sets to open sets, nor closed sets
+  to closed sets.
+\item[$\square$]
+  \textbf{§4.4} (worked example): Use continuity to show that
+  \(\{(x,y):x^2+y^2<1,\ y>x\}\) is open in \(\mathbb R^2\) and that
+  \(\{x:d(x,a)=d(x,b)\}\) is closed.
+\item[$\square$]
+  \textbf{§4.5} (proof to reproduce): \textbf{Dense ∩ open dense is
+  dense (2023 Q3(a), 2024 Q2(d)).} If \(U\) is open and dense and \(D\)
+  is dense, then \(U\cap D\) is dense.
+\item[$\square$]
+  \textbf{§4.6} (proof to reproduce): \textbf{\(\alpha\circ d\)
+  (Proposition).} If \(\alpha\) is (i) definite, (ii) increasing, (iii)
+  subadditive and (iv) continuous at 0, then \(\alpha\circ d\) is
+  \textbf{topologically equivalent} to \(d\). If also (ii)′ \(\alpha\)
+  is strictly increasing on some \([0,\eta]\), the two \ldots{}
+\item[$\square$]
+  \textbf{§4.6} (worked example): (2024 Q3(b)--(c).) Is
+  \(d'=\min\{d,1\}\) topologically or Lipschitz equivalent to \(d\)? Is
+  \(d''(x,y)=|\arctan x-\arctan y|\) equivalent to the usual metric on
+  \(\mathbb R\), and is \((\mathbb R,d'')\) complete?
+\item[$\square$]
+  \textbf{§4.7} (proof to reproduce): For
+  \(d(x,y)=\sum_id_i'(x_i,y_i)\), with \(d_i'\) topologically equivalent
+  to \(d_i\) and \(\sum_id_i'\text{-}\operatorname{diam}S_i<\infty\):
+  \(x^{(n)}\to a\) ⟺ \(x^{(n)}_i\to a_i\) for every \(i\).
+\item[$\square$]
+  \textbf{§4.7} (exam-style question): (a) Show that
+  \(U=\{f\in C[0,1]:f(t)>0\text{ for all }t\}\) is open in
+  \((C[0,1],d_{\sup})\) but not in \((C[0,1],d_1)\). (b) Is
+  \(\mathbb Z\) closed in \(\mathbb R\)? Is it open?
+\item[$\square$]
+  \textbf{§5.1} (proof to reproduce): \textbf{2025 Q4(a).} Let
+  \(A\subseteq E\). (i) If \(E\) is complete and \(A\) is closed, then
+  \(A\) is complete. (ii) If \(A\) is complete (whatever \(E\) is), then
+  \(A\) is closed in \(E\). So \textbf{inside a complete space, complete
+  ⟺ closed}.
+\item[$\square$]
+  \textbf{§5.1} (proof to reproduce): (a) \textbf{Finite products} of
+  complete spaces are complete (convergence is coordinatewise), so
+  \(\mathbb R^N\) and \(\ell^p(N)\) are complete. (b) \textbf{Lipschitz
+  maps send Cauchy sequences to Cauchy sequences} (Exercise 5.1), so
+  completeness transfers across \ldots{}
+\item[$\square$]
+  \textbf{§5.2} (proof to reproduce): If \(E'\) is complete, then
+  \(\ell^\infty(S;E')\) with \(d_{\sup}\) is complete (2023 Q3(b), 2024
+  Q3(d)).
+\item[$\square$]
+  \textbf{§5.2} (proof to reproduce): \textbf{\(C_b(E;E')\) is closed in
+  \(\ell^\infty(E;E')\)}, so it is complete when \(E'\) is (2025 Q4(b)).
+  In particular \((C[a,b],d_{\sup})\) is complete, and \textbf{a uniform
+  limit of continuous functions is continuous}.
+\item[$\square$]
+  \textbf{§5.2} (worked example): Show that \((C[0,1],d_1)\) is not
+  complete.
+\item[$\square$]
+  \textbf{§5.4} (proof to reproduce): \textbf{Banach CMT.} Let \(E\) be
+  a \textbf{non-empty complete} metric space and \(\phi:E\to E\) a
+  \textbf{strict contraction} (\(L=\operatorname{Lip}\phi<1\)). Then
+  \(\phi\) has a \textbf{unique fixed point} \(a\), and
+  \(\phi^{\circ n}(x)\to a\) for every \(x\in E\). \textbf{Error
+  bounds:} (see \ldots{}
+\item[$\square$]
+  \textbf{§5.4} (worked example): Show that \(x=\frac12\cos x\) has
+  exactly one real solution, and give an error bound for the iterates
+  from \(x_0=0\).
+\item[$\square$]
+  \textbf{§5.4} (worked example): Show that \(x=\sqrt{2+x}\) has a
+  unique solution in \([0,\infty[\), and find it.
+\item[$\square$]
+  \textbf{§5.4} (worked example): Explain how the choice of domain lets
+  Banach's theorem apply to \(\phi(x)=x^2\), and find the fixed point it
+  gives.
+\item[$\square$]
+  \textbf{§5.5} (proof to reproduce): \textbf{Iterate version (2022
+  Q3(c)(ii)).} If \(E\) is complete and some iterate \(\phi^{\circ k}\)
+  is a strict contraction, then \(\phi\) has a unique fixed point.
+  \textbf{Exercise 5.4 (weakened CMT):} it is enough that \ldots{}
+\item[$\square$]
+  \textbf{§5.5} (worked example): Show that
+  \(\phi(f)(t)=t+\frac12\int_0^tf\) has a unique fixed point in
+  \(C[0,1]\), and find it.
+\item[$\square$]
+  \textbf{§5.6} (proof to reproduce): Let \(E\) be complete, and let
+  \(F_1\supseteq F_2\supseteq\cdots\) be (a) \textbf{non-empty}, (b)
+  \textbf{closed}, with (c) \(\operatorname{diam}F_n\to0\). Then
+  \(\bigcap_nF_n\) is \textbf{exactly one point}.
+\item[$\square$]
+  \textbf{§5.7} (exam-style question): (a) Show that \(E=[1,\infty[\)
+  with \(\phi(x)=\frac x2+\frac1x\) has a unique fixed point, and find
+  it. (b) Explain why \(\phi(x)=\frac x2+\frac1x\) has no fixed point in
+  \(]0,\frac12]\).
+\item[$\square$]
+  \textbf{§6.1} (proof to reproduce): For sequentially compact \(K\): 1.
+  \(K\) is \textbf{closed and bounded}. 2. \(K\) is \textbf{complete}.
+  3. Sequential compactness is \textbf{intrinsic} (it does not depend on
+  the ambient space). 4. A \textbf{closed subset} of \(K\) is
+  sequentially compact. 5. Finite unions and arbitrary \ldots{}
+\item[$\square$]
+  \textbf{§6.1} (worked example): (Exercise 6.5.) If \(x_n\to a\), show
+  that \(K=\{a\}\cup\{x_n:n\in\mathbb N\}\) is sequentially compact.
+\item[$\square$]
+  \textbf{§6.2} (proof to reproduce): \textbf{Continuous image of
+  compact is compact.} If \(K\) is sequentially compact and \(f\) is
+  continuous, then \(f[K]\) is sequentially compact.
+\item[$\square$]
+  \textbf{§6.2} (worked example): (2022 Q4(c).) Prove that an isometry
+  \(f:K\to K\) of a sequentially compact space is surjective.
+\item[$\square$]
+  \textbf{§6.2} (worked example): (2023 Q4(a).) Which properties of a
+  set does a continuous map preserve? Give counterexamples for those it
+  doesn't, and show why compactness of the domain matters for inverse
+  continuity.
+\item[$\square$]
+  \textbf{§6.3} (proof to reproduce): If each \(E_k\) is sequentially
+  compact, so is \(\prod_kE_k\) with the product metric of §3.5/§4.7.
+  \textbf{Baby Tychonoff:} finite products of sequentially compact
+  spaces are sequentially compact.
+\item[$\square$]
+  \textbf{§6.4} (proof to reproduce): \textbf{Heine--Borel.} In
+  \(\mathbb R^N\) with any \(\ell^p\) metric, \(K\) is sequentially
+  compact ⟺ \(K\) is \textbf{closed and bounded}.
+\item[$\square$]
+  \textbf{§6.4} (worked example): (2024 Q4(b) idea.) If the closed unit
+  ball of a normed space is compact, show that every closed bounded set
+  is compact.
+\item[$\square$]
+  \textbf{§6.5} (proof to reproduce): \textbf{\(E\) is sequentially
+  compact ⟺ \(E\) is complete and totally bounded.}
+\item[$\square$]
+  \textbf{§6.6} (proof to reproduce): \textbf{Remarkable properties.}
+  (a) \(Z\) is sequentially compact. (b) \(\phi:C\to Z\),
+  \(\phi(x)=2\sum_nx_n3^{-n}\), is a \textbf{homeomorphism} from Cantor
+  space. (c) \(Z\) is \textbf{uncountable}. (d) \(Z\) is \textbf{nowhere
+  dense} in \(\mathbb R\). (e) \(Z\) has \textbf{length 0}. (Its
+  \ldots{}
+\item[$\square$]
+  \textbf{Mock exam} (exam-style question): \textbf{Q1.} (a) Define a
+  metric. (b) Let \((E,d)\) be a metric space and \(\rho=\frac d{1+d}\).
+  Prove that \(\rho\) is a metric bounded by 1. (c) Prove that \(\rho\)
+  and \(d\) have the same convergent sequences. (d) Are they Lipschitz
+  equivalent on \(\mathbb R\)?
+\item[$\square$]
+  \textbf{Mock exam} (exam-style question): \textbf{Q2.} (a) Define
+  open, closed and the closure \(\overline A\). (b) Prove that
+  \(B_r[a]\) is closed. (c) Prove
+  \(\overline{A\cup B}=\overline A\cup\overline B\), and show that
+  equality can fail for \(\cap\). (d) Show that
+  \(\overline{B_1(a)}\ne B_1[a]\) in a discrete space with at least two
+  points. (e) Prove that \(f\) is continuous iff preimages of open sets
+  are open.
+\item[$\square$]
+  \textbf{Mock exam} (exam-style question): \textbf{Q3.} (a) Define
+  Cauchy and complete. (b) Prove that \(A\subseteq E\) complete ⇒ \(A\)
+  closed, and \(E\) complete with \(A\) closed ⇒ \(A\) complete. (c)
+  Prove that \((C[0,1],d_{\sup})\) is complete. (d) Show that
+  \(\phi(f)(t)=t+\frac12\int_0^tf\) has a unique fixed point in
+  \(C[0,1]\), and find it.
+\item[$\square$]
+  \textbf{Mock exam} (exam-style question): \textbf{Q4.} (a) Define
+  sequential compactness. (b) Prove that the continuous image of a
+  compact set is compact, and deduce the EVT. (c) Prove that compact
+  implies closed and bounded, and give a closed bounded non-compact set.
+  (d) State Heine--Borel, and classify \(\{x^4+y^4\le1\}\) and
+  \(\{y=\sin x\}\). (e) Prove that an isometry of a compact space into
+  itself is surjective.
+\item[$\square$]
+  \textbf{Mock exam} (exam-style question): \textbf{Q5.} (a) Show that
+  \(\mathbb Q\) is countable and \(\{0,1\}^{\mathbb N}\) is not. (b)
+  Show that the Cantor set is uncountable, compact and nowhere dense.
+  (c) Show that a complete, totally bounded space is sequentially
+  compact.
+\end{itemize}
 
 \end{document}
