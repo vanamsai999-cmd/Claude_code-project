@@ -90,6 +90,7 @@
 \newunicodechar{☐}{\ensuremath{\square}}
 \newunicodechar{↔}{\ensuremath{\leftrightarrow}}
 \newunicodechar{′}{\ensuremath{'}}
+\newunicodechar{✗}{\ensuremath{\times}}
 \newunicodechar{⊆}{\ensuremath{\subseteq}}
 \newunicodechar{Σ}{\ensuremath{\Sigma}}
 \newunicodechar{⊕}{\ensuremath{\oplus}}
@@ -100,6 +101,7 @@
 \makeatletter\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\small\thepage}\fancyhead[L]{\small\color{gray}\@title}\renewcommand{\headrulewidth}{0.3pt}
 \makeatother\setlength{\parskip}{4pt}
 \mkbox{boxtpl}{teal}{Template}{}
+\mkbox{boxnut}{magenta}{This chapter in a nutshell}{}
 \ifLuaTeX
   \usepackage{selnolig}  % disable illegal ligatures
 \fi
@@ -107,7 +109,7 @@
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
 \hypersetup{
-  pdftitle={Study Plan: Monday 7 -\/- Friday 11 December 2026},
+  pdftitle={Study Plan: Tuesday 8 -\/- Saturday 12 December 2026},
   colorlinks=true,
   linkcolor={navy},
   filecolor={Maroon},
@@ -115,14 +117,14 @@
   urlcolor={Blue},
   pdfcreator={LaTeX via pandoc}}
 
-\title{Study Plan: Monday 7 -\/- Friday 11 December 2026}
+\title{Study Plan: Tuesday 8 -\/- Saturday 12 December 2026}
 \usepackage{etoolbox}
 \makeatletter
 \providecommand{\subtitle}[1]{% add subtitle to \maketitle
   \apptocmd{\@title}{\par {\large #1 \par}}{}{}
 }
 \makeatother
-\subtitle{Monday 7 -- Friday 11 December 2026 · MATH6310 · MATH6321 ·
+\subtitle{Tuesday 8 -- Saturday 12 December 2026 · MATH6310 · MATH6321 ·
 MATH6342 · modules only}
 \author{}
 \date{2026/27}
@@ -154,15 +156,15 @@ Focus (each module in chapter order)
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Mon 7 Dec & \textbf{16:00--22:00} & Linear Systems Ch 2 (second half) ·
-Metric Spaces §1 and §4 (start) \\
-Tue 8 Dec & 09:30--21:50 & Metric Spaces §4 (finish) · Cryptography Ch 2
+Tue 8 Dec & 09:30--15:30 & Linear Systems Ch 2 (second half) · Metric
+Spaces §1 and §4 (start) \\
+Wed 9 Dec & 09:30--21:50 & Metric Spaces §4 (finish) · Cryptography Ch 2
 and Ch 3 · Linear Systems Ch 3 · Metric Spaces §5 \\
-Wed 9 Dec & 09:30--20:35 & Cryptography Ch 4 · Linear Systems Ch 4 ·
+Thu 10 Dec & 09:30--20:35 & Cryptography Ch 4 · Linear Systems Ch 4 ·
 Metric Spaces §6 \\
-Thu 10 Dec & 09:30--21:45 & Linear Systems Ch 5 · Cryptography Ch 5 and
+Fri 11 Dec & 09:30--21:45 & Linear Systems Ch 5 · Cryptography Ch 5 and
 Ch 6 · \textbf{Metric Spaces mock} \\
-Fri 11 Dec & 09:30--\textbf{17:00} & Cryptography Ch 7 ·
+Sat 12 Dec & \textbf{11:00--18:30} & Cryptography Ch 7 ·
 \textbf{Cryptography timed paper} · \textbf{Linear Systems mock} \\
 \end{longtable}
 
@@ -197,16 +199,16 @@ block:} work through every result and worked example \emph{with a pen},
 covering the answer first. For Metric Spaces proofs, close the guide and
 rewrite each proof from memory. (3) \textbf{Last 15--20 min:} do the
 practice question without looking, then mark it. Write anything you got
-wrong on a ``weak spots'' list; you will use it on Friday afternoon.
+wrong on a ``weak spots'' list; you will use it on Saturday afternoon.
 
 \end{boxtip}
 
 \hypertarget{the-week}{%
 \section{The week}\label{the-week}}
 
-\hypertarget{monday-7-december-16002200}{%
-\subsection{Monday 7 December
-(16:00--22:00)}\label{monday-7-december-16002200}}
+\hypertarget{tuesday-8-december-09301530}{%
+\subsection{Tuesday 8 December
+(09:30--15:30)}\label{tuesday-8-december-09301530}}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1262}}
@@ -224,26 +226,26 @@ Session (detailed guide section)
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-16:00--17:30 & \textbf{MATH6342} & Ch 2 part 2a (6342 §2.3--2.5, frames
+09:30--11:00 & \textbf{MATH6342} & Ch 2 part 2a (6342 §2.3--2.5, frames
 44--69): diagonalisation, Cayley--Hamilton, \(\exp(tA)\) by three
 methods (always check it), \((A,B,C,D)\) systems, solution formula and
 its proof \\
-17:40--18:40 & \textbf{MATH6342} & Ch 2 part 2b (6342 §2.6--2.7, frames
+11:10--12:10 & \textbf{MATH6342} & Ch 2 part 2b (6342 §2.6--2.7, frames
 70--85): rational functions, transfer function \(T=D+C(sI-A)^{-1}B\),
 realisation (strictly proper and proper) \\
-18:40--19:15 & \emph{Dinner} & \\
-19:15--20:15 & \textbf{MATH6310} & §1 (6310 §1.1--1.4): images and
+12:10--12:45 & \emph{Lunch} & \\
+12:45--13:45 & \textbf{MATH6310} & §1 (6310 §1.1--1.4): images and
 preimages, equivalence relations, countability, Cantor's theorem, binary
 diagonal argument \\
-20:25--22:00 & \textbf{MATH6310} & §4 part 1 (6310 §4.1--4.2): open sets
+13:55--15:30 & \textbf{MATH6310} & §4 part 1 (6310 §4.1--4.2): open sets
 and interior, \textbf{open balls are open} (proof), closed sets, three
 descriptions of closure, closed balls are closed, boundary, closure of
 unions and intersections \\
 \end{longtable}
 
-\hypertarget{tuesday-8-december-09302150}{%
-\subsection{Tuesday 8 December
-(09:30--21:50)}\label{tuesday-8-december-09302150}}
+\hypertarget{wednesday-9-december-09302150}{%
+\subsection{Wednesday 9 December
+(09:30--21:50)}\label{wednesday-9-december-09302150}}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1262}}
@@ -290,9 +292,9 @@ counterexamples); iterate version; integral equations; Cantor
 intersection \\
 \end{longtable}
 
-\hypertarget{wednesday-9-december-09302035}{%
-\subsection{Wednesday 9 December
-(09:30--20:35)}\label{wednesday-9-december-09302035}}
+\hypertarget{thursday-10-december-09302035}{%
+\subsection{Thursday 10 December
+(09:30--20:35)}\label{thursday-10-december-09302035}}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1262}}
@@ -331,9 +333,9 @@ self-isometry \\
 Cantor set and Cantor space \\
 \end{longtable}
 
-\hypertarget{thursday-10-december-09302145}{%
-\subsection{Thursday 10 December
-(09:30--21:45)}\label{thursday-10-december-09302145}}
+\hypertarget{friday-11-december-09302145}{%
+\subsection{Friday 11 December
+(09:30--21:45)}\label{friday-11-december-09302145}}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1262}}
@@ -370,13 +372,13 @@ division, Fermat, \textbf{Pollard rho}, Dixon (two worked examples) \\
 (including the non-invertible-coefficient trap) \\
 19:20--19:45 & \emph{Dinner} & \\
 19:45--21:45 & \textbf{MATH6310 timed} & \textbf{Mock exam} Q1--Q5 at
-the end of the 6310 guide, closed book (≈2 h). Mark it on Friday
+the end of the 6310 guide, closed book (≈2 h). Mark it on Saturday
 afternoon. \\
 \end{longtable}
 
-\hypertarget{friday-11-december-09301700}{%
-\subsection{Friday 11 December
-(09:30--17:00)}\label{friday-11-december-09301700}}
+\hypertarget{saturday-12-december-11001830}{%
+\subsection{Saturday 12 December
+(11:00--18:30)}\label{saturday-12-december-11001830}}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1262}}
@@ -394,16 +396,16 @@ Session (detailed guide section)
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-09:30--12:15 & \textbf{MATH6321} & Ch 7 (6321 §7.1--7.4): knapsack
+11:00--13:45 & \textbf{MATH6321} & Ch 7 (6321 §7.1--7.4): knapsack
 scheme and its lattice, \textbf{simple noisy scheme}, \textbf{Gauss
 reduction} and the attack (NTRU non-examinable) \\
-12:15--13:00 & \emph{Lunch} & \\
-13:00--15:00 & \textbf{MATH6321 timed} & One question per exam block (Ch
+13:45--14:30 & \emph{Lunch} & \\
+14:30--16:30 & \textbf{MATH6321 timed} & One question per exam block (Ch
 1, Ch 2--3, Ch 4, Ch 5--6, Ch 7) from the guide's practice questions,
 calculator allowed, ≈2 h \\
-15:10--16:25 & \textbf{MATH6342 timed} & \textbf{Mock exam} Q1--Q5 at
+16:40--17:55 & \textbf{MATH6342 timed} & \textbf{Mock exam} Q1--Q5 at
 the end of the 6342 guide (≈1 h 15) \\
-16:30--17:00 & \textbf{Marking} & Mark all three mocks; add every error
+18:00--18:30 & \textbf{Marking} & Mark all three mocks; add every error
 to your weak-spots list for the next revision round \\
 \end{longtable}
 
@@ -417,20 +419,20 @@ to your weak-spots list for the next revision round \\
 \item[$\square$]
   §0 Metrics and examples (done Mon 30)
 \item[$\square$]
-  §1 Sets, functions, countability (Mon 7)
+  §1 Sets, functions, countability (Tue 8)
 \item[$\square$]
   §2 Real analysis toolkit (done Tue 1)
 \item[$\square$]
   §3 Fundamentals: balls, Lipschitz maps, sequences, products (done Tue
   1)
 \item[$\square$]
-  §4 Topology (Mon 7 -- Tue 8)
+  §4 Topology (Tue 8 -- Wed 9)
 \item[$\square$]
-  §5 Completeness and Banach's theorem (Tue 8)
+  §5 Completeness and Banach's theorem (Wed 9)
 \item[$\square$]
-  §6 Sequential compactness (Wed 9)
+  §6 Sequential compactness (Thu 10)
 \item[$\square$]
-  Mock exam (Thu 10)
+  Mock exam (Fri 11)
 \end{itemize}
 
 \textbf{MATH6321 Mathematical Cryptography}
@@ -440,19 +442,19 @@ to your weak-spots list for the next revision round \\
 \item[$\square$]
   Ch 1 Classical ciphers, IoC, MutIoC (done Mon 30)
 \item[$\square$]
-  Ch 2 Enigma (Tue 8)
+  Ch 2 Enigma (Wed 9)
 \item[$\square$]
-  Ch 3 LFSRs (Tue 8)
+  Ch 3 LFSRs (Wed 9)
 \item[$\square$]
-  Ch 4 Public key (Wed 9)
+  Ch 4 Public key (Thu 10)
 \item[$\square$]
-  Ch 5 Factorisation (Thu 10)
+  Ch 5 Factorisation (Fri 11)
 \item[$\square$]
-  Ch 6 Discrete logs (Thu 10)
+  Ch 6 Discrete logs (Fri 11)
 \item[$\square$]
-  Ch 7 Post-quantum (Fri 11)
+  Ch 7 Post-quantum (Sat 12)
 \item[$\square$]
-  Timed five-question paper (Fri 11)
+  Timed five-question paper (Sat 12)
 \end{itemize}
 
 \textbf{MATH6342 Linear Systems}
@@ -462,15 +464,15 @@ to your weak-spots list for the next revision round \\
 \item[$\square$]
   Ch 1 Description and block diagrams (done Tue 1)
 \item[$\square$]
-  Ch 2 Matrix theory: frames 31--43 (done Tue 1), frames 44--85 (Mon 7)
+  Ch 2 Matrix theory: frames 31--43 (done Tue 1), frames 44--85 (Tue 8)
 \item[$\square$]
-  Ch 3 Laplace transforms (Tue 8)
+  Ch 3 Laplace transforms (Wed 9)
 \item[$\square$]
-  Ch 4 Frequency response and stability (Wed 9)
+  Ch 4 Frequency response and stability (Thu 10)
 \item[$\square$]
-  Ch 5 Feedback control (Thu 10)
+  Ch 5 Feedback control (Fri 11)
 \item[$\square$]
-  Mock exam (Fri 11)
+  Mock exam (Sat 12)
 \end{itemize}
 
 \end{document}
