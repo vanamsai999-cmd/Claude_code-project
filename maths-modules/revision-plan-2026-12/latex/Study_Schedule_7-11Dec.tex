@@ -1,0 +1,472 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=2cm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage[most]{tcolorbox}
+\usepackage{amssymb,amsmath}
+\usepackage{newunicodechar}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\definecolor{navy}{HTML}{123D6A}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.6em}{}[{\color{navy}\titlerule[1pt]}]
+\titleformat{\subsection}{\large\bfseries\color{navy!80}}{\thesubsection}{0.6em}{}
+\newcommand{\mkbox}[4]{\newtcolorbox{#1}{enhanced,breakable,colback=#2!6,colframe=#2!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,before skip=6pt,after skip=6pt,fontupper=\normalsize,title={#3},coltitle=#2!70!black,fonttitle=\bfseries\small,attach title to upper={\ \ },#4}}
+\mkbox{boxdefn}{blue}{Definition}{}
+\mkbox{boxthm}{violet}{Theorem / Result}{}
+\mkbox{boxex}{teal}{Worked example}{}
+\mkbox{boxtip}{orange}{Exam tip}{}
+\mkbox{boxwarn}{red}{Common mistake}{}
+\mkbox{boxproof}{gray}{Proof}{}
+\mkbox{boxq}{cyan}{Exam-style question}{}
+\mkbox{boxsol}{olive}{Model answer}{}
+\newunicodechar{→}{\ensuremath{\to}}
+\newunicodechar{∎}{\ensuremath{\blacksquare}}
+\newunicodechar{·}{\ensuremath{\cdot}}
+\newunicodechar{⇒}{\ensuremath{\Rightarrow}}
+\newunicodechar{⇐}{\ensuremath{\Leftarrow}}
+\newunicodechar{⟺}{\ensuremath{\Longleftrightarrow}}
+\newunicodechar{✓}{\ensuremath{\checkmark}}
+\newunicodechar{≡}{\ensuremath{\equiv}}
+\newunicodechar{ε}{\ensuremath{\varepsilon}}
+\newunicodechar{δ}{\ensuremath{\delta}}
+\newunicodechar{ρ}{\ensuremath{\rho}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{∩}{\ensuremath{\cap}}
+\newunicodechar{☐}{\ensuremath{\square}}
+\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\newunicodechar{′}{\ensuremath{'}}
+\newunicodechar{⊆}{\ensuremath{\subseteq}}
+\newunicodechar{Σ}{\ensuremath{\Sigma}}
+\newunicodechar{⊕}{\ensuremath{\oplus}}
+\newunicodechar{•}{\textbullet}
+\newunicodechar{°}{\ensuremath{^\circ}}
+\newunicodechar{−}{\ensuremath{-}}
+\newcommand{\R}{\mathbb{R}}\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}
+\makeatletter\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\small\thepage}\fancyhead[L]{\small\color{gray}\@title}\renewcommand{\headrulewidth}{0.3pt}
+\makeatother\setlength{\parskip}{4pt}
+\mkbox{boxtpl}{teal}{Template}{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Study Plan: Monday 7 -\/- Friday 11 December 2026},
+  colorlinks=true,
+  linkcolor={navy},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Study Plan: Monday 7 -\/- Friday 11 December 2026}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Monday 7 -- Friday 11 December 2026 · MATH6310 · MATH6321 ·
+MATH6342 · modules only}
+\author{}
+\date{2026/27}
+
+\begin{document}
+\maketitle
+
+{
+\hypersetup{linkcolor=navy}
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\hypertarget{overview}{%
+\section{Overview}\label{overview}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1277}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1915}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.6809}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Day
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Hours
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Focus
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Mon 7 Dec & \textbf{14:00--22:00} & Linear Systems Ch 2 (second half) ·
+Metric Spaces §4 and §1 \\
+Tue 8 Dec & 09:30--21:00 & Linear Systems Ch 3 · Cryptography Ch 4 ·
+Metric Spaces §5 \\
+Wed 9 Dec & 09:30--21:15 & Linear Systems Ch 4 · Metric Spaces §6 ·
+Cryptography Ch 5 · \textbf{Metric Spaces mock} \\
+Thu 10 Dec & 09:30--21:00 & Linear Systems Ch 5 · Cryptography Ch 6, Ch
+3 and Ch 2 \\
+Fri 11 Dec & 09:30--\textbf{17:00} & Cryptography Ch 7 ·
+\textbf{Cryptography timed paper} · \textbf{Linear Systems mock} \\
+\end{longtable}
+
+\textbf{Breaks built in:} 45 minutes for lunch, 45 minutes for dinner,
+and 10 minutes between sessions. Take a 5-minute break every 50 minutes
+inside long sessions.
+
+\textbf{Already covered on Mon 30 Nov and Tue 1 Dec} (so not repeated
+here): Metric Spaces §0, §2, §3; Cryptography Ch 1; Linear Systems Ch 1
+and Ch 2 part 1 (frames 31--43). If you missed any of these, read that
+part of the detailed guide in the evening of the same day as the related
+topic. Each one is under 2 hours.
+
+\textbf{Which guide to use:} every session points to a section of the
+\textbf{detailed revision guides} (e.g.~``6321 §4.2'' means Section 4.2
+of \texttt{MATH6321\_Detailed\_Revision\_Guide.pdf}). Each section has a
+plain-English explanation, definitions, worked examples, exam tips and a
+practice question with a model answer.
+
+\textbf{Time budget:} Metric Spaces ≈ 10 h · Cryptography ≈ 14 h ·
+Linear Systems ≈ 13 h · timed mocks ≈ 5.5 h.
+
+\begin{boxtip}
+
+\textbf{How to run each session.} (1) \textbf{10 min:} read the
+plain-English summary and the definitions in the guide. (2) \textbf{Main
+block:} work through every result and worked example \emph{with a pen},
+covering the answer first. For Metric Spaces proofs, close the guide and
+rewrite each proof from memory. (3) \textbf{Last 15--20 min:} do the
+practice question without looking, then mark it. Write anything you got
+wrong on a ``weak spots'' list; you will use it on Friday afternoon.
+
+\end{boxtip}
+
+\hypertarget{the-week}{%
+\section{The week}\label{the-week}}
+
+\hypertarget{monday-7-december-14002200}{%
+\subsection{Monday 7 December
+(14:00--22:00)}\label{monday-7-december-14002200}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1262}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1456}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.7282}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Time
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Module
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Session (detailed guide section)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+14:00--15:30 & \textbf{MATH6342} & Ch 2 part 2a (6342 §2.3--2.5, frames
+44--69): diagonalisation, Cayley--Hamilton, \(\exp(tA)\) by three
+methods (always check it), \((A,B,C,D)\) systems, solution formula and
+its proof \\
+15:40--16:45 & \textbf{MATH6342} & Ch 2 part 2b (6342 §2.6--2.7, frames
+70--85): rational functions, transfer function \(T=D+C(sI-A)^{-1}B\),
+realisation (strictly proper and proper) \\
+16:55--18:35 & \textbf{MATH6310} & §4 part 1 (6310 §4.1--4.2): open sets
+and interior, \textbf{open balls are open} (proof), closed sets, three
+descriptions of closure, closed balls are closed, boundary, closure of
+unions and intersections \\
+18:35--19:15 & \emph{Dinner} & \\
+19:15--20:45 & \textbf{MATH6310} & §4 part 2 (6310 §4.3--4.7):
+relative-open-set theorem, continuity equivalences (proof), density and
+separability, homeomorphisms, equivalent metrics (\(\min\{d,1\}\),
+\(\arctan\)), convergence in products \\
+20:55--21:55 & \textbf{MATH6310} & §1 (6310 §1.1--1.4): images and
+preimages, equivalence relations, countability, Cantor's theorem, binary
+diagonal argument \\
+\end{longtable}
+
+\hypertarget{tuesday-8-december-09302100}{%
+\subsection{Tuesday 8 December
+(09:30--21:00)}\label{tuesday-8-december-09302100}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1262}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1456}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.7282}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Time
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Module
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Session (detailed guide section)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+09:30--11:10 & \textbf{MATH6342} & Ch 3 part 1 (6342 §3.1--3.3): Laplace
+table, transforms from the definition, properties, convolution and its
+proof, Lerch, integral equations \\
+11:20--13:00 & \textbf{MATH6342} & Ch 3 part 2 (6342 §3.4--3.6): IVPs by
+Laplace, \(\hat Y=T\hat U\), Jordan form and \(\exp(tJ)\),
+\(\mathcal L(e^{tA})=(sI-A)^{-1}\), partial fractions \\
+13:00--13:45 & \emph{Lunch} & \\
+13:45--15:30 & \textbf{MATH6321} & Ch 4 part 1 (6321 toolkit,
+§4.1--4.2): square-and-multiply, extended Euclid, CRT, primitive roots,
+Diffie--Hellman, discrete logs, RSA \\
+15:40--17:25 & \textbf{MATH6321} & Ch 4 part 2 (6321 §4.3--4.5):
+El-Gamal encryption, RSA and El-Gamal signatures, the hard problems,
+\textbf{weak-key question bank} \\
+17:25--18:10 & \emph{Dinner} & \\
+18:10--19:40 & \textbf{MATH6310} & §5 part 1 (6310 §5.1--5.2):
+completeness, complete ⟺ closed in a complete space, Lipschitz and
+uniform continuity preserve Cauchy sequences,
+\textbf{\(\ell^\infty(S;E)\) complete} (3-step proof), \(C_b\) closed
+(\(\varepsilon/3\)) \\
+19:50--21:00 & \textbf{MATH6310} & §5 part 2 (6310 §5.3--5.7):
+embedding, extension, completion; \textbf{Banach CMT} (proof, recipe,
+counterexamples); iterate version; integral equations; Cantor
+intersection \\
+\end{longtable}
+
+\hypertarget{wednesday-9-december-09302115}{%
+\subsection{Wednesday 9 December
+(09:30--21:15)}\label{wednesday-9-december-09302115}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1262}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1456}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.7282}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Time
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Module
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Session (detailed guide section)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+09:30--12:30 & \textbf{MATH6342} & Ch 4 (6342 §4.1--4.4, frames
+135--161): frequency response, gain and phase (quadrants!), Nyquist
+locus, Bode values in dB, damped-oscillator cases, BIBO theorem and
+proof, resonance \\
+12:30--13:15 & \emph{Lunch} & \\
+13:15--14:45 & \textbf{MATH6310} & §6 part 1 (6310 §6.1--6.2):
+sequential compactness ⇒ closed, bounded, complete; continuous images;
+EVT; continuous bijection ⇒ homeomorphism; Heine--Cantor; compact
+self-isometry \\
+14:55--16:15 & \textbf{MATH6310} & §6 part 2 (6310 §6.3--6.7): Tychonoff
+(diagonal proof), Heine--Borel and classifying sets, total boundedness,
+Cantor set and Cantor space \\
+16:25--18:30 & \textbf{MATH6321} & Ch 5 (6321 §5.1--5.4): trial
+division, Fermat, \textbf{Pollard rho}, Dixon (two worked examples) \\
+18:30--19:15 & \emph{Dinner} & \\
+19:15--21:15 & \textbf{MATH6310 timed} & \textbf{Mock exam} Q1--Q5 at
+the end of the 6310 guide, closed book (≈2 h). Mark it on Friday
+afternoon. \\
+\end{longtable}
+
+\hypertarget{thursday-10-december-09302100}{%
+\subsection{Thursday 10 December
+(09:30--21:00)}\label{thursday-10-december-09302100}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1262}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1456}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.7282}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Time
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Module
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Session (detailed guide section)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+09:30--11:15 & \textbf{MATH6342} & Ch 5 part 1 (6342 §5.1--5.3, frames
+162--185): stable polynomials (positivity proof, Routh for cubics),
+stable rationals \(\mathcal S\), Nyquist criterion, simple feedback
+loop, P/PI/PD design \\
+11:25--12:30 & \textbf{MATH6342} & Ch 5 part 2a (6342 §5.4--5.5, frames
+186--199): Euclid and Bezout for polynomials, matrix completion, coprime
+factorisation algorithm \\
+12:30--13:15 & \emph{Lunch} & \\
+13:15--14:45 & \textbf{MATH6342} & Ch 5 part 2b (6342 §5.6--5.9, frames
+200--218): well-posedness, \textbf{internal stability}
+(hidden-instability example), Youla, positive definite matrices,
+Lyapunov (proof), Sylvester \\
+14:55--17:15 & \textbf{MATH6321} & Ch 6 (6321 §6.1--6.4): brute force,
+\textbf{baby-step giant-step}, Pollard rho for dlogs, index calculus
+(including the non-invertible-coefficient trap) \\
+17:15--18:00 & \emph{Dinner} & \\
+18:00--19:30 & \textbf{MATH6321} & Ch 3 LFSRs (6321 §3.1--3.2):
+recurrence, output, XOR encryption, period, companion matrix,
+\(c_b(x)\), irreducibility, main theorem \\
+19:40--21:00 & \textbf{MATH6321} & Ch 2 Enigma (6321 §2.1): components,
+encryption = decryption, no fixed points, \textbf{all the counting
+formulas} \\
+\end{longtable}
+
+\hypertarget{friday-11-december-09301700}{%
+\subsection{Friday 11 December
+(09:30--17:00)}\label{friday-11-december-09301700}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1262}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1456}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.7282}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Time
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Module
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Session (detailed guide section)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+09:30--12:15 & \textbf{MATH6321} & Ch 7 (6321 §7.1--7.4): knapsack
+scheme and its lattice, \textbf{simple noisy scheme}, \textbf{Gauss
+reduction} and the attack (NTRU non-examinable) \\
+12:15--13:00 & \emph{Lunch} & \\
+13:00--15:00 & \textbf{MATH6321 timed} & One question per exam block (Ch
+1, Ch 2--3, Ch 4, Ch 5--6, Ch 7) from the guide's practice questions,
+calculator allowed, ≈2 h \\
+15:10--16:25 & \textbf{MATH6342 timed} & \textbf{Mock exam} Q1--Q5 at
+the end of the 6342 guide (≈1 h 15) \\
+16:30--17:00 & \textbf{Marking} & Mark all three mocks; add every error
+to your weak-spots list for the next revision round \\
+\end{longtable}
+
+\hypertarget{coverage-checklist}{%
+\section{Coverage checklist}\label{coverage-checklist}}
+
+\textbf{MATH6310 Metric Spaces and Topology}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  §0 Metrics and examples (done Mon 30)
+\item[$\square$]
+  §1 Sets, functions, countability (Mon 7)
+\item[$\square$]
+  §2 Real analysis toolkit (done Tue 1)
+\item[$\square$]
+  §3 Fundamentals: balls, Lipschitz maps, sequences, products (done Tue
+  1)
+\item[$\square$]
+  §4 Topology (Mon 7)
+\item[$\square$]
+  §5 Completeness and Banach's theorem (Tue 8)
+\item[$\square$]
+  §6 Sequential compactness (Wed 9)
+\item[$\square$]
+  Mock exam (Wed 9)
+\end{itemize}
+
+\textbf{MATH6321 Mathematical Cryptography}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  Ch 1 Classical ciphers, IoC, MutIoC (done Mon 30)
+\item[$\square$]
+  Ch 2 Enigma (Thu 10)
+\item[$\square$]
+  Ch 3 LFSRs (Thu 10)
+\item[$\square$]
+  Ch 4 Public key (Tue 8)
+\item[$\square$]
+  Ch 5 Factorisation (Wed 9)
+\item[$\square$]
+  Ch 6 Discrete logs (Thu 10)
+\item[$\square$]
+  Ch 7 Post-quantum (Fri 11)
+\item[$\square$]
+  Timed five-question paper (Fri 11)
+\end{itemize}
+
+\textbf{MATH6342 Linear Systems}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  Ch 1 Description and block diagrams (done Tue 1)
+\item[$\square$]
+  Ch 2 Matrix theory: frames 31--43 (done Tue 1), frames 44--85 (Mon 7)
+\item[$\square$]
+  Ch 3 Laplace transforms (Tue 8)
+\item[$\square$]
+  Ch 4 Frequency response and stability (Wed 9)
+\item[$\square$]
+  Ch 5 Feedback control (Thu 10)
+\item[$\square$]
+  Mock exam (Fri 11)
+\end{itemize}
+
+\end{document}
