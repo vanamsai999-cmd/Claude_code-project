@@ -89,6 +89,7 @@
 \newunicodechar{∩}{\ensuremath{\cap}}
 \newunicodechar{☐}{\ensuremath{\square}}
 \newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\newunicodechar{′}{\ensuremath{'}}
 \newunicodechar{⊆}{\ensuremath{\subseteq}}
 \newunicodechar{Σ}{\ensuremath{\Sigma}}
 \newunicodechar{⊕}{\ensuremath{\oplus}}
@@ -226,7 +227,9 @@ then multiply together the powers whose bits are 1.
 
 \begin{boxex}
 
-\(10^7 \bmod 187\). Since \(7=4+2+1\): \(10^2=100\);
+\textbf{Question.} Compute \(10^7 \bmod 187\) by square-and-multiply.
+
+\textbf{Solution.} \(10^7 \bmod 187\). Since \(7=4+2+1\): \(10^2=100\);
 \(10^4=100^2=10000\equiv89\) (\(187\cdot53=9911\)). So
 \(10^7=10^4\cdot10^2\cdot10\equiv89\cdot100\cdot10\). Then
 \(8900\equiv111\) (\(187\cdot47=8789\)), and
@@ -239,10 +242,13 @@ back-substitute.
 
 \begin{boxex}
 
-\(7^{-1}\bmod 160\): \(160=22\cdot7+6\), \(7=1\cdot6+1\). Back:
-\(1=7-6=7-(160-22\cdot7)=23\cdot7-160\). So \(7^{-1}\equiv23\).
-\(11^{-1}\bmod 48\): \(48=4\cdot11+4\), \(11=2\cdot4+3\),
-\(4=1\cdot3+1\). Back:
+\textbf{Question.} Use the extended Euclidean algorithm to find (a)
+\(7^{-1}\bmod160\) and (b) \(11^{-1}\bmod48\).
+
+\textbf{Solution.} \(7^{-1}\bmod 160\): \(160=22\cdot7+6\),
+\(7=1\cdot6+1\). Back: \(1=7-6=7-(160-22\cdot7)=23\cdot7-160\). So
+\(7^{-1}\equiv23\). \(11^{-1}\bmod 48\): \(48=4\cdot11+4\),
+\(11=2\cdot4+3\), \(4=1\cdot3+1\). Back:
 \(1=4-3=4-(11-2\cdot4)=3\cdot4-11=3(48-4\cdot11)-11=3\cdot48-13\cdot11\).
 So \(11^{-1}\equiv-13\equiv35\) (notes Example 4.25).
 
@@ -281,19 +287,25 @@ Decryption \(d_k(c)\equiv c-k\pmod{26}\). Then
 
 \begin{boxex}
 
-\textbf{Encrypt} MATHS with \(k=7\): M12→19 T, A0→7 H, T19→26≡0 A, H7→14
-O, S18→25 Z. \textbf{THAOZ.} \textbf{Decrypt} WKLV LV IXQ with \(k=3\):
-shift back by 3, giving \textbf{THIS IS FUN} (notes Example 1.2 uses
-\(k=3\)).
+\textbf{Question.} (a) Encrypt MATHS with the Caesar cipher, key
+\(k=7\). (b) Decrypt WKLV LV IXQ, which was encrypted with key \(k=3\).
+
+\textbf{Solution.} \textbf{Encrypt} MATHS with \(k=7\): M12→19 T, A0→7
+H, T19→26≡0 A, H7→14 O, S18→25 Z. \textbf{THAOZ.} \textbf{Decrypt} WKLV
+LV IXQ with \(k=3\): shift back by 3, giving \textbf{THIS IS FUN} (notes
+Example 1.2 uses \(k=3\)).
 
 \end{boxex}
 
 \begin{boxex}
 
-\textbf{Brute force (ciphertext only).} BPQA QA ZWUIV. Try shifts until
-it reads as English. Shifting back by 8: B→T, P→H, Q→I, A→S, \ldots{}
-gives \textbf{THIS IS ROMAN}, so the key is \(k=8\). There are only 26
-keys, so this always works quickly.
+\textbf{Question.} The ciphertext BPQA QA ZWUIV was made with a Caesar
+cipher whose key is unknown. Find the key and the plaintext.
+
+\textbf{Solution.} BPQA QA ZWUIV. Try shifts until it reads as English.
+Shifting back by 8: B→T, P→H, Q→I, A→S, \ldots{} gives \textbf{THIS IS
+ROMAN}, so the key is \(k=8\). There are only 26 keys, so this always
+works quickly.
 
 \end{boxex}
 
@@ -325,9 +337,13 @@ Key \(\sigma\in S_{26}\). \(e_\sigma(m)=\sigma(m)\) and
 
 \begin{boxex}
 
-\textbf{Notes Example 1.5:} \(\sigma=(0\,1)(2\,3)\cdots(24\,25)\) swaps
-A↔B, C↔D, \ldots. CAT → \textbf{DBS} and HELLO → \textbf{GFKKP}. This
-\(\sigma\) is its own inverse, so decrypting is the same operation.
+\textbf{Question.} The substitution key is
+\(\sigma=(0\,1)(2\,3)\cdots(24\,25)\) (swap A↔B, C↔D, \ldots). Encrypt
+CAT and HELLO, and explain how to decrypt.
+
+\textbf{Solution.} \(\sigma=(0\,1)(2\,3)\cdots(24\,25)\) swaps A↔B, C↔D,
+\ldots. CAT → \textbf{DBS} and HELLO → \textbf{GFKKP}. This \(\sigma\)
+is its own inverse, so decrypting is the same operation.
 
 \end{boxex}
 
@@ -402,7 +418,10 @@ letters' numbers (BOB = (1,14,1)). Caesar is the case \(n=1\) (Exercise
 
 \begin{boxex}
 
-ATTACKATDAWN with keyword KEY = (10,4,24):
+\textbf{Question.} Encrypt ATTACKATDAWN with the Vigenère cipher,
+keyword KEY. Then check the answer by decrypting.
+
+\textbf{Solution.} ATTACKATDAWN with keyword KEY = (10,4,24):
 
 \begin{longtable}[]{@{}lllllllllllll@{}}
 \toprule\noalign{}
@@ -424,7 +443,10 @@ hidden.
 
 \begin{boxex}
 
-THESUNANDTHEMAN with keyword MATH = (12,0,19,7) gives
+\textbf{Question.} Encrypt THESUNANDTHEMAN with the Vigenère keyword
+MATH, and explain why the two copies of THE encrypt differently.
+
+\textbf{Solution.} THESUNANDTHEMAN with keyword MATH = (12,0,19,7) gives
 \textbf{FHXZGNTUPTALYAG}. Note that ``THE'' occurs twice (positions 1--3
 and 10--12), but 9 is not a multiple of 4, so the two copies encrypt
 differently (FHX and TAL).
@@ -439,10 +461,14 @@ probably a divisor of that gcd.
 
 \begin{boxex}
 
-A ciphertext contains the trigram QXV starting at positions 4, 22 and
-40, and the trigram BRM at positions 9 and 33. Distances: 18, 36, 18 and
-24. Then \(\gcd(18,36,24)=6\), so the key length is probably 6, or
-perhaps 2 or 3. Test these with the IoC (§1.5).
+\textbf{Question.} A Vigenère ciphertext contains the trigram QXV
+starting at positions 4, 22 and 40, and the trigram BRM at positions 9
+and 33. Use the Kasiski test to suggest the key length.
+
+\textbf{Solution.} A ciphertext contains the trigram QXV starting at
+positions 4, 22 and 40, and the trigram BRM at positions 9 and 33.
+Distances: 18, 36, 18 and 24. Then \(\gcd(18,36,24)=6\), so the key
+length is probably 6, or perhaps 2 or 3. Test these with the IoC (§1.5).
 
 \end{boxex}
 
@@ -466,8 +492,10 @@ For a message \(m_1\dots m_t\) and a key \(k=(k_1,\dots,k_t)\) chosen
 
 \begin{boxex}
 
-HELLO with key XMCKL: 7+23=30≡4 E, 4+12=16 Q, 11+2=13 N, 11+10=21 V,
-14+11=25 Z. \textbf{EQNVZ.}
+\textbf{Question.} Encrypt HELLO with the one-time pad key XMCKL.
+
+\textbf{Solution.} HELLO with key XMCKL: 7+23=30≡4 E, 4+12=16 Q, 11+2=13
+N, 11+10=21 V, 14+11=25 Z. \textbf{EQNVZ.}
 
 \end{boxex}
 
@@ -484,11 +512,15 @@ reused}. Reuse breaks it: subtracting two ciphertexts gives
 
 \begin{boxex}
 
-\textbf{Key reuse with bits} (XOR is the mod-2 version). Suppose
-\(c=m\oplus k\) and \(c'=m'\oplus k\). Then \(c\oplus c'=m\oplus m'\).
-If Eve knows \(m'\) (e.g.~a standard header), she gets
-\(m=c\oplus c'\oplus m'\). For pictures encrypted with the same pad,
-XOR-ing the two ciphertexts shows the overlay of both pictures.
+\textbf{Question.} Two bit-strings \(m\) and \(m'\) are encrypted with
+the \textbf{same} one-time pad key \(k\), giving \(c\) and \(c'\). Show
+what Eve learns, and how she recovers \(m\) if she knows \(m'\).
+
+\textbf{Solution.} \textbf{Key reuse with bits} (XOR is the mod-2
+version). Suppose \(c=m\oplus k\) and \(c'=m'\oplus k\). Then
+\(c\oplus c'=m\oplus m'\). If Eve knows \(m'\) (e.g.~a standard header),
+she gets \(m=c\oplus c'\oplus m'\). For pictures encrypted with the same
+pad, XOR-ing the two ciphertexts shows the overlay of both pictures.
 
 \end{boxex}
 
@@ -538,7 +570,10 @@ only permutes the \(N_i\), so the IoC is unchanged.)
 
 \begin{boxex}
 
-HELLOWORLD (\(t=10\)): L 3 times, O twice. IoC
+\textbf{Question.} Compute the Index of Coincidence of (a) HELLOWORLD
+and (b) MISSISSIPPI.
+
+\textbf{Solution.} HELLOWORLD (\(t=10\)): L 3 times, O twice. IoC
 \(=\frac{3\cdot2+2\cdot1}{10\cdot9}=\frac{8}{90}\approx0.089\).
 MISSISSIPPI (\(t=11\)): M1, I4, S4, P2. IoC
 \(=\frac{0+12+12+2}{11\cdot10}=\frac{26}{110}\approx0.236\). Very lumpy.
@@ -612,8 +647,11 @@ different keys it is usually \(\approx0.0385\).
 
 \begin{boxex}
 
-\(s=\) ABBA, \(r=\) BAAC: A gives \(2\cdot2=4\), B gives \(2\cdot1=2\).
-Total \(6/16=0.375\).
+\textbf{Question.} Compute \(\operatorname{MutIoC}(s,r)\) for \(s=\)
+ABBA and \(r=\) BAAC.
+
+\textbf{Solution.} \(s=\) ABBA, \(r=\) BAAC: A gives \(2\cdot2=4\), B
+gives \(2\cdot1=2\). Total \(6/16=0.375\).
 
 \end{boxex}
 
@@ -638,8 +676,13 @@ Total \(6/16=0.375\).
 
 \begin{boxex}
 
-\textbf{Exam-style table, \(n=4\).} The best shifts are \((i,j,\beta)\):
-(1,2,12), (1,3,19), (2,4,19), (3,4,12). Equations: \(k_1-k_2\equiv12\),
+\textbf{Question.} A Vigenère ciphertext has key length \(n=4\). The
+MutIoC table gives the best shifts \((i,j,\beta)\): (1,2,12), (1,3,19),
+(2,4,19) and (3,4,12). Find the general key, check consistency, and
+identify the keyword.
+
+\textbf{Solution.} The best shifts are \((i,j,\beta)\): (1,2,12),
+(1,3,19), (2,4,19), (3,4,12). Equations: \(k_1-k_2\equiv12\),
 \(k_1-k_3\equiv19\), \(k_2-k_4\equiv19\), \(k_3-k_4\equiv12\). Set
 \(k_1=\lambda\). Then \(k_2=\lambda-12\), \(k_3=\lambda-19\), and
 \(k_4=k_2-19=\lambda-31\equiv\lambda-5\). \textbf{Consistency check}
@@ -729,11 +772,14 @@ Hence \textbf{no letter is ever encrypted to itself} (Corollary 2.10).
 
 \begin{boxex}
 
-\textbf{Using (2) as a quick check.} A suspected crib WETTER is placed
-under a stretch of ciphertext that has an E directly below the plaintext
-E. That alignment is impossible, so the crib must go somewhere else.
-(This idea drives the non-examinable attack, but \emph{stating} the
-property is examinable.)
+\textbf{Question.} A suspected crib WETTER is placed under a stretch of
+Enigma ciphertext, and the ciphertext letter directly below the
+plaintext E is also E. Can the crib be in this position?
+
+\textbf{Solution.} A suspected crib WETTER is placed under a stretch of
+ciphertext that has an E directly below the plaintext E. That alignment
+is impossible, so the crib must go somewhere else. (This idea drives the
+non-examinable attack, but \emph{stating} the property is examinable.)
 
 \end{boxex}
 
@@ -780,8 +826,13 @@ Reflector & any full pairing: \(25!!=7\,905\,853\,580\,625\) & 2 choices
 
 \begin{boxex}
 
-Exactly 2 plugs: \(\binom{26}{4}\cdot3\cdot1=14950\cdot3=44\,850\).
-Exactly 3 plugs:
+\textbf{Question.} How many Enigma plugboard settings use (a) exactly 2
+plugs, (b) exactly 3 plugs, (c) exactly 6 plugs? (d) How many rotor
+settings does a machine have that chooses 3 of 8 rotors in order, each
+with 26 starting positions?
+
+\textbf{Solution.} Exactly 2 plugs:
+\(\binom{26}{4}\cdot3\cdot1=14950\cdot3=44\,850\). Exactly 3 plugs:
 \(\binom{26}{6}\cdot5\cdot3\cdot1=230230\cdot15=3\,453\,450\). Exactly 6
 plugs:
 \(\binom{26}{12}\cdot11\cdot9\cdot7\cdot5\cdot3\cdot1=9\,657\,700\cdot10\,395=100\,391\,791\,500\).
@@ -855,7 +906,11 @@ with taps \(b=(b_0,\dots,b_{n-1})\)} has state
 
 \begin{boxex}
 
-\textbf{Notes Example 3.3:} \(n=6\), \(b=(1,0,1,1,0,0)\), so
+\textbf{Question.} (Notes Example 3.3.) An LFSR has length 6, taps
+\(b=(1,0,1,1,0,0)\) and initial fill 011010. Write the update rule, the
+first few states and the output stream.
+
+\textbf{Solution.} \(n=6\), \(b=(1,0,1,1,0,0)\), so
 \(a_{i+6}=a_i\oplus a_{i+2}\oplus a_{i+3}\). From fill 011010 the states
 are 011010 → 110101 → 101010 → 010100 → \ldots, and the output is
 \(s=0110101001000101111101\ldots\)
@@ -864,8 +919,12 @@ are 011010 → 110101 → 101010 → 010100 → \ldots, and the output is
 
 \begin{boxex}
 
-\textbf{A length-4 LFSR.} \(b=(1,0,0,1)\), so
-\(a_{i+4}=a_i\oplus a_{i+3}\). Fill 0001:
+\textbf{Question.} An LFSR has length 4, taps \(b=(1,0,0,1)\) and
+initial fill 0001. Write the update rule, the first states and output
+bits, and find when the stream repeats.
+
+\textbf{Solution.} \(b=(1,0,0,1)\), so \(a_{i+4}=a_i\oplus a_{i+3}\).
+Fill 0001:
 
 \begin{longtable}[]{@{}lll@{}}
 \toprule\noalign{}
@@ -894,7 +953,12 @@ I=01001001) and XOR with \(s\). Decryption is the same XOR, since
 
 \begin{boxex}
 
-\textbf{Text.} ``HI'' \(=0100100001001001\), using the key from taps
+\textbf{Question.} (a) Encrypt the ASCII text HI using the stream from
+the LFSR with taps \((1,1,0,0)\) and fill 1000. (b) Encrypt the
+\(2\times4\) black-and-white picture 10110100 (read row by row) using
+the stream from taps \((1,0,0,1)\) and fill 0001.
+
+\textbf{Solution.} ``HI'' \(=0100100001001001\), using the key from taps
 \((1,1,0,0)\) with fill 1000 (stream \(1000100110101111\ldots\)):
 \(0100100001001001\oplus1000100110101111=\) \textbf{1100000111100110}.
 \textbf{Picture.} A \(2\times4\) black/white image read row by row is
@@ -1023,9 +1087,13 @@ divisor of \(2^n-1\) with \(c_b(x)\mid x^j+1\)}.
 
 \begin{boxex}
 
-\textbf{(a) \(b=(1,1,0,0)\):} \(c_b=x^4+x+1\) is irreducible. Divisors
-of 15: 1, 3, 5, 15. It divides none of \(x+1\), \(x^3+1\), \(x^5+1\), so
-every non-zero fill has \textbf{period 15} (the maximum). \textbf{(b)
+\textbf{Question.} Use the main theorem to find the period of every
+non-zero fill for the LFSRs with taps (a) \((1,1,0,0)\), (b)
+\((1,0,0,1)\), (c) \((1,1,1,1)\), (d) \((1,1)\).
+
+\textbf{Solution.} \(c_b=x^4+x+1\) is irreducible. Divisors of 15: 1, 3,
+5, 15. It divides none of \(x+1\), \(x^3+1\), \(x^5+1\), so every
+non-zero fill has \textbf{period 15} (the maximum). \textbf{(b)
 \(b=(1,0,0,1)\):} \(c_b=x^4+x^3+1\) is irreducible, so again
 \textbf{period 15}. This matches the table above. \textbf{(c)
 \(b=(1,1,1,1)\):} \(c_b=x^4+x^3+x^2+x+1\) is irreducible and divides
@@ -1038,13 +1106,16 @@ gives \(10001\,10001\ldots\) \textbf{(d) \(b=(1,1)\), \(n=2\):}
 
 \begin{boxex}
 
-\textbf{Reducible cases (the theorem does not apply).} \(b=(1,0,1,0)\):
-\(c_b=x^4+x^2+1=(x^2+x+1)^2\). Here \(\operatorname{ord}(B_b)=6\), so
-periods divide 6. Fill 0110 has period \textbf{3} (0110 → 1101 → 1011 →
-0110); fill 1000 has period \textbf{6}. \(b=(1,1,0,1)\):
-\(c_b=x^4+x^3+x+1=(x+1)^2(x^2+x+1)\). Fills give periods 1, 2, 3 and 6;
-e.g.~1111 has period 1, and 1000 and 0111 have period 6. Notes Example
-3.14, \(b=(1,0,1,1)\): \(B_b^7=I\), so periods divide 7.
+\textbf{Question.} Find the possible periods for the LFSRs with taps (a)
+\((1,0,1,0)\) and (b) \((1,1,0,1)\), where \(c_b(x)\) is reducible.
+
+\textbf{Solution.} \(b=(1,0,1,0)\): \(c_b=x^4+x^2+1=(x^2+x+1)^2\). Here
+\(\operatorname{ord}(B_b)=6\), so periods divide 6. Fill 0110 has period
+\textbf{3} (0110 → 1101 → 1011 → 0110); fill 1000 has period \textbf{6}.
+\(b=(1,1,0,1)\): \(c_b=x^4+x^3+x+1=(x+1)^2(x^2+x+1)\). Fills give
+periods 1, 2, 3 and 6; e.g.~1111 has period 1, and 1000 and 0111 have
+period 6. Notes Example 3.14, \(b=(1,0,1,1)\): \(B_b^7=I\), so periods
+divide 7.
 
 \end{boxex}
 
@@ -1121,18 +1192,24 @@ own secret again. Both end up with \(g^{k_Ak_B}\), while Eve only sees
 
 \begin{boxex}
 
-\textbf{Primitive roots (Example 4.4).} Mod 7: the powers of 2 are 2, 4,
-1, 2, \ldots, which never give 3, so 2 is \textbf{not} primitive. The
-powers of 3 are 3, 2, 6, 4, 5, 1, which give everything, so 3
-\textbf{is} primitive.
+\textbf{Question.} (Notes Example 4.4.) Show that 2 is not a primitive
+root mod 7, but 3 is.
+
+\textbf{Solution.} Mod 7: the powers of 2 are 2, 4, 1, 2, \ldots, which
+never give 3, so 2 is \textbf{not} primitive. The powers of 3 are 3, 2,
+6, 4, 5, 1, which give everything, so 3 \textbf{is} primitive.
 
 \end{boxex}
 
 \begin{boxex}
 
-\(p=23\), \(g=5\), \(k_A=6\), \(k_B=15\). \(5^2\equiv2\),
-\(5^4\equiv4\), \(5^6=5^4\cdot5^2\equiv8\), so \textbf{\(c_A=8\)}.
-\(5^8\equiv16\), and
+\textbf{Question.} Diffie--Hellman with \(p=23\), \(g=5\): Alice's
+secret is \(k_A=6\) and Bob's is \(k_B=15\). What do they send, and what
+is the shared key?
+
+\textbf{Solution.} \(p=23\), \(g=5\), \(k_A=6\), \(k_B=15\).
+\(5^2\equiv2\), \(5^4\equiv4\), \(5^6=5^4\cdot5^2\equiv8\), so
+\textbf{\(c_A=8\)}. \(5^8\equiv16\), and
 \(5^{15}=5^8\cdot5^4\cdot5^2\cdot5\equiv16\cdot4\cdot2\cdot5=640\equiv19\),
 so \textbf{\(c_B=19\)}. Shared key: \(19^6\equiv8^{15}\equiv\)
 \textbf{2}.
@@ -1141,11 +1218,16 @@ so \textbf{\(c_B=19\)}. Shared key: \(19^6\equiv8^{15}\equiv\)
 
 \begin{boxex}
 
-\(p=29\), \(g=2\) (primitive: \(2^{14}\equiv-1\) and \(2^4=16\), so no
-power below 28 is 1). \(k_A=5\) gives \(c_A=32\equiv3\). \(k_B=9\) gives
-\(c_B=512\equiv19\) (\(29\cdot17=493\)). Key: \(19^5\equiv3^9\equiv\)
-\textbf{21}. (Notes Example 4.6 with \(p=89\), \(g=3\), \(k_A=10\),
-\(k_B=25\) gives key 49.)
+\textbf{Question.} Diffie--Hellman with \(p=29\), \(g=2\), \(k_A=5\),
+\(k_B=9\). Check that \(g\) is a primitive root, then find \(c_A\),
+\(c_B\) and the shared key.
+
+\textbf{Solution.} \(p=29\), \(g=2\) (primitive: \(2^{14}\equiv-1\) and
+\(2^4=16\), so no power below 28 is 1). \(k_A=5\) gives
+\(c_A=32\equiv3\). \(k_B=9\) gives \(c_B=512\equiv19\)
+(\(29\cdot17=493\)). Key: \(19^5\equiv3^9\equiv\) \textbf{21}. (Notes
+Example 4.6 with \(p=89\), \(g=3\), \(k_A=10\), \(k_B=25\) gives key
+49.)
 
 \end{boxex}
 
@@ -1203,16 +1285,22 @@ trapdoor.
 
 \begin{boxex}
 
-\(p=11\), \(q=17\): \(N=187\), \(\varphi=160\), \(e=7\), so \(d=23\)
-(toolkit). For \(m=10\): \(c=10^7\equiv\) \textbf{175}. Decrypt:
-\(175^{23}\equiv10\).
+\textbf{Question.} RSA with \(p=11\), \(q=17\) and \(e=7\). Find \(N\),
+\(\varphi(N)\) and \(d\); encrypt \(m=10\), and decrypt the result.
+
+\textbf{Solution.} \(p=11\), \(q=17\): \(N=187\), \(\varphi=160\),
+\(e=7\), so \(d=23\) (toolkit). For \(m=10\): \(c=10^7\equiv\)
+\textbf{175}. Decrypt: \(175^{23}\equiv10\).
 
 \end{boxex}
 
 \begin{boxex}
 
-\textbf{With the CRT speed-up.} \(p=7\), \(q=13\), \(N=91\),
-\(\varphi=72\), \(e=5\). \(72=14\cdot5+2\) and \(5=2\cdot2+1\), so
+\textbf{Question.} RSA with \(p=7\), \(q=13\) and \(e=5\). Find \(d\),
+encrypt \(m=10\), and decrypt using the Chinese remainder theorem.
+
+\textbf{Solution.} \(p=7\), \(q=13\), \(N=91\), \(\varphi=72\), \(e=5\).
+\(72=14\cdot5+2\) and \(5=2\cdot2+1\), so
 \(1=5-2\cdot2=5-2(72-14\cdot5)=29\cdot5-2\cdot72\), giving
 \textbf{\(d=29\)}. For \(m=10\): \(c=10^5=100000\equiv\) \textbf{82} mod
 91. Decrypt mod 7: \(82\equiv5\) and \(29\equiv5\pmod6\), so
@@ -1266,20 +1354,29 @@ For a finite cyclic group \(G\) of order \(q\) with generator \(g\):
 
 \begin{boxex}
 
-\(G=(\mathbb Z/23)^\times\), \(q=22\), \(g=5\), \(k=6\), so
-\textbf{\(h=8\)}. Message \(m=10\) with \(s=3\): \(c_1=5^3=125\equiv\)
-\textbf{10}, \(h^3=512\equiv6\), \(c_2=60\equiv\) \textbf{14}. Decrypt:
-\(c_1^6\equiv6\), and \(6^{-1}\equiv4\) (\(24\equiv1\)), so
-\(m=14\cdot4=56\equiv\) \textbf{10} ✓.
+\textbf{Question.} El-Gamal in \((\mathbb Z/23)^\times\) with \(g=5\)
+and Alice's private key \(k=6\). Find her public \(h\). Bob sends
+\(m=10\) using \(s=3\): compute \((c_1,c_2)\) and show how Alice
+decrypts.
+
+\textbf{Solution.} \(G=(\mathbb Z/23)^\times\), \(q=22\), \(g=5\),
+\(k=6\), so \textbf{\(h=8\)}. Message \(m=10\) with \(s=3\):
+\(c_1=5^3=125\equiv\) \textbf{10}, \(h^3=512\equiv6\), \(c_2=60\equiv\)
+\textbf{14}. Decrypt: \(c_1^6\equiv6\), and \(6^{-1}\equiv4\)
+(\(24\equiv1\)), so \(m=14\cdot4=56\equiv\) \textbf{10} ✓.
 
 \end{boxex}
 
 \begin{boxex}
 
-\(G=(\mathbb Z/29)^\times\), \(g=2\), \(k=7\), so \(h=2^7=128\equiv\)
-\textbf{12}. Message \(m=12\) with \(s=3\): \(c_1=8\),
-\(h^3=12^3=1728\equiv17\), and \(c_2=12\cdot17=204\equiv\) \textbf{1}.
-Decrypt: \(c_1^7=8^7=2^{21}\equiv17\). \(17^{-1}\equiv12\)
+\textbf{Question.} El-Gamal in \((\mathbb Z/29)^\times\) with \(g=2\)
+and private key \(k=7\). Find \(h\), encrypt \(m=12\) with \(s=3\), and
+decrypt.
+
+\textbf{Solution.} \(G=(\mathbb Z/29)^\times\), \(g=2\), \(k=7\), so
+\(h=2^7=128\equiv\) \textbf{12}. Message \(m=12\) with \(s=3\):
+\(c_1=8\), \(h^3=12^3=1728\equiv17\), and \(c_2=12\cdot17=204\equiv\)
+\textbf{1}. Decrypt: \(c_1^7=8^7=2^{21}\equiv17\). \(17^{-1}\equiv12\)
 (\(204=7\cdot29+1\)), so \(m=1\cdot12=\) \textbf{12} ✓.
 
 \end{boxex}
@@ -1321,12 +1418,16 @@ can check it with her \textbf{public} key.
 
 \begin{boxex}
 
-Alice's key is \((N,e)=(91,5)\) with \(d=29\). For \(m_0=3\):
-\(m_1=3^{29}\bmod91=\) \textbf{61}. Verify: \(61^5\equiv3\) ✓. Alice's
-key \((187,7)\) with \(d=23\): \(m_0=5\) gives \(m_1=180\), and
-\(180^7\equiv(-7)^7\equiv5\) ✓. Notes Example 4.25: Alice \((65,11)\)
-with \(d=35\); Bob \((91,5)\) with \(d'=29\); message 6 gives \(c=41\);
-signature \((2,33)\).
+\textbf{Question.} (a) Alice's RSA key is \((N,e)=(91,5)\) with
+\(d=29\). Sign the auxiliary message \(m_0=3\) and verify. (b) Repeat
+for the key \((187,7)\), \(d=23\), \(m_0=5\).
+
+\textbf{Solution.} Alice's key is \((N,e)=(91,5)\) with \(d=29\). For
+\(m_0=3\): \(m_1=3^{29}\bmod91=\) \textbf{61}. Verify: \(61^5\equiv3\)
+✓. Alice's key \((187,7)\) with \(d=23\): \(m_0=5\) gives \(m_1=180\),
+and \(180^7\equiv(-7)^7\equiv5\) ✓. Notes Example 4.25: Alice
+\((65,11)\) with \(d=35\); Bob \((91,5)\) with \(d'=29\); message 6
+gives \(c=41\); signature \((2,33)\).
 
 \end{boxex}
 
@@ -1347,8 +1448,11 @@ signature \((2,33)\).
 
 \begin{boxex}
 
-\(p=23\), \(g=5\), \(k=6\), \(h=8\). Take \(m_0=7\) and \(s=5\):
-\(m_1=5^5\equiv\) \textbf{20}.
+\textbf{Question.} El-Gamal signature with \(p=23\), \(g=5\), \(k=6\)
+(so \(h=8\)). Sign \(m_0=7\) using \(s=5\), and verify the signature.
+
+\textbf{Solution.} \(p=23\), \(g=5\), \(k=6\), \(h=8\). Take \(m_0=7\)
+and \(s=5\): \(m_1=5^5\equiv\) \textbf{20}.
 \(m_2\equiv(7-120)\cdot5^{-1}\equiv19\cdot9=171\equiv\) \textbf{17} (mod
 22). Verify: \(8^{20}\cdot20^{17}\equiv17\) and \(5^7\equiv17\) ✓.
 
@@ -1356,9 +1460,12 @@ signature \((2,33)\).
 
 \begin{boxex}
 
-\(p=29\), \(g=2\), \(k=7\), \(h=12\). Take \(m_0=10\) and \(s=3\)
-(\(\gcd(3,28)=1\); \(3^{-1}\equiv19\) mod 28, since \(57=2\cdot28+1\)):
-\(m_1=2^3=\) \textbf{8}.
+\textbf{Question.} El-Gamal signature with \(p=29\), \(g=2\), \(k=7\)
+(so \(h=12\)). Sign \(m_0=10\) using \(s=3\), and verify the signature.
+
+\textbf{Solution.} \(p=29\), \(g=2\), \(k=7\), \(h=12\). Take \(m_0=10\)
+and \(s=3\) (\(\gcd(3,28)=1\); \(3^{-1}\equiv19\) mod 28, since
+\(57=2\cdot28+1\)): \(m_1=2^3=\) \textbf{8}.
 \(m_2\equiv(10-56)\cdot19=-46\cdot19\equiv10\cdot19=190\equiv\)
 \textbf{22} (mod 28). Verify: \(12^8\cdot8^{22}\equiv9\) and
 \(2^{10}=1024\equiv9\) ✓.
@@ -1472,9 +1579,12 @@ product would exceed \(M\).)
 
 \begin{boxex}
 
-\(143\): \(\sqrt{143}\approx11.96\); 2, 3, 5 and 7 fail, and
-\(11\mid143\), so \(143=11\cdot13\). \(391\): \(\sqrt{391}\approx19.8\);
-2, 3, 5, 7, 11 and 13 fail, and \(17\mid391\), so \(391=17\cdot23\).
+\textbf{Question.} Factor (a) 143 and (b) 391 by trial division.
+
+\textbf{Solution.} \(143\): \(\sqrt{143}\approx11.96\); 2, 3, 5 and 7
+fail, and \(11\mid143\), so \(143=11\cdot13\). \(391\):
+\(\sqrt{391}\approx19.8\); 2, 3, 5, 7, 11 and 13 fail, and
+\(17\mid391\), so \(391=17\cdot23\).
 
 \end{boxex}
 
@@ -1502,9 +1612,11 @@ whether \(a^2-N\) is a square.)
 
 \begin{boxex}
 
-\(143+1=144=12^2\), so \(143=11\cdot13\). \(2021+2^2=2025=45^2\), so
-\(2021=43\cdot47\). \(1927\): \(1927+1=1928\) (not a square),
-\(1927+4=1931\) (not a square), \(1927+9=1936=44^2\). So
+\textbf{Question.} Factor 143, 2021, 1927 and 5959 by Fermat's method.
+
+\textbf{Solution.} \(143+1=144=12^2\), so \(143=11\cdot13\).
+\(2021+2^2=2025=45^2\), so \(2021=43\cdot47\). \(1927\): \(1927+1=1928\)
+(not a square), \(1927+4=1931\) (not a square), \(1927+9=1936=44^2\). So
 \(1927=41\cdot47\). \(5959+21^2=6400=80^2\), so \(5959=59\cdot101\)
 (this takes 21 tries).
 
@@ -1554,7 +1666,10 @@ and check \(\gcd(x_i\pm x_j,N)\) for pairs. With \(N=143\) and
 
 \begin{boxex}
 
-\(N=8051\), \(x_0=y_0=2\).
+\textbf{Question.} Factor \(N=8051\) by Pollard rho with \(f(x)=x^2+1\)
+and \(x_0=y_0=2\).
+
+\textbf{Solution.} \(N=8051\), \(x_0=y_0=2\).
 
 \begin{longtable}[]{@{}llll@{}}
 \toprule\noalign{}
@@ -1575,8 +1690,11 @@ So \(8051=97\cdot83\). (Example step:
 
 \begin{boxex}
 
-\(N=2021\), \(x_0=y_0=2\): \(x=5,26,677,1584,996\) and
-\(y=26,1584,1727,910,394\). The gcds are 1 until \(i=5\), where
+\textbf{Question.} Factor \(N=2021\) by Pollard rho with \(f(x)=x^2+1\)
+and \(x_0=y_0=2\).
+
+\textbf{Solution.} \(N=2021\), \(x_0=y_0=2\): \(x=5,26,677,1584,996\)
+and \(y=26,1584,1727,910,394\). The gcds are 1 until \(i=5\), where
 \(\gcd(996-394,2021)=\gcd(602,2021)=\) \textbf{43}. So
 \(2021=43\cdot47\).
 
@@ -1633,7 +1751,10 @@ applies. Finding the selection is linear algebra mod 2.
 
 \begin{boxex}
 
-\textbf{\(N=1649\), \(B=5\).} \(41^2\equiv32=2^5\), vector \((1,0,0)\).
+\textbf{Question.} Factor \(N=1649\) by Dixon's method with smoothness
+bound \(B=5\), using \(a=41,42,43\).
+
+\textbf{Solution.} \(41^2\equiv32=2^5\), vector \((1,0,0)\).
 \(42^2\equiv115=5\cdot23\): not smooth, discard.
 \(43^2\equiv200=2^3\cdot5^2\), vector \((1,0,0)\). The two vectors sum
 to zero mod 2, so \((41\cdot43)^2\equiv32\cdot200=6400=80^2\).
@@ -1644,8 +1765,10 @@ to zero mod 2, so \((41\cdot43)^2\equiv32\cdot200=6400=80^2\).
 
 \begin{boxex}
 
-\textbf{\(N=2041\), \(B=7\) (primes 2, 3, 5, 7).} The squares
-\(46^2,\dots,54^2\) mod 2041:
+\textbf{Question.} Factor \(N=2041\) by Dixon's method with \(B=7\),
+using \(a=46,\dots,54\).
+
+\textbf{Solution.} The squares \(46^2,\dots,54^2\) mod 2041:
 
 \begin{longtable}[]{@{}llll@{}}
 \toprule\noalign{}
@@ -1739,22 +1862,27 @@ the table. This takes about \(2\sqrt{|G|}\) steps instead of \(|G|\).
 
 \begin{boxex}
 
-\textbf{\(p=101\), \(g=2\), \(h=37\).} \(|G|=100\), so \(m=10\). Baby
-steps: 1, 2, 4, 8, 16, 32, 64, 27, 54, 7. \(2^{10}=1024\equiv14\) and
-\(14^{-1}\equiv65\), so \(x=65\). Giant steps: 37, 82, 78, 20, 88,
-\textbf{64} (at \(j=5\)). Since \(64=2^6\), \(i=6\).
-\textbf{\(k=6+5\cdot10=56\).}
+\textbf{Question.} Use baby-step giant-step to find
+\(\operatorname{dlog}_2 37\) in \((\mathbb Z/101)^\times\).
+
+\textbf{Solution.} \(|G|=100\), so \(m=10\). Baby steps: 1, 2, 4, 8, 16,
+32, 64, 27, 54, 7. \(2^{10}=1024\equiv14\) and \(14^{-1}\equiv65\), so
+\(x=65\). Giant steps: 37, 82, 78, 20, 88, \textbf{64} (at \(j=5\)).
+Since \(64=2^6\), \(i=6\). \textbf{\(k=6+5\cdot10=56\).}
 
 \end{boxex}
 
 \begin{boxex}
 
-\textbf{\(p=53\), \(g=2\), \(h=45\).} \(|G|=52\), so \(m=8\). Baby
-steps: 1, 2, 4, 8, 16, 32, 11, 22. \(2^8=256\equiv44\) and
-\(44^{-1}\equiv47\) (\(44\cdot47=2068=39\cdot53+1\)), so \(x=47\). Giant
-steps: 45, 48, 30, \textbf{32} (at \(j=3\)), and \(32=2^5\).
-\textbf{\(k=5+3\cdot8=29\).} Check: \(2^{29}\equiv45\) ✓. Notes Example
-6.2: \(p=139\), \(g=2\), \(h=112\) gives \(k=54\).
+\textbf{Question.} Use baby-step giant-step to find
+\(\operatorname{dlog}_2 45\) in \((\mathbb Z/53)^\times\).
+
+\textbf{Solution.} \(|G|=52\), so \(m=8\). Baby steps: 1, 2, 4, 8, 16,
+32, 11, 22. \(2^8=256\equiv44\) and \(44^{-1}\equiv47\)
+(\(44\cdot47=2068=39\cdot53+1\)), so \(x=47\). Giant steps: 45, 48, 30,
+\textbf{32} (at \(j=3\)), and \(32=2^5\). \textbf{\(k=5+3\cdot8=29\).}
+Check: \(2^{29}\equiv45\) ✓. Notes Example 6.2: \(p=139\), \(g=2\),
+\(h=112\) gives \(k=54\).
 
 \end{boxex}
 
@@ -1782,8 +1910,12 @@ there are \(t\) candidate solutions: test each with \(g^k\).
 
 \begin{boxex}
 
-\textbf{\(p=53\), \(g=2\), \(h=30\), \((a_0,b_0)=(1,1)\):}
-\(x_0=60\equiv7\). Thresholds: \(17.67\) and \(35.33\).
+\textbf{Question.} Use the Pollard rho method (with the notes'
+three-region rule) to find \(\operatorname{dlog}_2 30\) in
+\((\mathbb Z/53)^\times\), starting from \((a_0,b_0)=(1,1)\).
+
+\textbf{Solution.} \(x_0=60\equiv7\). Thresholds: \(17.67\) and
+\(35.33\).
 
 \begin{longtable}[]{@{}lllllllll@{}}
 \toprule\noalign{}
@@ -1833,9 +1965,11 @@ and read off \(\operatorname{dlog}h\).
 
 \begin{boxex}
 
-\textbf{\(p=59\), \(g=2\), \(h=37\), \(B=7\).} Step 1: \(2^1=2\), so
-\(\operatorname{dlog}2=1\). \(2^6=64\equiv5\), so
-\(\operatorname{dlog}5=6\). \(2^{18}\equiv7\), so
+\textbf{Question.} Use index calculus with \(B=7\) to find
+\(\operatorname{dlog}_2 37\) in \((\mathbb Z/59)^\times\).
+
+\textbf{Solution.} Step 1: \(2^1=2\), so \(\operatorname{dlog}2=1\).
+\(2^6=64\equiv5\), so \(\operatorname{dlog}5=6\). \(2^{18}\equiv7\), so
 \(\operatorname{dlog}7=18\). \(2^{10}\equiv21=3\cdot7\), so
 \(\operatorname{dlog}3\equiv10-18=-8\equiv\) \textbf{50} (mod 58). Step
 2: \(37\cdot2=74\equiv15=3\cdot5\) (\(s=1\)), so
@@ -1846,11 +1980,16 @@ and read off \(\operatorname{dlog}h\).
 
 \begin{boxex}
 
-\textbf{A trap: non-invertible coefficients.} \(p=37\), \(g=2\) (mod
-36). The relation \(2^6=64\equiv27=3^3\) gives
-\(3\operatorname{dlog}3\equiv6\pmod{36}\). Since \(\gcd(3,36)=3\), this
-only says \(\operatorname{dlog}3\equiv2\pmod{12}\): three candidates, 2,
-14 and 26. Use more relations instead: \(2^{23}\equiv5\), so
+\textbf{Question.} Use index calculus to find
+\(\operatorname{dlog}_2 3\) and then \(\operatorname{dlog}_2 29\) in
+\((\mathbb Z/37)^\times\), dealing with a relation whose coefficient is
+not invertible mod 36.
+
+\textbf{Solution.} \(p=37\), \(g=2\) (mod 36). The relation
+\(2^6=64\equiv27=3^3\) gives \(3\operatorname{dlog}3\equiv6\pmod{36}\).
+Since \(\gcd(3,36)=3\), this only says
+\(\operatorname{dlog}3\equiv2\pmod{12}\): three candidates, 2, 14 and
+26. Use more relations instead: \(2^{23}\equiv5\), so
 \(\operatorname{dlog}5=23\); and \(2^{13}\equiv15=3\cdot5\), so
 \(\operatorname{dlog}3\equiv13-23=-10\equiv\) \textbf{26} ✓ (one of the
 candidates; check \(2^{26}\equiv3\)). Step 2 for \(h=29\):
@@ -1916,11 +2055,16 @@ take the largest term that fits) solves it (Theorem 7.3).
 
 \begin{boxex}
 
-\(1,4,6,20,34,70\) is superincreasing; \(1,4,6,20,30,70\) is not
-(\(1+4+6+20=31>30\)). Greedy on \(3,5,9,20,41\) with \(s=53\): take 41
-(12 left), 9 (3 left), 3 (0 left), so \(s=3+9+41\). Greedy can fail on
-lists that are not superincreasing: for \(2,3,4\) with \(s=5\) it takes
-4 and leaves 1.
+\textbf{Question.} (a) Which of \(1,4,6,20,34,70\) and
+\(1,4,6,20,30,70\) is superincreasing? (b) Solve the knapsack problem
+for \(3,5,9,20,41\) with \(s=53\). (c) Show greedy can fail on \(2,3,4\)
+with \(s=5\).
+
+\textbf{Solution.} \(1,4,6,20,34,70\) is superincreasing;
+\(1,4,6,20,30,70\) is not (\(1+4+6+20=31>30\)). Greedy on
+\(3,5,9,20,41\) with \(s=53\): take 41 (12 left), 9 (3 left), 3 (0
+left), so \(s=3+9+41\). Greedy can fail on lists that are not
+superincreasing: for \(2,3,4\) with \(s=5\) it takes 4 and leaves 1.
 
 \end{boxex}
 
@@ -1946,20 +2090,29 @@ lists that are not superincreasing: for \(2,3,4\) with \(s=5\) it takes
 
 \begin{boxex}
 
-Notes Example 7.7: \(a=(1,2,4,8,16,32)\), \(M=65\), \(w=11\) gives the
-public key \((11,22,44,23,46,27)\). \(x=100110\) gives
-\(c=11+23+46=80\); \(w^{-1}=6\), so \(c'=480\equiv25\), and greedy gives
-16+8+1, i.e.~100110 ✓.
+\textbf{Question.} (Notes Example 7.7.) Bob uses \(a=(1,2,4,8,16,32)\),
+\(M=65\), \(w=11\). Find his public key, encrypt \(x=100110\), and
+decrypt.
+
+\textbf{Solution.} Notes Example 7.7: \(a=(1,2,4,8,16,32)\), \(M=65\),
+\(w=11\) gives the public key \((11,22,44,23,46,27)\). \(x=100110\)
+gives \(c=11+23+46=80\); \(w^{-1}=6\), so \(c'=480\equiv25\), and greedy
+gives 16+8+1, i.e.~100110 ✓.
 
 \end{boxex}
 
 \begin{boxex}
 
-\(a=(3,7,12,25,51)\) (superincreasing; sum 98), \(M=101\), \(w=33\).
-Public key \(b=(99,29,93,17,67)\) (e.g.~\(33\cdot12=396\equiv93\)). Send
-\(x=01101\): \(c=29+93+67=\) \textbf{189}. Decrypt: \(33^{-1}\equiv49\)
-(\(1617=16\cdot101+1\)). \(c'=49\cdot189=9261\equiv70\). Greedy: 51 (19
-left), 12 (7 left), 7 (0 left), so \textbf{\(x=01101\)} ✓.
+\textbf{Question.} Bob uses the superincreasing \(a=(3,7,12,25,51)\),
+\(M=101\), \(w=33\). Find the public key, encrypt \(x=01101\), and
+decrypt.
+
+\textbf{Solution.} \(a=(3,7,12,25,51)\) (superincreasing; sum 98),
+\(M=101\), \(w=33\). Public key \(b=(99,29,93,17,67)\)
+(e.g.~\(33\cdot12=396\equiv93\)). Send \(x=01101\): \(c=29+93+67=\)
+\textbf{189}. Decrypt: \(33^{-1}\equiv49\) (\(1617=16\cdot101+1\)).
+\(c'=49\cdot189=9261\equiv70\). Greedy: 51 (19 left), 12 (7 left), 7 (0
+left), so \textbf{\(x=01101\)} ✓.
 
 \end{boxex}
 
@@ -1975,9 +2128,14 @@ which contain the large \(b_i\), so \(v\) is very likely the
 
 \begin{boxex}
 
-With the public key \((99,29,93,17,67)\) and \(s=189\) from above, the
-solution \(x=01101\) corresponds to \(v=(-1,1,1,-1,1,0)\), of length
-\(\sqrt5\approx2.24\). The rows have lengths around 100.
+\textbf{Question.} For the public key \((99,29,93,17,67)\) and target
+\(s=189\), write down the short lattice vector that corresponds to the
+solution \(x=01101\), and compare its length with the rows.
+
+\textbf{Solution.} With the public key \((99,29,93,17,67)\) and
+\(s=189\) from above, the solution \(x=01101\) corresponds to
+\(v=(-1,1,1,-1,1,0)\), of length \(\sqrt5\approx2.24\). The rows have
+lengths around 100.
 
 \end{boxex}
 
@@ -2014,8 +2172,12 @@ as integers}, and then \(b\equiv tr\pmod s\).
 
 \begin{boxex}
 
-\textbf{Notes Example 7.12.} \(p=137\) (bounds \(\approx5.85\) and
-\(8.28\)), \((s,t)=(7,3)\). \(3^{-1}\equiv46\), so \(v=7\cdot46\equiv\)
+\textbf{Question.} (Notes Example 7.12.) Simple noisy scheme with
+\(p=137\) and private key \((s,t)=(7,3)\). Find the public key; encrypt
+\(r=2\) with \(a=5\); decrypt.
+
+\textbf{Solution.} \(p=137\) (bounds \(\approx5.85\) and \(8.28\)),
+\((s,t)=(7,3)\). \(3^{-1}\equiv46\), so \(v=7\cdot46\equiv\)
 \textbf{48}. Bob: \(r=2\), \(a=5\), so \(e=242\equiv105\). Alice:
 \(b=3\cdot105=315\equiv41\) (\(=5\cdot7+3\cdot2\) ✓).
 \(3^{-1}\equiv5\pmod7\), so \(r=205\equiv\) \textbf{2}.
@@ -2024,11 +2186,15 @@ as integers}, and then \(b\equiv tr\pmod s\).
 
 \begin{boxex}
 
-\(p=163\): \(\sqrt{p/4}\approx6.38\) and \(\sqrt{p/2}\approx9.03\).
-Choose \(s=8\), \(t=5\) (coprime). \(5^{-1}\equiv98\)
-(\(490=3\cdot163+1\)), so \(v=8\cdot98=784\equiv\) \textbf{132}. Public
-key \((163,132)\). Bob: \(r=4\) (\(<6.38\)) and \(a=9\) (\(<9.03\)).
-\(e=9\cdot132+4=1192\equiv\) \textbf{51}. Alice:
+\textbf{Question.} Simple noisy scheme with \(p=163\). Choose a valid
+private key, find the public key, encrypt \(r=4\) with \(a=9\), and
+decrypt.
+
+\textbf{Solution.} \(p=163\): \(\sqrt{p/4}\approx6.38\) and
+\(\sqrt{p/2}\approx9.03\). Choose \(s=8\), \(t=5\) (coprime).
+\(5^{-1}\equiv98\) (\(490=3\cdot163+1\)), so \(v=8\cdot98=784\equiv\)
+\textbf{132}. Public key \((163,132)\). Bob: \(r=4\) (\(<6.38\)) and
+\(a=9\) (\(<9.03\)). \(e=9\cdot132+4=1192\equiv\) \textbf{51}. Alice:
 \(b=5\cdot51=255\equiv92\), and indeed \(as+tr=72+20=92\) ✓.
 \(5^{-1}\equiv5\pmod8\) (\(25\equiv1\)), so \(r=460\equiv\) \textbf{4}
 ✓.
@@ -2079,7 +2245,10 @@ and \(|\cos\theta|\le\frac12\) between \(w_1\) and \(w_2\).
 
 \begin{boxex}
 
-\textbf{Notes Example 7.17.} \((197,267)-2(121,164)=(-45,-61)\);
+\textbf{Question.} (Notes Example 7.17.) Apply Gauss reduction to the
+basis \(v_1=(121,164)\), \(v_2=(197,267)\).
+
+\textbf{Solution.} \((197,267)-2(121,164)=(-45,-61)\);
 \((121,164)+3(-45,-61)=(-14,-19)\); \((-45,-61)-3(-14,-19)=(-3,-4)\);
 \((-14,-19)-5(-3,-4)=(1,1)\); \((-3,-4)+4(1,1)=(1,0)\);
 \((1,1)-(1,0)=(0,1)\). The reduced basis is \((1,0),(0,1)\).
@@ -2088,7 +2257,10 @@ and \(|\cos\theta|\le\frac12\) between \(w_1\) and \(w_2\).
 
 \begin{boxex}
 
-\(v_1=(31,59)\), \(v_2=(37,70)\).
+\textbf{Question.} Apply Gauss reduction to \(v_1=(31,59)\),
+\(v_2=(37,70)\) and find a shortest non-zero vector of the lattice.
+
+\textbf{Solution.} \(v_1=(31,59)\), \(v_2=(37,70)\).
 \(\alpha=\frac{5277}{4442}\approx1.19\to1\): \(v_2\to(6,11)\). Swap.
 \(\alpha=\frac{835}{157}\approx5.32\to5\): \((31,59)-5(6,11)=(1,4)\).
 Swap. \(\alpha=\frac{50}{17}\approx2.94\to3\): \((6,11)-3(1,4)=(3,-1)\).
@@ -2106,14 +2278,17 @@ works as Alice's private key.
 
 \begin{boxex}
 
-\textbf{Attack the key \((163,132)\):} \(v_1=(132,1)\) and
-\(v_2=(163,0)\). \(\alpha=\frac{21516}{17425}\approx1.23\to1\):
-\(v_2\to(31,-1)\). Swap. \(\alpha=\frac{4091}{962}\approx4.25\to4\):
-\((132,1)-4(31,-1)=(8,5)\). Swap.
-\(\alpha=\frac{243}{89}\approx2.73\to3\): \((31,-1)-3(8,5)=(7,-16)\).
-Then \(\alpha=\frac{-24}{89}\to0\), so stop. \textbf{Shortest
-\((8,5)=(s,t)\)}: Eve has the private key. Notes Example 7.19:
-\((137,48)\) gives \((-7,-3)\), i.e.~\(\pm(7,3)\).
+\textbf{Question.} Eve sees the public key \((p,v)=(163,132)\) of the
+simple noisy scheme. Use Gauss reduction to recover a working private
+key.
+
+\textbf{Solution.} \(v_1=(132,1)\) and \(v_2=(163,0)\).
+\(\alpha=\frac{21516}{17425}\approx1.23\to1\): \(v_2\to(31,-1)\). Swap.
+\(\alpha=\frac{4091}{962}\approx4.25\to4\): \((132,1)-4(31,-1)=(8,5)\).
+Swap. \(\alpha=\frac{243}{89}\approx2.73\to3\):
+\((31,-1)-3(8,5)=(7,-16)\). Then \(\alpha=\frac{-24}{89}\to0\), so stop.
+\textbf{Shortest \((8,5)=(s,t)\)}: Eve has the private key. Notes
+Example 7.19: \((137,48)\) gives \((-7,-3)\), i.e.~\(\pm(7,3)\).
 
 \end{boxex}
 
