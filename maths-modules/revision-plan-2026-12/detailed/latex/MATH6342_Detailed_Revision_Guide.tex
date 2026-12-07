@@ -90,6 +90,7 @@
 \newunicodechar{☐}{\ensuremath{\square}}
 \newunicodechar{↔}{\ensuremath{\leftrightarrow}}
 \newunicodechar{′}{\ensuremath{'}}
+\newunicodechar{✗}{\ensuremath{\times}}
 \newunicodechar{⊆}{\ensuremath{\subseteq}}
 \newunicodechar{Σ}{\ensuremath{\Sigma}}
 \newunicodechar{⊕}{\ensuremath{\oplus}}
@@ -353,12 +354,12 @@ then \([\int]\), the other through \([2]\); the paths meet at
 \begin{enumerate}
 \tightlist
 \item
-  \(u\) → \([3]\) → \([\int]\) → \(\Sigma\) ← \([2]\) ← \(u\) (a tap
-  sends \(u\) down both paths), and \(\Sigma\) outputs \(y\). Then
-  \(y=3\int_0^tu+2u\).
+  \textbf{Follow each path from \(u\) to \(\Sigma\).} Upper path: \(u\)
+  enters \([3]\), giving \(3u\), then \([\int]\), giving
+  \(\int_0^t3u=3\int_0^tu\). Lower path: \(u\) enters \([2]\), giving
+  \(2u\).
 \item
-  Each block acts on the signal entering it, and the summing junction
-  adds its inputs.
+  \textbf{The summing junction adds its inputs:} \(y=3\int_0^tu+2u\).
 \end{enumerate}
 
 \end{boxex}
@@ -377,12 +378,12 @@ linear.
 \begin{enumerate}
 \tightlist
 \item
-  Branch 1: \([\int]\) then \([3]\). Branch 2: \([2]\).
+  \textbf{Diagram:} tap \(u\) into two branches. Branch 1: \([\int]\)
+  then \([3]\), giving \(3\int u\). Branch 2: \([2]\), giving \(2u\).
+  Join them at \(\Sigma\), whose output is \(y\).
 \item
-  Join the branches at \(\Sigma\) to give \(y\).
-\item
-  It is linear because each block is linear, and sums and compositions
-  of linear maps are linear: \(L(\lambda u+\mu v)=\lambda Lu+\mu Lv\).
+  \textbf{Linearity:} each block is linear, and sums and compositions of
+  linear maps are linear. So \(L(\lambda u+\mu w)=\lambda Lu+\mu Lw\).
 \end{enumerate}
 
 \end{boxsol}
@@ -428,19 +429,19 @@ gain if \(A\) drops to 500.
 \begin{enumerate}
 \tightlist
 \item
-  Forward path \(G\), feedback path \(H\): \(y=G(u-Hy)\), so
-  \(y=\dfrac{G}{1+GH}\,u\).
+  \textbf{Write the loop equation.} The signal entering \(G\) is
+  \(u-Hy\) (input minus fed-back output), so \(y=G(u-Hy)\).
 \item
-  \textbf{Black's amplifier, with numbers:} \(A=1000\) and
-  \(\theta=0.1\) give gain \(\frac{1000}{1+100}=9.90\).
+  \textbf{Solve for \(y\):} \(y+GHy=Gu\), so \(y(1+GH)=Gu\), and
+  \(y=\dfrac{G}{1+GH}u\).
 \item
-  If the amplifier ages and \(A\) drops to 500, the gain becomes
-  \(\frac{500}{51}=9.80\).
+  \textbf{Black's amplifier} (\(G=A\), \(H=\theta\)): gain
+  \(\frac{1000}{1+1000\cdot0.1}=\frac{1000}{101}\approx9.90\).
 \item
-  Halving \(A\) changed the gain by only 1\%, and it stays close to
-  \(1/\theta=10\).
-\item
-  That insensitivity is the point of feedback.
+  \textbf{If \(A\) halves to 500:}
+  \(\frac{500}{1+50}=\frac{500}{51}\approx9.80\), only 1\% smaller. Both
+  are close to \(1/\theta=10\): feedback makes the gain insensitive to
+  \(A\).
 \end{enumerate}
 
 \end{boxex}
@@ -460,10 +461,14 @@ A loop has forward gain \(G=5\) and \textbf{positive} feedback \(H=0.1\)
 \begin{enumerate}
 \tightlist
 \item
-  \(y=G(u+Hy)\), so \(y=\frac G{1-GH}u=\frac{5}{0.5}u=10u\).
+  \textbf{Positive feedback:} the input to \(G\) is \(u+Hy\), so
+  \(y=G(u+Hy)\).
 \item
-  As \(H\to0.2\), \(GH\to1\) and the gain \(\to\infty\): runaway, like
-  microphone howl.
+  \textbf{Solve:} \(y-GHy=Gu\), so
+  \(y=\frac{G}{1-GH}u=\frac5{1-0.5}u=10u\).
+\item
+  \textbf{As \(H\to0.2\):} \(GH\to1\), the denominator \(\to0\) and the
+  gain \(\to\infty\). That is runaway (howl).
 \end{enumerate}
 
 \end{boxsol}
@@ -499,19 +504,19 @@ differentiators for \(y''+4y'+3y=2u\).
 \begin{enumerate}
 \tightlist
 \item
-  \(y''+4y'+3y=2u\).
+  \textbf{Introduce the velocity} \(v=y'\), so the second-order ODE
+  becomes two first-order ones: \(y'=v\) and \(v'=y''=-3y-4v+2u\).
 \item
-  Integrate twice: \(y=-4\int y-3\int\!\!\int y+2\int\!\!\int u\).
+  \textbf{Integrate each:} \(v=\int(-3y-4v+2u)\) and \(y=\int v\).
 \item
-  \emph{Construction:} set \(v=y'\).
+  \textbf{Draw it:} a summing junction \(\Sigma\) adds three inputs:
+  \(u\) through \([2]\), \(v\) through \([-4]\) and \(y\) through
+  \([-3]\). \(\Sigma\) feeds an integrator whose output is \(v\); \(v\)
+  feeds a second integrator whose output is \(y\). Taps on \(v\) and
+  \(y\) send them back to \(\Sigma\).
 \item
-  Then \(v'=-3y-4v+2u\) and \(y'=v\).
-\item
-  Chain: \(\Sigma\to\int\to v\to\int\to y\), with feedback \([-4]\) from
-  \(v\) and \([-3]\) from \(y\) into \(\Sigma\), and \([2]\) from \(u\)
-  into \(\Sigma\).
-\item
-  \textbf{No differentiators.}
+  \textbf{Check:} reading the diagram gives back \(v'=2u-4v-3y\) and
+  \(y'=v\), i.e.~\(y''+4y'+3y=2u\) ✓. Only integrators are used.
 \end{enumerate}
 
 \end{boxex}
@@ -532,14 +537,28 @@ Neatness earns marks.
 \textbf{Question.} (AE1.1(ii) type.) Draw a block diagram with no
 differentiators for \(y+4y''=2u'+7\int u\).
 
-\textbf{Solution.} \(y+4y''=2u'+7\int u\). Integrate twice:
-\(\int\!\!\int y+4y=2\int u+7\int\!\!\int\!\!\int u\), so
-\[y=-\tfrac14\int\!\!\int y+\tfrac12\int u+\tfrac74\int\!\!\int\!\!\int u.\]
-Diagram: \(u\to[\int]\to\) (tap) \(\to[\tfrac12]\to\Sigma\); from the
-same tap, \(\to[\int]\to[\int]\to[\tfrac74]\to\Sigma\); then
-\(\Sigma\to y\), and feed \(y\) back through
-\([\int]\to[\int]\to[-\tfrac14]\) into \(\Sigma\). Only integrators are
-used.
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Goal:} remove every derivative by integrating. The highest
+  derivative is \(y''\), so integrate both sides twice (zero initial
+  conditions).
+\item
+  \(\int\!\!\int y''=y\), \(\int\!\!\int u'=\int u\) and
+  \(\int\!\!\int(\int u)=\int\!\!\int\!\!\int u\). So
+  \(\int\!\!\int y+4y=2\int u+7\int\!\!\int\!\!\int u\).
+\item
+  \textbf{Solve for \(y\)} (divide by 4):
+  \(y=-\tfrac14\int\!\!\int y+\tfrac12\int u+\tfrac74\int\!\!\int\!\!\int u\).
+\item
+  \textbf{Diagram:} \(u\to[\int]\), then tap: one branch to
+  \([\tfrac12]\to\Sigma\), the other through
+  \([\int][\int]\to[\tfrac74]\to\Sigma\). \(\Sigma\) outputs \(y\), and
+  \(y\) is fed back through \([\int][\int][-\tfrac14]\) into \(\Sigma\).
+  No differentiators are needed.
+\end{enumerate}
 
 \end{boxex}
 
@@ -578,10 +597,18 @@ output \(y\) (and say what changes if the output is the velocity).
 \begin{enumerate}
 \tightlist
 \item
-  \(y''+3y'+2y=u\): \(A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\),
-  \(B=\begin{bmatrix}0\\1\end{bmatrix}\), \(C=[1\ 0]\), \(D=0\).
+  \textbf{States:} \(x_1=y\) and \(x_2=y'\).
 \item
-  If the output is the velocity instead, take \(C=[0\ 1]\).
+  \textbf{Equations:} \(x_1'=x_2\), and
+  \(x_2'=y''=-2y-3y'+u=-2x_1-3x_2+u\).
+\item
+  \textbf{Matrix form:} \(A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\)
+  (row 1 says \(x_1'=x_2\); row 2 holds \(-2,-3\)),
+  \(B=\begin{bmatrix}0\\1\end{bmatrix}\) (\(u\) appears only in
+  \(x_2'\)).
+\item
+  \textbf{Output \(y=x_1\):} \(C=[1\ 0]\), \(D=0\). If the output is the
+  velocity \(x_2\), then \(C=[0\ 1]\).
 \end{enumerate}
 
 \end{boxex}
@@ -612,12 +639,14 @@ equivalent to \(\dfrac{dX}{dt}=AX+Bu\) with
 \begin{enumerate}
 \tightlist
 \item
-  \(mx''+kx=u\).
+  \textbf{Make it monic:} \(x''=-\frac kmx+\frac1mu\).
 \item
-  With \(v=x'\): \(x'=v\) and \(v'=-\frac kmx+\frac1mu\).
+  \textbf{States:} \(x_1=x\) and \(x_2=v=x'\). Then \(x_1'=x_2\) and
+  \(x_2'=-\frac kmx_1+\frac1mu\).
 \item
-  So \(A=\begin{bmatrix}0&1\\-k/m&0\end{bmatrix}\),
-  \(B=\begin{bmatrix}0\\1/m\end{bmatrix}\), \(C=[1\ \ 0]\), \(D=0\).
+  \textbf{Matrices:} \(A=\begin{bmatrix}0&1\\-k/m&0\end{bmatrix}\),
+  \(B=\begin{bmatrix}0\\1/m\end{bmatrix}\), \(C=[1\ 0]\) (the output is
+  \(x\)), \(D=0\).
 \end{enumerate}
 
 \end{boxex}
@@ -633,15 +662,16 @@ differentiators.
 \begin{enumerate}
 \tightlist
 \item
-  \(x'=ax+bu\), \(y'=cx+du\).
+  \textbf{State vector} \(X=(x,y)^\top\). Write each equation in terms
+  of \(x,y,u\): \(x'=a\,x+0\,y+b\,u\) and \(y'=c\,x+0\,y+d\,u\).
 \item
-  State \(X=(x,y)^\top\): \(A=\begin{bmatrix}a&0\\c&0\end{bmatrix}\),
+  \textbf{Read off the coefficients:}
+  \(A=\begin{bmatrix}a&0\\c&0\end{bmatrix}\) and
   \(B=\begin{bmatrix}b\\d\end{bmatrix}\).
 \item
-  Block diagram: \(u\to[b]\to\Sigma_1\to\int\to x\) with
-  \(x\to[a]\to\Sigma_1\); and \(x\to[c]\to\Sigma_2\),
-  \(u\to[d]\to\Sigma_2\), then \(\Sigma_2\to\int\to y\). No
-  differentiators.
+  \textbf{Diagram:} \(\Sigma_1\) adds \([b]u\) and \([a]x\), then
+  \([\int]\) gives \(x\). \(\Sigma_2\) adds \([c]x\) and \([d]u\), then
+  \([\int]\) gives \(y\). No differentiators.
 \end{enumerate}
 
 \end{boxex}
@@ -651,10 +681,22 @@ differentiators.
 \textbf{Question.} Write \(y'''+2y''-y'+y=u\) as \(X'=AX+Bu\) in
 companion form.
 
-\textbf{Solution.} \(y'''+2y''-y'+y=u\): \(X=(y,y',y'')^\top\),
-\(A=\begin{bmatrix}0&1&0\\0&0&1\\-1&1&-2\end{bmatrix}\) (last row
-\(-a_0,-a_1,-a_2\), with \(a_0=1\), \(a_1=-1\), \(a_2=2\)),
-\(B=(0,0,1)^\top\).
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Coefficients} in \(y'''+a_2y''+a_1y'+a_0y=u\): \(a_2=2\),
+  \(a_1=-1\), \(a_0=1\).
+\item
+  \textbf{States} \(X=(y,y',y'')^\top\): \(x_1'=x_2\), \(x_2'=x_3\), and
+  \(x_3'=y'''=-a_0y-a_1y'-a_2y''+u=-x_1+x_2-2x_3+u\).
+\item
+  \textbf{Companion matrix:} the last row is
+  \((-a_0,-a_1,-a_2)=(-1,1,-2)\), so
+  \(A=\begin{bmatrix}0&1&0\\0&0&1\\-1&1&-2\end{bmatrix}\) and
+  \(B=(0,0,1)^\top\).
+\end{enumerate}
 
 \end{boxex}
 
@@ -671,12 +713,13 @@ Write \(2y''+6y'+4y=u\) in \((A,B,C,D)\) form.
 \begin{enumerate}
 \tightlist
 \item
-  Divide by 2: \(y''+3y'+2y=\tfrac12u\).
+  \textbf{Divide by 2:} \(y''+3y'+2y=\frac12u\).
 \item
-  So \(A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\),
-  \(B=\begin{bmatrix}0\\\tfrac12\end{bmatrix}\), \(C=[1\ 0]\), \(D=0\).
+  \textbf{States} \(x_1=y\), \(x_2=y'\): \(x_1'=x_2\) and
+  \(x_2'=-2x_1-3x_2+\frac12u\).
 \item
-  \textbf{Always make the equation monic first.}
+  \textbf{Matrices:} \(A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\),
+  \(B=\begin{bmatrix}0\\1/2\end{bmatrix}\), \(C=[1\ 0]\), \(D=0\).
 \end{enumerate}
 
 \end{boxsol}
@@ -764,12 +807,17 @@ polynomial is \(s^4+2s^3+s^2+4s+2\).
 \begin{enumerate}
 \tightlist
 \item
-  a matrix with characteristic polynomial \(s^4+2s^3+s^2+4s+2\) is
+  \textbf{Match} \(s^4+a_3s^3+a_2s^2+a_1s+a_0\) with
+  \(s^4+2s^3+s^2+4s+2\): \(a_3=2\), \(a_2=1\), \(a_1=4\), \(a_0=2\).
 \item
+  \textbf{Companion matrix} (1s on the superdiagonal; last row
+  \(-a_0,-a_1,-a_2,-a_3\)):
   \(A=\begin{bmatrix}0&1&0&0\\0&0&1&0\\0&0&0&1\\-2&-4&-1&-2\end{bmatrix}\).
 \item
-  (Find the eigenvalues numerically, e.g.~with \texttt{roots} or
-  \texttt{eig} in MATLAB.)
+  \textbf{Why it works:} Prop 0.5 says
+  \(\det(\lambda I-A_c)=\lambda^4+a_3\lambda^3+\dots+a_0\). The
+  eigenvalues are the roots, found numerically (e.g.~with
+  \texttt{eig(A)} in MATLAB).
 \end{enumerate}
 
 \end{boxex}
@@ -779,12 +827,30 @@ polynomial is \(s^4+2s^3+s^2+4s+2\).
 \textbf{Question.} (AE1.4 style.) Find \((sI-A)^{-1}\) for
 \(A=\begin{bmatrix}1&2&0\\0&3&1\\0&0&-1\end{bmatrix}\).
 
-\textbf{Solution.}
-\(A=\begin{bmatrix}1&2&0\\0&3&1\\0&0&-1\end{bmatrix}\). Then \(sI-A\) is
-upper triangular and
-\[(sI-A)^{-1}=\begin{bmatrix}\frac1{s-1}&\frac{2}{(s-1)(s-3)}&\frac{2}{(s-1)(s-3)(s+1)}\\0&\frac1{s-3}&\frac{1}{(s-3)(s+1)}\\0&0&\frac1{s+1}\end{bmatrix}.\]
-\emph{Method:} back-substitution, or the adjugate. Check one entry by
-multiplying out.
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Write}
+  \(sI-A=\begin{bmatrix}s-1&-2&0\\0&s-3&-1\\0&0&s+1\end{bmatrix}\),
+  which is upper triangular, so its inverse is upper triangular too.
+\item
+  \textbf{Diagonal entries:} the reciprocals of the diagonal:
+  \(\frac1{s-1}\), \(\frac1{s-3}\), \(\frac1{s+1}\).
+\item
+  \textbf{Entry (2,3) by back-substitution:} solve
+  \((s-3)m_{23}-1\cdot m_{33}=0\) with \(m_{33}=\frac1{s+1}\), giving
+  \(m_{23}=\frac{1}{(s-3)(s+1)}\).
+\item
+  \textbf{Entry (1,2):} \((s-1)m_{12}-2m_{22}=0\), so
+  \(m_{12}=\frac{2}{(s-1)(s-3)}\). \textbf{Entry (1,3):}
+  \((s-1)m_{13}-2m_{23}=0\), so \(m_{13}=\frac{2}{(s-1)(s-3)(s+1)}\).
+\item
+  \textbf{Check one product:} row 1 of \((sI-A)\) times column 3 of the
+  inverse is
+  \((s-1)\frac{2}{(s-1)(s-3)(s+1)}-2\cdot\frac1{(s-3)(s+1)}=0\) ✓.
+\end{enumerate}
 
 \end{boxex}
 
@@ -799,15 +865,20 @@ multiplying out.
 \begin{enumerate}
 \tightlist
 \item
-  \(A=\begin{bmatrix}1&1&0\\0&2&0\\1&0&3\end{bmatrix}\).
+  \textbf{Form}
+  \(sI-A=\begin{bmatrix}s-1&-1&0\\0&s-2&0\\-1&0&s-3\end{bmatrix}\).
 \item
-  Expand \(\det(sI-A)\) along the middle row, which has only one
-  non-zero entry, \(s-2\): the result is
-  \((s-2)\det\begin{bmatrix}s-1&0\\-1&s-3\end{bmatrix}=(s-1)(s-2)(s-3)\).
+  \textbf{Choose the row with the most zeros:} row 2 has a single
+  non-zero entry, \(s-2\) in position (2,2), with sign \((-1)^{2+2}=+\).
 \item
-  \textbf{2×2 inverse:}
-  \(\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac1{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}\)
-  (the adjugate over the determinant).
+  \textbf{Expand:}
+  \(\det=(s-2)\det\begin{bmatrix}s-1&0\\-1&s-3\end{bmatrix}=(s-2)\big[(s-1)(s-3)-0\big]\).
+\item
+  \textbf{Answer:} \(\chi_A(s)=(s-1)(s-2)(s-3)\), with eigenvalues 1, 2,
+  3.
+\item
+  \textbf{2×2 inverse formula:} swap the diagonal entries, negate the
+  off-diagonal ones, and divide by the determinant.
 \end{enumerate}
 
 \end{boxex}
@@ -825,11 +896,13 @@ Find \((sI-A)^{-1}\) for \(A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\).
 \begin{enumerate}
 \tightlist
 \item
-  \(sI-A=\begin{bmatrix}s&-1\\2&s+3\end{bmatrix}\), with
-  \(\det=s^2+3s+2\).
+  \(sI-A=\begin{bmatrix}s-0&0-1\\0-(-2)&s-(-3)\end{bmatrix}=\begin{bmatrix}s&-1\\2&s+3\end{bmatrix}\).
 \item
-  So
-  \((sI-A)^{-1}=\dfrac1{(s+1)(s+2)}\begin{bmatrix}s+3&1\\-2&s\end{bmatrix}\).
+  \(\det=s(s+3)-(-1)(2)=s^2+3s+2=(s+1)(s+2)\).
+\item
+  \textbf{2×2 inverse:} swap the diagonal, negate the off-diagonal,
+  divide by the det:
+  \(\frac{1}{(s+1)(s+2)}\begin{bmatrix}s+3&1\\-2&s\end{bmatrix}\).
 \end{enumerate}
 
 \end{boxsol}
@@ -926,15 +999,19 @@ bound \(\lVert A\rVert\) above and below for
 \begin{enumerate}
 \tightlist
 \item
-  \(\lVert\operatorname{diag}(3,-5)\rVert=5\), the largest
-  \(|\)entry\(|\).
+  \textbf{Diagonal matrices:}
+  \(\lVert\operatorname{diag}(3,-5)v\rVert^2=9v_1^2+25v_2^2\le25\lVert v\rVert^2\),
+  with equality at \(v=e_2\), so \(\lVert\cdot\rVert=5\).
 \item
-  For \(A=\begin{bmatrix}1&2\\0&1\end{bmatrix}\):
-  \(\lVert A\rVert\le\sqrt{1+4+0+1}=\sqrt6\approx2.45\) (Prop 0.7).
+  \textbf{Upper bound (Prop 0.7):}
+  \(\lVert A\rVert\le\big(\sum|a_{ij}|^2\big)^{1/2}=\sqrt{1+4+0+1}=\sqrt6\approx2.45\).
 \item
-  Also \(\lVert A\rVert\ge\lVert Ae_2\rVert=\sqrt5\approx2.24\).
+  \textbf{Lower bound:} try a unit vector. \(Ae_2=(2,1)^\top\) has
+  length \(\sqrt5\approx2.24\), so \(\lVert A\rVert\ge2.24\).
 \item
-  (The true value is \(1+\sqrt2\approx2.41\).)
+  \textbf{(Exact value, for interest:} the square root of the largest
+  eigenvalue of \(A^\top A=\begin{bmatrix}1&2\\2&5\end{bmatrix}\),
+  namely \(\sqrt{3+2\sqrt2}=1+\sqrt2\approx2.41\).)
 \end{enumerate}
 
 \end{boxex}
@@ -1001,12 +1078,17 @@ for \(A=\begin{bmatrix}1&2\\3&4\end{bmatrix}\).
 \begin{enumerate}
 \tightlist
 \item
-  \(A=\begin{bmatrix}1&2\\3&4\end{bmatrix}\) has
-  \(\chi_A=\lambda^2-5\lambda-2\), so
-  \(A^2=5A+2I=\begin{bmatrix}7&10\\15&22\end{bmatrix}\) ✓ (check by
-  direct multiplication).
+  \textbf{Characteristic polynomial:}
+  \(\chi_A=\lambda^2-\operatorname{tr}(A)\lambda+\det A=\lambda^2-5\lambda+(4-6)=\lambda^2-5\lambda-2\).
 \item
-  Higher powers reduce the same way: \(A^3=5A^2+2A=27A+10I\).
+  \textbf{Cayley--Hamilton:} \(A^2-5A-2I=0\), so
+  \(A^2=5A+2I=\begin{bmatrix}5&10\\15&20\end{bmatrix}+\begin{bmatrix}2&0\\0&2\end{bmatrix}=\begin{bmatrix}7&10\\15&22\end{bmatrix}\).
+\item
+  \textbf{Check directly:}
+  \(\begin{bmatrix}1&2\\3&4\end{bmatrix}^2=\begin{bmatrix}1+6&2+8\\3+12&6+16\end{bmatrix}=\begin{bmatrix}7&10\\15&22\end{bmatrix}\)
+  ✓.
+\item
+  \textbf{\(A^3\):} \(A^3=A\cdot A^2=5A^2+2A=5(5A+2I)+2A=27A+10I\).
 \end{enumerate}
 
 \end{boxex}
@@ -1019,8 +1101,20 @@ Use Cayley--Hamilton to write \(A^{-1}\) for this \(A\).
 
 \begin{boxsol}
 
-\(A^2-5A-2I=0\) gives \(A(A-5I)=2I\), so
-\(A^{-1}=\tfrac12(A-5I)=\begin{bmatrix}-2&1\\\tfrac32&-\tfrac12\end{bmatrix}\).
+\textbf{Step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Cayley--Hamilton:} \(A^2-5A-2I=0\).
+\item
+  \textbf{Factor out \(A\):} \(A(A-5I)=2I\), so
+  \(A\cdot\frac12(A-5I)=I\).
+\item
+  \textbf{Hence}
+  \(A^{-1}=\frac12\begin{bmatrix}1-5&2\\3&4-5\end{bmatrix}=\begin{bmatrix}-2&1\\3/2&-1/2\end{bmatrix}\).
+  Check: \(A A^{-1}=I\) ✓.
+\end{enumerate}
 
 \end{boxsol}
 
@@ -1074,15 +1168,36 @@ If \(Av=\lambda v\), then \(\exp(zA)v=e^{z\lambda}v\). (5)
 \(A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\) by diagonalisation, and
 check your answer.
 
-\textbf{Solution.} \(A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\):
-\(\chi_A=\lambda^2+3\lambda+2=(\lambda+1)(\lambda+2)\). The eigenvectors
-are \((1,\lambda)^\top\) (frame 150 pattern): \((1,-1)^\top\) and
-\((1,-2)^\top\). \(S=\begin{bmatrix}1&1\\-1&-2\end{bmatrix}\),
-\(S^{-1}=\begin{bmatrix}2&1\\-1&-1\end{bmatrix}\), so
-\[\exp(tA)=S\begin{bmatrix}e^{-t}&0\\0&e^{-2t}\end{bmatrix}S^{-1}=\begin{bmatrix}2e^{-t}-e^{-2t}&e^{-t}-e^{-2t}\\-2e^{-t}+2e^{-2t}&-e^{-t}+2e^{-2t}\end{bmatrix}.\]
-\textbf{Check:} at \(t=0\) this is \(I\) ✓. Also
-\(\frac{d}{dt}\big|_{0}=\begin{bmatrix}-2+2&-1+2\\2-4&1-4\end{bmatrix}=A\)
-✓. \emph{(Always do this check. It earns marks and catches errors.)}
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Eigenvalues:}
+  \(\chi_A=\lambda^2+3\lambda+2=(\lambda+1)(\lambda+2)\), so
+  \(\lambda=-1,-2\).
+\item
+  \textbf{Eigenvectors:} solve \((A-\lambda I)v=0\). The first row gives
+  \(-\lambda v_1+v_2=0\), so \(v=(1,\lambda)^\top\): \((1,-1)^\top\) for
+  \(-1\) and \((1,-2)^\top\) for \(-2\).
+\item
+  \textbf{\(S\) and \(S^{-1}\):}
+  \(S=\begin{bmatrix}1&1\\-1&-2\end{bmatrix}\) and \(\det S=-2+1=-1\),
+  so
+  \(S^{-1}=\frac1{-1}\begin{bmatrix}-2&-1\\1&1\end{bmatrix}=\begin{bmatrix}2&1\\-1&-1\end{bmatrix}\).
+\item
+  \textbf{Multiply} \(S\,\operatorname{diag}(e^{-t},e^{-2t})\,S^{-1}\).
+  First,
+  \(S\operatorname{diag}=\begin{bmatrix}e^{-t}&e^{-2t}\\-e^{-t}&-2e^{-2t}\end{bmatrix}\).
+  Then multiply by \(S^{-1}\): entry (1,1) \(=2e^{-t}-e^{-2t}\); (1,2)
+  \(=e^{-t}-e^{-2t}\); (2,1) \(=-2e^{-t}+2e^{-2t}\); (2,2)
+  \(=-e^{-t}+2e^{-2t}\).
+\item
+  \textbf{Check:} at \(t=0\) we get
+  \(\begin{bmatrix}1&0\\0&1\end{bmatrix}\) ✓, and the derivative at 0 is
+  \(\begin{bmatrix}-2+2&-1+2\\2-4&1-4\end{bmatrix}=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}=A\)
+  ✓.
+\end{enumerate}
 
 \end{boxex}
 
@@ -1091,9 +1206,21 @@ are \((1,\lambda)^\top\) (frame 150 pattern): \((1,-1)^\top\) and
 \textbf{Question.} Find \(\exp(tJ)\) for the Jordan block
 \(J=\begin{bmatrix}-1&1\\0&-1\end{bmatrix}\).
 
-\textbf{Solution.} \(J=\begin{bmatrix}-1&1\\0&-1\end{bmatrix}=-I+N\)
-with \(N^2=0\):
-\(\exp(tJ)=e^{-t}(I+tN)=\begin{bmatrix}e^{-t}&te^{-t}\\0&e^{-t}\end{bmatrix}\).
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Split} \(J=-I+N\) with
+  \(N=\begin{bmatrix}0&1\\0&0\end{bmatrix}\). Here \(N^2=0\), and \(-I\)
+  commutes with \(N\).
+\item
+  \textbf{So} \(e^{tJ}=e^{-tI}e^{tN}=e^{-t}(I+tN)\): the series for
+  \(e^{tN}\) stops after \(I+tN\).
+\item
+  \textbf{Answer:}
+  \(e^{-t}\begin{bmatrix}1&t\\0&1\end{bmatrix}=\begin{bmatrix}e^{-t}&te^{-t}\\0&e^{-t}\end{bmatrix}\).
+\end{enumerate}
 
 \end{boxex}
 
@@ -1108,14 +1235,22 @@ with \(U^\top AU\) diagonal, and hence \(\exp(tA)\).
 \begin{enumerate}
 \tightlist
 \item
-  \(A=\begin{bmatrix}1&2\\2&1\end{bmatrix}\) has eigenvalues \(3,-1\)
-  with unit eigenvectors \(\frac1{\sqrt2}(1,1)\) and
-  \(\frac1{\sqrt2}(1,-1)\).
+  \textbf{Eigenvalues:} \(\chi=(\lambda-1)^2-4=0\), so
+  \(\lambda-1=\pm2\), giving \(\lambda=3,-1\).
 \item
-  With \(U=\frac1{\sqrt2}\begin{bmatrix}1&1\\1&-1\end{bmatrix}\) we get
-  \(U^\top AU=\operatorname{diag}(3,-1)\), and
+  \textbf{Unit eigenvectors:} for 3, \((A-3I)v=0\) gives \(v_1=v_2\), so
+  \(\frac1{\sqrt2}(1,1)\). For \(-1\), \(v_1=-v_2\), so
+  \(\frac1{\sqrt2}(1,-1)\). They are orthogonal, as they must be for a
+  symmetric matrix.
 \item
-  \(\exp(tA)=U\exp(t\Delta)U^\top=\frac12\begin{bmatrix}e^{3t}+e^{-t}&e^{3t}-e^{-t}\\e^{3t}-e^{-t}&e^{3t}+e^{-t}\end{bmatrix}\).
+  \textbf{\(U\)} has these as columns, \(U^\top U=I\), and
+  \(U^\top AU=\operatorname{diag}(3,-1)\).
+\item
+  \textbf{Exponential:}
+  \(e^{tA}=U\operatorname{diag}(e^{3t},e^{-t})U^\top\). Multiplying out
+  gives
+  \(\frac12\begin{bmatrix}e^{3t}+e^{-t}&e^{3t}-e^{-t}\\e^{3t}-e^{-t}&e^{3t}+e^{-t}\end{bmatrix}\).
+  Check: at \(t=0\) this is \(I\) ✓.
 \end{enumerate}
 
 \end{boxex}
@@ -1138,15 +1273,18 @@ with \(U^\top AU\) diagonal, and hence \(\exp(tA)\).
 \begin{enumerate}
 \tightlist
 \item
-  \(R=\begin{bmatrix}0&1\\-1&0\end{bmatrix}\) has \(R^2=-I\).
+  \textbf{Powers of \(R\):} \(R^2=-I\), \(R^3=-R\), \(R^4=I\), and then
+  the pattern repeats.
 \item
-  The series splits into even and odd powers:
-  \(\exp(tR)=\cos t\,I+\sin t\,R=\begin{bmatrix}\cos t&\sin t\\-\sin t&\cos t\end{bmatrix}\).
+  \textbf{Split the series:}
+  \(e^{tR}=\sum\frac{t^kR^k}{k!}=\big(1-\frac{t^2}{2!}+\frac{t^4}{4!}-\cdots\big)I+\big(t-\frac{t^3}{3!}+\cdots\big)R=\cos t\,I+\sin t\,R\).
 \item
-  This is the undamped oscillator \(y''+y=0\).
+  \textbf{So}
+  \(e^{tR}=\begin{bmatrix}\cos t&\sin t\\-\sin t&\cos t\end{bmatrix}\),
+  a rotation.
 \item
-  \textbf{3×3 Jordan block} \(J_3(2)\):
-  \(\exp(tJ)=e^{2t}\begin{bmatrix}1&t&t^2/2\\0&1&t\\0&0&1\end{bmatrix}\).
+  \textbf{\(J_3(2)=2I+N\)}, with \(N^2\ne0\) and \(N^3=0\). So
+  \(e^{tJ}=e^{2t}(I+tN+\frac{t^2}2N^2)=e^{2t}\begin{bmatrix}1&t&t^2/2\\0&1&t\\0&0&1\end{bmatrix}\).
 \end{enumerate}
 
 \end{boxex}
@@ -1232,18 +1370,20 @@ satisfy this identity. ∎
 \begin{enumerate}
 \tightlist
 \item
-  \(X'=AX+Bu\) with \(A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\),
-  \(B=(0,1)^\top\), \(X_0=0\), \(u\equiv1\).
+  \textbf{Formula:} \(X(t)=e^{tA}X_0+\int_0^te^{(t-v)A}Bu(v)\,dv\), with
+  \(X_0=0\) and \(u=1\).
 \item
-  Then \(X(t)=\int_0^t\exp((t-v)A)B\,dv\).
+  \textbf{\(e^{\tau A}B\)} is the second column of \(e^{\tau A}\) (from
+  the diagonalisation example):
+  \(\big(e^{-\tau}-e^{-2\tau},\ -e^{-\tau}+2e^{-2\tau}\big)^\top\).
 \item
-  The second column of \(\exp(\tau A)\) is
-  \((e^{-\tau}-e^{-2\tau},\ -e^{-\tau}+2e^{-2\tau})^\top\).
+  \textbf{Substitute \(\tau=t-v\) and integrate the first component:}
+  \(\int_0^t(e^{-\tau}-e^{-2\tau})\,d\tau=\big[-e^{-\tau}+\tfrac12e^{-2\tau}\big]_0^t=(1-e^{-t})-\tfrac12(1-e^{-2t})\).
 \item
-  Integrating over \(\tau\in[0,t]\) gives
-  \(y(t)=X_1(t)=\tfrac12-e^{-t}+\tfrac12e^{-2t}\).
+  \textbf{Simplify:} \(y=X_1=\tfrac12-e^{-t}+\tfrac12e^{-2t}\).
 \item
-  (Check: \(y''+3y'+2y=1\) and \(y(0)=y'(0)=0\) ✓.)
+  \textbf{Check:} \(y(0)=\frac12-1+\frac12=0\) ✓, \(y'=e^{-t}-e^{-2t}\)
+  so \(y'(0)=0\) ✓, and \(y''+3y'+2y=1\) ✓.
 \end{enumerate}
 
 \end{boxex}
@@ -1258,10 +1398,12 @@ are the shapes of \(A\), \(B\), \(C\), \(D\) and the transfer function?
 \begin{enumerate}
 \tightlist
 \item
-  With 2 inputs, 3 states and 1 output: \(A\) is \(3\times3\), \(B\) is
-  \(3\times2\), \(C\) is \(1\times3\), \(D\) is \(1\times2\).
+  \textbf{Rule:} \(A\) is (states × states), \(B\) is (states × inputs),
+  \(C\) is (outputs × states), \(D\) is (outputs × inputs).
 \item
-  The transfer function is \(1\times2\).
+  \textbf{Here:} \(A\) is \(3\times3\), \(B\) is \(3\times2\), \(C\) is
+  \(1\times3\) and \(D\) is \(1\times2\). The transfer function
+  \(T=D+C(sI-A)^{-1}B\) is \(1\times2\).
 \end{enumerate}
 
 \end{boxex}
@@ -1280,10 +1422,16 @@ of constants formula.
 \begin{enumerate}
 \tightlist
 \item
-  \(x(t)=e^{-2t}\cdot1+\int_0^te^{-2(t-v)}\cdot3\,dv=e^{-2t}+\tfrac32(1-e^{-2t})=\tfrac32-\tfrac12e^{-2t}\).
+  \textbf{Formula:} \(x(t)=e^{-2t}x_0+\int_0^te^{-2(t-v)}u(v)\,dv\),
+  with \(x_0=1\) and \(u=3\).
 \item
-  Check: \(x(0)=1\) ✓, and \(x'=e^{-2t}\), while
-  \(-2x+3=-3+e^{-2t}+3=e^{-2t}\) ✓.
+  \textbf{Integral:}
+  \(3e^{-2t}\int_0^te^{2v}dv=3e^{-2t}\cdot\frac{e^{2t}-1}2=\frac32(1-e^{-2t})\).
+\item
+  \textbf{Total:}
+  \(x=e^{-2t}+\frac32-\frac32e^{-2t}=\frac32-\frac12e^{-2t}\).
+\item
+  \textbf{Check:} \(x(0)=1\) ✓; \(x'=e^{-2t}\), and \(-2x+3=e^{-2t}\) ✓.
 \end{enumerate}
 
 \end{boxsol}
@@ -1336,15 +1484,16 @@ poles.
 \begin{enumerate}
 \tightlist
 \item
-  \(A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\),
-  \(B=\begin{bmatrix}0\\1\end{bmatrix}\), \(C=[1\ 0]\), \(D=0\).
+  \textbf{Resolvent:} \(sI-A=\begin{bmatrix}s&-1\\2&s+3\end{bmatrix}\),
+  with \(\det=s(s+3)+2=s^2+3s+2\). So
+  \((sI-A)^{-1}=\frac{1}{s^2+3s+2}\begin{bmatrix}s+3&1\\-2&s\end{bmatrix}\).
 \item
-  \((sI-A)^{-1}=\dfrac1{s^2+3s+2}\begin{bmatrix}s+3&1\\-2&s\end{bmatrix}\).
+  \textbf{Multiply:} \((sI-A)^{-1}B\) is the second column,
+  \(\frac{1}{s^2+3s+2}(1,s)^\top\). Then \(C=[1\ 0]\) picks the first
+  entry.
 \item
-  So \(T(s)=C(sI-A)^{-1}B=\) (the \((1,2)\) entry)
-  \(=\dfrac1{s^2+3s+2}=\dfrac1{(s+1)(s+2)}\).
-\item
-  The poles \(-1,-2\) are the eigenvalues ✓.
+  \textbf{Answer:} \(T(s)=\frac1{s^2+3s+2}=\frac1{(s+1)(s+2)}\), with
+  poles \(-1,-2\), the eigenvalues of \(A\) ✓.
 \end{enumerate}
 
 \end{boxex}
@@ -1354,10 +1503,18 @@ poles.
 \textbf{Question.} Find the transfer function of the MIMO system
 \(A=\operatorname{diag}(-1,-2)\), \(B=I_2\), \(C=[1\ 1]\), \(D=0\).
 
-\textbf{Solution.} \(A=\operatorname{diag}(-1,-2)\), \(B=I_2\),
-\(C=[1\ 1]\), \(D=0\):
-\(T(s)=C(sI-A)^{-1}B=\big[\tfrac1{s+1}\ \ \tfrac1{s+2}\big]\), a
-\(1\times2\) matrix of strictly proper functions.
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Resolvent of a diagonal matrix:}
+  \((sI-A)^{-1}=\operatorname{diag}\big(\frac1{s+1},\frac1{s+2}\big)\).
+\item
+  \textbf{With \(B=I\):}
+  \(C(sI-A)^{-1}=[1\ 1]\operatorname{diag}(\dots)=\big[\frac1{s+1}\ \ \frac1{s+2}\big]\).
+  This is \(1\times2\): one output, two inputs.
+\end{enumerate}
 
 \end{boxex}
 
@@ -1403,17 +1560,23 @@ using Prop 0.5 for the determinant. ∎
 \begin{enumerate}
 \tightlist
 \item
+  \textbf{(a) Read the coefficients.} Denominator \(s^3+2s^2+3s+1\):
+  \(\alpha_0=1\), \(\alpha_1=3\), \(\alpha_2=2\). Numerator
+  \(2s^2+s+4\): \(\gamma_0=4\), \(\gamma_1=1\), \(\gamma_2=2\).
+\item
+  \textbf{Companion realisation:}
   \(A=\begin{bmatrix}0&1&0\\0&0&1\\-1&-3&-2\end{bmatrix}\),
-  \(B=\begin{bmatrix}0\\0\\1\end{bmatrix}\), \(C=[4\ 1\ 2]\), \(D=0\).
+  \(B=(0,0,1)^\top\), \(C=[\gamma_0\ \gamma_1\ \gamma_2]=[4\ 1\ 2]\),
+  \(D=0\).
 \item
-  (Notes frame 79: \(\frac{2s^2+3s+1}{s^3+6s^2+8s-2}\) gives last row
-  \([2\ -8\ -6]\) and \(C=[1\ 3\ 2]\).)
+  \textbf{(b) Proper case:}
+  \(D=\lim_{s\to\infty}\frac{s^2+1}{s^2+3s+2}=1\). Then
+  \(T-1=\frac{s^2+1-(s^2+3s+2)}{s^2+3s+2}=\frac{-3s-1}{s^2+3s+2}\).
 \item
-  \textbf{Proper case:}
-  \(T=\dfrac{s^2+1}{s^2+3s+2}=1+\dfrac{-3s-1}{s^2+3s+2}\).
-\item
-  So \(D=1\), \(A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\),
-  \(B=\begin{bmatrix}0\\1\end{bmatrix}\), \(C=[-1\ -3]\).
+  \textbf{Realise the strictly proper part:} \(\alpha_0=2\),
+  \(\alpha_1=3\), \(\gamma_0=-1\), \(\gamma_1=-3\). So
+  \(A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\),
+  \(B=\begin{bmatrix}0\\1\end{bmatrix}\), \(C=[-1\ -3]\), \(D=1\).
 \end{enumerate}
 
 \end{boxex}
@@ -1442,12 +1605,17 @@ fed back into the first \(\Sigma\) and \(U\to[D]\) into the second.
 \begin{enumerate}
 \tightlist
 \item
-  \(T=\dfrac{2s^2+3}{s^2+2s+5}\).
+  \textbf{\(D\) = the limit as \(s\to\infty\):} the leading coefficients
+  give \(D=2/1=2\).
 \item
-  \(D=\lim_{s\to\infty}T=2\), and \(T-2=\dfrac{-4s-7}{s^2+2s+5}\).
+  \textbf{Subtract:}
+  \(T-2=\frac{2s^2+3-2(s^2+2s+5)}{s^2+2s+5}=\frac{-4s-7}{s^2+2s+5}\).
 \item
-  So \(A=\begin{bmatrix}0&1\\-5&-2\end{bmatrix}\),
-  \(B=\begin{bmatrix}0\\1\end{bmatrix}\), \(C=[-7\ \ -4]\), \(D=2\).
+  \textbf{Coefficients:} \(\alpha_0=5\), \(\alpha_1=2\),
+  \(\gamma_0=-7\), \(\gamma_1=-4\).
+\item
+  \textbf{Realisation:} \(A=\begin{bmatrix}0&1\\-5&-2\end{bmatrix}\),
+  \(B=\begin{bmatrix}0\\1\end{bmatrix}\), \(C=[-7\ -4]\), \(D=2\).
 \end{enumerate}
 
 \end{boxex}
@@ -1541,13 +1709,22 @@ from the definition, and deduce \(\mathcal L(\sin^2\omega t)\).
 \begin{enumerate}
 \tightlist
 \item
-  \(\mathcal L(\cos2\omega t)(s)=\int_0^\infty e^{-st}\cos2\omega t\,dt=\operatorname{Re}\int_0^\infty e^{-(s-2i\omega)t}dt=\operatorname{Re}\dfrac1{s-2i\omega}=\dfrac{s}{s^2+4\omega^2}\)
-  (for \(s>0\)).
+  \textbf{Use complex exponentials:}
+  \(\cos2\omega t=\operatorname{Re}e^{2i\omega t}\).
 \item
-  Alternatively, integrate by parts twice and solve for the integral.
+  \(\int_0^\infty e^{-st}e^{2i\omega t}dt=\int_0^\infty e^{-(s-2i\omega)t}dt=\Big[\frac{-e^{-(s-2i\omega)t}}{s-2i\omega}\Big]_0^\infty=\frac{1}{s-2i\omega}\),
+  since \(|e^{-(s-2i\omega)t}|=e^{-st}\to0\) for \(s>0\).
 \item
-  Then \(\sin^2\omega t=\frac12(1-\cos2\omega t)\), so
-  \(\mathcal L(\sin^2\omega t)=\dfrac1{2s}-\dfrac{s}{2(s^2+4\omega^2)}=\dfrac{2\omega^2}{s(s^2+4\omega^2)}\).
+  \textbf{Real part:}
+  \(\frac1{s-2i\omega}=\frac{s+2i\omega}{s^2+4\omega^2}\), whose real
+  part is \(\frac{s}{s^2+4\omega^2}\). So
+  \(\mathcal L(\cos2\omega t)=\frac{s}{s^2+4\omega^2}\).
+\item
+  \textbf{Double angle:} \(\sin^2\omega t=\frac12(1-\cos2\omega t)\). By
+  linearity, \(\mathcal L=\frac1{2s}-\frac{s}{2(s^2+4\omega^2)}\).
+\item
+  \textbf{Common denominator:}
+  \(\frac{(s^2+4\omega^2)-s^2}{2s(s^2+4\omega^2)}=\frac{2\omega^2}{s(s^2+4\omega^2)}\).
 \end{enumerate}
 
 \end{boxex}
@@ -1562,9 +1739,18 @@ the definition.
 \begin{enumerate}
 \tightlist
 \item
-  \(\mathcal L(x^2)=2/s^3\) by integrating by parts twice.
+  \textbf{Definition:}
+  \(\mathcal L(x^2)=\lim_{R\to\infty}\int_0^Rx^2e^{-sx}dx\).
 \item
-  The boundary terms vanish since \(R^ke^{-sR}\to0\) for \(s>0\).
+  \textbf{Integrate by parts} with \(u=x^2\), \(dv=e^{-sx}dx\):
+  \(=\big[-\frac{x^2e^{-sx}}{s}\big]_0^R+\frac2s\int_0^Rxe^{-sx}dx\).
+\item
+  \textbf{Again}, with \(u=x\):
+  \(\int_0^Rxe^{-sx}dx=\big[-\frac{xe^{-sx}}s\big]_0^R+\frac1s\int_0^Re^{-sx}dx=\big[-\frac{xe^{-sx}}s\big]_0^R+\frac1{s^2}(1-e^{-sR})\).
+\item
+  \textbf{Let \(R\to\infty\)} (\(R^ke^{-sR}\to0\) for \(s>0\)):
+  \(\int_0^\infty xe^{-sx}=\frac1{s^2}\), so
+  \(\mathcal L(x^2)=\frac2s\cdot\frac1{s^2}=\frac2{s^3}\).
 \end{enumerate}
 
 \end{boxex}
@@ -1580,12 +1766,15 @@ the definition.
 \begin{enumerate}
 \tightlist
 \item
-  \(\mathcal L(te^{2t})=\frac1{(s-2)^2}\) (shift applied to
-  \(\mathcal L(t)=\frac1{s^2}\)).
+  \textbf{\(te^{2t}\):} \(\mathcal L(t)=\frac1{s^2}\), and multiplying
+  by \(e^{2t}\) shifts \(s\to s-2\). So \(\frac1{(s-2)^2}\).
 \item
-  \(\mathcal L(e^{-t}\cos2t)=\frac{s+1}{(s+1)^2+4}\) (shift).
+  \textbf{\(e^{-t}\cos2t\):} \(\mathcal L(\cos2t)=\frac s{s^2+4}\);
+  shift \(s\to s+1\): \(\frac{s+1}{(s+1)^2+4}\).
 \item
-  \(\mathcal L(t\sin t)=-\frac{d}{ds}\frac1{s^2+1}=\frac{2s}{(s^2+1)^2}\).
+  \textbf{\(t\sin t\):} use \(\mathcal L(tf)=-\frac d{ds}\hat f\) with
+  \(\hat f=\frac1{s^2+1}\):
+  \(-\frac{d}{ds}(s^2+1)^{-1}=\frac{2s}{(s^2+1)^2}\).
 \end{enumerate}
 
 \end{boxex}
@@ -1604,9 +1793,12 @@ Find \(\mathcal L(t^2e^{-3t})\) and
 \begin{enumerate}
 \tightlist
 \item
-  \(\frac{2}{(s+3)^3}\) (shift of \(\frac2{s^3}\)).
+  \textbf{\(t^2e^{-3t}\):} \(\mathcal L(t^2)=\frac{2}{s^3}\); shift
+  \(s\to s+3\): \(\frac{2}{(s+3)^3}\).
 \item
-  And \(\frac1s\cdot\frac2{s^2+4}=\frac{2}{s(s^2+4)}\) (integral rule).
+  \textbf{\(\int_0^t\sin2\tau\,d\tau\):}
+  \(\mathcal L(\sin2t)=\frac2{s^2+4}\), and integrating divides by
+  \(s\): \(\frac2{s(s^2+4)}\).
 \end{enumerate}
 
 \end{boxsol}
@@ -1652,18 +1844,26 @@ example).
 \begin{enumerate}
 \tightlist
 \item
-  Solve \(y(t)=t+\int_0^t\sin(t-u)\,y(u)\,du\).
+  \textbf{Recognise the convolution:}
+  \(\int_0^t\sin(t-u)y(u)\,du=(\sin*y)(t)\).
 \item
-  The integral is \(\sin*y\), so
-  \(\hat y=\frac1{s^2}+\frac{\hat y}{s^2+1}\),
-  i.e.~\(\hat y\cdot\frac{s^2}{s^2+1}=\frac1{s^2}\).
+  \textbf{Transform:} \(\mathcal L(t)=\frac1{s^2}\) and
+  \(\mathcal L(\sin*y)=\frac1{s^2+1}\hat y\). So
+  \(\hat y=\frac1{s^2}+\frac{\hat y}{s^2+1}\).
 \item
-  So \(\hat y=\frac{s^2+1}{s^4}=\frac1{s^2}+\frac1{s^4}\), and by Lerch
-  \textbf{\(y(t)=t+\dfrac{t^3}{6}\)}.
+  \textbf{Collect \(\hat y\):}
+  \(\hat y\big(1-\frac1{s^2+1}\big)=\frac1{s^2}\). The bracket is
+  \(\frac{s^2}{s^2+1}\), so
+  \(\hat y=\frac{s^2+1}{s^4}=\frac1{s^2}+\frac1{s^4}\).
 \item
-  \textbf{Notes frame 105:} \(y=2e^{at}+\int_0^te^{b(t-u)}y(u)\,du\)
-  gives \(\hat y=\dfrac{2(s-b)}{(s-a)(s-b-1)}\), so
-  \(y=\dfrac{2(a-b)e^{at}-2e^{(b+1)t}}{a-b-1}\).
+  \textbf{Invert with the table}
+  (\(\mathcal L(t^n)=\frac{n!}{s^{n+1}}\)): \(\frac1{s^2}\to t\) and
+  \(\frac1{s^4}=\frac16\cdot\frac{3!}{s^4}\to\frac{t^3}6\). By Lerch,
+  \textbf{\(y=t+\frac{t^3}6\)}.
+\item
+  \textbf{Notes frame 105:} \(\hat y=\frac2{s-a}+\frac{\hat y}{s-b}\)
+  gives \(\hat y=\frac{2(s-b)}{(s-a)(s-b-1)}\); partial fractions give
+  \(y=\frac{2(a-b)e^{at}-2e^{(b+1)t}}{a-b-1}\).
 \end{enumerate}
 
 \end{boxex}
@@ -1678,11 +1878,15 @@ and check them with Laplace transforms.
 \begin{enumerate}
 \tightlist
 \item
-  \(e^t*e^{2t}=\int_0^te^{t-u}e^{2u}\,du=e^{2t}-e^t\).
+  \textbf{Definition:}
+  \((e^t*e^{2t})(t)=\int_0^te^{t-u}e^{2u}\,du=e^t\int_0^te^{u}\,du=e^t(e^t-1)=e^{2t}-e^t\).
 \item
-  Check: \(\frac1{s-1}\cdot\frac1{s-2}=\frac1{s-2}-\frac1{s-1}\) ✓.
+  \textbf{Check with Laplace:} \(\frac1{s-1}\cdot\frac1{s-2}\). Partial
+  fractions: \(\frac{A}{s-2}+\frac{B}{s-1}\) with \(A=\frac1{2-1}=1\)
+  and \(B=\frac1{1-2}=-1\). This inverts to \(e^{2t}-e^t\) ✓.
 \item
-  Also \(1*1=t\), since \(\frac1s\cdot\frac1s=\frac1{s^2}\).
+  \textbf{\(1*1=\int_0^t1\,du=t\)}, and indeed
+  \(\frac1s\cdot\frac1s=\frac1{s^2}\to t\) ✓.
 \end{enumerate}
 
 \end{boxex}
@@ -1719,18 +1923,26 @@ each integrator into \(1/s\) and each differentiator into \(s\).
 \begin{enumerate}
 \tightlist
 \item
-  \(y''+3y'+2y=e^{-3t}\), \(y(0)=1\), \(y'(0)=0\).
+  \textbf{Transform each term} using \(y(0)=1\), \(y'(0)=0\):
+  \(\mathcal L(y'')=s^2\hat y-s\), \(\mathcal L(y')=s\hat y-1\), and
+  \(\mathcal L(e^{-3t})=\frac1{s+3}\).
 \item
+  \textbf{Substitute:}
   \((s^2\hat y-s)+3(s\hat y-1)+2\hat y=\frac1{s+3}\), so
-  \(\hat y=\dfrac{s+3+\frac1{s+3}}{(s+1)(s+2)}=\dfrac{s^2+6s+10}{(s+1)(s+2)(s+3)}\).
+  \((s^2+3s+2)\hat y=s+3+\frac1{s+3}\).
 \item
-  Partial fractions (cover-up): at \(s=-1\):
-  \(\frac{1-6+10}{(1)(2)}=\frac52\); at \(s=-2\):
-  \(\frac{4-12+10}{(-1)(1)}=-2\); at \(s=-3\):
+  \textbf{Solve:}
+  \(\hat y=\frac{(s+3)^2+1}{(s+1)(s+2)(s+3)}=\frac{s^2+6s+10}{(s+1)(s+2)(s+3)}\).
+\item
+  \textbf{Partial fractions (cover-up):} at \(s=-1\):
+  \(\frac{1-6+10}{(1)(2)}=\frac52\). At \(s=-2\):
+  \(\frac{4-12+10}{(-1)(1)}=-2\). At \(s=-3\):
   \(\frac{9-18+10}{(-2)(-1)}=\frac12\).
 \item
-  \textbf{\(y(t)=\tfrac52e^{-t}-2e^{-2t}+\tfrac12e^{-3t}\).} Check:
-  \(y(0)=\frac52-2+\frac12=1\) ✓ and \(y'(0)=-\frac52+4-\frac32=0\) ✓.
+  \textbf{Invert:} \(y=\frac52e^{-t}-2e^{-2t}+\frac12e^{-3t}\).
+\item
+  \textbf{Check:} \(y(0)=\frac52-2+\frac12=1\) ✓ and
+  \(y'(0)=-\frac52+4-\frac32=0\) ✓.
 \end{enumerate}
 
 \end{boxex}
@@ -1740,9 +1952,24 @@ each integrator into \(1/s\) and each differentiator into \(s\).
 \textbf{Question.} (AE3.2 style.) Solve \(y'-2y=\cos t\) with
 \(y(0)=0\), using Laplace transforms.
 
-\textbf{Solution.} \(y'-2y=\cos t\), \(y(0)=0\):
-\(\hat y=\dfrac{s}{(s^2+1)(s-2)}=\dfrac{2/5}{s-2}-\dfrac{\frac25s-\frac15}{s^2+1}\),
-so \textbf{\(y=\tfrac25e^{2t}-\tfrac25\cos t+\tfrac15\sin t\)}.
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Transform:} \(s\hat y-0-2\hat y=\frac{s}{s^2+1}\), so
+  \(\hat y=\frac{s}{(s^2+1)(s-2)}\).
+\item
+  \textbf{Partial fractions:}
+  \(\frac{s}{(s^2+1)(s-2)}=\frac{A}{s-2}+\frac{Bs+C}{s^2+1}\). Cover-up
+  at \(s=2\): \(A=\frac{2}{5}\).
+\item
+  \textbf{Compare coefficients} in \(s=A(s^2+1)+(Bs+C)(s-2)\). \(s^2\):
+  \(0=A+B\), so \(B=-\frac25\). Constant: \(0=A-2C\), so \(C=\frac15\).
+\item
+  \textbf{Invert:} \(y=\frac25e^{2t}-\frac25\cos t+\frac15\sin t\).
+  Check: \(y(0)=\frac25-\frac25=0\) ✓.
+\end{enumerate}
 
 \end{boxex}
 
@@ -1751,8 +1978,31 @@ so \textbf{\(y=\tfrac25e^{2t}-\tfrac25\cos t+\tfrac15\sin t\)}.
 \textbf{Question.} (Frame 109.) Take the Laplace transform of
 \(y'''+2y''-y'+y=u\) with \(y(0)=7\), \(y'(0)=-1\), \(y''(0)=5\).
 
-\textbf{Solution.} \(y'''+2y''-y'+y=u\) with \(y(0)=7\), \(y'(0)=-1\),
-\(y''(0)=5\) gives \((s^3+2s^2-s+1)\hat y-7s^2-13s+4=\hat u\).
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Transforms of the derivatives} with \(y(0)=7\), \(y'(0)=-1\),
+  \(y''(0)=5\):
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(\mathcal L(y')=s\hat y-7\);
+  \item
+    \(\mathcal L(y'')=s^2\hat y-7s+1\);
+  \item
+    \(\mathcal L(y''')=s^3\hat y-7s^2+s-5\).
+  \end{itemize}
+\item
+  \textbf{Substitute} into \(y'''+2y''-y'+y=u\):
+  \((s^3\hat y-7s^2+s-5)+2(s^2\hat y-7s+1)-(s\hat y-7)+\hat y=\hat u\).
+\item
+  \textbf{Collect terms:}
+  \((s^3+2s^2-s+1)\hat y+(-7s^2)+(s-14s)+(-5+2+7)=\hat u\),
+  i.e.~\((s^3+2s^2-s+1)\hat y-7s^2-13s+4=\hat u\).
+\end{enumerate}
 
 \end{boxex}
 
@@ -1766,11 +2016,17 @@ using Laplace transforms.
 \begin{enumerate}
 \tightlist
 \item
-  \(y''+2y'+5y=0\), \(y(0)=1\), \(y'(0)=0\):
-  \((s^2\hat y-s)+2(s\hat y-1)+5\hat y=0\), so
-  \(\hat y=\frac{s+2}{s^2+2s+5}=\frac{(s+1)+1}{(s+1)^2+4}\).
+  \textbf{Transform:} \((s^2\hat y-s\cdot1-0)+2(s\hat y-1)+5\hat y=0\),
+  so \((s^2+2s+5)\hat y=s+2\).
 \item
-  Hence \textbf{\(y=e^{-t}(\cos2t+\tfrac12\sin2t)\)}.
+  \textbf{Complete the square:} \(s^2+2s+5=(s+1)^2+4\). Write the
+  numerator as \((s+1)+1\).
+\item
+  \textbf{Split:}
+  \(\hat y=\frac{s+1}{(s+1)^2+2^2}+\frac12\cdot\frac{2}{(s+1)^2+2^2}\).
+\item
+  \textbf{Invert} (shifted cosine and sine):
+  \(y=e^{-t}\cos2t+\frac12e^{-t}\sin2t\). Check: \(y(0)=1\) ✓.
 \end{enumerate}
 
 \end{boxex}
@@ -1783,8 +2039,19 @@ Solve \(y'+y=e^{-t}\), \(y(0)=0\), by Laplace transform.
 
 \begin{boxsol}
 
-\((s+1)\hat y=\frac1{s+1}\), so \(\hat y=\frac1{(s+1)^2}\) and
-\textbf{\(y=te^{-t}\)} (resonance with the system's own pole).
+\textbf{Step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Transform:} \(s\hat y-0+\hat y=\frac1{s+1}\), so
+  \((s+1)\hat y=\frac1{s+1}\).
+\item
+  \textbf{Solve:} \(\hat y=\frac1{(s+1)^2}\), which is
+  \(\mathcal L(te^{-t})\). So \textbf{\(y=te^{-t}\)}. The factor \(t\)
+  appears because the input \(e^{-t}\) matches the system's own pole
+  \(-1\).
+\end{enumerate}
 
 \end{boxsol}
 
@@ -1827,13 +2094,26 @@ contributes terms \(t^je^{\lambda t}\) with \(j<k\) to \(\exp(tA)\).
 \begin{enumerate}
 \tightlist
 \item
-  For \(A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\):
+  \textbf{Resolvent} (computed earlier):
   \((sI-A)^{-1}=\frac1{(s+1)(s+2)}\begin{bmatrix}s+3&1\\-2&s\end{bmatrix}\).
 \item
-  Entry by entry: \(\frac{s+3}{(s+1)(s+2)}=\frac2{s+1}-\frac1{s+2}\),
-  giving \(2e^{-t}-e^{-2t}\) ✓.
+  \textbf{Each entry by partial fractions:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(\frac{s+3}{(s+1)(s+2)}=\frac2{s+1}-\frac1{s+2}\);
+  \item
+    \(\frac1{(s+1)(s+2)}=\frac1{s+1}-\frac1{s+2}\);
+  \item
+    \(\frac{-2}{(s+1)(s+2)}=\frac{-2}{s+1}+\frac2{s+2}\);
+  \item
+    \(\frac{s}{(s+1)(s+2)}=\frac{-1}{s+1}+\frac2{s+2}\).
+  \end{itemize}
 \item
-  This matches the diagonalisation answer.
+  \textbf{Invert entry by entry:}
+  \(e^{tA}=\begin{bmatrix}2e^{-t}-e^{-2t}&e^{-t}-e^{-2t}\\-2e^{-t}+2e^{-2t}&-e^{-t}+2e^{-2t}\end{bmatrix}\),
+  matching the diagonalisation answer ✓.
 \end{enumerate}
 
 \end{boxex}
@@ -1848,12 +2128,18 @@ contributes terms \(t^je^{\lambda t}\) with \(j<k\) to \(\exp(tA)\).
 \begin{enumerate}
 \tightlist
 \item
-  \(A=\begin{bmatrix}2&1&0\\0&2&0\\0&0&3\end{bmatrix}\): eigenvalue 2
-  has algebraic multiplicity 2 but only one block (geometric
-  multiplicity 1), and 3 is simple.
+  \textbf{Blocks:} the top-left \(2\times2\) is \(J_2(2)\) (diagonal 2,
+  superdiagonal 1), and the last entry is \(J_1(3)\).
 \item
-  So
-  \(\exp(tA)=\begin{bmatrix}e^{2t}&te^{2t}&0\\0&e^{2t}&0\\0&0&e^{3t}\end{bmatrix}\).
+  \textbf{Multiplicities:} eigenvalue 2 has algebraic multiplicity 2 but
+  only one block, so geometric multiplicity 1. Eigenvalue 3 is simple.
+\item
+  \textbf{Exponentiate each block:}
+  \(e^{tJ_2(2)}=e^{2t}\begin{bmatrix}1&t\\0&1\end{bmatrix}\) and
+  \(e^{tJ_1(3)}=e^{3t}\).
+\item
+  \textbf{Assemble:}
+  \(e^{tA}=\begin{bmatrix}e^{2t}&te^{2t}&0\\0&e^{2t}&0\\0&0&e^{3t}\end{bmatrix}\).
 \end{enumerate}
 
 \end{boxex}
@@ -1880,10 +2166,18 @@ fractions.
 \begin{enumerate}
 \tightlist
 \item
-  \(\frac1{(s+1)^2(s+2)}=\frac1{s+2}-\frac1{s+1}+\frac1{(s+1)^2}\), so
-  \(\mathcal L^{-1}=e^{-2t}-e^{-t}+te^{-t}\).
+  \textbf{Form:}
+  \(\frac1{(s+1)^2(s+2)}=\frac{A}{s+2}+\frac{B}{s+1}+\frac{C}{(s+1)^2}\).
 \item
-  All the poles are in the LHP, so it tends to 0.
+  \textbf{Cover-up:} \(A=\frac1{(-2+1)^2}=1\) (at \(s=-2\)) and
+  \(C=\frac1{-1+2}=1\) (at \(s=-1\)).
+\item
+  \textbf{Find \(B\):} compare the \(s^2\) coefficients in
+  \(1=A(s+1)^2+B(s+1)(s+2)+C(s+2)\): \(0=A+B\), so \(B=-1\).
+\item
+  \textbf{Invert:} \(\frac1{s+2}\to e^{-2t}\),
+  \(\frac{-1}{s+1}\to-e^{-t}\), \(\frac1{(s+1)^2}\to te^{-t}\). Answer:
+  \(e^{-2t}-e^{-t}+te^{-t}\).
 \end{enumerate}
 
 \end{boxex}
@@ -2017,15 +2311,18 @@ and imaginary parts.
 \begin{enumerate}
 \tightlist
 \item
-  \(T=\frac1{s+1}\) at \(\omega=1\): gain \(0.707\) (\(-3.01\) dB),
-  phase \(-45^\circ\).
+  \textbf{(a)} \(T(i)=\frac1{1+i}=\frac{1-i}{2}\). Gain
+  \(=\frac{\sqrt{1+1}}2=0.707\), and \(20\log_{10}0.707=-3.01\) dB.
+  Phase \(=\arg(1-i)=-45^\circ\).
 \item
-  \(T=\frac1{s^2+s+6}\) at \(\omega=2\): \(T(2i)=\frac1{2+2i}\), so the
-  gain is \(\frac1{2\sqrt2}\approx0.354\) (\(-9.03\) dB) and the phase
-  is \(-45^\circ\).
+  \textbf{(b)}
+  \(T(2i)=\frac1{(2i)^2+2i+6}=\frac1{-4+2i+6}=\frac1{2+2i}\). Gain
+  \(=\frac1{|2+2i|}=\frac1{2\sqrt2}=0.354\), i.e.~\(-9.03\) dB. Phase
+  \(=-\arg(2+2i)=-45^\circ\).
 \item
-  \(T=\frac1{s(s+1)}\) at \(\omega=1\): gain 0.707 and phase
-  \(-135^\circ\) (third quadrant).
+  \textbf{(c)} \(T(i)=\frac1{i(1+i)}=\frac1{i-1}=\frac{-1-i}{2}\). Gain
+  \(0.707\) (\(-3.01\) dB). Phase: \(-1-i\) is in the third quadrant, so
+  the phase is \(-135^\circ\), \textbf{not} \(\arctan(1)=45^\circ\).
 \end{enumerate}
 
 \end{boxex}
@@ -2044,11 +2341,14 @@ For \(T(s)=\frac{10}{s+10}\), find the gain in dB and the phase at
 \begin{enumerate}
 \tightlist
 \item
-  \(T(10i)=\frac{10}{10+10i}=\frac{1}{1+i}\).
+  \textbf{Substitute \(s=10i\):}
+  \(T(10i)=\frac{10}{10i+10}=\frac1{1+i}=\frac{1-i}2\).
 \item
-  Gain \(\frac1{\sqrt2}\), i.e.~\(-3.01\) dB.
+  \textbf{Gain:} \(\frac{\sqrt2}2=0.707\),
+  i.e.~\(20\log_{10}0.707=-3.01\) dB.
 \item
-  Phase \(-45^\circ\) (output lags the input).
+  \textbf{Phase:} \(\arg(1-i)=-45^\circ\), so the output lags the input
+  by 45°.
 \end{enumerate}
 
 \end{boxsol}
@@ -2112,13 +2412,18 @@ Classify \(y''+2y'+5y=0\), \(y''+4y'+4y=0\) and \(y''-y'+y=0\).
 \begin{enumerate}
 \tightlist
 \item
-  (1) \(\beta=2>0\) and \(\Delta=4-20<0\): \textbf{decaying
-  oscillations} (roots \(-1\pm2i\)).
+  \textbf{Roots} of \(s^2+\beta s+\gamma\):
+  \(\frac{-\beta\pm\sqrt{\beta^2-4\gamma}}2\).
 \item
-  (2) \(\Delta=0\): \textbf{critically damped} (double root \(-2\)).
+  \textbf{(1)} \(\beta=2\), \(\gamma=5\): \(\Delta=4-20=-16<0\), roots
+  \(-1\pm2i\). Decaying oscillations.
 \item
-  (3) \(\beta=-1<0\): \textbf{growing oscillations}, unstable (roots
-  \(\frac12\pm\frac{\sqrt3}2i\)).
+  \textbf{(2)} \(\beta=4\), \(\gamma=4\): \(\Delta=0\), double root
+  \(-2\). Critically damped.
+\item
+  \textbf{(3)} \(\beta=-1\), \(\gamma=1\): roots
+  \(\frac{1\pm\sqrt{-3}}2=\frac12\pm\frac{\sqrt3}2i\), with positive
+  real part. Growing oscillations: unstable.
 \end{enumerate}
 
 \end{boxsol}
@@ -2175,10 +2480,15 @@ explain what it shows about BIBO stability.
 \begin{enumerate}
 \tightlist
 \item
-  \(y''+y=\cos t\) with \(y(0)=y'(0)=0\) gives \(y=\frac t2\sin t\),
-  which is unbounded although the input is bounded.
+  \textbf{Transform:} \((s^2+1)\hat y=\frac{s}{s^2+1}\), so
+  \(\hat y=\frac{s}{(s^2+1)^2}\).
 \item
-  So the undamped oscillator is \textbf{not BIBO stable}.
+  \textbf{Table:} \(\mathcal L(t\sin t)=\frac{2s}{(s^2+1)^2}\), so
+  \(\hat y=\frac12\mathcal L(t\sin t)\) and \(y=\frac t2\sin t\).
+\item
+  \textbf{Conclusion:} the input \(\cos t\) is bounded, but \(|y|\)
+  grows like \(t/2\). So the system is \textbf{not BIBO stable}. This is
+  resonance: we are driving at the natural frequency \(\omega=1\).
 \end{enumerate}
 
 \end{boxex}
@@ -2271,16 +2581,16 @@ of polynomials with positive coefficients has positive coefficients. ∎
 \begin{enumerate}
 \tightlist
 \item
-  All coefficients are positive and \(2\cdot3=6>1\), so it is
-  \textbf{stable} (numerically, the roots are \(-0.43\) and
-  \(-0.78\pm1.31i\)).
+  \textbf{(a) Necessary test:} the coefficients 1, 2, 3, 1 are all
+  positive ✓. \textbf{Routh for cubics} \(s^3+a_2s^2+a_1s+a_0\) needs
+  \(a_2a_1>a_0\): \(2\cdot3=6>1\) ✓, so it is \textbf{stable}.
 \item
-  Is \(\dfrac{s^2+5}{s^2-s+1}\) stable?
+  \textbf{(b)} The denominator \(s^2-s+1\) has a negative coefficient,
+  so it is not stable. Its roots \(\frac12\pm\frac{\sqrt3}2i\) are in
+  the RHP, so the function is \textbf{not} in \(\mathcal S\).
 \item
-  No: the denominator has a negative coefficient (poles
-  \(\frac12\pm\frac{\sqrt3}2i\) in the RHP).
-\item
-  Is \(\dfrac{s^3}{s^2+2s+1}\) stable? No: it is not proper.
+  \textbf{(c)} The numerator has degree 3 and the denominator degree 2,
+  so it is not proper, and therefore \textbf{not} in \(\mathcal S\).
 \end{enumerate}
 
 \end{boxex}
@@ -2295,10 +2605,15 @@ all its coefficients are positive.
 \begin{enumerate}
 \tightlist
 \item
-  \(s^3+s^2+2s+8\) has all coefficients positive, but
-  \(a_2a_1=2<8=a_0\), so it is \textbf{unstable}.
+  \textbf{Coefficients:} \(a_2=1\), \(a_1=2\), \(a_0=8\), all positive,
+  so the necessary test passes.
 \item
-  Its roots are \(-2\) and \(0.5\pm1.94i\).
+  \textbf{Routh's cubic test:} \(a_2a_1=2\) and \(a_0=8\). Since
+  \(2<8\), it fails, so the polynomial is \textbf{unstable}.
+\item
+  \textbf{Confirm:} \(s=-2\) is a root (\(-8+4-4+8=0\)). Dividing gives
+  \(s^3+s^2+2s+8=(s+2)(s^2-s+4)\), whose quadratic factor has roots
+  \(\frac12\pm\frac{\sqrt{15}}2i\), in the RHP.
 \end{enumerate}
 
 \end{boxex}
@@ -2317,11 +2632,13 @@ Is \(\frac{s-1}{s^2+3s+2}\) a stable rational function? Is
 \begin{enumerate}
 \tightlist
 \item
-  The first is proper with poles \(-1,-2\) in the LHP, so
-  \textbf{stable}.
+  \textbf{First:} the degrees are 1 and 2, so it is proper; the poles
+  (roots of \(s^2+3s+2\)) are \(-1,-2\), in the LHP. \textbf{Stable.}
+  The zero at \(+1\) doesn't matter, because stability depends only on
+  the poles.
 \item
-  (A zero in the RHP does not matter for stability.) The second is
-  \textbf{not}, because it is not proper.
+  \textbf{Second:} the degrees are 2 and 1, so it is not proper, and
+  therefore \textbf{not} stable.
 \end{enumerate}
 
 \end{boxsol}
@@ -2364,12 +2681,20 @@ feedback around \(R=\frac1{(s+1)^2}\) is stable, and check directly.
 \begin{enumerate}
 \tightlist
 \item
-  \(R=\frac1{(s+1)^2}\): \(|R(i\omega)|=\frac1{1+\omega^2}\le1\), with
-  equality only at \(\omega=0\), where \(R=1\ne-1\).
+  \textbf{Check the hypothesis:} \(R=\frac1{(s+1)^2}\) is proper with a
+  double pole at \(-1\), so \(R\) is stable ✓.
 \item
-  So the contour never reaches or encircles \(-1\), and \(T\) is stable.
+  \textbf{Size of the contour:}
+  \(|R(i\omega)|=\frac1{|i\omega+1|^2}=\frac1{1+\omega^2}\le1\), with
+  equality only at \(\omega=0\), where \(R(0)=1\).
 \item
-  Directly: \(T=\frac1{s^2+2s+2}\), with poles \(-1\pm i\) ✓.
+  \textbf{Does it reach \(-1\)?} The only point with \(|R|=1\) is
+  \(+1\), not \(-1\), and everywhere else \(|R|<1\). So the contour
+  never reaches \(-1\) and cannot wind around it.
+\item
+  \textbf{Nyquist:} so \(T=\frac R{1+R}\) is stable. \textbf{Directly:}
+  \(T=\frac1{(s+1)^2+1}=\frac1{s^2+2s+2}\), with poles \(-1\pm i\) in
+  the LHP ✓.
 \end{enumerate}
 
 \end{boxex}
@@ -2406,11 +2731,16 @@ for \(G=\frac{s^2}{bs+c}\) (\(b,c>0\)) with proportional controller
 \begin{enumerate}
 \tightlist
 \item
-  \(G=\dfrac{s^2}{bs+c}\) (improper), \(K=k>0\):
-  \(T=\dfrac{s^2}{ks^2+bs+c}\).
+  \textbf{Closed loop:}
+  \(T=\frac{G}{1+kG}=\frac{s^2/(bs+c)}{1+ks^2/(bs+c)}=\frac{s^2}{bs+c+ks^2}\)
+  (multiply top and bottom by \(bs+c\)).
 \item
-  This is proper, with poles \(\dfrac{-b\pm\sqrt{b^2-4ck}}{2k}\) in the
-  LHP when \(b,c>0\). So it is stable.
+  \textbf{Proper?} The numerator and denominator both have degree 2 ✓.
+\item
+  \textbf{Poles:} \(ks^2+bs+c=0\) gives
+  \(s=\frac{-b\pm\sqrt{b^2-4ck}}{2k}\). All the coefficients \(k,b,c\)
+  are positive, so for a quadratic both roots lie in the LHP.
+  \textbf{Stable.}
 \end{enumerate}
 
 \end{boxex}
@@ -2425,18 +2755,14 @@ for \(G=\frac{s^2}{bs+c}\) (\(b,c>0\)) with proportional controller
 \begin{enumerate}
 \tightlist
 \item
-  Stabilise \(G=\dfrac1{s-2}\) (open-loop pole at 2, unstable) with
-  \(K=a+\dfrac bs\):
+  \textbf{Closed loop:} \(T=\frac{G}{1+GK}\). Multiply top and bottom by
+  \((s-2)s\): \(T=\frac{s}{s(s-2)+(as+b)}=\frac{s}{s^2+(a-2)s+b}\).
 \item
-  \(T=\dfrac{G}{1+GK}=\dfrac{1}{(s-2)+a+\frac bs}=\dfrac{s}{s^2+(a-2)s+b}\).
+  \textbf{Stability of a quadratic:} need all coefficients positive:
+  \(a-2>0\) and \(b>0\).
 \item
-  Stable ⟺ \(a>2\) and \(b>0\). E.g.
-\item
-  \(a=4\), \(b=1\): \(T=\dfrac{s}{(s+1)^2}\).
-\item
-  \textbf{Notes frame 185:} \(G=\dfrac s{(s-1)(s+3)}\) with controller
-  \(-(a+b/s)\) gives the denominator \(s^2+(2-a)s-(b+3)\); \(a=0\),
-  \(b=-4\) gives \(\dfrac{s}{(s+1)^2}\).
+  \textbf{Choose} \(a=4\), \(b=1\): the denominator is
+  \(s^2+2s+1=(s+1)^2\), with a double pole at \(-1\). \textbf{Stable} ✓.
 \end{enumerate}
 
 \end{boxex}
@@ -2450,7 +2776,16 @@ which \(k\) is the closed loop stable?
 
 \begin{boxsol}
 
-\(T=\frac{G}{1+kG}=\frac1{s^2+2s+k}\), which is stable iff \(k>0\).
+\textbf{Step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Closed loop:} \(T=\frac G{1+kG}\). Multiply top and bottom by
+  \(s(s+2)\): \(T=\frac1{s(s+2)+k}=\frac1{s^2+2s+k}\).
+\item
+  \textbf{Quadratic stability:} all coefficients positive ⟺ \(k>0\).
+\end{enumerate}
 
 \end{boxsol}
 
@@ -2492,11 +2827,17 @@ the condition for controller design.
 \begin{enumerate}
 \tightlist
 \item
-  \(P=s^2+3s+2\), \(Q=s+3\): \(P=s\cdot Q+2\).
+  \textbf{Divide \(P\) by \(Q\):} \(s^2+3s+2=s\cdot(s+3)+2\), since
+  \(s(s+3)=s^2+3s\) and the remainder is 2.
 \item
-  So the hcf is 1 (a constant) and \(1=\tfrac12P-\tfrac s2Q\).
+  \textbf{Next step:} divide \(Q\) by 2. The remainder is 0, so the last
+  non-zero remainder is the constant 2, and the hcf is 1 (up to a
+  constant).
 \item
-  They have no common zeros (indeed \(P(-3)=2\ne0\)).
+  \textbf{Bezout:} from step 1, \(2=P-sQ\), so \(1=\frac12P-\frac s2Q\).
+\item
+  \textbf{Check (no common zeros):} \(Q\) vanishes only at \(-3\), and
+  \(P(-3)=9-9+2=2\ne0\) ✓.
 \end{enumerate}
 
 \end{boxex}
@@ -2512,13 +2853,16 @@ and (b) \(P=s^2+1\) and \(Q=s+1\), giving a Bezout identity where it is
 \begin{enumerate}
 \tightlist
 \item
-  \(P=s^2+3s+2\) and \(Q=s^2+s\): \(P-Q=2s+2\), and
-  \(Q=\frac s2(2s+2)\), so the hcf is \(s+1\).
+  \textbf{(a)} \(P-Q=(s^2+3s+2)-(s^2+s)=2s+2\), so
+  \(P=1\cdot Q+(2s+2)\).
 \item
-  Indeed both vanish at \(s=-1\).
+  \textbf{Next:} \(Q=s^2+s=s(s+1)=\frac s2(2s+2)+0\). The remainder is
+  0, so the hcf is \(2s+2\), i.e.~\(s+1\). Both vanish at \(s=-1\).
 \item
-  \textbf{Coprime.} \(P=s^2+1\) and \(Q=s+1\): \(P=(s-1)Q+2\), so
-  \(1=\frac12P-\frac{s-1}2Q\).
+  \textbf{(b)} Divide \(s^2+1\) by \(s+1\): \(s^2+1=(s-1)(s+1)+2\). The
+  remainder is the constant 2, so the hcf is 1.
+\item
+  \textbf{Bezout:} \(2=P-(s-1)Q\), so \(1=\frac12P-\frac{s-1}2Q\).
 \end{enumerate}
 
 \end{boxex}
@@ -2558,22 +2902,24 @@ proper with only a pole at \(-1\), so it lies in \(\mathcal S\).
 \begin{enumerate}
 \tightlist
 \item
-  \(G=\dfrac1{s-1}\).
+  \textbf{Step 1:} \(G=\frac MN\) with \(M=1\) and \(N=s-1\) (no common
+  zeros), and \(m=\max\deg=1\).
 \item
-  With \(s=\frac{1-\lambda}\lambda\): \(G=\dfrac{\lambda}{1-2\lambda}\),
-  so \(\tilde M=\lambda\) and \(\tilde N=1-2\lambda\).
+  \textbf{Step 2:} substitute \(s=\frac{1-\lambda}\lambda\) and multiply
+  by \(\lambda^m=\lambda\). \(\tilde M=\lambda\cdot1=\lambda\).
+  \(\tilde N=\lambda\big(\frac{1-\lambda}\lambda-1\big)=1-\lambda-\lambda=1-2\lambda\).
 \item
-  Bezout: \(2\cdot\lambda+1\cdot(1-2\lambda)=1\), so \(\tilde X=2\),
-  \(\tilde Y=1\).
+  \textbf{Step 3, Bezout in \(\lambda\):} we need
+  \(\lambda\tilde X+(1-2\lambda)\tilde Y=1\). Try constants:
+  \(\tilde Y=1\) gives \(1-2\lambda+\lambda\tilde X\), so \(\tilde X=2\)
+  ✓.
 \item
-  Back-substitute: \(P=\dfrac1{s+1}\),
-  \(Q=1-\dfrac2{s+1}=\dfrac{s-1}{s+1}\), \(X=2\), \(Y=1\).
+  \textbf{Step 4:} put \(\lambda=\frac1{1+s}\). Then \(P=\frac1{s+1}\),
+  \(Q=1-\frac2{s+1}=\frac{s-1}{s+1}\), \(X=2\), \(Y=1\).
 \item
-  Check: \(PX+QY=\frac{2+s-1}{s+1}=1\) ✓ and \(P/Q=\frac1{s-1}\) ✓.
-\item
-  \textbf{Notes frame 196:} \(G=\frac{s^2+5}{s^2-s+1}\) becomes
-  \(\frac{6\lambda^2-2\lambda+1}{3\lambda^2-3\lambda+1}\), and Euclid
-  gives the Bezout identity shown there.
+  \textbf{Check:} \(PX+QY=\frac{2+s-1}{s+1}=1\) ✓ and
+  \(\frac PQ=\frac1{s-1}\) ✓. All four lie in \(\mathcal S\) (proper,
+  with the only pole at \(-1\)).
 \end{enumerate}
 
 \end{boxex}
@@ -2588,13 +2934,20 @@ proper with only a pole at \(-1\), so it lies in \(\mathcal S\).
 \begin{enumerate}
 \tightlist
 \item
-  \(m=1\); with \(s=\frac{1-\lambda}\lambda\): \(\tilde M=1+\lambda\)
-  and \(\tilde N=1-4\lambda\).
+  \textbf{\(m=1\)}, \(M=s+2\), \(N=s-3\). \textbf{Substitute}
+  \(s=\frac{1-\lambda}\lambda\) and multiply by \(\lambda\):
+  \(\tilde M=1-\lambda+2\lambda=1+\lambda\) and
+  \(\tilde N=1-\lambda-3\lambda=1-4\lambda\).
 \item
-  Bezout with constants: \(\frac45(1+\lambda)+\frac15(1-4\lambda)=1\).
+  \textbf{Bezout:} find constants \(\tilde X,\tilde Y\) with
+  \((1+\lambda)\tilde X+(1-4\lambda)\tilde Y=1\). Constant terms:
+  \(\tilde X+\tilde Y=1\). \(\lambda\) terms: \(\tilde X-4\tilde Y=0\).
+  So \(\tilde X=\frac45\) and \(\tilde Y=\frac15\).
 \item
-  Back-substitute: \(P=\frac{s+2}{s+1}\), \(Q=\frac{s-3}{s+1}\),
-  \(X=\frac45\), \(Y=\frac15\), so the controller is \(K=X/Y=4\).
+  \textbf{Back to \(s\):} \(P=1+\frac1{s+1}=\frac{s+2}{s+1}\),
+  \(Q=1-\frac4{s+1}=\frac{s-3}{s+1}\), \(X=\frac45\), \(Y=\frac15\).
+\item
+  \textbf{Youla controller:} \(K=\frac XY=4\).
 \end{enumerate}
 
 \end{boxex}
@@ -2652,13 +3005,16 @@ stability.
 \begin{enumerate}
 \tightlist
 \item
-  Continuing \(G=\frac1{s-1}\): \(K=X/Y=2\).
+  \textbf{\(1+GK=1+\frac2{s-1}=\frac{s+1}{s-1}\)}, so
+  \(\frac1{1+GK}=\frac{s-1}{s+1}\).
 \item
-  Then \(\frac1{1+GK}=\frac{s-1}{s+1}\), \(\frac G{1+GK}=\frac1{s+1}\),
-  \(\frac K{1+GK}=\frac{2(s-1)}{s+1}\) and
-  \(\frac{GK}{1+GK}=\frac2{s+1}\).
+  \textbf{The other three:}
+  \(\frac{G}{1+GK}=\frac1{s-1}\cdot\frac{s-1}{s+1}=\frac1{s+1}\);
+  \(\frac K{1+GK}=\frac{2(s-1)}{s+1}\);
+  \(\frac{GK}{1+GK}=\frac{2}{s+1}\).
 \item
-  \textbf{All are stable}, so the loop is internally stable.
+  \textbf{All four} are proper with their only pole at \(-1\), so they
+  are in \(\mathcal S\): the loop is \textbf{internally stable}.
 \end{enumerate}
 
 \end{boxex}
@@ -2674,20 +3030,20 @@ stability.
 \begin{enumerate}
 \tightlist
 \item
-  \(G=\frac{s-1}{s+1}\) and \(K=\frac1{s-1}\) (the controller cancels
-  the plant's RHP zero).
+  \textbf{First loop:}
+  \(GK=\frac{s-1}{s+1}\cdot\frac1{s-1}=\frac1{s+1}\), so
+  \(1+GK=\frac{s+2}{s+1}\).
 \item
-  Then \(\frac G{1+GK}=\frac{s-1}{s+2}\),
-  \(\frac1{1+GK}=\frac{s+1}{s+2}\) and \(\frac{GK}{1+GK}=\frac1{s+2}\)
-  are all stable, \textbf{but} \(\frac K{1+GK}=\frac{s+1}{(s-1)(s+2)}\)
-  has a pole at \(+1\).
+  \textbf{The four functions:} \(\frac G{1+GK}=\frac{s-1}{s+2}\) ✓;
+  \(\frac1{1+GK}=\frac{s+1}{s+2}\) ✓; \(\frac{GK}{1+GK}=\frac1{s+2}\) ✓;
+  but \(\frac K{1+GK}=\frac1{s-1}\cdot\frac{s+1}{s+2}\) has a pole at
+  \(+1\) ✗. \textbf{Not internally stable}: the cancellation hid the RHP
+  pole.
 \item
-  So the loop is \textbf{not internally stable}.
-\item
-  \textbf{The Youla controller works:} for \(G=\frac{s+2}{s-3}\) with
-  \(K=4\), the four functions are \(\frac{s-3}{5(s+1)}\),
-  \(\frac{s+2}{5(s+1)}\), \(\frac{4(s-3)}{5(s+1)}\) and
-  \(\frac{4(s+2)}{5(s+1)}\), all stable ✓.
+  \textbf{Second loop:} \(1+GK=1+\frac{4(s+2)}{s-3}=\frac{5s+5}{s-3}\).
+  The four are \(\frac{s-3}{5(s+1)}\), \(\frac{s+2}{5(s+1)}\),
+  \(\frac{4(s-3)}{5(s+1)}\), \(\frac{4(s+2)}{5(s+1)}\), all with their
+  only pole at \(-1\). \textbf{Internally stable} ✓.
 \end{enumerate}
 
 \end{boxex}
@@ -2721,30 +3077,20 @@ with \(U\) unitary (Prop 0.53). \textbf{Positive definite} \(K\)
 \begin{enumerate}
 \tightlist
 \item
-  \(K=\begin{bmatrix}2&1&0\\1&2&1\\0&1&2\end{bmatrix}\): \(\Delta_1=2\),
-  \(\Delta_2=4-1=3\), \(\Delta_3=2(4-1)-1(2-0)=4\).
+  \textbf{Leading principal minors:} \(\Delta_1=2\);
+  \(\Delta_2=\det\begin{bmatrix}2&1\\1&2\end{bmatrix}=4-1=3\);
+  \(\Delta_3=2(2\cdot2-1\cdot1)-1(1\cdot2-1\cdot0)+0=6-2=4\).
 \item
-  All positive, so \textbf{positive definite} (eigenvalues
-  \(2,2\pm\sqrt2\)).
+  \textbf{All positive}, so \(K\) is \textbf{positive definite} (Lemma
+  0.54). The eigenvalues \(2,\ 2\pm\sqrt2\) are all positive too.
 \item
-  \textbf{AE3.4 facts.} (i) If \(Kv=\kappa v\), then
-  \(\kappa\lVert v\rVert^2=\langle Kv,v\rangle>0\), so \(\kappa>0\).
-\item
-  (ii) Hence \(\det K=\prod\kappa_j>0\) and
-  \(\operatorname{tr}K=\sum\kappa_j>0\).
-\item
-  (iii) For invertible \(S\),
-  \(\langle S'KSz,z\rangle=\langle K(Sz),Sz\rangle>0\) since \(Sz\ne0\),
-  so \(S'KS\) is positive definite.
-\item
-  (iv) \(\exp(A)\) is invertible, so
-  \(\exp(A')K\exp(A)=\exp(A)'K\exp(A)\) is positive definite.
-\item
-  (v)
-  \(\langle(K+L)z,z\rangle=\langle Kz,z\rangle+\langle Lz,z\rangle>0\).
-\item
-  \textbf{Warning:} a product of positive definite matrices need not be
-  positive definite.
+  \textbf{AE3.4 facts:} (i) if \(Kv=\kappa v\) then
+  \(\kappa\lVert v\rVert^2=\langle Kv,v\rangle>0\), so \(\kappa>0\);
+  (ii) hence \(\det K=\prod\kappa>0\) and
+  \(\operatorname{tr}K=\sum\kappa>0\); (iii)
+  \(\langle S'KSz,z\rangle=\langle KSz,Sz\rangle>0\) for invertible
+  \(S\); (iv) apply (iii) with \(S=e^A\); (v) \(\langle(K+L)z,z\rangle\)
+  is a sum of positives.
 \end{enumerate}
 
 \end{boxex}
@@ -2760,12 +3106,12 @@ with \(U\) unitary (Prop 0.53). \textbf{Positive definite} \(K\)
 \begin{enumerate}
 \tightlist
 \item
-  \(\begin{bmatrix}1&2\\2&1\end{bmatrix}\) has minors \(1\) and
-  \(1-4=-3<0\), so it is \textbf{not} positive definite (eigenvalues
-  \(3,-1\)).
+  \textbf{First matrix:} \(\Delta_1=1\) and
+  \(\Delta_2=1\cdot1-2\cdot2=-3<0\), so it is \textbf{not} positive
+  definite (eigenvalues \(3,-1\)).
 \item
-  \(\begin{bmatrix}2&-1\\-1&2\end{bmatrix}\) has minors \(2\) and \(3\),
-  so it \textbf{is}.
+  \textbf{Second matrix:} \(\Delta_1=2\) and \(\Delta_2=4-1=3\), both
+  positive, so it \textbf{is} positive definite (eigenvalues \(1,3\)).
 \end{enumerate}
 
 \end{boxex}
@@ -2807,19 +3153,22 @@ show that all solutions of \(X'=AX\) are bounded.
 \begin{enumerate}
 \tightlist
 \item
-  \(A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\).
+  \textbf{Unknown} symmetric
+  \(K=\begin{bmatrix}k_1&k_2\\k_2&k_3\end{bmatrix}\). Compute
+  \(A^\top K=\begin{bmatrix}0&-2\\1&-3\end{bmatrix}\begin{bmatrix}k_1&k_2\\k_2&k_3\end{bmatrix}=\begin{bmatrix}-2k_2&-2k_3\\k_1-3k_2&k_2-3k_3\end{bmatrix}\).
+  Also \(KA=(A^\top K)^\top\).
 \item
-  Solve \(A^\top K+KA=-I\) with
-  \(K=\begin{bmatrix}k_1&k_2\\k_2&k_3\end{bmatrix}\).
+  \textbf{Sum}
+  \(A^\top K+KA=\begin{bmatrix}-4k_2&k_1-3k_2-2k_3\\k_1-3k_2-2k_3&2k_2-6k_3\end{bmatrix}\),
+  which we set equal to \(-I\).
 \item
-  Comparing entries gives \(-4k_2=-1\), \(k_1-3k_2-2k_3=0\) and
-  \(2k_2-6k_3=-1\).
+  \textbf{Solve:} \(-4k_2=-1\) gives \(k_2=\frac14\). Then
+  \(2k_2-6k_3=-1\) gives \(\frac12-6k_3=-1\), so \(k_3=\frac14\).
+  Finally \(k_1-3k_2-2k_3=0\) gives \(k_1=\frac34+\frac12=\frac54\).
 \item
-  So \(k_2=\frac14\), \(k_3=\frac14\), \(k_1=\frac54\).
-\item
-  Minors: \(\frac54>0\) and \(\det K=\frac5{16}-\frac1{16}=\frac14>0\),
-  so \(K\) is positive definite and every solution is bounded (indeed
-  decays: eigenvalues \(-1,-2\)).
+  \textbf{Positive definite?} \(\Delta_1=\frac54>0\) and
+  \(\Delta_2=\frac54\cdot\frac14-\frac1{16}=\frac4{16}=\frac14>0\) ✓. By
+  Lyapunov, every solution is bounded.
 \end{enumerate}
 
 \end{boxex}
@@ -2830,10 +3179,21 @@ show that all solutions of \(X'=AX\) are bounded.
 every solution of \(X'=AX\) is bounded, where
 \(A=\begin{bmatrix}-1&1\\0&-1\end{bmatrix}\).
 
-\textbf{Solution.} \(A=\begin{bmatrix}-1&1\\0&-1\end{bmatrix}\) with
-\(K=I\): \(Q=-(A^\top+A)=\begin{bmatrix}2&-1\\-1&2\end{bmatrix}\), whose
-minors are \(2\) and \(3\), so \(Q\) is positive definite and all
-solutions are bounded.
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Take} \(K=I\), which is positive definite. Then
+  \(Q=-(A^\top K+KA)=-(A^\top+A)\).
+\item
+  \textbf{Compute}
+  \(A^\top+A=\begin{bmatrix}-1&0\\1&-1\end{bmatrix}+\begin{bmatrix}-1&1\\0&-1\end{bmatrix}=\begin{bmatrix}-2&1\\1&-2\end{bmatrix}\),
+  so \(Q=\begin{bmatrix}2&-1\\-1&2\end{bmatrix}\).
+\item
+  \textbf{Minors} 2 and \(4-1=3\) are positive, so \(Q\) is positive
+  definite. \textbf{Lyapunov:} all solutions are bounded.
+\end{enumerate}
 
 \end{boxex}
 
@@ -2862,16 +3222,15 @@ an example where it has no unique solution.
 \begin{enumerate}
 \tightlist
 \item
-  \(A=\operatorname{diag}(1,2)\) and \(B=\operatorname{diag}(3,4)\):
-  \(AY+YB=-C\) reads \((a_i+b_j)y_{ij}=-c_{ij}\), so
-  \(y_{ij}=-\frac{c_{ij}}{a_i+b_j}\).
+  \textbf{Entry by entry:} with \(A\) and \(B\) diagonal, the \((i,j)\)
+  entry of \(AY+YB\) is \(a_iy_{ij}+y_{ij}b_j=(a_i+b_j)y_{ij}\).
 \item
-  The solution is unique because no \(a_i+b_j\) is 0, i.e.~\(A\) and
-  \(-B\) share no eigenvalue.
+  \textbf{Solve:} \(y_{ij}=-\frac{c_{ij}}{a_i+b_j}\). The values
+  \(a_i+b_j\in\{4,5,5,6\}\) are never 0, so the solution is unique
+  (equivalently, \(A\) and \(-B\) share no eigenvalue).
 \item
-  \textbf{Failure:} for scalars \(A=1\), \(B=-1\) we get
-  \(0\cdot Y=-C\), which has no solution if \(C\ne0\) and infinitely
-  many if \(C=0\).
+  \textbf{Failure:} for scalars \(A=1\), \(B=-1\): \((1-1)Y=0=-C\).
+  There is no solution if \(C\ne0\), and infinitely many if \(C=0\).
 \end{enumerate}
 
 \end{boxex}
@@ -2896,25 +3255,25 @@ follow)}\label{mock-exam-model-answers-follow}}
 \begin{enumerate}
 \tightlist
 \item
-  (b) \(T(s)=\dfrac{s+2}{s^2+5s+6}\) (zero initial conditions).
+  \textbf{(b) Transfer function:} transform with zero initial
+  conditions: \((s^2+5s+6)\hat y=(s+2)\hat u\), so
+  \(T=\frac{s+2}{s^2+5s+6}\).
 \item
-  Realise it with the companion form:
+  \textbf{Companion realisation:} \(\alpha_0=6\), \(\alpha_1=5\),
+  \(\gamma_0=2\), \(\gamma_1=1\):
   \(A=\begin{bmatrix}0&1\\-6&-5\end{bmatrix}\),
-  \(B=\begin{bmatrix}0\\1\end{bmatrix}\), \(C=[2\ \ 1]\), \(D=0\).
+  \(B=\begin{bmatrix}0\\1\end{bmatrix}\), \(C=[2\ 1]\), \(D=0\).
 \item
-  (a) The diagram is exactly this realisation:
-  \(u\to\Sigma\to\int\to x_2\to\int\to x_1\), with
-  \(x_2\to[-5]\to\Sigma\) and \(x_1\to[-6]\to\Sigma\); output
-  \(y=2x_1+x_2\) through amplifiers into an output junction. No
-  differentiators.
+  \textbf{(a) Diagram from the realisation:}
+  \(u\to\Sigma\to[\int]\to x_2\to[\int]\to x_1\), with feedback
+  \(x_2\to[-5]\to\Sigma\) and \(x_1\to[-6]\to\Sigma\). The output
+  junction adds \([2]x_1+[1]x_2\) to give \(y\). No differentiators.
 \item
-  (c) \(T=\frac{s+2}{(s+2)(s+3)}=\frac1{s+3}\) after cancelling.
-\item
-  So there is no zero, a pole at \(-3\), and \(T\) is \textbf{stable}.
-\item
-  Note that the eigenvalue \(-2\) of \(A\) is cancelled.
-\item
-  Poles ⊆ eigenvalues, with possible strict inclusion.
+  \textbf{(c) Poles and zeros:} \(s^2+5s+6=(s+2)(s+3)\), so
+  \(T=\frac{s+2}{(s+2)(s+3)}=\frac1{s+3}\). There is no zero after
+  cancelling, and one pole at \(-3\): \textbf{stable}. The eigenvalue
+  \(-2\) of \(A\) is cancelled, so the poles of \(T\) are only a subset
+  of the eigenvalues.
 \end{enumerate}
 
 \end{boxsol}
@@ -2934,17 +3293,25 @@ follow)}\label{mock-exam-model-answers-follow}}
 \begin{enumerate}
 \tightlist
 \item
-  (a) \textbf{Laplace:}
-  \((sI-A)^{-1}=\begin{bmatrix}\frac1{s+1}&\frac1{(s+1)(s+2)}\\0&\frac1{s+2}\end{bmatrix}\)
-  and \(\frac1{(s+1)(s+2)}=\frac1{s+1}-\frac1{s+2}\), so
-  \(\exp(tA)=\begin{bmatrix}e^{-t}&e^{-t}-e^{-2t}\\0&e^{-2t}\end{bmatrix}\).
+  \textbf{(a) Laplace:}
+  \(sI-A=\begin{bmatrix}s+1&-1\\0&s+2\end{bmatrix}\) is upper
+  triangular, so
+  \((sI-A)^{-1}=\begin{bmatrix}\frac1{s+1}&\frac1{(s+1)(s+2)}\\0&\frac1{s+2}\end{bmatrix}\).
 \item
-  \textbf{Diagonalisation:} eigenvalues \(-1\) (eigenvector \((1,0)\))
-  and \(-2\) (eigenvector \((1,-1)\)), giving the same answer.
+  \textbf{Partial fractions:}
+  \(\frac1{(s+1)(s+2)}=\frac1{s+1}-\frac1{s+2}\). Invert:
+  \(e^{tA}=\begin{bmatrix}e^{-t}&e^{-t}-e^{-2t}\\0&e^{-2t}\end{bmatrix}\).
 \item
-  (b) \(X(t)=\exp(tA)X_0=(2e^{-t}-e^{-2t},\ e^{-2t})^\top\).
+  \textbf{(a) Diagonalisation:} eigenvalue \(-1\) has eigenvector
+  \((1,0)\), and \(-2\) has \((1,-1)\) (from \((A+2I)v=0\):
+  \(v_1+v_2=0\)). \(S=\begin{bmatrix}1&1\\0&-1\end{bmatrix}\),
+  \(S^{-1}=S\), and \(Se^{t\Delta}S^{-1}\) gives the same matrix ✓.
 \item
-  (c) Yes: both eigenvalues have negative real part (Thm 0.42).
+  \textbf{(b)} \(X=e^{tA}(1,1)^\top\): first entry
+  \(e^{-t}+e^{-t}-e^{-2t}=2e^{-t}-e^{-2t}\), second \(e^{-2t}\).
+\item
+  \textbf{(c)} Yes: both eigenvalues have negative real part, so by Thm
+  0.42 the system is BIBO stable for every \(B,C\).
 \end{enumerate}
 
 \end{boxsol}
@@ -2964,16 +3331,25 @@ follow)}\label{mock-exam-model-answers-follow}}
 \begin{enumerate}
 \tightlist
 \item
-  (b) \(\hat y=\frac1s-\frac1{s^2}\hat y\), so
-  \(\hat y=\frac{s}{s^2+1}\) and \textbf{\(y=\cos t\)} (by Lerch).
+  \textbf{(a) Convolution theorem:} write
+  \(\mathcal L(f*g)=\int_0^\infty e^{-sx}\int_0^xf(x-y)g(y)\,dy\,dx\),
+  swap the order of integration (region \(0<y<x\)), and substitute
+  \(u=x-y\). This splits into
+  \(\int e^{-sy}g(y)\,dy\cdot\int e^{-su}f(u)\,du=\hat f\hat g\).
 \item
-  Check: \(1-\int_0^t(t-u)\cos u\,du=1-(1-\cos t)=\cos t\) ✓.
+  \textbf{(b) Transform:} \(\int_0^t(t-u)y(u)\,du=(t*y)\), with
+  transform \(\frac1{s^2}\hat y\). So
+  \(\hat y=\frac1s-\frac{\hat y}{s^2}\), giving
+  \(\hat y\frac{s^2+1}{s^2}=\frac1s\) and \(\hat y=\frac{s}{s^2+1}\).
 \item
-  (c) \(T(i)=\frac1{i(1+i)}=\frac1{i-1}=\frac{-1-i}{2}\).
+  \textbf{Invert:} \(y=\cos t\). Check:
+  \(\int_0^t(t-u)\cos u\,du=\big[(t-u)\sin u\big]_0^t+\int_0^t\sin u\,du=0+1-\cos t\),
+  so \(1-(1-\cos t)=\cos t\) ✓.
 \item
-  Gain \(\frac{\sqrt2}2\approx0.707\) (\(-3\) dB).
-\item
-  Phase \(\arg(-1-i)=-\frac{3\pi}4=-135^\circ\) (third quadrant).
+  \textbf{(c)}
+  \(T(i)=\frac1{i(i+1)}=\frac1{i^2+i}=\frac1{-1+i}=\frac{-1-i}{2}\).
+  Gain \(\frac{\sqrt2}2\approx0.707\). Phase \(=\arg(-1-i)=-135^\circ\)
+  (third quadrant).
 \end{enumerate}
 
 \end{boxsol}
@@ -2993,28 +3369,24 @@ does. (c) Define internal stability and check it for your controller.
 \begin{enumerate}
 \tightlist
 \item
-  (a) \(1+GK=0\iff s^2-s+k=0\).
+  \textbf{(a)} With \(K=k\): \(1+GK=0\iff s(s-1)+k=0\iff s^2-s+k=0\).
+  The \(s\)-coefficient is \(-1<0\), so the polynomial is never stable,
+  whatever \(k\).
 \item
-  The \(s\)-coefficient is \(-1<0\), so the polynomial is never stable
-  (Prop 0.43).
+  \textbf{(b) PD:} \(s(s-1)+(a+cs)=s^2+(c-1)s+a\). Stable ⟺ \(c>1\) and
+  \(a>0\). Take \(a=1\), \(c=3\): \(s^2+2s+1=(s+1)^2\).
 \item
-  (b) \(s^2-s+a+cs=s^2+(c-1)s+a\), stable ⟺ \(c>1\) and \(a>0\). E.g.
+  \textbf{(c) Internal stability} means all of \(\frac1{1+GK}\),
+  \(\frac G{1+GK}\), \(\frac K{1+GK}\) and \(\frac{GK}{1+GK}\) are in
+  \(\mathcal S\). Here \(1+GK=\frac{(s+1)^2}{s(s-1)}\), so
+  \(\frac1{1+GK}=\frac{s(s-1)}{(s+1)^2}\) ✓,
+  \(\frac{G}{1+GK}=\frac1{(s+1)^2}\) ✓ and
+  \(\frac{GK}{1+GK}=\frac{1+3s}{(s+1)^2}\) ✓.
 \item
-  \(a=1\), \(c=3\): closed-loop denominator \(s^2+2s+1=(s+1)^2\).
-\item
-  (c) With \(K=1+3s\): \(\frac1{1+GK}=\frac{s(s-1)}{(s+1)^2}\),
-  \(\frac G{1+GK}=\frac1{(s+1)^2}\) and
-  \(\frac{GK}{1+GK}=\frac{1+3s}{(s+1)^2}\) are all stable.
-\item
-  But \(\frac K{1+GK}=\frac{(1+3s)s(s-1)}{(s+1)^2}\) is \textbf{not
-  proper}, so strictly it is not internally stable in \(\mathcal S\).
-\item
-  Fix this with a proper controller, e.g.~from Youla, or the filtered PD
-  \(K=\frac{a+cs}{1+\tau s}\).
-\item
-  *(This is a good discussion point.
-\item
-  Examiners like it when you notice it.)*
+  \textbf{But} \(\frac K{1+GK}=\frac{(1+3s)s(s-1)}{(s+1)^2}\) has degree
+  3 over degree 2, so it is \textbf{not proper} and not in
+  \(\mathcal S\). A pure PD controller is improper; use a filtered PD
+  \(\frac{a+cs}{1+\tau s}\), or Youla's controller.
 \end{enumerate}
 
 \end{boxsol}
@@ -3036,12 +3408,19 @@ it to show that solutions of \(X'=AX\) with
 \begin{enumerate}
 \tightlist
 \item
-  (b) The minors are \(3>0\) and \(3-1=2>0\).
+  \textbf{(a)} See §5.8: let \(V=\langle KX,X\rangle\). Then
+  \(V'=-\langle QX,X\rangle\le0\), so
+  \(\kappa_n\lVert X\rVert^2\le V(t)\le V(0)\).
 \item
-  \(-(A^\top K+KA)=2K\) is positive definite, so by Lyapunov's criterion
-  the solutions are bounded.
+  \textbf{(b) \(K\) positive definite:} \(\Delta_1=3>0\) and
+  \(\Delta_2=3\cdot1-1\cdot1=2>0\) ✓.
 \item
-  (c) Iff \(A\) and \(-B\) have no common eigenvalue (Prop 0.57).
+  \textbf{Lyapunov's \(Q\):} \(A=-I\), so \(A^\top K+KA=-K-K=-2K\), and
+  \(Q=2K\), which is positive definite. So all solutions are bounded
+  (indeed \(X=e^{-t}X_0\)).
+\item
+  \textbf{(c)} A unique solution exists for every \(C\) iff \(A\) and
+  \(-B\) have no common eigenvalue (Prop 0.57).
 \end{enumerate}
 
 \end{boxsol}

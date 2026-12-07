@@ -2981,15 +2981,32 @@ and \(\rho=\frac d{1+d}\). Prove that \(\rho\) is a metric bounded by 1.
 \begin{enumerate}
 \tightlist
 \item
-  (b) §0.6 with \(\alpha(s)=\frac s{1+s}\): it is definite, increasing
-  (\(\alpha(s)=1-\frac1{1+s}\)) and subadditive, and \(\alpha<1\).
+  \textbf{(a) Definition.} A metric on \(S\) is a function
+  \(d:S\times S\to[0,\infty[\) with (MS1) \(d(x,y)=0\iff x=y\); (MS2)
+  \(d(x,y)=d(y,x)\); (MS3) \(d(x,z)\le d(x,y)+d(y,z)\).
 \item
-  (c) \(\rho\le d\) gives one direction.
+  \textbf{(b) Properties of \(\alpha(s)=\frac s{1+s}\).} It is
+  \emph{definite}: \(\alpha(s)=0\iff s=0\). It is \emph{increasing}:
+  \(\alpha(s)=1-\frac1{1+s}\), and \(\frac1{1+s}\) decreases. It is
+  \emph{bounded}: \(\alpha(s)<1\).
 \item
-  Conversely, \(d=\frac\rho{1-\rho}\to0\) when \(\rho\to0\).
+  \textbf{Subadditive:} \(\alpha(s+t)=\frac{s}{1+s+t}+\frac{t}{1+s+t}\).
+  Each fraction gets bigger if we shrink its denominator, so
+  \(\le\frac s{1+s}+\frac t{1+t}=\alpha(s)+\alpha(t)\).
 \item
-  (d) No: \(\rho\le1\) while \(d(0,n)=n\), so \(d\le C\rho\) fails for
-  every \(C\).
+  \textbf{Axioms for \(\rho=\alpha\circ d\).} MS1:
+  \(\rho(x,y)=0\iff d(x,y)=0\iff x=y\). MS2: inherited from \(d\). MS3:
+  \(\rho(x,z)=\alpha(d(x,z))\le\alpha(d(x,y)+d(y,z))\) (since \(\alpha\)
+  is increasing and MS3 holds for \(d\))
+  \(\le\alpha(d(x,y))+\alpha(d(y,z))\) (subadditivity). And \(\rho<1\).
+\item
+  \textbf{(c) Same convergent sequences.} Since \(\rho\le d\),
+  \(d(x_n,a)\to0\) implies \(\rho(x_n,a)\to0\). Conversely, solving
+  \(\rho=\frac d{1+d}\) gives \(d=\frac\rho{1-\rho}\), which \(\to0\) as
+  \(\rho\to0\).
+\item
+  \textbf{(d) Not Lipschitz equivalent on \(\mathbb R\):} we would need
+  \(d\le C\rho\le C\), but \(d(0,n)=n\) is unbounded. Contradiction.
 \end{enumerate}
 
 \end{boxsol}
@@ -3013,10 +3030,39 @@ are open.
 \begin{enumerate}
 \tightlist
 \item
-  (b), (c), (e): §4.2 and §4.4.
+  \textbf{(a) Definitions.} \(U\) is \emph{open} if
+  \(\forall p\in U\ \exists r>0\) with \(B_r(p)\subseteq U\). \(F\) is
+  \emph{closed} if \(E\setminus F\) is open. \(\overline A\) is the set
+  of points \(p\) such that every ball \(B_r(p)\) meets \(A\).
 \item
-  (d) \(B_1(a)=\{a\}\), which is closed, so its closure is \(\{a\}\);
-  but \(B_1[a]=E\).
+  \textbf{(b) \(B_r[a]\) is closed.} Take \(p\notin B_r[a]\), so
+  \(d(p,a)>r\). Put \(s=d(p,a)-r>0\). If \(d(x,p)<s\), then by the
+  reverse triangle inequality \(d(x,a)\ge d(p,a)-d(x,p)>d(p,a)-s=r\), so
+  \(x\notin B_r[a]\). Thus \(B_s(p)\subseteq E\setminus B_r[a]\), the
+  complement is open, and the ball is closed.
+\item
+  \textbf{(c) \(\overline{A\cup B}=\overline A\cup\overline B\).}
+  (\(\subseteq\)) \(\overline A\cup\overline B\) is closed (a finite
+  union of closed sets) and contains \(A\cup B\); the closure is the
+  smallest such set. (\(\supseteq\)) \(A\subseteq A\cup B\) gives
+  \(\overline A\subseteq\overline{A\cup B}\), and similarly for \(B\).
+\item
+  \textbf{Intersections can fail:} \(A=\mathbb Q\),
+  \(B=\mathbb R\setminus\mathbb Q\):
+  \(\overline{A\cap B}=\overline\varnothing=\varnothing\), but
+  \(\overline A\cap\overline B=\mathbb R\cap\mathbb R=\mathbb R\).
+\item
+  \textbf{(d)} In a discrete space, \(B_1(a)=\{x:d(x,a)<1\}=\{a\}\).
+  Every subset of a discrete space is closed, so
+  \(\overline{\{a\}}=\{a\}\). But \(B_1[a]=\{x:d(x,a)\le1\}=E\ne\{a\}\).
+\item
+  \textbf{(e) Continuity ⟺ open preimages.} (⇒) Let \(V\) be open and
+  \(p\in f^{-1}[V]\). Choose \(\varepsilon\) with
+  \(B_\varepsilon(f(p))\subseteq V\), and \(\delta\) from continuity.
+  Then \(B_\delta(p)\subseteq f^{-1}[V]\). (⇐) Given \(p\) and
+  \(\varepsilon\), the set \(f^{-1}[B_\varepsilon(f(p))]\) is open and
+  contains \(p\), so it contains some \(B_\delta(p)\). That is exactly
+  the \(\varepsilon\)--\(\delta\) condition.
 \end{enumerate}
 
 \end{boxsol}
@@ -3038,9 +3084,38 @@ fixed point in \(C[0,1]\), and find it.
 \begin{enumerate}
 \tightlist
 \item
-  (c) §5.2: sup-space completeness, then \(C_b\) is closed.
+  \textbf{(a) Definitions.} \((x_n)\) is \emph{Cauchy} if
+  \(\forall\varepsilon>0\ \exists N\ \forall m,n\ge N:\ d(x_m,x_n)<\varepsilon\).
+  \(E\) is \emph{complete} if every Cauchy sequence converges to a point
+  of \(E\).
 \item
-  (d) §5.5: \(L=\frac12\), and \(y=2(e^{t/2}-1)\).
+  \textbf{(b) Complete ⇒ closed.} Let \(a_n\in A\) with
+  \(a_n\to p\in E\). Convergent sequences are Cauchy, and \(A\) is
+  complete, so \(a_n\to q\in A\). Limits are unique, so \(p=q\in A\).
+  Hence \(A\) is closed.
+\item
+  \textbf{Closed in a complete space ⇒ complete.} A Cauchy sequence in
+  \(A\) is Cauchy in \(E\), so it converges to some \(p\in E\). Since
+  \(A\) is closed, \(p\in A\).
+\item
+  \textbf{(c) \(C[0,1]\) is complete.} \emph{Step 1:} if \((f_n)\) is
+  Cauchy in \(d_{\sup}\), then for each \(t\), \((f_n(t))\) is Cauchy in
+  \(\mathbb R\), so it converges to some \(f(t)\). \emph{Step 2:} given
+  \(\varepsilon\), choose \(N\) with \(|f_n(t)-f_m(t)|<\varepsilon\) for
+  all \(t\) and all \(m,n\ge N\). Let \(m\to\infty\):
+  \(|f_n(t)-f(t)|\le\varepsilon\) for all \(t\), so the convergence is
+  uniform. \emph{Step 3:} \(f\) is continuous by the \(\varepsilon/3\)
+  argument, so \(f\in C[0,1]\) and \(f_n\to f\) in \(d_{\sup}\).
+\item
+  \textbf{(d) Contraction:}
+  \(|\phi f(t)-\phi g(t)|=\frac12\big|\int_0^t(f-g)\big|\le\frac12\int_0^t|f-g|\le\frac12t\,d_{\sup}(f,g)\le\frac12d_{\sup}(f,g)\).
+  So \(L=\frac12<1\), and \(\phi\) maps \(C[0,1]\) into itself. Banach
+  gives a unique fixed point.
+\item
+  \textbf{Find it:} \(y=t+\frac12\int_0^ty\). Differentiate (by FTC,
+  \(y\) is differentiable): \(y'=1+\frac y2\), with \(y(0)=0\).
+  Integrating factor \(e^{-t/2}\): \((ye^{-t/2})'=e^{-t/2}\), so
+  \(ye^{-t/2}=-2e^{-t/2}+2\). Hence \textbf{\(y=2(e^{t/2}-1)\)}.
 \end{enumerate}
 
 \end{boxsol}
@@ -3063,9 +3138,42 @@ a compact space into itself is surjective.
 \begin{enumerate}
 \tightlist
 \item
-  §6.1--6.4 and the 2022 Q4(c) example.
+  \textbf{(a) Definition.} \(K\) is sequentially compact if every
+  sequence in \(K\) has a subsequence converging to a point of \(K\).
 \item
-  Counterexample for (c): \(\mathbb N\) with the discrete metric.
+  \textbf{(b) Continuous image.} Let \((y_n)\) lie in \(f[K]\), so
+  \(y_n=f(x_n)\) with \(x_n\in K\). Some subsequence
+  \(x_{n_k}\to a\in K\). By continuity,
+  \(y_{n_k}=f(x_{n_k})\to f(a)\in f[K]\).
+\item
+  \textbf{EVT:} \(f[K]\subseteq\mathbb R\) is compact, hence closed and
+  bounded. A bounded set has a sup, and closedness puts the sup in the
+  set. So the max is attained, and likewise the min.
+\item
+  \textbf{(c) Compact ⇒ closed:} if \(x_n\in K\) and \(x_n\to p\), a
+  subsequence converges to some \(q\in K\); but it also converges to
+  \(p\), so \(p=q\in K\). \textbf{⇒ bounded:} otherwise choose
+  \(x_{n+1}\) with \(d(x_{n+1},x_1)>d(x_n,x_1)+1\); then the terms are
+  pairwise more than 1 apart, so no subsequence converges.
+\item
+  \textbf{Counterexample to the converse:} \(\mathbb N\) with the
+  discrete metric is closed and bounded (diameter 1), but \(x_n=n\) has
+  no convergent subsequence (the terms are pairwise at distance 1).
+\item
+  \textbf{(d) Heine--Borel:} in \(\mathbb R^N\), compact ⟺ closed and
+  bounded. \(\{x^4+y^4\le1\}\) is the preimage of \(]-\infty,1]\) under
+  a continuous map, so it is closed, and \(|x|,|y|\le1\), so it is
+  bounded: \textbf{compact}. \(\{y=\sin x\}\) is closed but contains
+  \((2\pi n,0)\) for every \(n\), so it is unbounded: \textbf{not
+  compact}.
+\item
+  \textbf{(e) Self-isometry is onto.} Suppose \(y\notin f[K]\). \(f[K]\)
+  is compact, hence closed, so
+  \(\varepsilon=\operatorname{dist}(y,f[K])>0\). Let \(y_0=y\) and
+  \(y_{n+1}=f(y_n)\). For \(m<n\): \(d(y_m,y_n)=d(y_0,y_{n-m})\), since
+  \(f\) preserves distances, and this is \(\ge\varepsilon\) because
+  \(y_{n-m}\in f[K]\). So \((y_n)\) has no Cauchy subsequence,
+  contradicting compactness.
 \end{enumerate}
 
 \end{boxsol}
@@ -3081,7 +3189,43 @@ totally bounded space is sequentially compact.
 
 \begin{boxsol}
 
-§1.4, §6.6 and §6.5.
+\textbf{Step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{(a) \(\mathbb Q\) countable:} \((p,q)\mapsto p/q\) maps
+  \(\mathbb Z\times\mathbb N\) onto \(\mathbb Q\).
+  \(\mathbb Z\times\mathbb N\) injects into \(\mathbb N\)
+  (e.g.~\((p,q)\mapsto2^{a}3^{q}\), where \(a\) encodes \(p\)
+  injectively). Images of countable sets are countable.
+\item
+  \textbf{\(\{0,1\}^{\mathbb N}\) uncountable (diagonal argument):}
+  given any list \(x^{(1)},x^{(2)},\dots\), define \(y_n=1-x^{(n)}_n\).
+  Then \(y\) differs from each \(x^{(n)}\) in place \(n\), so it is not
+  in the list. No list is complete.
+\item
+  \textbf{(b) Cantor set uncountable:} \(\phi(x)=2\sum x_n3^{-n}\) is a
+  bijection \(\{0,1\}^{\mathbb N}\to Z\) (ternary digits 0 and 2), so
+  \(Z\) is uncountable by step 2.
+\item
+  \textbf{Compact:} each \(Z_n\) is a finite union of closed intervals,
+  hence closed. So \(Z=\bigcap Z_n\) is closed, and it is bounded
+  (\(\subseteq[0,1]\)). Heine--Borel gives compactness.
+\item
+  \textbf{Empty interior:} \(Z_N\) consists of intervals of length
+  \(3^{-N}\), so it contains no interval longer than \(3^{-N}\). Any
+  open interval has some length \(L>0\); choose \(N\) with \(3^{-N}<L\).
+  Then the interval is not inside \(Z_N\supseteq Z\). So
+  \(\operatorname{Int}Z=\varnothing\).
+\item
+  \textbf{(c) Complete + totally bounded ⇒ compact:} cover the space by
+  finitely many balls of radius 1; one contains infinitely many terms,
+  giving the index set \(N_1\). Repeat with radius \(\frac12\) inside
+  \(N_1\), and so on. The diagonal subsequence has its tail inside balls
+  of radius \(2^{-j}\), so it is Cauchy, and it converges by
+  completeness.
+\end{enumerate}
 
 \end{boxsol}
 
