@@ -89,6 +89,9 @@
 \newunicodechar{∩}{\ensuremath{\cap}}
 \newunicodechar{☐}{\ensuremath{\square}}
 \newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+
+\newunicodechar{⊂}{\ensuremath{\subset}}
+\newunicodechar{⟷}{\ensuremath{\longleftrightarrow}}
 \newunicodechar{′}{\ensuremath{'}}
 \newunicodechar{✗}{\ensuremath{\times}}
 \newunicodechar{⊆}{\ensuremath{\subseteq}}
@@ -103,6 +106,7 @@
 \mkbox{boxtpl}{teal}{Template}{}
 \mkbox{boxnut}{magenta}{This chapter in a nutshell}{}
 \mkbox{boxlink}{brown}{How this connects}{}
+\mkbox{boxdeep}{violet}{Understanding it more deeply}{}
 \ifLuaTeX
   \usepackage{selnolig}  % disable illegal ligatures
 \fi
@@ -256,9 +260,9 @@ counterexamples. So for every proof:
 \textbf{Symbols and notation decoder}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2959}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1716}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5325}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2759}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4138}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3103}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Symbol
@@ -349,6 +353,12 @@ Cauchy--Schwarz, Minkowski, subadditivity).
 \textbf{Question.} Show that \(d(x,y)=|y-x|\) is a metric on
 \(\mathbb R\).
 
+\textbf{The method in plain words.} Check the three axioms one at a
+time.
+
+\textbf{Recipe:} \textbf{(1)} MS1 → \textbf{(2)} MS2 → \textbf{(3)} MS3
+via \(|a+b|\le|a|+|b|\).
+
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
@@ -361,6 +371,30 @@ Cauchy--Schwarz, Minkowski, subadditivity).
 \end{enumerate}
 
 \end{boxex}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Why these three axioms:} they capture exactly what
+  ``distance'' must do. Zero only for the same point (MS1), the same
+  both ways (MS2), and no shortcut is longer than the direct route
+  (MS3). Everything in the module (open sets, convergence, continuity,
+  compactness) is built from these three lines alone.
+\item
+  \textbf{The triangle inequality is the workhorse:} almost every proof
+  uses it, often as the \emph{reverse} triangle inequality
+  \(|d(x,a)-d(y,a)|\le d(x,y)\). Learn to spot where to insert an
+  intermediate point.
+\item
+  \textbf{Exam pattern:} ``show that \(d\) is a metric'' means checking
+  MS1--MS3 separately and labelling each. MS3 is where the marks are;
+  MS1 needs \emph{both} directions (\(x=y\Rightarrow d=0\) and
+  \(d=0\Rightarrow x=y\)).
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -416,6 +450,12 @@ So all the \(d_p\) on \(\mathbb R^N\) are \textbf{Lipschitz equivalent}.
 \(\lVert A\rVert=\max_{i,j}|a_{ij}|\) is a norm on \(N\times N\)
 matrices, so that \(d(A,B)=\lVert A-B\rVert\) is a metric.
 
+\textbf{The method in plain words.} Check the norm axioms; the triangle
+inequality works entry by entry.
+
+\textbf{Recipe:} \textbf{(1)} positivity → \textbf{(2)} scaling →
+\textbf{(3)} triangle inequality.
+
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
@@ -434,6 +474,29 @@ matrices, so that \(d(A,B)=\lVert A-B\rVert\) is a metric.
 
 \end{boxex}
 
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{From norms to metrics:} \(d(x,y)=\|x-y\|\) is always a metric.
+  The norm axioms translate directly: positivity gives MS1,
+  \(\|-v\|=\|v\|\) gives MS2, and the norm triangle inequality gives
+  MS3.
+\item
+  \textbf{Picture the unit balls:} for \(d_1\) a diamond, for \(d_2\) a
+  disc, for \(d_\infty\) a square. All three are ``nested'' up to
+  constants: \(d_\infty\le d_2\le d_1\le N d_\infty\). That is why they
+  give the same convergent sequences and the same open sets (Lipschitz
+  equivalent, §4.6).
+\item
+  \textbf{Exam technique:} for \(d_2\)'s triangle inequality, cite
+  Cauchy--Schwarz; for \(d_1\) and \(d_\infty\), it follows
+  coordinate-wise from \(|a+b|\le|a|+|b|\).
+\end{itemize}
+
+\end{boxdeep}
+
 \begin{boxlink}
 
 \textbf{Builds on:} the definition (§0.1); Cauchy--Schwarz.
@@ -450,6 +513,13 @@ metrics}\label{discrete-hamming-and-other-metrics}}
 
 \textbf{Question.} Prove that the discrete metric (\(d(s,t)=1\) if
 \(s\ne t\), and \(0\) if \(s=t\)) is a metric on any set \(S\).
+
+\textbf{The method in plain words.} Check MS3 by cases: are any of
+\(x,y,z\) equal?
+
+\textbf{Recipe:} \textbf{(1)} MS1, MS2 → \textbf{(2)} MS3: if
+\(x\ne z\), then one of the right-hand distances is 1 → \textbf{(3)}
+conclude.
 
 \textbf{Solution, step by step:}
 
@@ -491,6 +561,28 @@ metrics}\label{discrete-hamming-and-other-metrics}}
   the size of the symmetric difference.
 \end{itemize}
 
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{The discrete metric} is the extreme case: every point is
+  isolated, every set is open and closed, and only eventually-constant
+  sequences converge. It is the \emph{go-to counterexample} (e.g.~closed
+  and bounded but not compact).
+\item
+  \textbf{Hamming distance} counts positions where two words differ.
+  It's a genuine metric on strings (the triangle inequality holds
+  position by position), and it links to coding theory.
+\item
+  \textbf{Why learn odd metrics:} exam questions often say ``give an
+  example where\ldots{}''. Having discrete, Hamming, the SNCF/``British
+  Rail'' metric and bounded metrics such as \(\frac{d}{1+d}\) ready
+  saves time.
+\end{itemize}
+
+\end{boxdeep}
+
 \begin{boxlink}
 
 \textbf{Builds on:} the definition (§0.1). \textbf{Leads to:} the
@@ -516,6 +608,13 @@ the set of \textbf{bounded} maps \(S\to E\), with
 
 \textbf{Question.} Prove that \(d_1(f,g)=\int_0^1|f-g|\) is a metric on
 \(C([0,1])\), and show that it fails on Riemann-integrable functions.
+
+\textbf{The method in plain words.} Inherit from \(|\cdot|\) under the
+integral; MS1 needs continuity.
+
+\textbf{Recipe:} \textbf{(1)} MS2, MS3 from \(|a+b|\le|a|+|b|\) →
+\textbf{(2)} MS1 via continuity → \textbf{(3)} counterexample with a
+single-point spike.
 
 \textbf{Solution, step by step:}
 
@@ -544,6 +643,12 @@ the set of \textbf{bounded} maps \(S\to E\), with
 \textbf{Question.} Prove that \(d_{\sup}(f,g)=\sup_sd(f(s),g(s))\) is a
 (finite) metric on \(\ell^\infty(S;E)\).
 
+\textbf{The method in plain words.} Bounded functions make the sup
+finite; MS3 holds pointwise.
+
+\textbf{Recipe:} \textbf{(1)} finiteness → \textbf{(2)} MS1, MS2 →
+\textbf{(3)} MS3 pointwise, then take the sup.
+
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
@@ -565,6 +670,12 @@ the set of \textbf{bounded} maps \(S\to E\), with
 \textbf{Question.} Let \(f_n(t)=t^n\) on \([0,1]\). Compute
 \(d_1(f_n,0)\) and \(d_{\sup}(f_n,0)\), and comment.
 
+\textbf{The method in plain words.} Compute both distances directly and
+compare.
+
+\textbf{Recipe:} \textbf{(1)} \(\int_0^1t^n=\frac1{n+1}\) → \textbf{(2)}
+\(\sup t^n=1\) → \textbf{(3)} different behaviour.
+
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
@@ -580,6 +691,27 @@ the set of \textbf{bounded} maps \(S\to E\), with
 \end{enumerate}
 
 \end{boxex}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{The sup metric:} \(d_\infty(f,g)=\sup_s d(f(s),g(s))\) is the
+  largest gap between two graphs. Being close means being close
+  \emph{everywhere at once}, so convergence in \(d_\infty\) is
+  \textbf{uniform convergence}.
+\item
+  \textbf{Why bounded functions:} the sup must be finite for
+  \(d_\infty\) to be a metric, hence the space \(\ell^\infty(S;E)\) of
+  bounded functions.
+\item
+  \textbf{Contrast with \(d_1=\int|f-g|\):} two functions can have a
+  small integral gap but a large sup gap (a thin tall spike). Exam
+  questions compare the two.
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -605,6 +737,13 @@ within \(\varepsilon\) of the other.
 \textbf{Question.} Compute the Hausdorff distance between (a)
 \(A=[0,1]\) and \(B=\{0\}\), and (b) \(A=[0,1]\) and \(B=[0,2]\).
 
+\textbf{The method in plain words.} Find how far each set reaches from
+the other; take the larger.
+
+\textbf{Recipe:} \textbf{(1)} \(\sup_{a\in A}\operatorname{dist}(a,B)\)
+→ \textbf{(2)} \(\sup_{b\in B}\operatorname{dist}(b,A)\) → \textbf{(3)}
+max.
+
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
@@ -629,6 +768,29 @@ Take the infimum over \(b\):
 handle \(\sup_{c}\operatorname{dist}(c,A)\). ∎
 
 \end{boxproof}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{The Hausdorff distance} measures how far apart two \emph{sets}
+  are: the smallest \(r\) such that each set lies within \(r\) of the
+  other. You thicken \(A\) by \(r\) until it covers \(B\), and vice
+  versa.
+\item
+  \textbf{Why it needs closed bounded sets:} for \(A\) and
+  \(\overline A\) the distance would be 0 (failing MS1), and unbounded
+  sets can be infinitely far apart. On non-empty compact sets it's a
+  true metric. This is used for fractals (§5.5).
+\item
+  \textbf{Exam technique:} compute
+  \(\sup_{a\in A}\operatorname{dist}(a,B)\) and
+  \(\sup_{b\in B}\operatorname{dist}(b,A)\) separately; the distance is
+  the larger one.
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -707,6 +869,28 @@ gives \(4>1+1\). \(d(x,y)=|x^2-y^2|\) fails MS1: \(d(1,-1)=0\).
 
 \end{boxsol}
 
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Building new metrics from old:} compose with a function
+  \(\alpha\) that is definite, increasing and subadditive
+  (e.g.~\(\frac s{1+s}\), \(\min(s,1)\), \(\sqrt s\)); take sums or
+  maxima of metrics on products; pull back along injections.
+\item
+  \textbf{Why subadditivity and increasing are needed:} MS3 for
+  \(\alpha\circ d\) is
+  \(\alpha(d(x,z))\le\alpha(d(x,y)+d(y,z))\le\alpha(d(x,y))+\alpha(d(y,z))\).
+  The first step uses increasing, the second subadditive.
+\item
+  \textbf{Testing a candidate:} to show something is \emph{not} a
+  metric, find three points violating MS3 (or two violating MS1). Small
+  explicit examples earn full marks.
+\end{itemize}
+
+\end{boxdeep}
+
 \begin{boxlink}
 
 \textbf{Builds on:} the axioms (§0.1). \textbf{Leads to:} equivalent
@@ -750,6 +934,22 @@ choice}\label{sets-and-the-axiom-of-choice}}
   for infinitely many \(n\), e.g.~in sequence constructions in §4--6. It
   is good style to say ``(by AC)''.
 \end{itemize}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Why set theory appears:} the module manipulates arbitrary
+  unions and intersections, images and preimages. Being fluent here
+  makes the topology proofs mechanical.
+\item
+  \textbf{Axiom of choice:} it lets us pick one element from each set in
+  a family at once. It is quietly used whenever we ``choose \(x_n\)
+  with\ldots{}'' for every \(n\) (countable or dependent choice).
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -805,6 +1005,13 @@ and \(y\in f[X']\). ∎
 \(f[X\cap X']\subsetneq f[X]\cap f[X']\), \(f^{-1}[f[X]]\supsetneq X\)
 and \(f[f^{-1}[Y]]\subsetneq Y\) are all possible.
 
+\textbf{The method in plain words.} Find small sets where the squaring
+loses information.
+
+\textbf{Recipe:} \textbf{(1)} pick \(X=\{-1\}\), \(X'=\{1\}\) →
+\textbf{(2)} compute both sides → \textbf{(3)} repeat for each
+inclusion.
+
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
@@ -818,6 +1025,27 @@ and \(f[f^{-1}[Y]]\subsetneq Y\) are all possible.
 \end{enumerate}
 
 \end{boxex}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Preimages behave perfectly:} \(f^{-1}\) preserves unions,
+  intersections and complements. Images only preserve unions
+  (\(f[A\cap B]\subseteq f[A]\cap f[B]\), with equality for injective
+  \(f\)). This is why continuity is defined via \textbf{preimages} of
+  open sets.
+\item
+  \textbf{Two key inclusions:} \(A\subseteq f^{-1}[f[A]]\) (equality if
+  \(f\) is injective) and \(f[f^{-1}[B]]\subseteq B\) (equality if \(f\)
+  is surjective). Exams ask for proofs and counterexamples.
+\item
+  \textbf{Proof technique:} ``element chasing'': take \(x\) on one side
+  and show it is on the other, for each inclusion.
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -838,6 +1066,22 @@ the same thing as a partition of \(S\) into \textbf{equivalence classes}
 where \(a\sim a'\iff f(a)=f(a')\). \emph{(Used again in Exercise 6.9: a
 pseudo-metric \(\rho\) becomes a metric on the classes of
 \(x\sim y\iff\rho(x,y)=0\).)}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Equivalence relations ⟷ partitions:} reflexive, symmetric and
+  transitive relations split a set into disjoint classes, and vice
+  versa.
+\item
+  \textbf{Where it returns:} in Section 7, ``\(d(x,y)=0\)'' is an
+  equivalence relation on a pseudometric space, and collapsing the
+  classes produces a genuine metric space (the metric quotient).
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -900,6 +1144,12 @@ Given \(f:S\to\mathcal P(S)\), let \(D=\{s\in S:s\notin f(s)\}\). If
 \textbf{Question.} (2025 Q2.) Prove that \(\{0,1\}^{\mathbb N}\) is
 uncountable, and deduce that \(\mathbb R\) is uncountable.
 
+\textbf{The method in plain words.} Diagonal argument: build a sequence
+that differs from every one in the list.
+
+\textbf{Recipe:} \textbf{(1)} assume a list → \textbf{(2)} flip the
+diagonal → \textbf{(3)} the new sequence isn't in the list.
+
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
@@ -955,6 +1205,28 @@ the set of finite subsets of \(\mathbb N\) is countable, but
 
 \end{boxsol}
 
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Countable} means you can list the elements as
+  \(x_1,x_2,\dots\). \(\mathbb N\), \(\mathbb Z\), \(\mathbb Q\) and
+  finite products of countable sets are countable; countable unions of
+  countable sets are countable.
+\item
+  \textbf{Cantor's diagonal argument:} given any list of sequences,
+  build one that differs from the \(n\)th sequence in the \(n\)th place.
+  So \(\{0,1\}^{\mathbb N}\) and \(\mathbb R\) are uncountable. The same
+  idea proves \(|\mathcal P(S)|>|S|\).
+\item
+  \textbf{Why it matters later:} separability (a countable dense set)
+  and second countability (a countable base) are size conditions; the
+  Cantor set (§6.6) is an uncountable set of ``measure zero''.
+\end{itemize}
+
+\end{boxdeep}
+
 \begin{boxlink}
 
 \textbf{Builds on:} injections and surjections. \textbf{Leads to:} the
@@ -1009,6 +1281,12 @@ there is a rational (and an irrational).
 \textbf{Question.} Find \(\sup A\), \(\inf A\), \(\max A\) and
 \(\min A\) for \(A=\{1-\frac1n:n\in\mathbb N\}\), with proof.
 
+\textbf{The method in plain words.} Sup is the least upper bound; check
+both conditions.
+
+\textbf{Recipe:} \textbf{(1)} upper bound → \textbf{(2)} `nothing
+smaller works' → \textbf{(3)} min and max.
+
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
@@ -1034,6 +1312,24 @@ there is a rational (and an irrational).
 \(nx<m\le nx+1<ny\), so \(x<\frac mn<y\). ∎
 
 \end{boxproof}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Completeness of \(\mathbb R\) (the sup axiom):} every
+  non-empty bounded-above set has a least upper bound. This single axiom
+  is what makes \(\mathbb R\) complete (§5) and what makes \([a,b]\)
+  compact (§6).
+\item
+  \textbf{Using sup in proofs:} ``\(s=\sup A\)'' means (i) \(a\le s\)
+  for all \(a\in A\) and (ii) for every \(\varepsilon>0\) there is
+  \(a\in A\) with \(a>s-\varepsilon\). Part (ii) is the one used most
+  often.
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -1079,6 +1375,22 @@ bounded, so it converges by monotone convergence. ∎
 
 \end{boxproof}
 
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Bolzano--Weierstrass:} every bounded sequence in \(\mathbb R\)
+  has a convergent subsequence. This is the prototype of
+  \emph{sequential compactness}. In §6 it is generalised: closed bounded
+  subsets of \(\mathbb R^N\) are sequentially compact.
+\item
+  \textbf{Cauchy ⟺ convergent in \(\mathbb R\):} the prototype of
+  \emph{completeness} (§5).
+\end{itemize}
+
+\end{boxdeep}
+
 \begin{boxlink}
 
 \textbf{Builds on:} sup and inf (§2.1). \textbf{Leads to:} sequences in
@@ -1114,6 +1426,24 @@ A quadratic in \(t\) that is never negative has discriminant \(\le0\):
 \(4\langle x,y\rangle^2\le4\lVert x\rVert^2\lVert y\rVert^2\). ∎
 
 \end{boxproof}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Norms and inner products} produce metrics with extra structure
+  (scaling and translation invariance). Cauchy--Schwarz
+  \(|\langle x,y\rangle|\le\|x\|\|y\|\) gives the triangle inequality
+  for the Euclidean norm.
+\item
+  \textbf{All norms on \(\mathbb R^N\) are equivalent:} so ``open'',
+  ``convergent'' and ``bounded'' don't depend on the norm chosen in
+  finite dimensions. In infinite dimensions this fails, which is why
+  function spaces need care.
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -1161,6 +1491,13 @@ intermediate value (IVT), and is uniformly continuous.
 \(p\in\mathbb R\). (b) Show that it is not uniformly continuous on
 \(\mathbb R\). (c) Show that \(\sqrt x\) is not Lipschitz on \([0,1]\).
 
+\textbf{The method in plain words.} Continuity: bound \(|x^2-p^2|\);
+uniform continuity fails at large \(x\).
+
+\textbf{Recipe:} \textbf{(1)} \(|x^2-p^2|=|x-p||x+p|\) → \textbf{(2)}
+choose \(\delta\) → \textbf{(3)} uniform fails: \(x_n=n\),
+\(y_n=n+\frac1n\).
+
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
@@ -1185,6 +1522,23 @@ intermediate value (IVT), and is uniformly continuous.
 \end{enumerate}
 
 \end{boxex}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\(\varepsilon\)--\(\delta\) continuity} says that small
+  changes in input give small changes in output. In §4.4 it is rewritten
+  as ``preimages of open sets are open'', which no longer mentions
+  distance and is the definition that survives into topology.
+\item
+  \textbf{EVT in \(\mathbb R\):} a continuous function on \([a,b]\) is
+  bounded and attains its bounds. In §6.2 this becomes ``continuous
+  images of compact sets are compact''.
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -1229,6 +1583,19 @@ Prove that the IVT holds using the supremum: if \(f\) is continuous on
 \end{enumerate}
 
 \end{boxsol}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Riemann integration} is used to define metrics on function
+  spaces (\(d_1\), \(d_2\)) and in integral equations (§5.5). Key
+  estimate: \(\left|\int_a^bf\right|\le(b-a)\sup|f|\), the step that
+  makes integral operators contractions.
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -1296,6 +1663,13 @@ Let \(g=f^{-1}\): \(d(g(u),g(v))=d(f(g(u)),f(g(v)))=d(u,v)\). ∎
 \textbf{Question.} Give a Lipschitz bijection whose inverse is not
 Lipschitz.
 
+\textbf{The method in plain words.} Find a map that flattens somewhere,
+so its inverse must be steep there.
+
+\textbf{Recipe:} \textbf{(1)} \(f(x)=x^2\) on \([0,1]\) → \textbf{(2)}
+Lipschitz: \(|y^2-x^2|\le2|y-x|\) → \textbf{(3)} inverse \(\sqrt x\) is
+too steep at 0.
+
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
@@ -1316,6 +1690,12 @@ Lipschitz.
 \textbf{Question.} (2022 Q1 / 2023 Q1.) How many points can be pairwise
 at distance 1 in (a) \((\mathbb R^2,d_2)\), (b)
 \((\mathbb R^2,d_\infty)\), (c) a discrete space?
+
+\textbf{The method in plain words.} Draw it: equilateral triangle,
+square corners, anything in discrete.
+
+\textbf{Recipe:} \textbf{(1)} \(d_2\): 3 points → \textbf{(2)}
+\(d_\infty\): 4 points → \textbf{(3)} discrete: all of them.
 
 \textbf{Solution, step by step:}
 
@@ -1339,6 +1719,27 @@ at distance 1 in (a) \((\mathbb R^2,d_2)\), (b)
 \end{enumerate}
 
 \end{boxex}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Subspace metric:} restrict \(d\) to \(A\times A\). Everything
+  is inherited, but \emph{openness and closedness are relative} to \(A\)
+  (§4.3).
+\item
+  \textbf{The hierarchy of maps:} isometries (preserve distance exactly)
+  ⊂ Lipschitz maps (\(d'(f(x),f(y))\le Ld(x,y)\)) ⊂ uniformly continuous
+  ⊂ continuous. Contractions (\(L<1\)) are the special Lipschitz maps in
+  Banach's theorem.
+\item
+  \textbf{Exam technique:} to show a map is Lipschitz, bound
+  \(d'(f(x),f(y))\) by a constant times \(d(x,y)\) using algebra or the
+  mean value theorem (\(L=\sup|f'|\)).
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -1408,6 +1809,24 @@ without compactness (§6.2).
 
 \end{boxwarn}
 
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Distance to a set:}
+  \(\operatorname{dist}(x,A)=\inf_{a\in A}d(x,a)\). It is 1-Lipschitz in
+  \(x\), hence continuous, and it is \(0\) exactly when
+  \(x\in\overline A\). It's the bridge between metric and topological
+  ideas.
+\item
+  \textbf{Bounded and diameter:} \(A\) is bounded iff
+  \(\operatorname{diam}A<\infty\) iff \(A\) lies in some ball. The
+  triangle inequality converts between these.
+\end{itemize}
+
+\end{boxdeep}
+
 \begin{boxlink}
 
 \textbf{Builds on:} the triangle inequality. \textbf{Leads to:} balls
@@ -1430,6 +1849,12 @@ without compactness (§6.2).
 \textbf{Question.} Describe the open and closed balls (and \(S_1(a)\))
 in a discrete space, and the open balls in \((\mathbb R^2,d_\infty)\)
 and in \((C[0,1],d_{\sup})\).
+
+\textbf{The method in plain words.} Use the definition
+\(\{x:d(x,a)<r\}\) and draw.
+
+\textbf{Recipe:} \textbf{(1)} discrete: \(r\le1\) or \(r>1\) →
+\textbf{(2)} \(d_\infty\): squares → \textbf{(3)} \(d_{\sup}\): bands.
 
 \textbf{Solution, step by step:}
 
@@ -1459,6 +1884,12 @@ and in \((C[0,1],d_{\sup})\).
 \(B_{D/2}(a)\) and \(B_{D/2}(b)\) are disjoint, and deduce that every
 metric space with at least two points has a non-trivial open set.
 
+\textbf{The method in plain words.} Triangle inequality: a common point
+would be too close to both.
+
+\textbf{Recipe:} \textbf{(1)} assume \(x\) in both → \textbf{(2)}
+\(D\le d(a,x)+d(x,b)<D\) → \textbf{(3)} contradiction.
+
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
@@ -1473,6 +1904,26 @@ metric space with at least two points has a non-trivial open set.
 \end{enumerate}
 
 \end{boxex}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Open balls \(B_r(a)\) and closed balls \(B_r[a]\)} are the
+  basic building blocks of the whole topology. Open sets are unions of
+  open balls.
+\item
+  \textbf{Warning:} \(\overline{B_r(a)}\) need not equal \(B_r[a]\) (in
+  the discrete metric, \(B_1(a)=\{a\}\) while \(B_1[a]=E\)). Exams love
+  this.
+\item
+  \textbf{Nested balls:} if \(y\in B_r(x)\), then
+  \(B_{r-d(x,y)}(y)\subseteq B_r(x)\) by the triangle inequality. This
+  is the step that shows open balls are open.
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -1523,6 +1974,13 @@ Given \(\varepsilon\), choose \(N\) from the Cauchy condition, then
 \(x_n\to a\) iff \((x_n)\) is eventually equal to \(a\). Deduce that
 every discrete space is complete.
 
+\textbf{The method in plain words.} With \(\varepsilon<1\), close means
+equal.
+
+\textbf{Recipe:} \textbf{(1)} take \(\varepsilon=\frac12\) →
+\textbf{(2)} eventually constant → \textbf{(3)} Cauchy ⇒ eventually
+constant ⇒ converges.
+
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
@@ -1547,6 +2005,24 @@ Equivalently, some subsequence stays at distance \(\ge\varepsilon\) from
 \(a\). Use this whenever you argue by contradiction.
 
 \end{boxtip}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Convergence:} \(x_n\to a\) iff \(d(x_n,a)\to0\), which turns a
+  metric-space statement into a real-sequence statement you already
+  know.
+\item
+  \textbf{Limits are unique} (by MS1 and MS3). This fails for
+  pseudometrics (§7) and in non-Hausdorff spaces (§11).
+\item
+  \textbf{Subsequences} of a convergent sequence converge to the same
+  limit, which is used constantly in compactness arguments.
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -1578,6 +2054,12 @@ to:} closed sets (§4.2) and completeness (§5.1).
 \textbf{Question.} (Exercise 3.13.) On \(S_1\times S_2\) with
 \(d=d_1+d_2\), show that \((x_n,y_n)\to(x,y)\) iff \(x_n\to x\) and
 \(y_n\to y\).
+
+\textbf{The method in plain words.} Both coordinates are bounded by the
+sum.
+
+\textbf{Recipe:} \textbf{(1)} \(d_i\le d_1+d_2\) → \textbf{(2)} ⇒ →
+\textbf{(3)} ⇐ by adding.
 
 \textbf{Solution, step by step:}
 
@@ -1634,6 +2116,22 @@ every \(k\).
 
 \end{boxsol}
 
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Product metrics} \(d_1\), \(d_2\), \(d_\infty\) on
+  \(E\times E'\) are all equivalent, and in each one convergence means
+  \textbf{coordinate-wise convergence}. Choose whichever makes your
+  proof shortest (\(d_\infty\) usually).
+\item
+  \textbf{Projections} \((x,x')\mapsto x\) are 1-Lipschitz, hence
+  continuous.
+\end{itemize}
+
+\end{boxdeep}
+
 \begin{boxlink}
 
 \textbf{Builds on:} metrics (§0.6). \textbf{Leads to:} convergence in
@@ -1650,6 +2148,19 @@ revisited}\label{function-spaces-revisited}}
 \(\sup_s d(f_n(s),f(s))\to0\). This is stronger than pointwise
 convergence. For example, \(t^n\) converges pointwise on \([0,1]\) to
 \(\mathbf 1_{\{1\}}\), but not uniformly.
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Function spaces as metric spaces:} \(C[a,b]\) with
+  \(d_\infty\) is the key example. A ``point'' is a whole function and a
+  ball is a band around a graph. This viewpoint makes Banach's theorem
+  applicable to differential and integral equations.
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -1743,6 +2254,13 @@ be open, and that a union of open balls is open. (Exercise 4.2.) Show
 that removing finitely many points from an open set in \(\mathbb R^N\)
 leaves an open set.
 
+\textbf{The method in plain words.} Unions of open sets are always open;
+for closed balls, use radii creeping up to 1.
+
+\textbf{Recipe:} \textbf{(1)} \(\bigcup_nB_{1-1/n}[0]=B_1(0)\) →
+\textbf{(2)} union of open balls is open → \textbf{(3)} finite sets are
+closed, so \(U\setminus F=U\cap(E\setminus F)\) is open.
+
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
@@ -1760,6 +2278,27 @@ leaves an open set.
 \end{enumerate}
 
 \end{boxex}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Open set:} every point has some room around it, a ball inside
+  the set. Open sets are the ``topology'' of the space; most later
+  concepts (continuity, convergence, closure) can be defined using only
+  them.
+\item
+  \textbf{Rules:} arbitrary unions of open sets are open; \emph{finite}
+  intersections are open (\(\bigcap_n(-\frac1n,\frac1n)=\{0\}\) shows
+  infinite ones may fail).
+\item
+  \textbf{Interior} \(\operatorname{Int}A\) = the largest open set
+  inside \(A\) = the points with a ball inside \(A\). Exam technique: to
+  show a point is interior, exhibit the radius explicitly.
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -1828,6 +2367,12 @@ are closed. \(\overline{A\cup B}=\overline A\cup\overline B\), but only
 \(\overline{A\cup B}=\overline A\cup\overline B\), and give an example
 where \(\overline{A\cap B}\ne\overline A\cap\overline B\).
 
+\textbf{The method in plain words.} Closures: smallest closed superset.
+
+\textbf{Recipe:} \textbf{(1)} \(\subseteq\) via closedness →
+\textbf{(2)} \(\supseteq\) via monotonicity → \textbf{(3)}
+counterexample \(\mathbb Q\), irrationals.
+
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
@@ -1853,6 +2398,12 @@ where \(\overline{A\cap B}\ne\overline A\cap\overline B\).
 \(A=[0,1[\,\cup\{2\}\) in \(\mathbb R\), (b) \(\mathbb Q\) in
 \(\mathbb R\), (c) any subset of a discrete space.
 
+\textbf{The method in plain words.} Use the sequence test for closure,
+balls for interior.
+
+\textbf{Recipe:} \textbf{(1)} interior → \textbf{(2)} closure →
+\textbf{(3)} boundary = closure minus interior.
+
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
@@ -1876,6 +2427,13 @@ where \(\overline{A\cap B}\ne\overline A\cap\overline B\).
 \textbf{Question.} Show that \(\overline{B_r(a)}=B_r[a]\) in a normed
 space \(V\ne\{0\}\), but not in a discrete space with at least two
 points.
+
+\textbf{The method in plain words.} Normed: scale points towards \(a\);
+discrete: radius 1 fails.
+
+\textbf{Recipe:} \textbf{(1)} \(\subseteq\): closed ball is closed →
+\textbf{(2)} \(\supseteq\): approach along a line → \textbf{(3)}
+discrete counterexample.
 
 \textbf{Solution, step by step:}
 
@@ -1902,6 +2460,26 @@ inside the set. To disprove closedness, give a sequence in the set whose
 limit is outside it.
 
 \end{boxtip}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Closed = complement of open}, equivalently \emph{contains all
+  its limit points} (sequence test: if \(a_n\in F\) and \(a_n\to p\)
+  then \(p\in F\)). The sequence test is usually the quickest in exams.
+\item
+  \textbf{Closure \(\overline A\)} = the smallest closed superset = the
+  points approachable by sequences in \(A\). \textbf{Boundary}
+  \(\partial A=\overline A\setminus\operatorname{Int}A\).
+\item
+  \textbf{``Closed'' is not ``not open'':} sets can be both (clopen:
+  \(\varnothing\), \(E\), every set in a discrete space) or neither
+  (\([0,1)\) in \(\mathbb R\)).
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -1939,6 +2517,14 @@ each \(p\in U\) choose \(r_p\) with \(B^A_{r_p}(p)\subseteq U\), and let
 \(A\subseteq\mathbb R\) that is open and closed in \(A\), but neither
 open nor closed in \(\mathbb R\).
 
+\textbf{The method in plain words.} Use a subspace with gaps at
+irrational points.
+
+\textbf{Recipe:} \textbf{(1)} \(A=\mathbb Q\),
+\(U=\mathbb Q\cap]\sqrt2,\pi[\) → \textbf{(2)} \(U=A\cap\)open
+\(=A\cap\)closed → \textbf{(3)} in \(\mathbb R\): contains no interval,
+and misses its limit \(\sqrt2\).
+
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
@@ -1957,6 +2543,22 @@ open nor closed in \(\mathbb R\).
 \end{enumerate}
 
 \end{boxex}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Relative topology:} \(U\subseteq A\) is open \emph{in \(A\)}
+  iff \(U=V\cap A\) for some \(V\) open in \(E\). Example:
+  \([0,\frac12)\) is open in \([0,1]\) but not in \(\mathbb R\).
+\item
+  \textbf{Exam trap:} always say \emph{open in what}. A set's openness
+  depends on the ambient space; closedness too (\((0,1]\) is closed in
+  \((0,2)\)).
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -1999,6 +2601,12 @@ with \(d(x_n,p)<\delta\) for \(n\ge N\). \textbf{(b)⇒(a)}
 \textbf{Question.} (2023 Q2(c)(iii).) Show that a continuous map need
 not send open sets to open sets, nor closed sets to closed sets.
 
+\textbf{The method in plain words.} Constant maps and \(\arctan\) give
+counterexamples.
+
+\textbf{Recipe:} \textbf{(1)} open: constant map → \textbf{(2)} closed:
+\(\arctan\) type map → \textbf{(3)} state clearly.
+
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
@@ -2020,6 +2628,12 @@ not send open sets to open sets, nor closed sets to closed sets.
 \(\{(x,y):x^2+y^2<1,\ y>x\}\) is open in \(\mathbb R^2\) and that
 \(\{x:d(x,a)=d(x,b)\}\) is closed.
 
+\textbf{The method in plain words.} Write the set as a preimage of an
+open (or closed) set under a continuous map.
+
+\textbf{Recipe:} \textbf{(1)} choose \(f\) → \textbf{(2)} open / closed
+set in the target → \textbf{(3)} preimage.
+
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
@@ -2039,6 +2653,28 @@ not send open sets to open sets, nor closed sets to closed sets.
 Lipschitz maps are continuous; \textbf{identity theorem:} continuous
 maps that agree on a dense set agree everywhere, because
 \(\{x:f(x)=g(x)\}\) is closed and contains a dense set.
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{The topological definition of continuity:} \(f^{-1}[V]\) is
+  open for every open \(V\). It is equivalent to
+  \(\varepsilon\)--\(\delta\), to ``preimages of closed sets are
+  closed'', and to ``\(x_n\to a\Rightarrow f(x_n)\to f(a)\)''.
+\item
+  \textbf{Why this definition wins:} it needs no distances, so it
+  carries over unchanged to topological spaces (§9--10). Proofs about
+  compositions become one-liners:
+  \((g\circ f)^{-1}[W]=f^{-1}[g^{-1}[W]]\).
+\item
+  \textbf{Common use:} sets like \(\{x:f(x)<c\}\) are open and
+  \(\{x:f(x)\le c\}\) are closed when \(f\) is continuous. This is a
+  fast way to prove openness or closedness.
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -2093,6 +2729,24 @@ because \(U\) is dense. So \((W\cap U)\cap D\ne\varnothing\) because
   disjoint union of open intervals. Take the maximal interval through
   each point; each one contains a rational, which gives countability.
 \end{itemize}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Dense:} \(\overline A=E\), i.e.~every ball meets \(A\)
+  (\(\mathbb Q\) in \(\mathbb R\)). \textbf{Separable:} there is a
+  countable dense set. \(\mathbb R^N\) (rationals) and \(C[a,b]\)
+  (polynomials with rational coefficients) are separable;
+  \(\ell^\infty\) is not.
+\item
+  \textbf{Open subsets of \(\mathbb R\)} are countable disjoint unions
+  of open intervals. The proof picks a rational in each component, which
+  is where countability enters.
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -2151,6 +2805,13 @@ topologically or Lipschitz equivalent to \(d\)? Is
 \(d''(x,y)=|\arctan x-\arctan y|\) equivalent to the usual metric on
 \(\mathbb R\), and is \((\mathbb R,d'')\) complete?
 
+\textbf{The method in plain words.} Compare balls; check bounded vs
+unbounded.
+
+\textbf{Recipe:} \textbf{(1)} same small balls ⇒ topologically
+equivalent → \textbf{(2)} Lipschitz test → \textbf{(3)} arctan: compare
+completeness.
+
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
@@ -2168,6 +2829,27 @@ topologically or Lipschitz equivalent to \(d\)? Is
 \end{enumerate}
 
 \end{boxex}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Homeomorphism:} a continuous bijection with continuous
+  inverse. It preserves everything topological (open sets, convergence,
+  compactness, connectedness) but not distances, so ``bounded'' and
+  ``complete'' are \emph{not} preserved (\(\mathbb R\cong(0,1)\)).
+\item
+  \textbf{Equivalence of metrics:} \emph{topologically} equivalent (same
+  open sets) is weaker than \emph{Lipschitz} equivalent
+  (\(c\,d\le d'\le C\,d\)). Example: \(d\) and \(\frac d{1+d}\) on
+  \(\mathbb R\) are topologically but not Lipschitz equivalent.
+\item
+  \textbf{Exam technique:} to show two metrics are equivalent, show each
+  ball contains a ball of the other kind around the same centre.
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -2228,6 +2910,24 @@ closed in \(\mathbb R\)? Is it open?
 \end{enumerate}
 
 \end{boxsol}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Countable products} \(\prod E_n\): use
+  \(d(x,y)=\sum2^{-n}\min(d_n(x_n,y_n),1)\). Convergence in this metric
+  is exactly \textbf{coordinate-wise convergence}, which is the property
+  that matters.
+\item
+  \textbf{Why the weights \(2^{-n}\):} they make the series converge and
+  give each coordinate less influence, so being close only requires
+  closeness in the first few coordinates. This becomes the \emph{product
+  topology} in §10.5.
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -2331,6 +3031,26 @@ are using.
 
 \end{boxwarn}
 
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Cauchy sequences} ``should converge'': their terms bunch up. A
+  space is \textbf{complete} when they always do. \(\mathbb Q\) is
+  incomplete (rationals approaching \(\sqrt2\)), \(\mathbb R\) is
+  complete.
+\item
+  \textbf{Closed subspaces of complete spaces are complete}, and
+  complete subspaces are closed. This is the quickest way to prove
+  completeness of a subset.
+\item
+  \textbf{Completeness is a metric property, not topological:}
+  \(\mathbb R\) is complete, \((0,1)\) isn't, yet they're homeomorphic.
+\end{itemize}
+
+\end{boxdeep}
+
 \begin{boxlink}
 
 \textbf{Builds on:} Cauchy sequences (§3.4) and closed sets (§4.2).
@@ -2392,6 +3112,12 @@ proof. ∎
 
 \textbf{Question.} Show that \((C[0,1],d_1)\) is not complete.
 
+\textbf{The method in plain words.} Find a Cauchy sequence whose limit
+is a jump.
+
+\textbf{Recipe:} \textbf{(1)} continuous ramps converging to a step →
+\textbf{(2)} Cauchy in \(d_1\) → \textbf{(3)} limit not continuous.
+
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
@@ -2415,6 +3141,25 @@ loses most of the marks. The examiner wants: the pointwise limit,
 \textbf{uniform} convergence, and membership of the space.
 
 \end{boxwarn}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{The paradigm proof (three steps):} (1) a Cauchy sequence of
+  functions is pointwise Cauchy, giving a pointwise limit \(f\); (2) let
+  \(m\to\infty\) in the Cauchy estimate to get \emph{uniform}
+  convergence; (3) show \(f\) lies in the space (bounded/continuous, via
+  \(\varepsilon/3\)). Every ``function space is complete'' proof follows
+  this pattern.
+\item
+  \textbf{Why uniform limits of continuous functions are continuous:}
+  the \(\varepsilon/3\) argument
+  \(|f(x)-f(a)|\le|f(x)-f_n(x)|+|f_n(x)-f_n(a)|+|f_n(a)-f(a)|\).
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -2457,6 +3202,22 @@ completion}\label{embedding-extension-and-completion}}
   \(\mathbb Q\) is \(\mathbb R\); of \(]0,1[\) it is \([0,1]\); of
   \((C[0,1],d_1)\) it is \(L^1\), which is beyond this course.
 \end{itemize}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Completion:} every metric space sits densely inside a complete
+  one, unique up to isometry (\(\mathbb Q\subset\mathbb R\)). One
+  construction embeds \(E\) into the complete space \(C_b(E)\) via
+  \(x\mapsto d(x,\cdot)-d(x_0,\cdot)\), then takes the closure.
+\item
+  \textbf{Extension:} uniformly continuous maps on a dense subset extend
+  uniquely to the completion.
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -2536,6 +3297,12 @@ quote the error bound if asked.
 \textbf{Question.} Show that \(x=\frac12\cos x\) has exactly one real
 solution, and give an error bound for the iterates from \(x_0=0\).
 
+\textbf{The method in plain words.} Show \(\phi(x)=\frac12\cos x\) is a
+contraction (\(|\phi'|\le\frac12\)).
+
+\textbf{Recipe:} \textbf{(1)} mean value theorem → \textbf{(2)} Banach →
+\textbf{(3)} error bound \(\frac{L^n}{1-L}d(x_1,x_0)\).
+
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
@@ -2555,6 +3322,13 @@ solution, and give an error bound for the iterates from \(x_0=0\).
 
 \textbf{Question.} Show that \(x=\sqrt{2+x}\) has a unique solution in
 \([0,\infty[\), and find it.
+
+\textbf{The method in plain words.} Restrict to a set where \(\phi\) is
+a contraction.
+
+\textbf{Recipe:} \textbf{(1)}
+\(\phi'(x)=\frac1{2\sqrt{2+x}}\le\frac1{2\sqrt2}\) → \textbf{(2)} Banach
+→ \textbf{(3)} solve \(x^2=2+x\).
 
 \textbf{Solution, step by step:}
 
@@ -2579,6 +3353,13 @@ solution, and give an error bound for the iterates from \(x_0=0\).
 \textbf{Question.} Explain how the choice of domain lets Banach's
 theorem apply to \(\phi(x)=x^2\), and find the fixed point it gives.
 
+\textbf{The method in plain words.} Choose a small closed interval where
+\(|\phi'|<1\) and \(\phi\) maps it into itself.
+
+\textbf{Recipe:} \textbf{(1)} \(E=[0,\frac13]\) → \textbf{(2)}
+\(\phi(E)\subseteq E\), \(|\phi'|\le\frac23\) → \textbf{(3)} Banach
+gives the fixed point 0.
+
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
@@ -2593,6 +3374,30 @@ theorem apply to \(\phi(x)=x^2\), and find the fixed point it gives.
 \end{enumerate}
 
 \end{boxex}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Banach's theorem:} a contraction (\(d(f(x),f(y))\le Ld(x,y)\),
+  \(L<1\)) on a complete non-empty space has exactly one fixed point,
+  and iterating from \emph{any} start converges to it.
+\item
+  \textbf{Why it works:} iterates satisfy
+  \(d(x_{n+1},x_n)\le L^nd(x_1,x_0)\), a geometric series, so they're
+  Cauchy; completeness gives a limit; continuity makes it a fixed point;
+  \(L<1\) makes it unique.
+\item
+  \textbf{Error estimate:} \(d(x_n,x^*)\le\frac{L^n}{1-L}d(x_1,x_0)\),
+  which tells you how many iterations are needed.
+\item
+  \textbf{Exam technique:} state the space and why it's complete, show
+  \(f\) maps it into itself, prove the contraction estimate with an
+  explicit \(L<1\), then conclude.
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -2654,6 +3459,12 @@ that \(d(\phi^{\circ n}x,\phi^{\circ n}y)\le\alpha_n\,d(x,y)\) with
 \textbf{Question.} Show that \(\phi(f)(t)=t+\frac12\int_0^tf\) has a
 unique fixed point in \(C[0,1]\), and find it.
 
+\textbf{The method in plain words.} Contraction on \(C[0,1]\); then
+differentiate to find the fixed point.
+
+\textbf{Recipe:} \textbf{(1)} bound by \(\frac12 d_{\sup}\) →
+\textbf{(2)} Banach → \textbf{(3)} ODE \(y'=1+\frac y2\).
+
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
@@ -2678,6 +3489,23 @@ unique fixed point in \(C[0,1]\), and find it.
 \(K\mapsto\frac13K\cup(\frac13K+\frac23)\) is a contraction with
 \(L=\frac13\). Its unique fixed point is the Cantor set \(Z\), and
 \(\phi^{\circ n}([0,1])\to Z\).
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Integral equations:} rewrite \(y=g+\lambda\int K y\) as a
+  fixed point of \(\phi\) on \(C[a,b]\); the integral bound gives
+  \(L=|\lambda|(b-a)\sup|K|\). When \(L<1\) there is a unique solution,
+  often found by differentiating (FTC) to get an ODE.
+\item
+  \textbf{Fractals:} a finite family of contractions acting on compact
+  sets (with the Hausdorff metric, §0.5) is itself a contraction, so it
+  has a unique ``attractor'', e.g.~the Cantor set.
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -2721,6 +3549,24 @@ contain many points: \(F_n=[0,1]\).)
 intersection, then \(E\) is complete. Given a Cauchy sequence, apply
 this to \(F_n=\overline{\{x_m:m\ge n\}}\), whose diameter tends to 0 by
 Exercise 6.8.
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Cantor's intersection theorem:} in a complete space, a
+  decreasing sequence of non-empty closed sets with diameters \(\to0\)
+  meets in exactly one point. Pick \(x_n\in F_n\); the shrinking
+  diameters make the sequence Cauchy.
+\item
+  \textbf{Each hypothesis is needed:} drop closedness (\((0,\frac1n)\)),
+  completeness (in \(\mathbb Q\), around \(\sqrt2\)) or diameter
+  \(\to0\) (\([n,\infty)\)) and the intersection can be empty. Expect
+  ``show the hypothesis is necessary'' questions.
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -2798,6 +3644,13 @@ sequence in \(F\) has a subsequence converging to some \(p\in K\), and
 \textbf{Question.} (Exercise 6.5.) If \(x_n\to a\), show that
 \(K=\{a\}\cup\{x_n:n\in\mathbb N\}\) is sequentially compact.
 
+\textbf{The method in plain words.} Any sequence either repeats a point
+infinitely often or uses infinitely many \(x_n\).
+
+\textbf{Recipe:} \textbf{(1)} case 1: constant subsequence →
+\textbf{(2)} case 2: subsequence of \((x_n)\) → \textbf{(3)} converges
+to \(a\in K\).
+
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
@@ -2825,6 +3678,25 @@ sequence in \(F\) has a subsequence converging to some \(p\in K\), and
 The correct criterion is \textbf{complete + totally bounded} (§6.5).
 
 \end{boxwarn}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Sequential compactness:} every sequence has a subsequence
+  converging \emph{inside} \(K\). Intuition: \(K\) is ``finite-like'';
+  you can't escape to infinity or to a missing point.
+\item
+  \textbf{First consequences:} compact ⇒ closed and bounded (but not
+  conversely in general); a closed subset of a compact set is compact.
+\item
+  \textbf{Exam technique:} to show a set is \emph{not} compact, produce
+  a sequence with no convergent subsequence (terms pairwise far apart,
+  or converging to a point outside the set).
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -2896,6 +3768,13 @@ is compact, hence closed. Since \(g^{-1}[C]=f[C]\), \(g\) is continuous.
 \textbf{Question.} (2022 Q4(c).) Prove that an isometry \(f:K\to K\) of
 a sequentially compact space is surjective.
 
+\textbf{The method in plain words.} If a point were missed, its orbit
+would stay far apart.
+
+\textbf{Recipe:} \textbf{(1)} distance \(\varepsilon\) to the image →
+\textbf{(2)} orbit terms pairwise \(\ge\varepsilon\) → \textbf{(3)} no
+convergent subsequence.
+
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
@@ -2920,6 +3799,13 @@ a sequentially compact space is surjective.
 continuous map preserve? Give counterexamples for those it doesn't, and
 show why compactness of the domain matters for inverse continuity.
 
+\textbf{The method in plain words.} Compactness is preserved; for every
+other property find a one-line counterexample.
+
+\textbf{Recipe:} \textbf{(1)} compact: yes → \textbf{(2)} closed
+(\(e^x\)), bounded (\(\frac1x\)), open (constant): no → \textbf{(3)}
+\([0,2\pi[\to\) circle shows why compactness matters.
+
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
@@ -2936,6 +3822,23 @@ show why compactness of the domain matters for inverse continuity.
 \end{enumerate}
 
 \end{boxex}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Continuous image of compact is compact:} push the subsequence
+  through \(f\). Consequences: EVT (continuous real functions on compact
+  sets attain max and min) and \textbf{uniform continuity}
+  (Heine--Cantor).
+\item
+  \textbf{Continuous bijection from compact to metric is a
+  homeomorphism:} closed sets are compact, map to compact (hence closed)
+  sets, so the inverse is continuous. A very useful shortcut.
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -2983,6 +3886,22 @@ Tychonoff's diagonal argument \emph{extracts} a subsequence from nested
 subsequences. Name which one you are using.
 
 \end{boxtip}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Tychonoff (countable metric case):} a countable product of
+  compact spaces is compact. Proof by the \textbf{diagonal argument}:
+  choose a subsequence converging in coordinate 1, a further one in
+  coordinate 2, \ldots, then take the diagonal.
+\item
+  \textbf{The diagonal trick} reappears in total boundedness (§6.5) and
+  Arzelà--Ascoli. Learn its shape.
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -3053,6 +3972,13 @@ on the closed unit disc attains its maximum \(\sqrt5\).
 \textbf{Question.} (2024 Q4(b) idea.) If the closed unit ball of a
 normed space is compact, show that every closed bounded set is compact.
 
+\textbf{The method in plain words.} Scaling maps the unit ball onto any
+closed ball.
+
+\textbf{Recipe:} \textbf{(1)} closed bounded set lies in \(rB\) →
+\textbf{(2)} \(rB\) is compact (scaling) → \textbf{(3)} closed subset of
+compact.
+
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
@@ -3067,6 +3993,26 @@ normed space is compact, show that every closed bounded set is compact.
 \end{enumerate}
 
 \end{boxex}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Heine--Borel:} in \(\mathbb R^N\) (with any norm), compact ⟺
+  closed and bounded. Proof: a bounded sequence lies in a box
+  \([-M,M]^N\), which is compact by Bolzano--Weierstrass in each
+  coordinate (or by §6.3).
+\item
+  \textbf{Only in finite dimensions:} in \(\ell^\infty\) or \(C[0,1]\)
+  the closed unit ball is not compact (the standard basis vectors are
+  pairwise distance 1 apart).
+\item
+  \textbf{Exam technique:} closed (preimage of a closed set under a
+  continuous map) + bounded (explicit bound) ⇒ compact.
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -3114,6 +4060,26 @@ take the diagonal \(n_k\in N_k\), increasing. For \(k,l\ge j\),
 completeness. ∎
 
 \end{boxproof}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Total boundedness:} for every \(\varepsilon\), finitely many
+  \(\varepsilon\)-balls cover the space. It's the right strengthening of
+  ``bounded'': bounded says one big ball suffices; totally bounded says
+  finitely many small balls suffice.
+\item
+  \textbf{The synthesis theorem:} compact ⟺ complete + totally bounded.
+  Total boundedness gives a Cauchy subsequence (by the diagonal
+  argument), completeness gives the limit.
+\item
+  \textbf{Why it's the ``synthesis question'':} it combines completeness
+  (§5), compactness (§6.1) and diagonal arguments (§6.3) in one proof.
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -3165,6 +4131,23 @@ shorter than \(L\)), so \(J\not\subseteq Z\). Hence
 \(Z\) has as many points as \(\mathbb R\), yet it is nowhere dense and
 has length zero.
 
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{The Cantor set} \(Z=\bigcap Z_n\) (remove middle thirds
+  repeatedly) is compact (closed and bounded), uncountable (bijection
+  with \(\{0,1\}^{\mathbb N}\) via ternary digits 0 and 2), has empty
+  interior and total length 0. It's the standard example of a ``large
+  but thin'' set.
+\item
+  \textbf{Cantor space} \(\{0,1\}^{\mathbb N}\) is homeomorphic to
+  \(Z\), which links product spaces (§4.7) and compactness (§6.3).
+\end{itemize}
+
+\end{boxdeep}
+
 \begin{boxlink}
 
 \textbf{Builds on:} countability (§1.4) and homeomorphisms (§6.2).
@@ -3191,6 +4174,23 @@ methods}\label{further-exercise-methods}}
   four-point estimate, and \(\bar\rho\) is a metric. \emph{Prove
   well-definedness before checking the axioms.}
 \end{itemize}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Recurring exercise methods:} (1) the sequence test for
+  closedness or compactness; (2) a distance function
+  \(\operatorname{dist}(x,A)\) for separation; (3) building a ``bad''
+  sequence for non-compactness; (4) isometry arguments on compact spaces
+  (orbits are never Cauchy).
+\item
+  \textbf{Exam advice:} state which definition of compactness you use
+  and stick to it throughout the proof.
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -3262,6 +4262,12 @@ satisfies \(d(x,y)=0\Rightarrow x=y\).
 \(\varphi(x,y)=x\). Show that \(d_\varphi((x,y),(x',y'))=|x-x'|\) is a
 pseudometric on \(\mathbb R^2\) but not a metric.
 
+\textbf{The method in plain words.} Check the axioms; non-injective
+\(\varphi\) kills MS1.
+
+\textbf{Recipe:} \textbf{(1)} PsM1--PsM3 → \textbf{(2)} find two
+different points at distance 0 → \textbf{(3)} done.
+
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
@@ -3279,6 +4285,25 @@ pseudometric on \(\mathbb R^2\) but not a metric.
 \end{enumerate}
 
 \end{boxex}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{What changes:} a pseudometric allows \(d(x,y)=0\) for
+  \(x\ne y\). Points become ``indistinguishable'' rather than equal.
+\item
+  \textbf{Where they arise naturally:} pulling back a metric along a
+  non-injective map (\(d_\varphi\)), and integral ``distances'' like
+  \(\int|f-g|\) that can't see changes at single points.
+\item
+  \textbf{Why study them:} they're the bridge to general topology. Every
+  pseudometric still gives balls, open sets and continuity, so they show
+  which results really needed MS1.
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -3330,6 +4355,12 @@ the constant sequence \(x,x,x,\dots\) converges to both \(x\) and \(y\).
 sequences converge? (c) Is \(E\) complete? Sequentially compact? (d)
 When is it a metric space?
 
+\textbf{The method in plain words.} Everything is distance 0, so balls
+are the whole space.
+
+\textbf{Recipe:} \textbf{(1)} balls → \textbf{(2)} sequences →
+\textbf{(3)} completeness/compactness.
+
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
@@ -3354,6 +4385,26 @@ When is it a metric space?
 \end{enumerate}
 
 \end{boxex}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{What survives:} balls, open and closed sets, continuity, the
+  triangle-inequality estimates, completeness and compactness. All
+  definitions work word for word.
+\item
+  \textbf{What breaks:} \textbf{uniqueness of limits} (if \(d(a,b)=0\),
+  a sequence converging to \(a\) also converges to \(b\)) and
+  ``singletons are closed'' (\(\overline{\{a\}}=\{b:d(a,b)=0\}\)).
+\item
+  \textbf{Exam pattern:} ``which results from §§3--6 still hold?'' Check
+  whether the proof used \(d(x,y)=0\Rightarrow x=y\); if not, it still
+  holds.
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -3418,6 +4469,27 @@ pseudometric but not a metric.
 \end{enumerate}
 
 \end{boxsol}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{The metric quotient:} \(x\sim y\iff d(x,y)=0\) is an
+  equivalence relation (by MS2 and MS3), and
+  \(\tilde d([x],[y])=d(x,y)\) is \textbf{well defined} on classes
+  because \(|d(x,y)-d(x',y')|\le d(x,x')+d(y,y')=0\).
+\item
+  \textbf{Why it's a metric:}
+  \(\tilde d([x],[y])=0\Rightarrow x\sim y\Rightarrow[x]=[y]\). This is
+  the same trick that turns \(L^1\) ``functions'' into equivalence
+  classes.
+\item
+  \textbf{Exam technique:} prove the relation is an equivalence
+  relation, prove well-definedness (the key step), then check MS1--MS3.
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -3486,6 +4558,22 @@ in \(V\), i.e.~\(V\in\mathcal N_x\). ∎
 
 \end{boxproof}
 
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Neighbourhood:} \(H\) is a nbd of \(x\) if it contains some
+  ball (equivalently, some open set) around \(x\). Nbds need not be open
+  themselves; they just have to contain room around \(x\).
+\item
+  \textbf{Why switch language:} nbds describe ``closeness to \(x\)''
+  without numbers. The five properties of metric nbds become the axioms
+  of a topology in §9.1.
+\end{itemize}
+
+\end{boxdeep}
+
 \begin{boxlink}
 
 \textbf{Builds on:} balls and open sets (§3.3, §4.1). \textbf{Leads to:}
@@ -3521,6 +4609,21 @@ condition. ∎
 equivalent ⟺ they have the same nbd systems}. (Apply the theorem to the
 identity map in both directions.)
 
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Continuity via nbds:} \(f\) is continuous at \(a\) iff the
+  preimage of every nbd of \(f(a)\) is a nbd of \(a\). This is
+  \(\varepsilon\)--\(\delta\) with the balls replaced by arbitrary nbds.
+\item
+  \textbf{Advantage:} pointwise statements (continuity \emph{at a
+  point}) are natural in nbd language but clumsy in open-set language.
+\end{itemize}
+
+\end{boxdeep}
+
 \begin{boxlink}
 
 \textbf{Builds on:} continuity (§4.4). \textbf{Leads to:} nbds ⟺ open
@@ -3551,6 +4654,12 @@ lies in every nbd of \(a\). (b) On \(S=P\cup N\) with \(P=\{+,++\}\) and
 supersets of \(P\) (respectively of \(N\)). List its open sets, and show
 that no continuous \(f:S\to\mathbb R\) is injective.
 
+\textbf{The method in plain words.} Distance 0 means `can't be separated
+by balls'.
+
+\textbf{Recipe:} \textbf{(1)} (a) both directions → \textbf{(2)} (b)
+build \(d\) → \textbf{(3)} continuous \(f\) can't separate.
+
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
@@ -3578,6 +4687,22 @@ that no continuous \(f:S\to\mathbb R\) is injective.
 \end{enumerate}
 
 \end{boxex}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{The two-way translation:} \(U\) is open ⟺ \(U\) is a nbd of
+  each of its points; \(H\) is a nbd of \(x\) ⟺ some open \(U\) has
+  \(x\in U\subseteq H\). So nbds and open sets carry exactly the same
+  information.
+\item
+  \textbf{Exam technique:} in proofs, switch to whichever language makes
+  the step easiest, and quote this equivalence when you do.
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -3632,9 +4757,9 @@ A \textbf{nbd system for a topology on \(S\)} is
 \textbf{Examples:}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2637}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4176}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3187}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1860}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3721}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4419}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 System
@@ -3664,6 +4789,11 @@ Every nbd system lies between the two extremes: antidiscrete
 finite-closed nbd system. Show that any two nbds intersect, and deduce
 that the system is not pseudometrisable.
 
+\textbf{The method in plain words.} Two cofinite sets always intersect.
+
+\textbf{Recipe:} \textbf{(1)} complements are finite → \textbf{(2)}
+intersection non-empty → \textbf{(3)} so not pseudometrisable.
+
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
@@ -3685,6 +4815,29 @@ that the system is not pseudometrisable.
 \end{enumerate}
 
 \end{boxex}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{From examples to axioms:} (N0)--(N4) are the properties of
+  metric nbds, now taken as the \emph{definition}. (N4) is the subtle
+  one: it says nbds contain an open nbd, which ties nbds back to open
+  sets.
+\item
+  \textbf{Non-metric examples:} the cofinite system (on an infinite set
+  any two nbds meet, so no pseudometric can produce it) and the
+  countable-closed system. These show topology is genuinely more
+  general.
+\item
+  \textbf{Exam technique:} to verify a nbd system, check each axiom in
+  turn. To show non-pseudometrisability, find a property every
+  pseudometric space has (e.g.~disjoint balls around points at positive
+  distance) and show it fails.
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -3740,6 +4893,12 @@ is the countable-closed system and \(\mathcal N'\) the discrete system.
 Show that \(\mathrm{id}:S\to S\) is sequentially continuous but not
 continuous.
 
+\textbf{The method in plain words.} Convergent sequences are eventually
+constant; but singletons aren't open.
+
+\textbf{Recipe:} \textbf{(1)} sequences → \textbf{(2)} sequentially
+continuous → \textbf{(3)} preimage of a singleton not open.
+
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
@@ -3760,6 +4919,25 @@ continuous.
 \end{enumerate}
 
 \end{boxex}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Continuity and convergence transfer directly:} the nbd
+  definitions from §8 are used word for word. Compositions of continuous
+  maps are continuous, constant maps are continuous.
+\item
+  \textbf{Limits may not be unique:} in the antidiscrete topology every
+  sequence converges to every point. Uniqueness needs Hausdorff (§11.2).
+\item
+  \textbf{Sequences aren't enough in general:} without first
+  countability, sequential closure can differ from closure. In metric
+  spaces sequences suffice, which is why §§3--6 could use them freely.
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -3785,6 +4963,23 @@ preimages of open sets are open; this is equivalent to closed preimages
 being closed.
 
 \end{boxdefn}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Open-set axioms:} \(\varnothing,S\) open; finite
+  intersections; arbitrary unions. \textbf{Closed-set axioms:} the
+  complements, so finite unions and arbitrary intersections.
+\item
+  \textbf{Why three equivalent descriptions:} nbd systems, open-set
+  systems and closed-set systems all define the same thing. Use
+  whichever is most natural for the question (closed sets for
+  cofinite-type topologies).
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -3857,6 +5052,23 @@ always continuous.
 
 \end{boxsol}
 
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{The correspondence:} from nbds,
+  \(\mathcal O=\{U:U\in\mathcal N_x\ \forall x\in U\}\); from open sets,
+  \(\mathcal N_x=\{H:\exists U\in\mathcal O,\ x\in U\subseteq H\}\).
+  These are inverse constructions.
+\item
+  \textbf{Where (N4) is used:} to show that the nbds you get back from
+  \(\mathcal O\) are the original ones. Exams often ask you to point out
+  exactly where an axiom is used.
+\end{itemize}
+
+\end{boxdeep}
+
 \begin{boxlink}
 
 \textbf{Builds on:} §9.1--9.3. \textbf{Leads to:} topology basics (§10).
@@ -3891,6 +5103,22 @@ homeomorphisms. \(C(T;T')\) denotes the set of continuous maps.
 \emph{Example:} if \(T'\) is discrete, then \(\mathrm{id}:T\to T'\) is
 continuous iff \(T\) is discrete, because every singleton \(\{x\}\) is
 open in \(T'\), so its preimage \(\{x\}\) must be open in \(T\).
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Topological property:} one preserved by homeomorphisms
+  (compactness, connectedness, Hausdorff, separability). Metric
+  properties such as boundedness and completeness are \emph{not}
+  topological.
+\item
+  \textbf{Exam technique:} to show two spaces are not homeomorphic, find
+  a topological property one has and the other lacks.
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -3936,6 +5164,25 @@ it contains \(A^-\) (the smallest closed set containing \(A\)). Apply
 
 \end{boxproof}
 
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Interior and closure in general:} \(\operatorname{Int}A\) =
+  union of open subsets; \(\overline A\) = intersection of closed
+  supersets = points every nbd of which meets \(A\).
+\item
+  \textbf{Kuratowski closure axioms:}
+  \(\overline\varnothing=\varnothing\), \(A\subseteq\overline A\),
+  \(\overline{\overline A}=\overline A\),
+  \(\overline{A\cup B}=\overline A\cup\overline B\). Any operator
+  satisfying these defines a topology (closed sets = fixed points),
+  giving yet another description.
+\end{itemize}
+
+\end{boxdeep}
+
 \begin{boxlink}
 
 \textbf{Builds on:} closure in metric spaces (§4.2). \textbf{Leads to:}
@@ -3965,6 +5212,20 @@ subspaces}\label{density-separability-and-subspaces}}
   pseudometrisability, first and second countability, regularity,
   Hausdorff, T1.
 \end{itemize}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Density and separability} use the same definitions as before.
+  Subspaces get the relative topology (open sets \(U\cap A\)).
+\item
+  \textbf{Separability isn't inherited in general}, but it is for
+  pseudometrisable spaces (via second countability, §10.6).
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -4014,6 +5275,27 @@ has \(f^{-1}[U']=\bigcup f^{-1}[B']\), which is open. ∎
 a closed set and a point outside it lie in disjoint open sets.
 Pseudometrisable spaces are regular, using \(\{B_{1/n}[x]\}\).
 
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Finer = more open sets:} easier for sequences to fail to
+  converge, easier for maps \emph{out of} the space to be continuous.
+  Coarser is the opposite. Discrete is the finest, antidiscrete the
+  coarsest.
+\item
+  \textbf{Bases and subbases} let you describe a topology by a small
+  generating family (open intervals for \(\mathbb R\)).
+  \textbf{Continuity only needs checking on a subbase}, a big
+  time-saver.
+\item
+  \textbf{Exam technique:} to compare two topologies, show every basic
+  open set of one is open in the other.
+\end{itemize}
+
+\end{boxdeep}
+
 \begin{boxlink}
 
 \textbf{Builds on:} open sets (§9.3). \textbf{Leads to:} initial and
@@ -4055,6 +5337,12 @@ regularity.
 \textbf{Question.} Show that the subspace topology on \(A\subseteq T\)
 equals the initial topology for the inclusion \(\iota:A\to T\).
 
+\textbf{The method in plain words.} Compute the preimages; they are
+exactly the relatively open sets.
+
+\textbf{Recipe:} \textbf{(1)} \(\iota^{-1}[U]=U\cap A\) → \textbf{(2)}
+closed under unions and intersections → \textbf{(3)} same topology.
+
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
@@ -4072,6 +5360,25 @@ equals the initial topology for the inclusion \(\iota:A\to T\).
 \end{enumerate}
 
 \end{boxex}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Initial topology:} the coarsest topology making a given family
+  of maps continuous. Subspace and product topologies are both initial
+  topologies.
+\item
+  \textbf{Universal property:} a map \emph{into} a product is continuous
+  iff every coordinate is. This is why the product topology (and not the
+  ``box'' topology) is the right one.
+\item
+  \textbf{Convergence in products} is coordinate-wise, matching §4.7 for
+  countable products of metric spaces.
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -4117,6 +5424,26 @@ non-empty \(B\in\mathcal B\). Every non-empty open set contains some
 \(B\), hence contains \(x_B\).
 
 \end{boxproof}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{First countable:} countable nbd bases (so sequences suffice to
+  describe closure and continuity). \textbf{Second countable:} a
+  countable base for the whole topology.
+\item
+  \textbf{For pseudometrisable spaces:} separable ⟺ second countable.
+  The proof uses balls of radius \(\frac1n\) around a countable dense
+  set.
+\item
+  \textbf{Urysohn's metrisation theorem} (statement): second countable +
+  regular (+ T1 for a metric) ⟺ separable metrisable. It answers ``when
+  does a topology come from a metric?''.
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -4166,6 +5493,22 @@ space}\label{small-topologies-and-sierpiux144ski-space}}
   \(\{\varnothing,\{1\},\{0,1\}\}\).
 \end{itemize}
 
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Small examples train intuition:} on two points there are four
+  topologies (discrete, antidiscrete, and two Sierpiński ones).
+  Sierpiński space has an open point and a closed point. It is T0 but
+  not T1.
+\item
+  \textbf{Exam pattern:} ``list all topologies on a small set'' and
+  ``which are homeomorphic?'' Check the axioms systematically.
+\end{itemize}
+
+\end{boxdeep}
+
 \begin{boxlink}
 
 \textbf{Builds on:} open and closed-set systems (§9.3). \textbf{Leads
@@ -4200,6 +5543,24 @@ Fix \(x\). For each \(a\ne x\), Hausdorff gives disjoint open
 open. So \(\{x\}\) is closed. ∎
 
 \end{boxproof}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Hausdorff:} distinct points can be separated by disjoint open
+  sets. This is exactly what is needed for \textbf{unique limits}.
+\item
+  \textbf{Hausdorff ⇒ T1} (singletons closed): the complement of
+  \(\{x\}\) is a union of open sets avoiding \(x\).
+\item
+  \textbf{Why it matters:} compact subsets of Hausdorff spaces are
+  closed, and a continuous bijection from compact to Hausdorff is a
+  homeomorphism. These are the general versions of §6 results.
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
@@ -4244,6 +5605,12 @@ So \(d\) is a metric. ∎
 
 \textbf{Question.} Show that the cofinite topology on \(\mathbb N\) is
 not metrisable.
+
+\textbf{The method in plain words.} Metrisable spaces are Hausdorff;
+cofinite ones aren't.
+
+\textbf{Recipe:} \textbf{(1)} open sets always meet → \textbf{(2)} not
+Hausdorff → \textbf{(3)} not metrisable.
 
 \textbf{Solution, step by step:}
 
@@ -4293,6 +5660,26 @@ example of a pseudometric space that is not T1.
 \end{enumerate}
 
 \end{boxsol}
+
+\begin{boxdeep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{T1} means singletons are closed. \textbf{The cofinite topology
+  on an infinite set} is the key example of T1 but not Hausdorff (all
+  non-empty open sets intersect).
+\item
+  \textbf{For pseudometrisable spaces everything collapses:} T1 ⟺
+  Hausdorff ⟺ metrisable. If singletons are closed, then
+  \(d(x,y)=0\Rightarrow x=y\), so the pseudometric is a metric.
+\item
+  \textbf{Exam technique:} for ``is \(T\) Hausdorff / T1?'', check
+  singletons first (T1), then try to separate two points; for a ``no'',
+  give two specific points that cannot be separated.
+\end{itemize}
+
+\end{boxdeep}
 
 \begin{boxlink}
 
