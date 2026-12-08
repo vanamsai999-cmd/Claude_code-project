@@ -259,9 +259,9 @@ should survive quantum computers (knapsacks, noisy schemes, lattices).
 \textbf{Symbols and notation decoder}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1739}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2609}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5652}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2313}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2463}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5224}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Symbol
@@ -329,21 +329,37 @@ multiply together the powers whose binary digit is 1.
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
-\tightlist
 \item
-  \textbf{Write the exponent in binary.} \(7=4+2+1\), so
-  \(10^7=10^4\cdot10^2\cdot10^1\). We only need \(10^1\), \(10^2\) and
-  \(10^4\).
+  \textbf{Break the power into pieces.} \(7=4+2+1\), so
+  \(10^7=10^4\times10^2\times10^1\). We only need these three powers,
+  and each one is the square of the one before.
 \item
-  \textbf{Repeated squaring, reducing mod 187 each time.} \(10^1=10\).
-  \(10^2=100\), which is already less than 187.
-  \(10^4=(10^2)^2=100^2=10000\). Since \(187\times53=9911\), we get
-  \(10000-9911=89\), so \(10^4\equiv89\).
+  \textbf{Make a table of squares, reducing mod 187 at every line} (that
+  keeps the numbers small):
+
+  \begin{longtable}[]{@{}lll@{}}
+  \toprule\noalign{}
+  power & how & value mod 187 \\
+  \midrule\noalign{}
+  \endhead
+  \bottomrule\noalign{}
+  \endlastfoot
+  \(10^1\) & given & 10 \\
+  \(10^2\) & \(10\times10=100\) & 100 \\
+  \(10^4\) & \(100\times100=10000=53\times187+89\) & 89 \\
+  \end{longtable}
 \item
-  \textbf{Multiply the needed powers, reducing after every
-  multiplication.} \(10^4\cdot10^2=89\cdot100=8900\). Since
-  \(187\times47=8789\), \(8900-8789=111\). Then \(111\cdot10=1110\), and
-  \(187\times5=935\), so \(1110-935=175\).
+  \textbf{Multiply the pieces together, one at a time, reducing each
+  time:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(10^4\times10^2\equiv89\times100=8900=47\times187+111\), so this
+    gives \(111\).
+  \item
+    \(111\times10^1=1110=5\times187+175\), so this gives \(175\).
+  \end{itemize}
 \item
   \textbf{Answer:} \(10^7\equiv\mathbf{175}\pmod{187}\).
 \end{enumerate}
@@ -370,27 +386,56 @@ then work backwards to write 1 as a combination of the two numbers.
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{(a) Run Euclid on (160, 7).} \(160=22\cdot7+6\) (because
-  \(22\cdot7=154\) and \(160-154=6\)). Then \(7=1\cdot6+1\). The
-  remainder is 1, so \(\gcd=1\) and an inverse exists.
+  \textbf{What we want.} \(7^{-1}\) mod 160 is the number \(x\) with
+  \(7x\equiv1\). Euclid's algorithm writes 1 as ``(something)×7 +
+  (something)×160'', and the first something is \(x\).
 \item
-  \textbf{Back-substitute.} From the last line, \(1=7-6\). From the
-  first line, \(6=160-22\cdot7\). So
-  \(1=7-(160-22\cdot7)=23\cdot7-160\).
+  \textbf{(a) Divide, then divide again} (keep going until the remainder
+  is 1):
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(160=22\times7+6\)
+  \item
+    \(7=1\times6+1\)
+  \end{itemize}
 \item
-  \textbf{Read off the inverse.} \(23\cdot7=161\equiv1\pmod{160}\), so
-  \(7^{-1}\equiv\mathbf{23}\).
+  \textbf{Work backwards, one line at a time.} From the last line:
+  \(1=7-6\). Replace the 6 using the first line (\(6=160-22\times7\)):
+  \(1=7-(160-22\times7)=23\times7-1\times160\).
 \item
-  \textbf{(b) Run Euclid on (48, 11).} \(48=4\cdot11+4\);
-  \(11=2\cdot4+3\); \(4=1\cdot3+1\).
+  \textbf{Read off the answer.} The number in front of 7 is 23, so
+  \(7^{-1}\equiv\mathbf{23}\). Check: \(7\times23=161=160+1\) ✓.
 \item
-  \textbf{Back-substitute.} \(1=4-3\). Next, \(3=11-2\cdot4\), so
-  \(1=4-(11-2\cdot4)=3\cdot4-11\). Next, \(4=48-4\cdot11\), so
-  \(1=3(48-4\cdot11)-11=3\cdot48-13\cdot11\).
+  \textbf{(b) Same method for \(11^{-1}\) mod 48.} Divide:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(48=4\times11+4\)
+  \item
+    \(11=2\times4+3\)
+  \item
+    \(4=1\times3+1\)
+  \end{itemize}
 \item
-  \textbf{Read off the inverse.} \(-13\cdot11\equiv1\), so
-  \(11^{-1}\equiv-13\equiv-13+48=\mathbf{35}\). Check:
-  \(11\cdot35=385=8\cdot48+1\) ✓.
+  \textbf{Work backwards:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(1=4-3\)
+  \item
+    replace \(3=11-2\times4\): \(1=4-(11-2\times4)=3\times4-11\)
+  \item
+    replace \(4=48-4\times11\):
+    \(1=3\times(48-4\times11)-11=3\times48-13\times11\)
+  \end{itemize}
+\item
+  \textbf{Read off and make it positive.} The number in front of 11 is
+  \(-13\), and \(-13+48=35\). So \(11^{-1}\equiv\mathbf{35}\). Check:
+  \(11\times35=385=8\times48+1\) ✓.
 \end{enumerate}
 
 \end{boxex}
@@ -463,23 +508,32 @@ letters.
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
-\tightlist
 \item
-  \textbf{Convert letters to numbers} (A=0, \ldots, Z=25): M=12, A=0,
-  T=19, H=7, S=18.
+  \textbf{Turn letters into numbers} using A=0, B=1, \ldots, Z=25. MATHS
+  → 12, 0, 19, 7, 18.
 \item
-  \textbf{Encrypt: add \(k=7\) and reduce mod 26.} \(12+7=19\) (T);
-  \(0+7=7\) (H); \(19+7=26\equiv0\) (A); \(7+7=14\) (O); \(18+7=25\)
-  (Z).
+  \textbf{Encrypt: add the key 7 to each number; if you go past 25,
+  subtract 26.}
+
+  \begin{longtable}[]{@{}llllll@{}}
+  \toprule\noalign{}
+  letter & M & A & T & H & S \\
+  \midrule\noalign{}
+  \endhead
+  \bottomrule\noalign{}
+  \endlastfoot
+  number & 12 & 0 & 19 & 7 & 18 \\
+  \(+7\) & 19 & 7 & 26→0 & 14 & 25 \\
+  cipher & T & H & A & O & Z \\
+  \end{longtable}
 \item
   \textbf{Ciphertext: THAOZ.}
 \item
-  \textbf{(b) Decrypt: subtract \(k=3\).} W=22 gives 19 (T); K=10 gives
-  7 (H); L=11 gives 8 (I); V=21 gives 18 (S). So WKLV becomes THIS, and
-  LV becomes IS.
+  \textbf{(b) Decrypt: subtract the key 3} (if you go below 0, add 26).
+  W(22)→19=T, K(10)→7=H, L(11)→8=I, V(21)→18=S, so WKLV → THIS; LV → IS;
+  I(8)→5=F, X(23)→20=U, Q(16)→13=N, so IXQ → FUN.
 \item
-  I=8 gives 5 (F); X=23 gives 20 (U); Q=16 gives 13 (N).
-  \textbf{Plaintext: THIS IS FUN.}
+  \textbf{Answer:} \textbf{THIS IS FUN.}
 \end{enumerate}
 
 \end{boxex}
@@ -503,19 +557,28 @@ English.
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{Idea:} there are only 26 keys, so try each shift back and stop
-  when the text reads as English.
+  \textbf{Idea.} A Caesar cipher has only 26 keys, so we can guess. A
+  two-letter word like QA is probably IS, IT, OF, TO, IN or AN, so start
+  there.
 \item
-  \textbf{Try \(k=8\)} (shift every letter back by 8). B=1 gives
-  \(1-8=-7\equiv19\) (T); P=15 gives 7 (H); Q=16 gives 8 (I); A=0 gives
-  \(-8\equiv18\) (S). So BPQA becomes THIS.
+  \textbf{Guess QA = IS.} Q=16 and I=8, so the shift is \(16-8=8\).
+  Check with A: A=0 and S=18, and \(18+8=26\equiv0\) ✓. So try key
+  \(k=8\).
 \item
-  QA becomes IS. Z=25 gives 17 (R); W=22 gives 14 (O); U=20 gives 12
-  (M); I=8 gives 0 (A); V=21 gives 13 (N). So ZWUIV becomes ROMAN.
+  \textbf{Decrypt everything by subtracting 8} (add 26 if negative):
+
+  \begin{itemize}
+  \tightlist
+  \item
+    BPQA: B(1)→19=T, P(15)→7=H, Q(16)→8=I, A(0)→18=S, giving THIS.
+  \item
+    ZWUIV: Z(25)→17=R, W(22)→14=O, U(20)→12=M, I(8)→0=A, V(21)→13=N,
+    giving ROMAN.
+  \end{itemize}
 \item
-  \textbf{Answer:} key \(k=8\), plaintext \textbf{THIS IS ROMAN}. (In an
-  exam, show a couple of wrong shifts that give nonsense, then the right
-  one.)
+  \textbf{It reads as English, so the guess was right.}
+\item
+  \textbf{Answer:} key \(k=8\), plaintext \textbf{THIS IS ROMAN}.
 \end{enumerate}
 
 \end{boxex}
@@ -597,19 +660,19 @@ apply \(\sigma\) again to decrypt.
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{What \(\sigma\) does:} it swaps \(0\leftrightarrow1\),
-  \(2\leftrightarrow3\), \ldots, i.e.~A↔B, C↔D, E↔F, \ldots, Y↔Z. An
-  even number \(2j\) goes to \(2j+1\), and an odd number goes down by 1.
+  \textbf{Understand the key.} \(\sigma\) swaps neighbouring letters in
+  pairs: A↔B, C↔D, E↔F, \ldots, Y↔Z. So every letter just swaps with its
+  partner.
 \item
-  \textbf{CAT:} C=2 goes to 3 (D); A=0 goes to 1 (B); T=19 is odd, so it
-  goes to 18 (S). \textbf{CAT → DBS.}
+  \textbf{Encrypt CAT:} C→D, A→B, T→S (T is the second of the pair S,
+  T). \textbf{CAT → DBS.}
 \item
-  \textbf{HELLO:} H=7 → 6 (G); E=4 → 5 (F); L=11 → 10 (K); L → K; O=14 →
-  15 (P). \textbf{HELLO → GFKKP.}
+  \textbf{Encrypt HELLO:} H→G, E→F, L→K, L→K, O→P. \textbf{HELLO →
+  GFKKP.}
 \item
-  \textbf{Decrypt} with \(\sigma^{-1}\). Applying a swap twice changes
-  nothing, so \(\sigma^{-1}=\sigma\): decrypt by applying the same swaps
-  again.
+  \textbf{Decrypt.} Swapping twice puts every letter back, so
+  \(\sigma^{-1}=\sigma\). \textbf{To decrypt, apply the same swaps
+  again}: DBS → CAT.
 \end{enumerate}
 
 \end{boxex}
@@ -740,23 +803,76 @@ the message and do a Caesar shift for each column.
 \textbf{Recipe:} \textbf{(1)} repeat KEY under the text → \textbf{(2)}
 add each pair mod 26 → \textbf{(3)} check by subtracting the key again.
 
-\textbf{Solution.} ATTACKATDAWN with keyword KEY = (10,4,24):
+\textbf{Solution, step by step:}
 
-\begin{longtable}[]{@{}lllllllllllll@{}}
-\toprule\noalign{}
-m & A & T & T & A & C & K & A & T & D & A & W & N \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-k & K & E & Y & K & E & Y & K & E & Y & K & E & Y \\
-c & K & X & R & K & G & I & K & X & B & K & A & L \\
-\end{longtable}
+\begin{enumerate}
+\item
+  \textbf{Keyword as numbers:} K=10, E=4, Y=24.
+\item
+  \textbf{Write the keyword repeatedly under the message,} then add each
+  column mod 26 (subtract 26 if you pass 25):
 
-Ciphertext \textbf{KXRKGIKXBKAL}. Decrypting (subtracting KEY again)
-returns ATTACKATDAWN ✓. The plaintext letter A became K, K, K, K and A
-in different positions, which is why single-letter frequencies are
-hidden.
+  \begin{longtable}[]{@{}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 24\tabcolsep) * \real{0.1228}}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 24\tabcolsep) * \real{0.0702}}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 24\tabcolsep) * \real{0.0702}}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 24\tabcolsep) * \real{0.0877}}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 24\tabcolsep) * \real{0.0702}}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 24\tabcolsep) * \real{0.0702}}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 24\tabcolsep) * \real{0.0702}}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 24\tabcolsep) * \real{0.0702}}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 24\tabcolsep) * \real{0.0702}}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 24\tabcolsep) * \real{0.0702}}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 24\tabcolsep) * \real{0.0702}}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 24\tabcolsep) * \real{0.0702}}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 24\tabcolsep) * \real{0.0877}}@{}}
+  \toprule\noalign{}
+  \begin{minipage}[b]{\linewidth}\raggedright
+  message
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  A
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  T
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  T
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  A
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  C
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  K
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  A
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  T
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  D
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  A
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  W
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  N
+  \end{minipage} \\
+  \midrule\noalign{}
+  \endhead
+  \bottomrule\noalign{}
+  \endlastfoot
+  key & K & E & Y & K & E & Y & K & E & Y & K & E & Y \\
+  sum & 10 & 23 & 43→17 & 10 & 6 & 34→8 & 10 & 23 & 27→1 & 10 & 26→0 &
+  37→11 \\
+  cipher & K & X & R & K & G & I & K & X & B & K & A & L \\
+  \end{longtable}
+\item
+  \textbf{Ciphertext: KXRKGIKXBKAL.}
+\item
+  \textbf{Check by decrypting:} subtract the key again. K(10)−K(10)=0=A,
+  X(23)−E(4)=19=T, R(17)−Y(24)=−7+26=19=T, \ldots{} This gives
+  ATTACKATDAWN ✓.
+\item
+  \textbf{Notice:} the plaintext A became K and A in different places,
+  so letter frequencies are hidden.
+\end{enumerate}
 
 \end{boxex}
 
@@ -774,33 +890,80 @@ add mod 26 → \textbf{(3)} note which key letters lie under each THE.
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
-\tightlist
 \item
-  \textbf{Keyword numbers:} M=12, A=0, T=19, H=7. Repeat them under the
-  plaintext: positions 1--4 use 12, 0, 19, 7; positions 5--8 use them
-  again; and so on.
+  \textbf{Keyword as numbers:} M=12, A=0, T=19, H=7. They repeat every 4
+  letters.
 \item
-  \textbf{Add mod 26, letter by letter:}
+  \textbf{Add column by column mod 26:}
 
-  \begin{itemize}
-  \tightlist
-  \item
-    T19+12=31≡5 F; H7+0=7 H; E4+19=23 X; S18+7=25 Z;
-  \item
-    U20+12=32≡6 G; N13+0=13 N; A0+19=19 T; N13+7=20 U;
-  \item
-    D3+12=15 P; T19+0=19 T; H7+19=26≡0 A; E4+7=11 L;
-  \item
-    M12+12=24 Y; A0+0=0 A; N13+19=32≡6 G.
-  \end{itemize}
+  \begin{longtable}[]{@{}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0909}}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0606}}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0606}}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0606}}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0606}}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0606}}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0606}}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0606}}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0606}}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0606}}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0606}}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0606}}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0606}}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0606}}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0606}}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0606}}@{}}
+  \toprule\noalign{}
+  \begin{minipage}[b]{\linewidth}\raggedright
+  m
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  T
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  H
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  E
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  S
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  U
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  N
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  A
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  N
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  D
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  T
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  H
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  E
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  M
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  A
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  N
+  \end{minipage} \\
+  \midrule\noalign{}
+  \endhead
+  \bottomrule\noalign{}
+  \endlastfoot
+  key & M & A & T & H & M & A & T & H & M & A & T & H & M & A & T \\
+  cipher & F & H & X & Z & G & N & T & U & P & T & A & L & Y & A & G \\
+  \end{longtable}
+
+  (For example: T(19)+M(12)=31, and \(31-26=5\), which is F.)
 \item
   \textbf{Ciphertext: FHXZGNTUPTALYAG.}
 \item
-  \textbf{Why the two THEs differ:} the first THE is at positions 1--3
-  and uses key letters M, A, T. The second is at positions 10--12.
-  Position 10 is \(10\equiv2\pmod4\), so it uses key letters A, T, H.
-  The shift between them is 9, which is not a multiple of 4, so
-  different key letters are used.
+  \textbf{Why the two THEs look different.} The first THE sits under key
+  letters M, A, T; the second THE (positions 10--12) sits under A, T, H.
+  Different key letters give different shifts, so the same word encrypts
+  differently (FHX the first time, TAL the second). Repeats only line up
+  when the gap is a multiple of 4; here the gap is 9.
 \end{enumerate}
 
 \end{boxex}
@@ -830,19 +993,26 @@ the likely key length.
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{Distances between repeats.} QXV: \(22-4=18\), \(40-22=18\) and
-  \(40-4=36\). BRM: \(33-9=24\).
+  \textbf{Idea.} The same plaintext under the same part of the key gives
+  the same ciphertext. That only happens when the gap between them is a
+  multiple of the key length.
 \item
-  \textbf{Why distances matter:} a repeat usually means the same
-  plaintext lined up with the same part of the key. That happens when
-  the distance is a multiple of the key length \(n\).
+  \textbf{Find the gaps:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    QXV: \(22-4=18\) and \(40-22=18\) (and \(40-4=36\)).
+  \item
+    BRM: \(33-9=24\).
+  \end{itemize}
 \item
-  \textbf{Take the gcd:} \(\gcd(18,36,24)\). The factorisations are
-  \(18=2\cdot3^2\), \(36=2^2\cdot3^2\) and \(24=2^3\cdot3\), so the gcd
-  is \(2\cdot3=6\).
+  \textbf{Find the biggest number dividing all gaps:}
+  \(18=2\times3\times3\), \(36=2\times2\times3\times3\),
+  \(24=2\times2\times2\times3\). They all share \(2\times3=6\).
 \item
-  \textbf{Conclusion:} \(n\) is probably \textbf{6}, or a divisor of it
-  (2 or 3). Confirm with the IoC test (§1.5).
+  \textbf{Answer:} the key length is probably \textbf{6} (possibly 2 or
+  3, its divisors). Confirm with the IoC test.
 \end{enumerate}
 
 \end{boxex}
@@ -916,15 +1086,25 @@ letter, position by position, mod 26.
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
-\tightlist
 \item
-  \textbf{Numbers:} H=7, E=4, L=11, L=11, O=14. Key: X=23, M=12, C=2,
-  K=10, L=11.
+  \textbf{Letters to numbers:} HELLO = 7, 4, 11, 11, 14. Key XMCKL = 23,
+  12, 2, 10, 11.
 \item
-  \textbf{Add pairwise mod 26:} \(7+23=30\equiv4\) (E); \(4+12=16\) (Q);
-  \(11+2=13\) (N); \(11+10=21\) (V); \(14+11=25\) (Z).
+  \textbf{Add each pair; subtract 26 if needed:}
+
+  \begin{longtable}[]{@{}llllll@{}}
+  \toprule\noalign{}
+  message & H 7 & E 4 & L 11 & L 11 & O 14 \\
+  \midrule\noalign{}
+  \endhead
+  \bottomrule\noalign{}
+  \endlastfoot
+  key & X 23 & M 12 & C 2 & K 10 & L 11 \\
+  sum & 30→4 & 16 & 13 & 21 & 25 \\
+  cipher & E & Q & N & V & Z \\
+  \end{longtable}
 \item
-  \textbf{Ciphertext: EQNVZ.}
+  \textbf{Answer: EQNVZ.}
 \end{enumerate}
 
 \end{boxex}
@@ -958,17 +1138,21 @@ to get \(m\).
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{Key reuse with bits} (XOR is the mod-2 version).
+  \textbf{Write down what Eve sees:} \(c=m\oplus k\) and
+  \(c'=m'\oplus k\) (⊕ means XOR: add bits mod 2).
 \item
-  Suppose \(c=m\oplus k\) and \(c'=m'\oplus k\).
+  \textbf{XOR the two ciphertexts.}
+  \(c\oplus c'=m\oplus k\oplus m'\oplus k\). Since \(k\oplus k=0\),
+  \textbf{the key disappears}: \(c\oplus c'=m\oplus m'\).
 \item
-  Then \(c\oplus c'=m\oplus m'\).
+  \textbf{What Eve learns:} the XOR of the two messages, with no key
+  involved at all.
 \item
-  If Eve knows \(m'\) (e.g.~a standard header), she gets
-  \(m=c\oplus c'\oplus m'\).
+  \textbf{If she knows \(m'\)} (e.g.~a standard header), she XORs it in:
+  \((m\oplus m')\oplus m'=m\).
 \item
-  For pictures encrypted with the same pad, XOR-ing the two ciphertexts
-  shows the overlay of both pictures.
+  \textbf{Answer:} Eve gets \(m=c\oplus c'\oplus m'\). That's why a
+  one-time pad must never be reused.
 \end{enumerate}
 
 \end{boxex}
@@ -1079,21 +1263,39 @@ and (b) MISSISSIPPI.
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{Formula:}
-  \(\operatorname{IoC}=\dfrac{\sum N_i(N_i-1)}{t(t-1)}\). Only letters
-  that appear at least twice contribute, because \(N_i(N_i-1)=0\) when
-  \(N_i\le1\).
+  \textbf{Formula.}
+  \(\operatorname{IoC}=\dfrac{\sum N_i(N_i-1)}{t(t-1)}\), where \(N_i\)
+  is how often letter \(i\) appears and \(t\) is the length. Letters
+  that appear only once contribute 0, so ignore them.
 \item
-  \textbf{(a) HELLOWORLD:} \(t=10\). Counts: H1, E1, L3, O2, W1, R1, D1.
-  Numerator \(=3\cdot2+2\cdot1=8\). Denominator \(=10\cdot9=90\). IoC
-  \(=8/90\approx\mathbf{0.089}\).
+  \textbf{(a) HELLOWORLD} (\(t=10\)). Repeated letters: L appears 3
+  times, O twice.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Top: \(3\times2+2\times1=6+2=8\).
+  \item
+    Bottom: \(10\times9=90\).
+  \item
+    IoC \(=8/90\approx\mathbf{0.089}\).
+  \end{itemize}
 \item
-  \textbf{(b) MISSISSIPPI:} \(t=11\). Counts: M1, I4, S4, P2. Numerator
-  \(=4\cdot3+4\cdot3+2\cdot1=26\). Denominator \(=11\cdot10=110\). IoC
-  \(=26/110\approx\mathbf{0.236}\).
+  \textbf{(b) MISSISSIPPI} (\(t=11\)). Repeated letters: I 4 times, S 4
+  times, P twice.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Top: \(4\times3+4\times3+2\times1=12+12+2=26\).
+  \item
+    Bottom: \(11\times10=110\).
+  \item
+    IoC \(=26/110\approx\mathbf{0.236}\).
+  \end{itemize}
 \item
-  \textbf{Interpretation:} both values are far above 0.0656, because
-  short words with repeated letters are very ``lumpy''.
+  \textbf{Comment:} both are above English's 0.0656, because these short
+  words repeat letters a lot.
 \end{enumerate}
 
 \end{boxex}
@@ -1226,18 +1428,30 @@ products of matching counts → \textbf{(3)} divide by \(|s|\cdot|r|\).
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
-\tightlist
 \item
-  \textbf{Formula:}
-  \(\operatorname{MutIoC}(s,r)=\dfrac{\sum_iN_i(s)N_i(r)}{t_1t_2}\).
+  \textbf{Formula.}
+  \(\operatorname{MutIoC}(s,r)=\dfrac{\sum N_i(s)\,N_i(r)}{t_1t_2}\):
+  for each letter, multiply its count in \(s\) by its count in \(r\).
 \item
-  \textbf{Counts.} In ABBA: A2, B2. In BAAC: A2, B1, C1.
+  \textbf{Count the letters:}
+
+  \begin{longtable}[]{@{}llll@{}}
+  \toprule\noalign{}
+  letter & A & B & C \\
+  \midrule\noalign{}
+  \endhead
+  \bottomrule\noalign{}
+  \endlastfoot
+  in ABBA & 2 & 2 & 0 \\
+  in BAAC & 2 & 1 & 1 \\
+  product & 4 & 2 & 0 \\
+  \end{longtable}
 \item
-  \textbf{Products, letter by letter:} A: \(2\cdot2=4\); B:
-  \(2\cdot1=2\); C: \(0\cdot1=0\). Sum \(=6\).
+  \textbf{Add the products:} \(4+2+0=6\).
 \item
-  \textbf{Divide by \(t_1t_2=4\cdot4=16\):}
-  \(\operatorname{MutIoC}=6/16=\mathbf{0.375}\).
+  \textbf{Divide by the lengths multiplied:} \(4\times4=16\).
+\item
+  \textbf{Answer:} \(\operatorname{MutIoC}=6/16=\mathbf{0.375}\).
 \end{enumerate}
 
 \end{boxex}
@@ -1281,25 +1495,47 @@ identify the keyword.
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{Turn each table line into a congruence.} A shift \(\beta\) for
-  the pair \((i,j)\) means \(k_i-k_j\equiv\beta\pmod{26}\):
-  \(k_1-k_2\equiv12\), \(k_1-k_3\equiv19\), \(k_2-k_4\equiv19\),
-  \(k_3-k_4\equiv12\).
+  \textbf{Each table line is one equation.} \((i,j,\beta)\) means
+  \(k_i-k_j\equiv\beta\pmod{26}\):
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(k_1-k_2\equiv12\)
+  \item
+    \(k_1-k_3\equiv19\)
+  \item
+    \(k_2-k_4\equiv19\)
+  \item
+    \(k_3-k_4\equiv12\)
+  \end{itemize}
 \item
-  \textbf{Put \(k_1=\lambda\)} and solve for the others.
-  \(k_2=\lambda-12\). \(k_3=\lambda-19\). From \(k_2-k_4\equiv19\):
-  \(k_4=k_2-19=\lambda-31\equiv\lambda-5\).
+  \textbf{Call the first key letter \(\lambda\)} and express the rest in
+  terms of it:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(k_2=\lambda-12\)
+  \item
+    \(k_3=\lambda-19\)
+  \item
+    \(k_4=k_2-19=\lambda-31\equiv\lambda-5\)
+  \end{itemize}
 \item
-  \textbf{Check with the unused equation:}
-  \(k_3-k_4=(\lambda-19)-(\lambda-5)=-14\equiv12\) ✓, so the table is
+  \textbf{Check with the equation we didn't use:}
+  \(k_3-k_4=(\lambda-19)-(\lambda-5)=-14\equiv12\) ✓. The table is
   consistent.
 \item
-  \textbf{General key:}
-  \((\lambda,\ \lambda-12,\ \lambda-19,\ \lambda-5)\), i.e.~26
-  candidates.
+  \textbf{So the key is
+  \((\lambda,\ \lambda-12,\ \lambda-19,\ \lambda-5)\)}, with 26 possible
+  values of \(\lambda\).
 \item
-  \textbf{Try values of \(\lambda\)} and decrypt. \(\lambda=12\) gives
-  \((12,0,-7,7)\equiv(12,0,19,7)\) = M A T H. \textbf{Keyword MATH.}
+  \textbf{Try values of \(\lambda\)} until the decryption reads as
+  English. With \(\lambda=12\): \((12,\ 0,\ -7+26=19,\ 7)\) = M, A, T,
+  H.
+\item
+  \textbf{Answer:} keyword \textbf{MATH}.
 \end{enumerate}
 
 \end{boxex}
@@ -1468,14 +1704,16 @@ the position is impossible.
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{Fact used:} Enigma never encrypts a letter to itself
-  (Corollary 2.10).
+  \textbf{Key fact:} Enigma never encrypts a letter to itself, because
+  of the reflector.
 \item
-  In the proposed alignment, plaintext E sits directly above ciphertext
-  E, so E would have been encrypted to E.
+  \textbf{Look at the alignment:} plaintext E sits directly above
+  ciphertext E, so E would have encrypted to E.
 \item
-  \textbf{Conclusion:} impossible, so the crib cannot be in this
-  position. Slide it to a different position and test again.
+  \textbf{That's impossible}, so this position is wrong.
+\item
+  \textbf{Answer:} \textbf{No.} Slide the crib along to another position
+  and test again.
 \end{enumerate}
 
 \end{boxex}
@@ -1540,26 +1778,26 @@ ordered choices times \(26^3\) positions.
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{Formula:} exactly \(m\) plugs give
-  \(\binom{26}{2m}\times(2m-1)(2m-3)\cdots3\cdot1\) settings. First
-  choose the \(2m\) letters, then pair them up.
+  \textbf{Recipe for exactly \(m\) plugs.} Step A: choose which \(2m\)
+  letters are plugged: \(\binom{26}{2m}\) ways. Step B: pair them up:
+  \((2m-1)\times(2m-3)\times\cdots\times1\) ways (the first letter has
+  \(2m-1\) partners, the next unpaired letter \(2m-3\), \ldots).
+  Multiply A and B.
 \item
-  \textbf{(a) \(m=2\):}
-  \(\binom{26}{4}=\frac{26\cdot25\cdot24\cdot23}{4!}=\frac{358800}{24}=14950\).
-  There are \(3\cdot1=3\) pairings of 4 letters, so the total is
-  \(14950\cdot3=\mathbf{44\,850}\).
+  \textbf{(a) 2 plugs (4 letters):} A: \(\binom{26}{4}=14950\). B:
+  \(3\times1=3\). Total \(14950\times3=\mathbf{44\,850}\).
 \item
-  \textbf{(b) \(m=3\):} \(\binom{26}{6}=230230\), and there are
-  \(5\cdot3\cdot1=15\) pairings, so the total is
-  \(230230\cdot15=\mathbf{3\,453\,450}\).
+  \textbf{(b) 3 plugs (6 letters):} A: \(\binom{26}{6}=230230\). B:
+  \(5\times3\times1=15\). Total \(230230\times15=\mathbf{3\,453\,450}\).
 \item
-  \textbf{(c) \(m=6\):} \(\binom{26}{12}=9\,657\,700\), and there are
-  \(11\cdot9\cdot7\cdot5\cdot3\cdot1=10\,395\) pairings, so the total is
+  \textbf{(c) 6 plugs (12 letters):} A: \(\binom{26}{12}=9\,657\,700\).
+  B: \(11\times9\times7\times5\times3\times1=10\,395\). Total
   \(\mathbf{100\,391\,791\,500}\).
 \item
-  \textbf{(d) Rotors:} order matters, so choose 3 of 8 in order:
-  \(8\cdot7\cdot6=336\). Starting positions: \(26^3=17\,576\). Total
-  \(336\cdot17\,576=\mathbf{5\,905\,536}\).
+  \textbf{(d) Rotors.} Order matters, so: 8 choices for the first slot,
+  7 for the second, 6 for the third: \(8\times7\times6=336\). Each rotor
+  has 26 starting positions: \(26^3=17\,576\). Total
+  \(336\times17\,576=\mathbf{5\,905\,536}\).
 \end{enumerate}
 
 \end{boxex}
@@ -1720,24 +1958,34 @@ each state.
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
-\tightlist
 \item
-  \textbf{Update rule:} the taps \(b=(1,0,1,1,0,0)\) select \(a_i\),
-  \(a_{i+2}\) and \(a_{i+3}\), so
+  \textbf{Read the taps.} \(b=(1,0,1,1,0,0)\) has 1s in positions 0, 2,
+  3. So the new bit is the XOR of the bits in positions 0, 2 and 3:
   \(a_{i+6}=a_i\oplus a_{i+2}\oplus a_{i+3}\).
 \item
-  \textbf{Step 1:} the state is \(a_0\dots a_5=011010\). New bit
-  \(a_6=a_0\oplus a_2\oplus a_3=0\oplus1\oplus0=1\). Shift left and
-  append it: \textbf{110101}.
+  \textbf{One step = three small actions:} (i) output the left-most bit;
+  (ii) compute the new bit; (iii) shift everything left and put the new
+  bit on the right.
 \item
-  \textbf{Step 2:} \(a_7=a_1\oplus a_3\oplus a_4=1\oplus0\oplus1=0\),
-  giving \textbf{101010}.
+  \textbf{Run it:}
+
+  \begin{longtable}[]{@{}lll@{}}
+  \toprule\noalign{}
+  state & output (left bit) & new bit = pos 0 ⊕ pos 2 ⊕ pos 3 \\
+  \midrule\noalign{}
+  \endhead
+  \bottomrule\noalign{}
+  \endlastfoot
+  011010 & 0 & \(0\oplus1\oplus0=1\) \\
+  110101 & 1 & \(1\oplus0\oplus1=0\) \\
+  101010 & 1 & \(1\oplus1\oplus0=0\) \\
+  010100 & 0 & \ldots{} \\
+  \end{longtable}
 \item
-  \textbf{Step 3:} \(a_8=a_2\oplus a_4\oplus a_5=1\oplus1\oplus0=0\),
-  giving \textbf{010100}.
-\item
-  \textbf{Output} = the leftmost bit at each step:
-  \(s=0110101001000101111101\ldots\)
+  \textbf{Answer:} update rule
+  \(a_{i+6}=a_i\oplus a_{i+2}\oplus a_{i+3}\); states 011010 → 110101 →
+  101010 → 010100 → \ldots; output stream
+  \(0110101001000101111101\ldots\) (the original fill comes out first).
 \end{enumerate}
 
 \end{boxex}
@@ -1754,27 +2002,36 @@ until the starting state reappears.
 \textbf{Recipe:} \textbf{(1)} write the recurrence → \textbf{(2)} list
 states until the fill returns → \textbf{(3)} count the steps = period.
 
-\textbf{Solution.} \(b=(1,0,0,1)\), so \(a_{i+4}=a_i\oplus a_{i+3}\).
-Fill 0001:
+\textbf{Solution, step by step:}
 
-\begin{longtable}[]{@{}lll@{}}
-\toprule\noalign{}
-step & state & output bit \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-0 & 0001 & 0 \\
-1 & 0011 & 0 \\
-2 & 0111 & 0 \\
-3 & 1111 & 1 \\
-4 & 1110 & 1 \\
-5 & 1101 & 1 \\
-\end{longtable}
+\begin{enumerate}
+\item
+  \textbf{Read the taps.} \(b=(1,0,0,1)\): 1s in positions 0 and 3, so
+  \(a_{i+4}=a_i\oplus a_{i+3}\) (XOR the first and last bits).
+\item
+  \textbf{Run it} (output = left bit; new bit = first ⊕ last; shift left
+  and append):
 
-(e.g.~from 0001: new bit \(a_4=a_0\oplus a_3=0\oplus1=1\), so the next
-state is 0011.) The output is \(s=000111101011001\,000111\ldots\), and
-it repeats after \textbf{15} steps.
+  \begin{longtable}[]{@{}llll@{}}
+  \toprule\noalign{}
+  step & state & output & new bit \\
+  \midrule\noalign{}
+  \endhead
+  \bottomrule\noalign{}
+  \endlastfoot
+  0 & 0001 & 0 & \(0\oplus1=1\) \\
+  1 & 0011 & 0 & \(0\oplus1=1\) \\
+  2 & 0111 & 0 & \(0\oplus1=1\) \\
+  3 & 1111 & 1 & \(1\oplus1=0\) \\
+  4 & 1110 & 1 & \(1\oplus0=1\) \\
+  5 & 1101 & 1 & \(1\oplus1=0\) \\
+  \end{longtable}
+\item
+  \textbf{Keep going until 0001 comes back.} It returns after 15 steps.
+\item
+  \textbf{Answer:} output \(000111101011001\,000111\ldots\); it
+  \textbf{repeats every 15 bits} (the maximum, \(2^4-1\)).
+\end{enumerate}
 
 \end{boxex}
 
@@ -1798,25 +2055,33 @@ generate as many stream bits → \textbf{(3)} XOR them.
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
-\tightlist
 \item
-  \textbf{(a) Plaintext bits:} H = 01001000 and I = 01001001 (ASCII), so
-  \(m=0100100001001001\).
+  \textbf{(a) Message as bits} (ASCII): H = 01001000, I = 01001001.
 \item
-  \textbf{Key stream} (taps \((1,1,0,0)\),
-  i.e.~\(a_{i+4}=a_i\oplus a_{i+1}\), fill 1000): the states are 1000,
-  0001, 0010, 0100, 1001, 0011, \ldots, so the first 16 output bits are
-  \(1000100110101111\).
+  \textbf{Key stream.} Taps \((1,1,0,0)\) mean new bit = first ⊕ second.
+  From 1000: 1000 → 0001 → 0010 → 0100 → 1001 → 0011 → \ldots{} Taking
+  the left bit each time gives \(1000100110101111\) (16 bits).
 \item
-  \textbf{XOR bit by bit} (1 where the bits differ, 0 where they agree):
-  \(0100100001001001\oplus1000100110101111=\mathbf{1100000111100110}\).
+  \textbf{XOR the message with the key} (write 1 where the bits differ,
+  0 where they agree):
+
+  \begin{longtable}[]{@{}ll@{}}
+  \toprule\noalign{}
+  message & 0100 1000 0100 1001 \\
+  \midrule\noalign{}
+  \endhead
+  \bottomrule\noalign{}
+  \endlastfoot
+  key & 1000 1001 1010 1111 \\
+  cipher & \textbf{1100 0001 1110 0110} \\
+  \end{longtable}
 \item
-  \textbf{(b) Picture:} \(m=10110100\). The key from taps \((1,0,0,1)\)
-  with fill 0001 is \(00011110\) (see the previous example). XOR:
+  \textbf{(b) Picture.} Message 10110100; key (taps \((1,0,0,1)\), fill
+  0001, from the previous example) 00011110. XOR:
   \(10110100\oplus00011110=\mathbf{10101010}\).
 \item
-  \textbf{Decryption} is the same XOR with the same key, since
-  \(c\oplus s=m\oplus s\oplus s=m\).
+  \textbf{Decrypting} is the same XOR with the same key, since XOR-ing
+  the key twice cancels.
 \end{enumerate}
 
 \end{boxex}
@@ -1994,28 +2259,41 @@ period is the smallest divisor \(j\) of \(2^n-1\) with
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{Recipe:} (i) write \(c_b(x)=x^n+b_{n-1}x^{n-1}+\dots+b_0\);
-  (ii) check it is irreducible; (iii) find the smallest divisor \(j\) of
-  \(2^n-1\) with \(c_b\mid x^j+1\).
+  \textbf{Recipe.} (i) Write
+  \(c_b(x)=x^n+b_{n-1}x^{n-1}+\dots+b_1x+b_0\). (ii) Check it is
+  irreducible. (iii) The period is the smallest divisor \(j\) of
+  \(2^n-1\) such that \(c_b(x)\) divides \(x^j+1\).
 \item
-  \textbf{(a) \(b=(1,1,0,0)\):} \(b_0=1\), \(b_1=1\), \(b_2=0\),
-  \(b_3=0\), so \(c_b=x^4+x+1\). No root: \(c(0)=1\) and
-  \(c(1)=1+1+1=1\). It is not \((x^2+x+1)^2=x^4+x^2+1\), so it is
-  \textbf{irreducible}. Divisors of 15: 1, 3, 5, 15. The factorisations
-  of \(x+1\), \(x^3+1\) and \(x^5+1\) do not contain it, so \(j=15\):
-  \textbf{period 15}.
+  \textbf{How to check irreducibility for degree 4 over
+  \(\mathbb F_2\):} no root (so \(c(0)=1\) and \(c(1)=1\)), and not
+  equal to \((x^2+x+1)^2=x^4+x^2+1\) (the only irreducible quadratic
+  squared).
 \item
-  \textbf{(b) \(b=(1,0,0,1)\):} \(c_b=x^4+x^3+1\). No root (\(c(1)=1\)),
-  and it is not \(x^4+x^2+1\), so it is irreducible. Again it divides
-  none of \(x+1\), \(x^3+1\), \(x^5+1\), so the \textbf{period is 15}.
+  \textbf{(a) Taps \((1,1,0,0)\):} \(b_0=1\), \(b_1=1\), so
+  \(c_b=x^4+x+1\).
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(c(0)=1\), \(c(1)=1+1+1=1\): no roots. Not \(x^4+x^2+1\).
+    \textbf{Irreducible.}
+  \item
+    Divisors of 15: 1, 3, 5, 15. \(x+1\), \(x^3+1=(x+1)(x^2+x+1)\) and
+    \(x^5+1=(x+1)(x^4+x^3+x^2+x+1)\) don't contain it.
+  \item
+    \textbf{Period 15.}
+  \end{itemize}
 \item
-  \textbf{(c) \(b=(1,1,1,1)\):} \(c_b=x^4+x^3+x^2+x+1\), which is
-  irreducible. It appears in \(x^5+1=(x+1)(x^4+x^3+x^2+x+1)\) but not in
-  \(x+1\), so the \textbf{period is 5}.
+  \textbf{(b) Taps \((1,0,0,1)\):} \(c_b=x^4+x^3+1\). Same checks: no
+  roots, not \(x^4+x^2+1\), not a factor of \(x+1\), \(x^3+1\) or
+  \(x^5+1\). \textbf{Period 15.}
 \item
-  \textbf{(d) \(b=(1,1)\), \(n=2\):} \(c_b=x^2+x+1\), irreducible (no
-  root). Divisors of 3: 1, 3. It divides \(x^3+1=(x+1)(x^2+x+1)\), so
-  the \textbf{period is 3}.
+  \textbf{(c) Taps \((1,1,1,1)\):} \(c_b=x^4+x^3+x^2+x+1\). It \emph{is}
+  the big factor of \(x^5+1\) above, so \(j=5\). \textbf{Period 5.}
+\item
+  \textbf{(d) Taps \((1,1)\), \(n=2\):} \(c_b=x^2+x+1\) (no roots, so
+  irreducible). Divisors of 3: 1, 3. It divides \(x^3+1\).
+  \textbf{Period 3.}
 \end{enumerate}
 
 \end{boxex}
@@ -2038,23 +2316,32 @@ reducible → \textbf{(2)} periods divide \(\operatorname{ord}(B_b)\) →
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{(a) \(b=(1,0,1,0)\):} \(c_b=x^4+x^2+1=(x^2+x+1)^2\), which is
-  reducible, so the main theorem does \textbf{not} apply.
+  \textbf{(a) Taps \((1,0,1,0)\):} \(c_b=x^4+x^2+1=(x^2+x+1)^2\). It
+  factors, so the main theorem \textbf{doesn't apply}: we must simulate.
 \item
-  Use \(\operatorname{Per}\mid\operatorname{ord}(B_b)\). Computing
-  powers of \(B_b\) gives \(\operatorname{ord}=6\), so every period
-  divides 6.
+  \textbf{Rule:} new bit = position 0 ⊕ position 2. Every period must
+  divide \(\operatorname{ord}(B_b)=6\).
 \item
-  \textbf{Simulate} (\(a_{i+4}=a_i\oplus a_{i+2}\)). Fill 0110: 0110 →
-  1101 → 1011 → 0110, \textbf{period 3}. Fill 1000: 1000 → 0001 → 0010 →
-  0101 → 1010 → 0100 → 1000, \textbf{period 6}.
+  \textbf{Simulate two fills:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    0110 → 1101 → 1011 → 0110: back after 3 steps, \textbf{period 3}.
+  \item
+    1000 → 0001 → 0010 → 0101 → 1010 → 0100 → 1000: back after 6 steps,
+    \textbf{period 6}.
+  \end{itemize}
 \item
-  \textbf{(b) \(b=(1,1,0,1)\):} \(c_b=x^4+x^3+x+1=(x+1)^2(x^2+x+1)\),
-  reducible. Simulation gives periods 1 (fill 1111), 6 (fills 1000 and
-  0111), and also 2 and 3 for other fills.
+  \textbf{(b) Taps \((1,1,0,1)\):} \(c_b=x^4+x^3+x+1=(x+1)^2(x^2+x+1)\),
+  again reducible.
 \item
-  \textbf{Lesson:} reducible polynomials give \emph{different} periods
-  for different fills.
+  \textbf{Simulate:} 1111 stays 1111 (period 1); 1000 and 0111 have
+  period 6; other fills give periods 2 and 3.
+\item
+  \textbf{Answer:} (a) periods 3 and 6; (b) periods 1, 2, 3 and 6.
+  Reducible polynomials give \textbf{different periods for different
+  fills}.
 \end{enumerate}
 
 \end{boxex}
@@ -2224,18 +2511,39 @@ powers hit every non-zero residue, i.e.~its order is \(p-1\).
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
-\tightlist
 \item
-  \textbf{Primitive root mod 7} means the powers of \(g\) give all of 1,
-  \ldots, 6.
+  \textbf{What we're checking.} \(g\) is a primitive root mod 7 if its
+  powers \(g^1,\dots,g^6\) give every number 1--6.
 \item
-  \textbf{Powers of 2:} \(2^1=2\), \(2^2=4\), \(2^3=8\equiv1\), and then
-  they repeat 2, 4, 1. We never get 3, 5 or 6, so 2 is \textbf{not} a
-  primitive root (its order is 3).
+  \textbf{Powers of 2 mod 7:}
+
+  \begin{longtable}[]{@{}llll@{}}
+  \toprule\noalign{}
+  \(n\) & 1 & 2 & 3 \\
+  \midrule\noalign{}
+  \endhead
+  \bottomrule\noalign{}
+  \endlastfoot
+  \(2^n\) mod 7 & 2 & 4 & 8→1 \\
+  \end{longtable}
+
+  We hit 1 after 3 steps, so the powers just cycle 2, 4, 1. We never get
+  3, 5, 6. \textbf{2 is not a primitive root.}
 \item
-  \textbf{Powers of 3:} \(3^1=3\); \(3^2=9\equiv2\); \(3^3=6\);
-  \(3^4=18\equiv4\); \(3^5=12\equiv5\); \(3^6=15\equiv1\). All six
-  residues appear, so 3 \textbf{is} a primitive root.
+  \textbf{Powers of 3 mod 7} (multiply the previous answer by 3 and
+  reduce):
+
+  \begin{longtable}[]{@{}lllllll@{}}
+  \toprule\noalign{}
+  \(n\) & 1 & 2 & 3 & 4 & 5 & 6 \\
+  \midrule\noalign{}
+  \endhead
+  \bottomrule\noalign{}
+  \endlastfoot
+  \(3^n\) mod 7 & 3 & 9→2 & 6 & 18→4 & 12→5 & 15→1 \\
+  \end{longtable}
+
+  All of 1--6 appear. \textbf{3 is a primitive root.}
 \end{enumerate}
 
 \end{boxex}
@@ -2258,22 +2566,35 @@ secret; then each raises the other's value to its own secret.
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{Alice sends \(c_A=5^6\bmod23\).} Squares: \(5^2=25\equiv2\)
-  and \(5^4=2^2=4\). Since \(6=4+2\), \(5^6=5^4\cdot5^2=4\cdot2=\)
-  \textbf{8}.
+  \textbf{Plan.} Alice sends \(5^6\), Bob sends \(5^{15}\) (mod 23).
+  Each raises what they receive to their own secret.
 \item
-  \textbf{Bob sends \(c_B=5^{15}\).} \(15=8+4+2+1\), and \(5^8=4^2=16\).
-  So \(5^{15}=16\cdot4\cdot2\cdot5\). Step by step:
-  \(16\cdot4=64\equiv18\); \(18\cdot2=36\equiv13\);
-  \(13\cdot5=65\equiv\) \textbf{19}.
+  \textbf{Useful squares of 5 mod 23:} \(5^2=25\to2\); \(5^4=2^2=4\);
+  \(5^8=4^2=16\).
 \item
-  \textbf{Alice computes \(c_B^{k_A}=19^6\).} \(19^2=361\equiv16\) and
-  \(19^4=16^2=256\equiv3\), so \(19^6=3\cdot16=48\equiv\) \textbf{2}.
+  \textbf{Alice sends \(c_A=5^6=5^4\times5^2=4\times2=\) 8.}
 \item
-  \textbf{Bob computes \(c_A^{k_B}=8^{15}\).} \(8^2=64\equiv18\),
-  \(8^4=18^2=324\equiv2\), \(8^8=4\), so
-  \(8^{15}=4\cdot2\cdot18\cdot8\): \(8\), then \(144\equiv6\), then
-  \(48\equiv2\). \textbf{Both get the shared key 2} ✓.
+  \textbf{Bob sends \(c_B=5^{15}=5^8\times5^4\times5^2\times5\):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(16\times4=64\to64-46=18\)
+  \item
+    \(18\times2=36\to13\)
+  \item
+    \(13\times5=65\to65-46=19\). So \textbf{\(c_B=19\).}
+  \end{itemize}
+\item
+  \textbf{Alice computes \(19^6\):} \(19^2=361\to16\);
+  \(19^4=16^2=256\to3\); \(19^6=3\times16=48\to\) \textbf{2}.
+\item
+  \textbf{Bob computes \(8^{15}\) (as a check):} \(8^2\to18\),
+  \(8^4\to2\), \(8^8\to4\); then \(8^{15}=4\times2\times18\times8\):
+  \(8\to144\to6\to48\to2\).
+\item
+  \textbf{Answer:} they send 8 and 19, and \textbf{both get the shared
+  key 2} ✓.
 \end{enumerate}
 
 \end{boxex}
@@ -2295,23 +2616,32 @@ the exchange as in the previous example.
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{Check that 2 is a primitive root mod 29.}
-  \(p-1=28=2^2\cdot7\), so check \(2^{28/2}=2^{14}\) and
-  \(2^{28/7}=2^4\). \(2^4=16\ne1\). \(2^{14}\): \(2^8=256\equiv24\), so
-  \(2^{14}=2^8\cdot2^4\cdot2^2=24\cdot16\cdot4\), which gives
-  \(28\equiv-1\ne1\). So 2 is primitive.
+  \textbf{Primitive-root test.} \(p-1=28=2\times2\times7\). The prime
+  factors are 2 and 7, so check \(2^{28/2}=2^{14}\) and
+  \(2^{28/7}=2^4\). If neither is 1, then 2 is primitive.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(2^4=16\ne1\) ✓
+  \item
+    \(2^8=256\to256-232=24\);
+    \(2^{14}=2^8\times2^4\times2^2=24\times16\times4\to28\ne1\) ✓
+  \item
+    \textbf{2 is a primitive root.}
+  \end{itemize}
 \item
-  \textbf{Alice:} \(c_A=2^5=32\equiv\) \textbf{3}.
+  \textbf{Alice sends \(c_A=2^5=32\to\) 3.}
 \item
-  \textbf{Bob:} \(c_B=2^9=2^8\cdot2=24\cdot2=48\equiv\) \textbf{19}.
+  \textbf{Bob sends \(c_B=2^9=2^8\times2=48\to\) 19.}
 \item
-  \textbf{Shared key, Alice's way:} \(19^5\). \(19^2=361\equiv13\) and
-  \(19^4=13^2=169\equiv24\), so \(19^5=24\cdot19=456\equiv\)
-  \textbf{21}.
+  \textbf{Alice's key \(=19^5\):} \(19^2=361\to13\);
+  \(19^4=13^2=169\to24\); \(19^5=24\times19=456\to\) \textbf{21}.
 \item
-  \textbf{Check, Bob's way:} \(3^9=3^8\cdot3\). \(3^2=9\),
-  \(3^4=81\equiv23\), \(3^8=23^2=529\equiv7\), so \(3^9=7\cdot3=\)
-  \textbf{21} ✓.
+  \textbf{Bob's check \(=3^9\):} \(3^2=9\), \(3^4=81\to23\),
+  \(3^8=23^2=529\to7\), \(3^9=7\times3=\) \textbf{21} ✓.
+\item
+  \textbf{Answer:} \(c_A=3\), \(c_B=19\), \textbf{shared key 21}.
 \end{enumerate}
 
 \end{boxex}
@@ -2420,23 +2750,50 @@ invert \(e\) mod \(\varphi\), then power up.
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
-\tightlist
 \item
-  \textbf{Keys.} \(N=11\cdot17=187\) and \(\varphi(N)=10\cdot16=160\).
-  Check \(\gcd(7,160)=1\). Then \(d=7^{-1}\bmod160=23\) (Euclid, toolkit
-  example).
+  \textbf{Build the keys:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(N=11\times17=187\)
+  \item
+    \(\varphi(N)=(11-1)(17-1)=10\times16=160\)
+  \item
+    \(d=7^{-1}\) mod 160 \(=23\) (found by Euclid in the toolkit
+    example). Check: \(7\times23=161=160+1\) ✓.
+  \end{itemize}
 \item
-  \textbf{Encrypt \(m=10\):} \(c=10^7\bmod187=\) \textbf{175}
-  (square-and-multiply, toolkit example).
+  \textbf{Encrypt \(m=10\):} \(c=10^7\) mod 187 \(=\) \textbf{175}
+  (toolkit square-and-multiply example).
 \item
-  \textbf{Decrypt \(175^{23}\).} \(23=16+4+2+1\). Squares mod 187:
-  \(175^2\equiv144\), \(175^4\equiv166\), \(175^8\equiv67\),
-  \(175^{16}\equiv1\).
+  \textbf{Decrypt: compute \(175^{23}\) mod 187.} \(23=16+4+2+1\), so
+  make a table of squares:
+
+  \begin{longtable}[]{@{}llllll@{}}
+  \toprule\noalign{}
+  power & \(175^1\) & \(175^2\) & \(175^4\) & \(175^8\) &
+  \(175^{16}\) \\
+  \midrule\noalign{}
+  \endhead
+  \bottomrule\noalign{}
+  \endlastfoot
+  mod 187 & 175 & 144 & 166 & 67 & 1 \\
+  \end{longtable}
 \item
-  \textbf{Multiply:}
-  \(175^{16}\cdot175^4\cdot175^2\cdot175\equiv1\cdot166\cdot144\cdot175\).
-  \(166\cdot144=23904\equiv155\), then \(155\cdot175=27125\equiv\)
-  \textbf{10} ✓. We recover \(m=10\).
+  \textbf{Multiply the ones we need} (\(16, 4, 2, 1\)):
+  \(1\times166\times144\times175\).
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(166\times144=23904\to155\)
+  \item
+    \(155\times175=27125\to10\)
+  \end{itemize}
+\item
+  \textbf{Answer:} \(N=187\), \(\varphi=160\), \(d=23\), \(c=175\), and
+  decryption gives back \textbf{\(m=10\)} ✓.
 \end{enumerate}
 
 \end{boxex}
@@ -2457,25 +2814,31 @@ and mod \(q\) separately and glue with CRT.
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{\(\varphi\) and \(d\).} \(N=91\) and \(\varphi=6\cdot12=72\).
-  Euclid: \(72=14\cdot5+2\), \(5=2\cdot2+1\). Back:
-  \(1=5-2\cdot2=5-2(72-14\cdot5)=29\cdot5-2\cdot72\), so
+  \textbf{Keys:} \(N=7\times13=91\), \(\varphi=6\times12=72\).
+\item
+  \textbf{Find \(d=5^{-1}\) mod 72 by Euclid:} \(72=14\times5+2\),
+  \(5=2\times2+1\). Backwards:
+  \(1=5-2\times2=5-2(72-14\times5)=29\times5-2\times72\). So
   \textbf{\(d=29\)}.
 \item
-  \textbf{Encrypt:} \(10^2=100\equiv9\), \(10^4=81\), so
-  \(10^5=81\cdot10=810\equiv\) \textbf{82}.
+  \textbf{Encrypt \(m=10\):} \(10^2=100\to9\), \(10^4=81\),
+  \(10^5=81\times10=810\to\) \textbf{82}.
 \item
-  \textbf{Decrypt mod 7:} \(82\equiv82-77=5\). Reduce the exponent mod
-  \(p-1=6\): \(29\equiv5\). Then \(5^5\): \(5^2=25\equiv4\),
-  \(5^4\equiv16\equiv2\), so \(5^5=2\cdot5=10\equiv\) \textbf{3}.
+  \textbf{CRT idea:} instead of one big calculation mod 91, do two small
+  ones (mod 7 and mod 13), then glue them.
 \item
-  \textbf{Decrypt mod 13:} \(82\equiv82-78=4\). Reduce the exponent mod
-  12: \(29\equiv5\). Then \(4^5\): \(4^2=16\equiv3\), \(4^4=9\), so
-  \(4^5=9\cdot4=36\equiv\) \textbf{10}.
+  \textbf{Mod 7:} \(82\to5\). Exponent: \(29\) mod \(6\) \(=5\) (Fermat
+  lets us reduce mod \(p-1\)). \(5^5\): \(5^2\to4\), \(5^4\to2\),
+  \(5^5=2\times5=10\to\) \textbf{3}.
 \item
-  \textbf{Combine (CRT):} we need \(x\equiv3\pmod7\) and
-  \(x\equiv10\pmod{13}\). Try \(x=10\): \(10\equiv3\pmod7\) ✓. So \(m=\)
-  \textbf{10} ✓.
+  \textbf{Mod 13:} \(82\to4\). Exponent: \(29\) mod \(12=5\). \(4^5\):
+  \(4^2=16\to3\), \(4^4=9\), \(4^5=36\to\) \textbf{10}.
+\item
+  \textbf{Glue:} we need a number that is 3 mod 7 and 10 mod 13. Try 10:
+  \(10=7+3\) ✓ and \(10\equiv10\) ✓.
+\item
+  \textbf{Answer:} \(d=29\), \(c=82\), and decryption gives
+  \textbf{\(m=10\)} ✓.
 \end{enumerate}
 
 \end{boxex}
@@ -2575,22 +2938,25 @@ multiplying by \(h^s\), and sends the `hint' \(g^s\).
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{Public key:} \(h=g^k=5^6\). \(5^2\equiv2\) and \(5^4\equiv4\),
-  so \(h=4\cdot2=\) \textbf{8}.
+  \textbf{Public key \(h=g^k=5^6\).} \(5^2=25\to2\), \(5^4=4\),
+  \(5^6=4\times2=\) \textbf{8}.
 \item
-  \textbf{Bob's \(c_1=g^s=5^3=125\).} \(125-5\cdot23=10\), so \(c_1=\)
-  \textbf{10}.
+  \textbf{Bob's first part \(c_1=g^s=5^3=125\to125-115=\) 10.} This is
+  the ``hint'' Alice needs.
 \item
-  \textbf{Bob's \(c_2=m\,h^s\).} \(h^3=8^3=512\), and
-  \(512-22\cdot23=6\). So \(c_2=10\cdot6=60\equiv60-46=\) \textbf{14}.
+  \textbf{Bob's mask \(h^s=8^3=512\to512-506=6\).} \textbf{Second part
+  \(c_2=m\times6=60\to60-46=\) 14.}
 \item
-  \textbf{Alice decrypts.} She needs \(c_1^k=10^6\):
-  \(10^2=100\equiv8\), \(10^4=64\equiv18\), so
-  \(10^6=18\cdot8=144\equiv6\). (This equals \(h^s=6\), as it must.)
+  \textbf{Alice rebuilds the mask from the hint:} \(c_1^k=10^6\).
+  \(10^2=100\to8\), \(10^4=64\to18\), \(10^6=18\times8=144\to6\). Same
+  mask, 6 ✓.
 \item
-  \textbf{Invert and multiply.} \(6^{-1}\bmod23=4\), since
-  \(6\cdot4=24\equiv1\). Then \(m=c_2\cdot4=14\cdot4=56\equiv56-46=\)
-  \textbf{10} ✓.
+  \textbf{Alice removes the mask by dividing:} \(6^{-1}\) mod 23 \(=4\)
+  (since \(6\times4=24\to1\)). \(m=14\times4=56\to56-46=\) \textbf{10}
+  ✓.
+\item
+  \textbf{Answer:} \(h=8\), ciphertext \((10,14)\), decrypted message
+  10.
 \end{enumerate}
 
 \end{boxex}
@@ -2612,22 +2978,28 @@ example.
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{Public key:} \(h=2^7=128\), and \(128-4\cdot29=12\), so \(h=\)
-  \textbf{12}.
+  \textbf{Public key:} \(h=2^7=128\to128-116=\) \textbf{12}.
 \item
-  \textbf{Encrypt \(m=12\) with \(s=3\):} \(c_1=2^3=\) \textbf{8}.
-  \(h^3=12^3\): \(12^2=144\equiv144-116=28\), then
-  \(28\cdot12=336\equiv336-319=17\). So
-  \(c_2=12\cdot17=204\equiv204-203=\) \textbf{1}.
+  \textbf{Encrypt \(m=12\) with \(s=3\):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    hint \(c_1=2^3=\) \textbf{8}
+  \item
+    mask \(h^3=12^3\): \(12^2=144\to28\), \(28\times12=336\to17\)
+  \item
+    \(c_2=12\times17=204\to204-203=\) \textbf{1}
+  \end{itemize}
 \item
-  \textbf{Decrypt:} \(c_1^7=8^7\). \(8^2=64\equiv6\), \(8^4=36\equiv7\),
-  so \(8^7=8^4\cdot8^2\cdot8=7\cdot6\cdot8=336\equiv17\).
+  \textbf{Decrypt: rebuild the mask} \(c_1^k=8^7\): \(8^2=64\to6\),
+  \(8^4=36\to7\), \(8^7=8^4\times8^2\times8=7\times6\times8=336\to17\) ✓
+  (same mask).
 \item
-  \textbf{Invert 17 mod 29.} Euclid: \(29=17+12\), \(17=12+5\),
-  \(12=2\cdot5+2\), \(5=2\cdot2+1\), which gives \(17^{-1}=12\). Check:
-  \(17\cdot12=204=7\cdot29+1\) ✓.
+  \textbf{Find \(17^{-1}\) mod 29:} \(17\times12=204=7\times29+1\), so
+  it is 12.
 \item
-  \textbf{Message:} \(m=c_2\cdot12=1\cdot12=\) \textbf{12} ✓.
+  \textbf{Divide out the mask:} \(m=1\times12=\) \textbf{12} ✓.
 \end{enumerate}
 
 \end{boxex}
@@ -2720,27 +3092,25 @@ check \(m_1^e\equiv m_0\) → \textbf{(3)} repeat for the second key.
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{RSA signature rule:} \(m_1=m_0^{d}\bmod N\) (private key), and
-  anyone verifies \(m_1^{e}\equiv m_0\) (public key).
+  \textbf{Rule.} Sign with the secret key: \(m_1=m_0^d\) mod \(N\).
+  Anyone checks with the public key: \(m_1^e\) should give \(m_0\) back.
 \item
-  \textbf{(a) Sign \(m_0=3\):} \(3^{29}\bmod91\), with \(29=16+8+4+1\).
-  Squares: \(3^2=9\), \(3^4=81\), \(3^8=81^2=6561\equiv9\),
-  \(3^{16}=81\). Multiply: \(3\cdot81=243\equiv61\);
-  \(61\cdot9=549\equiv3\); \(3\cdot81=243\equiv\) \textbf{61}. So
-  \(m_1=61\).
+  \textbf{(a) Sign \(3^{29}\) mod 91.} \(29=16+8+4+1\). Squares:
+  \(3^2=9\), \(3^4=81\), \(3^8=81^2\to9\), \(3^{16}\to81\). Multiply in
+  the pieces \(3^1,3^4,3^8,3^{16}\) one at a time:
+  \(3\times81=243\to61\); \(61\times9=549\to3\); \(3\times81=243\to61\).
+  \textbf{Signature \(m_1=61\).}
 \item
-  \textbf{Verify:} \(61^5\), with \(5=4+1\). \(61^2=3721\equiv81\) and
-  \(61^4=81^2\equiv9\). So \(61^5=9\cdot61=549\equiv\) \textbf{3}
-  \(=m_0\) ✓.
+  \textbf{Verify \(61^5\) mod 91:} \(61^2=3721\to81\),
+  \(61^4=81^2\to9\), \(61^5=9\times61=549\to\) \textbf{3} \(=m_0\) ✓.
 \item
-  \textbf{(b)} \(5^{23}\bmod187\): squares \(25\), \(64\), \(169\),
-  \(137\) (for \(5^2,5^4,5^8,5^{16}\)), with \(23=16+4+2+1\). Multiply:
-  \(5\cdot25=125\); \(125\cdot64=8000\equiv146\);
-  \(146\cdot137=20002\equiv\) \textbf{180}.
+  \textbf{(b) Sign \(5^{23}\) mod 187.} \(23=16+4+2+1\). Squares:
+  \(5^2=25\), \(5^4=64\), \(5^8=169\), \(5^{16}=137\). Multiply:
+  \(5\times25=125\); \(125\times64=8000\to146\);
+  \(146\times137=20002\to\) \textbf{180}.
 \item
-  \textbf{Verify} \(180^7\): \(180^2\equiv49\) and \(180^4\equiv157\).
-  Then \(180\cdot49=8820\equiv31\), and \(31\cdot157=4867\equiv\)
-  \textbf{5} ✓.
+  \textbf{Verify \(180^7\) mod 187:} \(180^2\to49\), \(180^4\to157\).
+  \(180\times49=8820\to31\); \(31\times157=4867\to\) \textbf{5} ✓.
 \end{enumerate}
 
 \end{boxex}
@@ -2777,26 +3147,38 @@ solves \(km_1+sm_2\equiv m_0\) (mod \(p-1\)).
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{\(m_1=g^s=5^5\).} \(5^4\equiv4\), so \(5^5=4\cdot5=\)
+  \textbf{Two parts of the signature.} \(m_1=g^s\) mod \(p\), and
+  \(m_2\) solves \(k\,m_1+s\,m_2\equiv m_0\) mod \(p-1\). Watch the two
+  different moduli: 23 and 22.
+\item
+  \textbf{\(m_1=5^5\) mod 23:} \(5^4=4\), so \(5^5=4\times5=\)
   \textbf{20}.
 \item
-  \textbf{\(m_2\equiv(m_0-k\,m_1)\,s^{-1}\pmod{p-1=22}\).} First
-  \(m_0-km_1=7-6\cdot20=-113\). Reduce mod 22: \(-113+6\cdot22=19\).
+  \textbf{Prepare \(m_0-km_1\) mod 22:} \(7-6\times20=-113\); add
+  \(6\times22=132\): \(19\).
 \item
-  \textbf{\(s^{-1}=5^{-1}\bmod22\):} \(5\cdot9=45=2\cdot22+1\), so
-  \(5^{-1}=9\).
+  \textbf{Divide by \(s=5\) mod 22:} \(5\times9=45=2\times22+1\), so
+  \(5^{-1}=9\). \(m_2=19\times9=171\to171-154=\) \textbf{17}.
 \item
-  \textbf{\(m_2=19\cdot9=171\)}, and \(171-7\cdot22=17\), so \(m_2=\)
-  \textbf{17}. Signature: \((7,20,17)\).
+  \textbf{Signature:} \((m_0,m_1,m_2)=(7,20,17)\).
 \item
-  \textbf{Verify \(h^{m_1}m_1^{m_2}\equiv g^{m_0}\pmod{23}\).}
-  \(8^{20}\): \(8^4\equiv2\) and \(8^{16}\equiv16\), so
-  \(8^{20}=2\cdot16=32\equiv9\). \(20^{17}=20^{16}\cdot20\):
-  \(20^{16}\equiv13\), so \(13\cdot20=260\equiv7\). Product
-  \(9\cdot7=63\equiv17\).
+  \textbf{Verify: is \(h^{m_1}\,m_1^{m_2}\equiv g^{m_0}\) mod 23?}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(8^{20}\): \(8^4\to2\), \(8^{16}\to16\), so
+    \(8^{20}=2\times16=32\to9\)
+  \item
+    \(20^{17}=20^{16}\times20\to13\times20=260\to7\)
+  \item
+    left side \(=9\times7=63\to\) \textbf{17}
+  \item
+    right side \(5^7=5^4\times5^2\times5=4\times2\times5=40\to\)
+    \textbf{17} ✓
+  \end{itemize}
 \item
-  \textbf{Right side:} \(5^7=5^4\cdot5^2\cdot5=4\cdot2\cdot5=40\equiv\)
-  \textbf{17} ✓. Valid.
+  \textbf{Answer:} signature \((20,17)\); it verifies.
 \end{enumerate}
 
 \end{boxex}
@@ -2817,24 +3199,30 @@ mod \(p-1\) → \textbf{(3)} verify.
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{\(m_1=g^s=2^3=\) 8.}
+  \textbf{\(m_1=g^s=2^3=\) 8} (mod 29).
 \item
-  \textbf{\(s^{-1}\bmod28\):} \(28=9\cdot3+1\), so \(1=28-9\cdot3\),
-  giving \(3^{-1}\equiv-9\equiv\) \textbf{19}. Check:
-  \(3\cdot19=57=2\cdot28+1\) ✓.
+  \textbf{\(s^{-1}\) mod 28:} \(3\times19=57=2\times28+1\), so
+  \(3^{-1}=\) \textbf{19}.
 \item
-  \textbf{\(m_2\equiv(m_0-km_1)s^{-1}\pmod{28}\):}
-  \(10-7\cdot8=-46\equiv-46+56=10\). Then \(10\cdot19=190\), and
-  \(190-6\cdot28=22\). So \(m_2=\) \textbf{22}.
+  \textbf{\(m_0-km_1\) mod 28:} \(10-7\times8=-46\); add 56: \(10\).
 \item
-  \textbf{Verify the left side:} \(h^{m_1}=12^8\).
-  \(12^2\equiv28\equiv-1\), so \(12^8=(-1)^4=1\). And
-  \(m_1^{m_2}=8^{22}\): with \(22=16+4+2\), the squares \(8^2\equiv6\),
-  \(8^4\equiv7\), \(8^{16}\equiv23\) give \(6\cdot7=42\equiv13\) and
-  \(13\cdot23=299\equiv9\). Left side \(=1\cdot9=\) \textbf{9}.
+  \textbf{\(m_2=10\times19=190\to190-168=\) 22.}
 \item
-  \textbf{Right side:} \(2^{10}=2^8\cdot2^2=24\cdot4=96\equiv\)
-  \textbf{9} ✓. Valid.
+  \textbf{Verify \(h^{m_1}m_1^{m_2}\equiv g^{m_0}\) mod 29:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(12^8\): \(12^2=144\to28\equiv-1\), so \(12^8=(-1)^4=1\)
+  \item
+    \(8^{22}=8^{16}\times8^4\times8^2\): \(8^2\to6\), \(8^4\to7\),
+    \(8^{16}\to23\); \(6\times7=42\to13\); \(13\times23=299\to9\)
+  \item
+    left \(=1\times9=\) \textbf{9}; right
+    \(2^{10}=2^8\times2^2=24\times4=96\to\) \textbf{9} ✓
+  \end{itemize}
+\item
+  \textbf{Answer:} signature \((8,22)\), valid.
 \end{enumerate}
 
 \end{boxex}
@@ -3056,17 +3444,29 @@ by 2, 3, 5, 7, \ldots{} → \textbf{(3)} stop at the first exact division.
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{Rule:} a composite \(N\) has a prime factor \(\le\sqrt N\), so
-  test only the primes up to \(\sqrt N\).
+  \textbf{Rule.} If \(N\) isn't prime, it has a prime factor no bigger
+  than \(\sqrt N\). So only test primes up to \(\sqrt N\).
 \item
-  \textbf{143:} \(\sqrt{143}\approx11.96\). Test 2 (143 is odd), 3
-  (digit sum 8), 5 (it doesn't end in 0 or 5), 7 (\(7\cdot20=140\),
-  remainder 3): all fail. Test 11: \(11\cdot13=143\) ✓. So
-  \textbf{\(143=11\cdot13\)}.
+  \textbf{143:} \(\sqrt{143}\approx12\), so test 2, 3, 5, 7, 11.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    2: odd. 3: digit sum 8, no. 5: last digit 3, no. 7:
+    \(7\times20=140\), remainder 3, no.
+  \item
+    11: \(11\times13=143\) ✓. \textbf{\(143=11\times13\).}
+  \end{itemize}
 \item
-  \textbf{391:} \(\sqrt{391}\approx19.8\). 2, 3, 5 fail; 7 leaves
-  remainder 6; 11 leaves 6; 13 leaves 1. Test 17: \(17\cdot23=391\) ✓.
-  So \textbf{\(391=17\cdot23\)}.
+  \textbf{391:} \(\sqrt{391}\approx19.8\), so test primes up to 19.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    2, 3, 5: no. 7: remainder 6. 11: remainder 6. 13: remainder 1.
+  \item
+    17: \(17\times23=391\) ✓. \textbf{\(391=17\times23\).}
+  \end{itemize}
 \end{enumerate}
 
 \end{boxex}
@@ -3131,22 +3531,25 @@ perfect square \(a^2\); then \(N=(a-b)(a+b)\).
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{Method:} for \(b=1,2,3,\dots\), test whether \(N+b^2\) is a
-  perfect square \(a^2\). If so, \(N=(a-b)(a+b)\).
+  \textbf{Idea.} If \(N=a^2-b^2\), then \(N=(a-b)(a+b)\). So add squares
+  \(b^2=1,4,9,\dots\) to \(N\) until you land on a perfect square
+  \(a^2\).
 \item
-  \textbf{143:} \(b=1\): \(143+1=144=12^2\), so \(a=12\) and
-  \(143=(12-1)(12+1)=\) \textbf{11 · 13}.
+  \textbf{143:} \(143+1=144=12^2\). So \(a=12\), \(b=1\):
+  \(143=11\times13\).
 \item
-  \textbf{2021:} \(b=1\): 2022, not a square. \(b=2\): \(2025=45^2\). So
-  \(2021=\) \textbf{43 · 47}.
+  \textbf{2021:} \(2021+1=2022\) (no); \(2021+4=2025=45^2\) ✓. So
+  \(a=45\), \(b=2\): \(2021=43\times47\).
 \item
-  \textbf{1927:} \(b=1\): 1928 (\(43^2=1849\) and \(44^2=1936\), so not
-  a square). \(b=2\): 1931, no. \(b=3\): \(1936=44^2\) ✓. So
-  \(1927=(44-3)(44+3)=\) \textbf{41 · 47}.
+  \textbf{1927:} \(+1=1928\), \(+4=1931\) (no; \(44^2=1936\));
+  \(+9=1936=44^2\) ✓. So \(1927=41\times47\).
 \item
-  \textbf{5959:} keep going until \(b=21\): \(5959+441=6400=80^2\). So
-  \(5959=\) \textbf{59 · 101}. It took longer because \(59\) and \(101\)
-  are further apart.
+  \textbf{5959:} keep going: \(+441=6400=80^2\) at \(b=21\). So
+  \(5959=59\times101\).
+\item
+  \textbf{Answer:} \(11\cdot13\), \(43\cdot47\), \(41\cdot47\),
+  \(59\cdot101\). The last needed many tries because 59 and 101 are far
+  apart.
 \end{enumerate}
 
 \end{boxex}
@@ -3235,22 +3638,27 @@ and \(x_0=y_0=2\).
 \(y\leftarrow f(f(y))\) mod \(N\) → \textbf{(2)} \(g=\gcd(|x-y|,N)\) →
 \textbf{(3)} stop when \(1<g<N\).
 
-\textbf{Solution.} \(N=8051\), \(x_0=y_0=2\).
+\textbf{Solution, step by step:}
 
-\begin{longtable}[]{@{}llll@{}}
-\toprule\noalign{}
-\(i\) & \(x_i\) & \(y_i\) & \(\gcd(\lvert x_i-y_i\rvert,N)\) \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-1 & 5 & 26 & \(\gcd(21,8051)=1\) \\
-2 & 26 & 7474 & 1 \\
-3 & 677 & 871 & \(\gcd(194,8051)=\) \textbf{97} \\
-\end{longtable}
-
-So \(8051=97\cdot83\). (Example step:
-\(y_2=f(f(26))=f(677)=677^2+1=458330\equiv7474\).)
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Rules.} Start \(x=y=2\). Each step: the tortoise moves once,
+  \(x\to x^2+1\); the hare moves twice, \(y\to(y^2+1)^2+1\); all mod
+  8051. Then compute \(\gcd(|x-y|,8051)\). Stop when it is not 1.
+\item
+  \textbf{Step 1:} \(x=2^2+1=5\); \(y\): \(2\to5\to26\).
+  \(\gcd(21,8051)=1\), keep going.
+\item
+  \textbf{Step 2:} \(x=5^2+1=26\); \(y\):
+  \(26\to677\to677^2+1=458330\to7474\). \(\gcd(7448,8051)=1\), keep
+  going.
+\item
+  \textbf{Step 3:} \(x=26^2+1=677\); \(y\): \(7474\to\dots\to871\).
+  \(|677-871|=194=2\times97\), and \(\gcd(194,8051)=\) \textbf{97}.
+\item
+  \textbf{Answer:} \(8051=97\times83\).
+\end{enumerate}
 
 \end{boxex}
 
@@ -3267,23 +3675,31 @@ and \(x_0=y_0=2\).
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
-\tightlist
 \item
-  \textbf{Rule:} \(x_{i}=x_{i-1}^2+1\) and \(y_i=f(f(y_{i-1}))\) (two
-  steps), all mod 2021. At each step compute \(\gcd(|x_i-y_i|,2021)\).
+  \textbf{Rules.} Same as before, mod 2021: \(x\to x^2+1\) once, \(y\)
+  twice, then \(\gcd(|x-y|,2021)\).
 \item
-  \(i=1\): \(x=5\), \(y=f(f(2))=f(5)=26\). \(\gcd(21,2021)=1\).
+  \textbf{Record each step in a table:}
+
+  \begin{longtable}[]{@{}lllllll@{}}
+  \toprule\noalign{}
+  step & \(x\) & \(y\) & \(|x-y|\) & gcd & & \\
+  \midrule\noalign{}
+  \endhead
+  \bottomrule\noalign{}
+  \endlastfoot
+  1 & 5 & 26 & 21 & 1 & & \\
+  2 & 26 & 1584 & 1558 & 1 & & \\
+  3 & 677 & 1727 & 1050 & 1 & & \\
+  4 & 1584 & 910 & 674 & 1 & & \\
+  5 & 996 & 394 & 602 & \textbf{43} & & \\
+  \end{longtable}
+
+  (Example: \(677^2+1=458330\), and \(458330-226\times2021=1584\).)
 \item
-  \(i=2\): \(x=26\), \(y=f(f(26))=f(677)\). \(677^2+1=458330\), which is
-  \(1584\pmod{2021}\). \(\gcd(1558,2021)=1\).
+  \textbf{At step 5,} \(602=2\times7\times43\) shares 43 with 2021.
 \item
-  \(i=3\): \(x=677\), \(y=1727\). \(\gcd(1050,2021)=1\). \(i=4\):
-  \(x=1584\), \(y=910\). \(\gcd(674,2021)=1\).
-\item
-  \(i=5\): \(x=996\), \(y=394\). \(|996-394|=602=2\cdot7\cdot43\), and
-  \(\gcd(602,2021)=\) \textbf{43}.
-\item
-  \textbf{Answer:} \(2021=43\cdot47\).
+  \textbf{Answer:} \(2021=43\times47\).
 \end{enumerate}
 
 \end{boxex}
@@ -3385,23 +3801,33 @@ mod \(N\), combine them so every exponent is even, then take a gcd.
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{Factor base:} primes \(\le5\), i.e.~2, 3, 5.
+  \textbf{Goal.} Find \(a^2\equiv b^2\) mod \(N\) with
+  \(a\not\equiv\pm b\); then \(\gcd(a-b,N)\) is a factor.
 \item
-  \textbf{Squares mod 1649:} \(41^2=1681\), and \(1681-1649=32=2^5\),
-  which is smooth: exponents \((5,0,0)\), mod 2 \((1,0,0)\).
-  \(42^2=1764\equiv115=5\cdot23\): 23 is too big, so discard.
-  \(43^2=1849\equiv200=2^3\cdot5^2\): exponents \((3,0,2)\), mod 2
-  \((1,0,0)\).
+  \textbf{Square each \(a\) and reduce mod 1649; keep only those made of
+  2, 3, 5:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(41^2=1681\to32=2^5\) ✓ (exponents 5, 0, 0)
+  \item
+    \(42^2=1764\to115=5\times23\) ✗ (23 is too big)
+  \item
+    \(43^2=1849\to200=2^3\times5^2\) ✓ (exponents 3, 0, 2)
+  \end{itemize}
 \item
-  \textbf{Combine to make all exponents even:}
-  \((1,0,0)+(1,0,0)=(0,0,0)\), so use both. \(32\cdot200=6400=80^2\).
+  \textbf{Combine to make every exponent even:}
+  \(2^5\times2^3\times5^2=2^8\times5^2\), all even. So
+  \(32\times200=6400=80^2\).
 \item
-  \textbf{Congruence of squares:} \((41\cdot43)^2\equiv80^2\).
-  \(41\cdot43=1763\equiv1763-1649=114\). So \(a=114\) and \(b=80\).
+  \textbf{This gives} \((41\times43)^2\equiv80^2\).
+  \(41\times43=1763\to1763-1649=114\). So \(a=114\), \(b=80\).
 \item
-  \textbf{gcd:} \(\gcd(114-80,1649)=\gcd(34,1649)\).
-  \(1649=48\cdot34+17\), and \(34=2\cdot17\), so the gcd is \textbf{17}.
-  Then \(1649=17\cdot97\).
+  \textbf{gcd:} \(\gcd(114-80,1649)=\gcd(34,1649)=17\) (since
+  \(1649=17\times97\)).
+\item
+  \textbf{Answer:} \(1649=17\times97\).
 \end{enumerate}
 
 \end{boxex}
@@ -3417,30 +3843,43 @@ and a bigger factor base.
 \textbf{Recipe:} \textbf{(1)} collect smooth relations → \textbf{(2)}
 find an even combination (mod 2) → \textbf{(3)} gcd gives the factor.
 
-\textbf{Solution.} The squares \(46^2,\dots,54^2\) mod 2041:
+\textbf{Solution, step by step:}
 
-\begin{longtable}[]{@{}llll@{}}
-\toprule\noalign{}
-\(a\) & \(a^2\bmod N\) & factorisation & vector mod 2 \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-46 & 75 & \(3\cdot5^2\) & (0,1,0,0) \\
-47 & 168 & \(2^3\cdot3\cdot7\) & (1,1,0,1) \\
-49 & 360 & \(2^3\cdot3^2\cdot5\) & (1,0,1,0) \\
-51 & 560 & \(2^4\cdot5\cdot7\) & (0,0,1,1) \\
-53 & 768 & \(2^8\cdot3\) & (0,1,0,0) \\
-54 & 875 & \(5^3\cdot7\) & (0,0,1,1) \\
-\end{longtable}
+\begin{enumerate}
+\item
+  \textbf{Goal.} As before: find squares mod 2041 that use only 2, 3, 5,
+  7, and combine them so all exponents are even.
+\item
+  \textbf{Squares of 46--54 mod 2041, keeping the smooth ones:}
 
-(\(48^2\equiv263\), \(50^2\equiv459=3^3\cdot17\),
-\(52^2\equiv663=3\cdot13\cdot17\): not 7-smooth, discarded.)
-\textbf{Null vector 1 (rows 46 and 53):} \(75\cdot768=57600=240^2\).
-\(a=46\cdot53=2438\equiv397\) and \(b=240\); \(\gcd(157,2041)=\)
-\textbf{157}. So \(2041=13\cdot157\). \textbf{Null vector 2 (rows 51 and
-54):} \(560\cdot875=490000=700^2\). \(a=51\cdot54=2754\equiv713\);
-\(\gcd(713-700,2041)=\) \textbf{13} ✓.
+  \begin{longtable}[]{@{}llll@{}}
+  \toprule\noalign{}
+  \(a\) & \(a^2\) mod \(N\) & factors & even/odd pattern (2,3,5,7) \\
+  \midrule\noalign{}
+  \endhead
+  \bottomrule\noalign{}
+  \endlastfoot
+  46 & 75 & \(3\cdot5^2\) & (0,1,0,0) \\
+  47 & 168 & \(2^3\cdot3\cdot7\) & (1,1,0,1) \\
+  49 & 360 & \(2^3\cdot3^2\cdot5\) & (1,0,1,0) \\
+  51 & 560 & \(2^4\cdot5\cdot7\) & (0,0,1,1) \\
+  53 & 768 & \(2^8\cdot3\) & (0,1,0,0) \\
+  54 & 875 & \(5^3\cdot7\) & (0,0,1,1) \\
+  \end{longtable}
+
+  (48, 50, 52 give 263, 459, 663, which involve 17 or 263: thrown away.)
+\item
+  \textbf{Spot two rows with the same pattern:} rows 46 and 53 both have
+  (0,1,0,0). Adding gives all even.
+\item
+  \textbf{Multiply them:} \(75\times768=57600=240^2\), and
+  \(46\times53=2438\to397\). So \(397^2\equiv240^2\).
+\item
+  \textbf{gcd:} \(\gcd(397-240,2041)=\gcd(157,2041)=\) \textbf{157}.
+\item
+  \textbf{Answer:} \(2041=13\times157\). (Rows 51 and 54 also match and
+  give the factor 13.)
+\end{enumerate}
 
 \end{boxex}
 
@@ -3615,26 +4054,36 @@ until a match; \(k=i+jm\).
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
-\tightlist
 \item
-  \textbf{Size:} \(|G|=p-1=100\), so \(m=\lceil\sqrt{100}\rceil=10\).
+  \textbf{Idea.} Write the unknown as \(k=i+10j\) with \(i,j\) between 0
+  and 9. Then \(2^i=37\times(2^{-10})^j\). List the left side (baby
+  steps), then step through the right side (giant steps) until they
+  match.
 \item
-  \textbf{Baby steps} \(2^i\) for \(i=0..9\): 1, 2, 4, 8, 16, 32, 64,
-  128−101=27, 54, 108−101=7.
+  \textbf{Size:} the group has 100 elements, so \(m=\sqrt{100}=10\).
 \item
-  \textbf{Giant-step multiplier \(x=2^{-10}\).} \(2^{10}=1024\), and
-  \(1024-10\cdot101=14\). Invert 14 mod 101 by Euclid:
-  \(101=7\cdot14+3\), \(14=4\cdot3+2\), \(3=2+1\), which gives
-  \(14^{-1}=65\). Check: \(14\cdot65=910=9\cdot101+1\) ✓.
+  \textbf{Baby steps \(2^i\) mod 101, \(i=0..9\):} 1, 2, 4, 8, 16, 32,
+  \textbf{64}, 27, 54, 7.
 \item
-  \textbf{Giant steps} \(37\cdot65^j\): \(j=0\): 37. \(j=1\):
-  \(37\cdot65=2405\equiv82\). \(j=2\): \(82\cdot65=5330\equiv78\).
-  \(j=3\): \(78\cdot65\equiv20\). \(j=4\): \(20\cdot65\equiv88\).
-  \(j=5\): \(88\cdot65\equiv\) \textbf{64}.
+  \textbf{Giant-step multiplier \(2^{-10}\):} \(2^{10}=1024\to14\);
+  \(14^{-1}=65\) (check \(14\times65=910=9\times101+1\) ✓).
 \item
-  \textbf{Match:} 64 is in the baby list at \(i=6\). So
-  \(37\cdot2^{-50}=2^6\), i.e.~\(37=2^{56}\).
-  \textbf{\(k=6+5\cdot10=56\).}
+  \textbf{Giant steps \(37\times65^j\):}
+
+  \begin{longtable}[]{@{}lllllll@{}}
+  \toprule\noalign{}
+  \(j\) & 0 & 1 & 2 & 3 & 4 & 5 \\
+  \midrule\noalign{}
+  \endhead
+  \bottomrule\noalign{}
+  \endlastfoot
+  value & 37 & 82 & 78 & 20 & 88 & \textbf{64} \\
+  \end{longtable}
+\item
+  \textbf{Match:} 64 is in the baby list at \(i=6\), found at \(j=5\).
+\item
+  \textbf{Answer:} \(k=6+5\times10=\) \textbf{56},
+  i.e.~\(2^{56}\equiv37\).
 \end{enumerate}
 
 \end{boxex}
@@ -3654,23 +4103,21 @@ table → \textbf{(3)} giant steps until a match, then check.
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{Size:} \(|G|=52\), so \(m=\lceil\sqrt{52}\rceil=8\) (since
-  \(7^2=49<52\)).
+  \textbf{Size:} 52 elements, so \(m=8\) (since \(8^2=64\ge52\)).
 \item
-  \textbf{Baby steps} \(2^0..2^7\): 1, 2, 4, 8, 16, 32, \(64-53=11\),
-  22.
+  \textbf{Baby steps \(2^0..2^7\) mod 53:} 1, 2, 4, 8, 16, \textbf{32},
+  11, 22.
 \item
-  \textbf{\(x=2^{-8}\):} \(2^8=256\), and \(256-4\cdot53=44\). Euclid:
-  \(53=44+9\), \(44=4\cdot9+8\), \(9=8+1\), which gives \(44^{-1}=47\).
-  Check: \(44\cdot47=2068=39\cdot53+1\) ✓.
+  \textbf{Multiplier \(2^{-8}\):} \(2^8=256\to44\); \(44^{-1}=47\)
+  (check \(44\times47=2068=39\times53+1\) ✓).
 \item
-  \textbf{Giant steps} \(45\cdot47^j\): 45; \(45\cdot47=2115\equiv48\);
-  \(48\cdot47=2256\equiv30\); \(30\cdot47=1410\equiv\) \textbf{32}.
+  \textbf{Giant steps \(45\times47^j\):} \(j=0\): 45; \(j=1\): 48;
+  \(j=2\): 30; \(j=3\): \textbf{32}.
 \item
-  \textbf{Match:} \(32=2^5\), so \(i=5\) and \(j=3\), giving
-  \(k=5+3\cdot8=\) \textbf{29}. Check:
-  \(2^{29}=2^{16}\cdot2^8\cdot2^4\cdot2\equiv28\cdot44\cdot16\cdot2\equiv45\)
-  ✓.
+  \textbf{Match:} 32 is \(2^5\), so \(i=5\), \(j=3\).
+\item
+  \textbf{Answer:} \(k=5+3\times8=\) \textbf{29}. Check:
+  \(2^{29}\equiv45\) ✓.
 \end{enumerate}
 
 \end{boxex}
@@ -3739,28 +4186,49 @@ congruence.
 \textbf{(2)} find a collision → \textbf{(3)} solve
 \((b-b')k\equiv a'-a\) (mod \(p-1\)).
 
-\textbf{Solution.} \(x_0=60\equiv7\). Thresholds: \(17.67\) and
-\(35.33\).
+\textbf{Solution, step by step:}
 
-\begin{longtable}[]{@{}lllllllll@{}}
-\toprule\noalign{}
-\(i\) & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-\(x_i\) & 7 & 14 & 28 & 42 & 41 & 11 & 22 & \textbf{7} \\
-rule & \(g\) & \(g\) & sq & \(h\) & \(h\) & \(g\) & sq & --- \\
-\(a_i\) & 1 & 2 & 3 & 6 & 6 & 6 & 7 & 14 \\
-\(b_i\) & 1 & 1 & 1 & 2 & 3 & 4 & 4 & 8 \\
-\end{longtable}
+\begin{enumerate}
+\item
+  \textbf{Set-up.} Every value is written as \(x=g^a h^b\), and we track
+  \((a,b)\). Start: \(x_0=g\,h=2\times30=60\to7\), with \((a,b)=(1,1)\).
+\item
+  \textbf{The three-region rule} (cut 1--52 into thirds at 17.67 and
+  35.33):
 
-Collision \(x_0=x_7\): \((1-8)k\equiv14-1\),
-i.e.~\(-7k\equiv13\pmod{52}\). Since \(\gcd(7,52)=1\),
-\((-7)^{-1}=45^{-1}\equiv37\), and \(k\equiv13\cdot37=481\equiv\)
-\textbf{13}. Check: \(2^{13}=8192\equiv30\) ✓. Notes Example 6.3:
-\(p=97\), \(g=5\), \(h=69\), collision \(x_2=x_9\), gives
-\(-11k\equiv15\) mod 96, so \(k=51\).
+  \begin{itemize}
+  \tightlist
+  \item
+    small \(x\) (\(<17.67\)): multiply by \(g\), so \(a\to a+1\)
+  \item
+    middle \(x\): square, so \(a\to2a\), \(b\to2b\)
+  \item
+    large \(x\) (\(>35.33\)): multiply by \(h\), so \(b\to b+1\)
+  \end{itemize}
+\item
+  \textbf{Walk until a value repeats:}
+
+  \begin{longtable}[]{@{}lllllllll@{}}
+  \toprule\noalign{}
+  \(i\) & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+  \midrule\noalign{}
+  \endhead
+  \bottomrule\noalign{}
+  \endlastfoot
+  \(x_i\) & 7 & 14 & 28 & 42 & 41 & 11 & 22 & \textbf{7} \\
+  rule & \(g\) & \(g\) & sq & \(h\) & \(h\) & \(g\) & sq & --- \\
+  \(a_i\) & 1 & 2 & 3 & 6 & 6 & 6 & 7 & 14 \\
+  \(b_i\) & 1 & 1 & 1 & 2 & 3 & 4 & 4 & 8 \\
+  \end{longtable}
+\item
+  \textbf{Collision:} \(x_7=x_0=7\), so \(g^{14}h^8=g^1h^1\). Writing
+  \(h=g^k\): \(14+8k\equiv1+k\) mod 52, i.e.~\(7k\equiv-13\equiv39\).
+\item
+  \textbf{Divide by 7 mod 52:} \(7\times15=105=2\times52+1\), so
+  \(7^{-1}=15\). \(k=39\times15=585\to585-572=\) \textbf{13}.
+\item
+  \textbf{Check:} \(2^{13}=8192\to30\) ✓. \textbf{Answer: \(k=13\).}
+\end{enumerate}
 
 \end{boxex}
 
@@ -3834,28 +4302,32 @@ smooth powers of \(g\); then make \(hg^s\) smooth.
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{Goal:} first the dlogs of the small primes 2, 3, 5, 7 (mod
-  \(p-1=58\)), then the dlog of 37.
+  \textbf{Plan.} Stage 1: find the logs of the small primes 2, 3, 5, 7.
+  Stage 2: make \(37\times2^s\) factor into small primes and add up
+  logs. All logs are mod \(p-1=58\).
 \item
-  \textbf{Smooth powers of 2:} \(2^1=2\), so \(\operatorname{dlog}2=1\).
-  \(2^6=64\equiv5\), so \(\operatorname{dlog}5=6\). \(2^{18}\equiv7\),
-  so \(\operatorname{dlog}7=18\).
+  \textbf{Stage 1, easy ones (powers of 2 that land on a small prime):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(2^1=2\), so \(\log2=1\)
+  \item
+    \(2^6=64\to5\), so \(\log5=6\)
+  \item
+    \(2^{18}\to7\), so \(\log7=18\)
+  \end{itemize}
 \item
-  \textbf{A relation involving 3:}
-  \(2^{10}=1024\equiv1024-17\cdot59=21=3\cdot7\). Taking dlogs,
-  \(10\equiv\operatorname{dlog}3+\operatorname{dlog}7\), so
-  \(\operatorname{dlog}3\equiv10-18=-8\equiv\) \textbf{50} (mod 58).
+  \textbf{Stage 1, log 3:} \(2^{10}=1024\to21=3\times7\). Logs add:
+  \(10=\log3+\log7=\log3+18\). So \(\log3=-8\to\) \textbf{50}.
 \item
-  \textbf{Make \(h\,g^s\) smooth:} try \(s=1\):
-  \(37\cdot2=74\equiv15=3\cdot5\) ✓.
+  \textbf{Stage 2:} try \(s=1\): \(37\times2=74\to15=3\times5\) ✓ (only
+  small primes).
 \item
-  \textbf{Read off:}
-  \(\operatorname{dlog}37+1\equiv\operatorname{dlog}3+\operatorname{dlog}5=50+6\),
-  so \(\operatorname{dlog}37\equiv55\).
+  \textbf{Add logs:} \(\log37+1=\log3+\log5=50+6=56\), so \(\log37=\)
+  \textbf{55}.
 \item
-  \textbf{Check:}
-  \(2^{55}=2^{32}\cdot2^{16}\cdot2^4\cdot2^2\cdot2\equiv51\cdot46\cdot16\cdot4\cdot2\equiv\)
-  \textbf{37} ✓.
+  \textbf{Check:} \(2^{55}\equiv37\) ✓. \textbf{Answer: 55.}
 \end{enumerate}
 
 \end{boxex}
@@ -3879,27 +4351,31 @@ with \(g^k\).
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{Relation from \(2^6=64\equiv27=3^3\):}
-  \(6\equiv3\operatorname{dlog}3\pmod{36}\).
+  \textbf{First relation.} \(2^6=64\to27=3^3\), so \(6\equiv3\log3\)
+  (mod 36).
 \item
-  \textbf{Problem:} \(\gcd(3,36)=3\), so we cannot divide by 3. Dividing
-  the whole congruence by 3 gives
-  \(\operatorname{dlog}3\equiv2\pmod{12}\), i.e.~three candidates: 2,
-  14, 26.
+  \textbf{Snag:} we can't divide by 3 mod 36 (3 and 36 share a factor).
+  Dividing everything by 3 only tells us \(\log3\equiv2\) mod 12,
+  i.e.~\(\log3\) is 2, 14 or 26.
 \item
-  \textbf{Use more relations instead.} \(2^{23}\equiv5\), so
-  \(\operatorname{dlog}5=23\). \(2^{13}\equiv15=3\cdot5\), so
-  \(\operatorname{dlog}3\equiv13-23=-10\equiv\) \textbf{26}, one of the
-  candidates ✓.
+  \textbf{Get another relation to decide:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(2^{23}\to5\), so \(\log5=23\)
+  \item
+    \(2^{13}\to15=3\times5\), so \(13=\log3+23\), giving
+    \(\log3=-10\to\) \textbf{26} (one of our candidates ✓)
+  \end{itemize}
 \item
-  \textbf{Check:} \(2^{26}=2^{16}\cdot2^8\cdot2^2\equiv9\cdot34\cdot4\).
-  \(4\cdot34=136\equiv25\) and \(25\cdot9=225\equiv3\) ✓.
+  \textbf{Check:} \(2^{26}\equiv3\) ✓.
 \item
-  \textbf{Step 2 for \(h=29\):} \(29\cdot2^5=928\), and
-  \(928-25\cdot37=3\). So
-  \(\operatorname{dlog}29+5\equiv\operatorname{dlog}3=26\), giving
-  \(\operatorname{dlog}29\equiv\) \textbf{21}. Check:
-  \(2^{21}=2^{16}\cdot2^4\cdot2\equiv9\cdot16\cdot2=288\equiv29\) ✓.
+  \textbf{Now \(\log29\):} try \(29\times2^5=928\to3\). So
+  \(\log29+5=\log3=26\), giving \(\log29=\) \textbf{21}.
+\item
+  \textbf{Check:} \(2^{21}\equiv29\) ✓. \textbf{Answer: \(\log_23=26\),
+  \(\log_229=21\).}
 \end{enumerate}
 
 \end{boxex}
@@ -4040,24 +4516,46 @@ greedy getting stuck on a non-superincreasing list.
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
-\tightlist
 \item
-  \textbf{Superincreasing test:} each term must exceed the sum of all
-  the earlier terms.
+  \textbf{Superincreasing test:} each term must be bigger than the sum
+  of all the terms before it. Keep a running total.
 \item
-  \textbf{1, 4, 6, 20, 34, 70:} \(4>1\); \(6>5\); \(20>11\); \(34>31\);
-  \(70>65\). \textbf{Superincreasing.}
+  \textbf{List 1, 4, 6, 20, 34, 70:}
+
+  \begin{longtable}[]{@{}llllll@{}}
+  \toprule\noalign{}
+  term & 4 & 6 & 20 & 34 & 70 \\
+  \midrule\noalign{}
+  \endhead
+  \bottomrule\noalign{}
+  \endlastfoot
+  sum before & 1 & 5 & 11 & 31 & 65 \\
+  bigger? & ✓ & ✓ & ✓ & ✓ & ✓ \\
+  \end{longtable}
+
+  \textbf{Superincreasing.}
 \item
-  \textbf{1, 4, 6, 20, 30, 70:} \(30\) versus \(1+4+6+20=31\):
-  \(30<31\), so it is \textbf{not} superincreasing.
+  \textbf{List 1, 4, 6, 20, 30, 70:} the term 30 has sum-before
+  \(1+4+6+20=31\), and \(30<31\). \textbf{Not superincreasing.}
 \item
-  \textbf{Greedy on 3, 5, 9, 20, 41 with \(s=53\):} the largest term
-  \(\le53\) is 41 (12 left); the largest \(\le12\) is 9 (3 left); the
-  largest \(\le3\) is 3 (0 left). \textbf{\(s=3+9+41\).}
+  \textbf{(b) Greedy, \(s=53\):} take the biggest term that fits,
+  repeatedly:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    41 fits; \(53-41=12\) left
+  \item
+    20 doesn't fit; 9 fits; \(12-9=3\) left
+  \item
+    5 doesn't fit; 3 fits; 0 left ✓
+  \item
+    \textbf{\(53=3+9+41\).}
+  \end{itemize}
 \item
-  \textbf{Failure on 2, 3, 4 with \(s=5\):} greedy takes 4 and leaves 1,
-  which no term matches. Yet \(5=2+3\) works. Greedy is only guaranteed
-  for superincreasing lists.
+  \textbf{(c) Greedy can fail:} on 2, 3, 4 with \(s=5\), greedy takes 4
+  and leaves 1, which nothing matches. But \(5=2+3\). Greedy is only
+  safe for superincreasing lists.
 \end{enumerate}
 
 \end{boxex}
@@ -4098,22 +4596,32 @@ then greedy.
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
-\tightlist
 \item
-  \textbf{Public key \(b_i=11a_i\bmod65\):}
-  \(11, 22, 44, 88-65=23, 176-130=46, 352-325=27\). So
-  \(b=(11,22,44,23,46,27)\).
+  \textbf{Public key \(b_i=11\times a_i\) mod 65:}
+
+  \begin{longtable}[]{@{}lllllll@{}}
+  \toprule\noalign{}
+  \(a_i\) & 1 & 2 & 4 & 8 & 16 & 32 \\
+  \midrule\noalign{}
+  \endhead
+  \bottomrule\noalign{}
+  \endlastfoot
+  \(11a_i\) & 11 & 22 & 44 & 88 & 176 & 352 \\
+  mod 65 & 11 & 22 & 44 & 23 & 46 & 27 \\
+  \end{longtable}
 \item
-  \textbf{Encrypt \(x=100110\):} add \(b_i\) wherever \(x_i=1\)
-  (positions 1, 4, 5): \(c=11+23+46=\) \textbf{80}.
+  \textbf{Encrypt \(x=100110\):} add the public numbers where \(x\) has
+  a 1 (positions 1, 4, 5): \(11+23+46=\) \textbf{80}.
 \item
-  \textbf{\(w^{-1}=11^{-1}\bmod65=6\)}, since \(66=65+1\).
+  \textbf{Decrypt step 1: undo the multiplication by 11.} \(11^{-1}\)
+  mod 65 \(=6\) (since \(66=65+1\)). \(6\times80=480\to480-455=25\).
 \item
-  \textbf{\(c'=6\cdot80=480\)}, and \(480-7\cdot65=25\).
+  \textbf{Decrypt step 2: greedy on the easy list} (1, 2, 4, 8, 16, 32)
+  with 25: 16 (9 left), 8 (1 left), 1 (0 left). Those are positions 5,
+  4, 1.
 \item
-  \textbf{Greedy on \((1,2,4,8,16,32)\) with 25:} take 16 (9 left), 8 (1
-  left), 1 (0 left). That uses positions 1, 4, 5, so
-  \textbf{\(x=100110\)} ✓.
+  \textbf{Answer:} public key \((11,22,44,23,46,27)\), ciphertext 80,
+  decryption \textbf{\(x=100110\)} ✓.
 \end{enumerate}
 
 \end{boxex}
@@ -4135,26 +4643,26 @@ example.
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{Check the setup:} \(7>3\), \(12>10\), \(25>22\), \(51>47\), so
-  the list is superincreasing. The sum is \(98<M=101\) ✓, and
-  \(\gcd(33,101)=1\) ✓.
+  \textbf{Check the set-up:} superincreasing (\(7>3\), \(12>10\),
+  \(25>22\), \(51>47\)); total \(98<101\); \(\gcd(33,101)=1\) ✓.
 \item
-  \textbf{Public key \(b_i=33a_i\bmod101\):} \(33\cdot3=99\);
-  \(33\cdot7=231-202=29\); \(33\cdot12=396-303=93\);
-  \(33\cdot25=825-808=17\); \(33\cdot51=1683-1616=67\). So
-  \(b=(99,29,93,17,67)\).
+  \textbf{Public key \(b_i=33a_i\) mod 101:} \(99\), \(231\to29\),
+  \(396\to93\), \(825\to17\), \(1683\to67\). So \(b=(99,29,93,17,67)\).
 \item
-  \textbf{Encrypt \(x=01101\)} (positions 2, 3, 5): \(c=29+93+67=\)
+  \textbf{Encrypt \(x=01101\)} (positions 2, 3, 5): \(29+93+67=\)
   \textbf{189}.
 \item
-  \textbf{\(33^{-1}\bmod101\):} \(101=3\cdot33+2\), \(33=16\cdot2+1\).
-  Back: \(1=33-16\cdot2=33-16(101-3\cdot33)=49\cdot33-16\cdot101\), so
-  the inverse is \textbf{49}.
+  \textbf{\(33^{-1}\) mod 101 by Euclid:} \(101=3\times33+2\),
+  \(33=16\times2+1\); backwards
+  \(1=33-16\times2=33-16(101-3\times33)=49\times33-16\times101\). So
+  \textbf{49}.
 \item
-  \textbf{\(c'=49\cdot189=9261\)}, and \(9261-91\cdot101=70\).
+  \textbf{Undo:} \(49\times189=9261\to9261-9191=70\).
 \item
-  \textbf{Greedy with 70:} 51 (19 left), 12 (7 left), 7 (0 left).
-  Positions 2, 3, 5, so \textbf{\(x=01101\)} ✓.
+  \textbf{Greedy on (3, 7, 12, 25, 51) with 70:} 51 (19 left), 25 no, 12
+  (7 left), 7 (0 left). Positions 2, 3, 5.
+\item
+  \textbf{Answer:} \textbf{\(x=01101\)} ✓.
 \end{enumerate}
 
 \end{boxex}
@@ -4187,11 +4695,22 @@ form the vector from \(x\) → \textbf{(3)} compute both lengths.
 \begin{enumerate}
 \tightlist
 \item
-  With the public key \((99,29,93,17,67)\) and \(s=189\) from above, the
-  solution \(x=01101\) corresponds to \(v=(-1,1,1,-1,1,0)\), of length
-  \(\sqrt5\approx2.24\).
+  \textbf{Idea.} Put the public key and target into a lattice. The
+  secret 0/1 choice \(x\) gives a combination of rows whose entries are
+  all tiny.
 \item
-  The rows have lengths around 100.
+  \textbf{The vector for \(x=01101\)} is \(v=(-1,1,1,-1,1,0)\): its last
+  entry is 0 because the chosen public numbers add up exactly to
+  \(s=189\).
+\item
+  \textbf{Its length:} \(\sqrt{1+1+1+1+1+0}=\sqrt5\approx2.24\).
+\item
+  \textbf{Compare:} the lattice rows contain the public numbers (around
+  100), so their lengths are about 100.
+\item
+  \textbf{Answer:} the solution vector is far shorter than the rows,
+  which is exactly what lattice reduction finds. That's why knapsack
+  schemes are broken.
 \end{enumerate}
 
 \end{boxex}
@@ -4277,23 +4796,28 @@ encrypt \(e=av+r\); Alice multiplies by \(t\) to get the exact integer
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{Check the sizes:} \(\sqrt{137/4}\approx5.85\) and
-  \(\sqrt{137/2}\approx8.28\). \(s=7\) lies in \((5.85,8.28)\) ✓;
-  \(t=3<8.28\) ✓; \(\gcd(7,3)=1\) ✓.
+  \textbf{Check the size rules:} \(\sqrt{137/4}\approx5.85\) and
+  \(\sqrt{137/2}\approx8.28\). \(s=7\) is between them ✓, \(t=3<8.28\)
+  ✓, \(\gcd(7,3)=1\) ✓.
 \item
-  \textbf{\(3^{-1}\bmod137\):} \(137=45\cdot3+2\) and \(3=2+1\), which
-  gives \(3^{-1}=46\). Check: \(138=137+1\) ✓.
+  \textbf{Public key \(v=s\times t^{-1}\) mod 137.} \(3^{-1}=46\) (since
+  \(3\times46=138=137+1\)). \(v=7\times46=322\to322-274=\) \textbf{48}.
 \item
-  \textbf{Public \(v=7\cdot46=322\)}, and \(322-2\cdot137=48\). Public
-  key \((137,48)\).
+  \textbf{Bob encrypts:} \(e=a\,v+r=5\times48+2=242\to242-137=\)
+  \textbf{105}.
 \item
-  \textbf{Bob:} \(e=5\cdot48+2=242\), and \(242-137=\) \textbf{105}.
+  \textbf{Alice multiplies by \(t\):} \(3\times105=315\to315-274=41\).
+  This is exactly \(as+tr=5\times7+3\times2=41\), a true integer, not
+  just mod 137.
 \item
-  \textbf{Alice:} \(b=3\cdot105=315\), and \(315-2\cdot137=41\) (indeed
-  \(as+tr=35+6=41\) ✓).
+  \textbf{Remove \(as\) by reducing mod \(s=7\):} \(41=5\times7+6\), so
+  we get \(tr\equiv6\) mod 7.
 \item
-  \textbf{Recover \(r\):} \(3^{-1}\bmod7=5\) (since \(15\equiv1\)), and
-  \(5\cdot41=205\), with \(205-29\cdot7=2\). So \textbf{\(r=2\)} ✓.
+  \textbf{Divide by \(t=3\) mod 7:} \(3^{-1}=5\) mod 7.
+  \(6\times5=30\to2\).
+\item
+  \textbf{Answer:} public key \((137,48)\), ciphertext 105, decrypted
+  \textbf{\(r=2\)} ✓.
 \end{enumerate}
 
 \end{boxex}
@@ -4315,24 +4839,30 @@ find \(v\), encrypt → \textbf{(3)} decrypt as before.
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{Size limits:} \(\sqrt{163/4}\approx6.38\) and
+  \textbf{Size rules:} \(\sqrt{163/4}\approx6.38\) and
   \(\sqrt{163/2}\approx9.03\). Choose \(s=8\) (between them) and \(t=5\)
-  (less than 9.03); \(\gcd(8,5)=1\) ✓.
+  (below 9.03); \(\gcd(8,5)=1\) ✓.
 \item
-  \textbf{\(5^{-1}\bmod163\):} \(163=32\cdot5+3\), \(5=3+2\), \(3=2+1\),
-  which gives \(5^{-1}=98\). Check: \(5\cdot98=490=3\cdot163+1\) ✓.
+  \textbf{\(5^{-1}\) mod 163:} \(5\times98=490=3\times163+1\), so it is
+  98.
 \item
-  \textbf{Public \(v=8\cdot98=784\)}, and \(784-4\cdot163=132\). Public
-  key \((163,132)\).
+  \textbf{Public \(v=8\times98=784\to784-652=\) 132.} Public key
+  \((163,132)\).
 \item
-  \textbf{Bob} (needs \(r<6.38\) and \(a<9.03\)): \(r=4\), \(a=9\).
-  \(e=9\cdot132+4=1192\), and \(1192-7\cdot163=\) \textbf{51}.
+  \textbf{Bob encrypts \(r=4\), \(a=9\):}
+  \(e=9\times132+4=1192\to1192-1141=\) \textbf{51}.
 \item
-  \textbf{Alice:} \(b=5\cdot51=255\), and \(255-163=92\). Check:
-  \(as+tr=9\cdot8+5\cdot4=72+20=92\) ✓.
+  \textbf{Alice: multiply by \(t\):} \(5\times51=255\to92\). Check:
+  \(as+tr=72+20=92\) ✓.
 \item
-  \textbf{Recover \(r\):} \(5^{-1}\bmod8=5\) (since \(25=3\cdot8+1\)),
-  and \(5\cdot92=460\), with \(460-57\cdot8=4\). So \textbf{\(r=4\)} ✓.
+  \textbf{Reduce mod \(s=8\):} \(92=11\times8+4\), so \(tr\equiv4\) mod
+  8.
+\item
+  \textbf{Divide by \(t=5\) mod 8:} \(5^{-1}=5\) (\(25=3\times8+1\)).
+  \(4\times5=20\to4\).
+\item
+  \textbf{Answer:} private key \((8,5)\), public key \((163,132)\),
+  ciphertext 51, decrypted \textbf{\(r=4\)} ✓.
 \end{enumerate}
 
 \end{boxex}
@@ -4423,14 +4953,47 @@ repeat until no change.
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
-\tightlist
 \item
-  \((197,267)-2(121,164)=(-45,-61)\);
-  \((121,164)+3(-45,-61)=(-14,-19)\); \((-45,-61)-3(-14,-19)=(-3,-4)\);
-  \((-14,-19)-5(-3,-4)=(1,1)\); \((-3,-4)+4(1,1)=(1,0)\);
-  \((1,1)-(1,0)=(0,1)\).
+  \textbf{Loop:} (i) make \(v_1\) the shorter vector; (ii)
+  \(\alpha=\frac{v_1\cdot v_2}{v_1\cdot v_1}\), round it to the nearest
+  whole number \(m\); (iii) replace \(v_2\) by \(v_2-mv_1\). Stop when
+  \(m=0\).
 \item
-  The reduced basis is \((1,0),(0,1)\).
+  \textbf{Run the loop:}
+
+  \begin{longtable}[]{@{}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2241}}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2069}}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1379}}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.0690}}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.3621}}@{}}
+  \toprule\noalign{}
+  \begin{minipage}[b]{\linewidth}\raggedright
+  shorter \(v_1\)
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  longer \(v_2\)
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  \(\alpha\)
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  \(m\)
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  new vector \(v_2-mv_1\)
+  \end{minipage} \\
+  \midrule\noalign{}
+  \endhead
+  \bottomrule\noalign{}
+  \endlastfoot
+  (121,164) & (197,267) & 1.63 & 2 & (−45,−61) \\
+  (−45,−61) & (121,164) & −2.69 & −3 & (−14,−19) \\
+  (−14,−19) & (−45,−61) & 3.21 & 3 & (−3,−4) \\
+  (−3,−4) & (−14,−19) & 4.72 & 5 & (1,1) \\
+  (1,1) & (−3,−4) & −3.5 & −4 & (1,0) \\
+  (1,0) & (1,1) & 1 & 1 & (0,1) \\
+  (1,0) & (0,1) & 0 & 0 & stop \\
+  \end{longtable}
+\item
+  \textbf{Answer:} the reduced basis is \((1,0),(0,1)\): the lattice is
+  all of \(\mathbb Z^2\).
 \end{enumerate}
 
 \end{boxex}
@@ -4449,30 +5012,32 @@ stop when \(|\alpha|\le\frac12\).
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
-\tightlist
 \item
-  \textbf{Order the vectors:} \(\|v_1\|^2=31^2+59^2=961+3481=4442\) and
-  \(\|v_2\|^2=37^2+70^2=1369+4900=6269\), so \(v_1\) is shorter.
+  \textbf{Which is shorter?} \(\|v_1\|^2=31^2+59^2=4442\) and
+  \(\|v_2\|^2=37^2+70^2=6269\). So \(v_1\) is shorter.
 \item
-  \textbf{Step 1:}
-  \(\alpha=\frac{v_1\cdot v_2}{\|v_1\|^2}=\frac{31\cdot37+59\cdot70}{4442}=\frac{1147+4130}{4442}=\frac{5277}{4442}\approx1.19\),
-  which rounds to 1. New \(v_2=(37,70)-(31,59)=(6,11)\).
+  \textbf{Run the loop} (round \(\alpha\) to the nearest whole number
+  \(m\); subtract \(m\) times the shorter vector; swap if needed):
+
+  \begin{longtable}[]{@{}lllll@{}}
+  \toprule\noalign{}
+  shorter & longer & \(\alpha\) & \(m\) & new vector \\
+  \midrule\noalign{}
+  \endhead
+  \bottomrule\noalign{}
+  \endlastfoot
+  (31,59) & (37,70) & \(5277/4442\approx1.19\) & 1 & (6,11) \\
+  (6,11) & (31,59) & \(835/157\approx5.32\) & 5 & (1,4) \\
+  (1,4) & (6,11) & \(50/17\approx2.94\) & 3 & (3,−1) \\
+  (3,−1) & (1,4) & \(-1/10\) & 0 & stop \\
+  \end{longtable}
 \item
-  \textbf{Swap} (since \(\|(6,11)\|^2=157<4442\)).
-  \(\alpha=\frac{6\cdot31+11\cdot59}{157}=\frac{835}{157}\approx5.32\),
-  rounding to 5: \((31,59)-5(6,11)=(1,4)\).
-\item
-  \textbf{Swap} (\(\|(1,4)\|^2=17\)).
-  \(\alpha=\frac{6+44}{17}=\frac{50}{17}\approx2.94\), rounding to 3:
-  \((6,11)-3(1,4)=(3,-1)\).
-\item
-  \textbf{Swap} (\(\|(3,-1)\|^2=10<17\)).
-  \(\alpha=\frac{3-4}{10}=-0.1\), which rounds to 0, so \textbf{stop}.
+  \textbf{Check it's the same lattice:} the determinant of the original
+  basis is \(31\times70-59\times37=-13\); of the new basis
+  \((3,-1),(1,4)\) it is \(12+1=13\). Same size ✓.
 \item
   \textbf{Answer:} a shortest vector is \textbf{\((3,-1)\)}, of length
-  \(\sqrt{10}\). Check: \(|\det|=|31\cdot70-59\cdot37|=|2170-2183|=13\),
-  and \(\det\begin{pmatrix}3&-1\\1&4\end{pmatrix}=13\) ✓, so it is the
-  same lattice.
+  \(\sqrt{10}\).
 \end{enumerate}
 
 \end{boxex}
@@ -4498,30 +5063,36 @@ Gauss reduce → \textbf{(3)} read \((s,t)\) and check \(tv\equiv s\).
 \textbf{Solution, step by step:}
 
 \begin{enumerate}
-\tightlist
 \item
-  \textbf{Set up the lattice:} \(v_1=(v,1)=(132,1)\) and
-  \(v_2=(p,0)=(163,0)\). Alice's key \((s,t)\) is a short vector in it.
+  \textbf{Why this works.} Alice's secret satisfies \(t\,v\equiv s\)
+  (mod \(p\)), so \((s,t)\) is a short vector in the lattice spanned by
+  \((v,1)\) and \((p,0)\). Gauss reduction finds short vectors.
 \item
-  \textbf{Step 1:} \(\|v_1\|^2=132^2+1=17425\) and
-  \(v_1\cdot v_2=132\cdot163=21516\). \(\alpha=21516/17425\approx1.23\),
-  rounding to 1: \(v_2=(163,0)-(132,1)=(31,-1)\).
+  \textbf{Basis:} \((132,1)\) and \((163,0)\).
 \item
-  \textbf{Swap} (\(\|(31,-1)\|^2=962\)).
-  \(\alpha=\frac{31\cdot132-1}{962}=\frac{4091}{962}\approx4.25\),
-  rounding to 4: \((132,1)-4(31,-1)=(132-124,1+4)=(8,5)\).
+  \textbf{Run the loop:}
+
+  \begin{longtable}[]{@{}lllll@{}}
+  \toprule\noalign{}
+  shorter & longer & \(\alpha\) & \(m\) & new vector \\
+  \midrule\noalign{}
+  \endhead
+  \bottomrule\noalign{}
+  \endlastfoot
+  (132,1) & (163,0) & \(21516/17425\approx1.23\) & 1 & (31,−1) \\
+  (31,−1) & (132,1) & \(4091/962\approx4.25\) & 4 & (8,5) \\
+  (8,5) & (31,−1) & \(243/89\approx2.73\) & 3 & (7,−16) \\
+  (8,5) & (7,−16) & \(-24/89\) & 0 & stop \\
+  \end{longtable}
 \item
-  \textbf{Swap} (\(\|(8,5)\|^2=89\)).
-  \(\alpha=\frac{8\cdot31-5}{89}=\frac{243}{89}\approx2.73\), rounding
-  to 3: \((31,-1)-3(8,5)=(7,-16)\).
+  \textbf{Read off:} the shortest vector is \((8,5)\), so try \(s=8\),
+  \(t=5\).
 \item
-  \textbf{Next}
-  \(\alpha=\frac{8\cdot7+5\cdot(-16)}{89}=\frac{-24}{89}\), which rounds
-  to 0, so \textbf{stop}.
+  \textbf{Check:} \(t\,v=5\times132=660=4\times163+8\), so
+  \(tv\equiv8=s\) ✓.
 \item
-  \textbf{Answer:} the shortest vector is \((8,5)\), which is exactly
-  Alice's \((s,t)\). Check: \(5\cdot132=660=4\cdot163+8\), so
-  \(tv\equiv s\) ✓. Eve can now decrypt.
+  \textbf{Answer:} Eve recovers the private key \textbf{\((s,t)=(8,5)\)}
+  and can decrypt.
 \end{enumerate}
 
 \end{boxex}

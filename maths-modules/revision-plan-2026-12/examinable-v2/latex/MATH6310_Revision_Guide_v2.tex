@@ -260,9 +260,9 @@ counterexamples. So for every proof:
 \textbf{Symbols and notation decoder}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2759}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4138}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3103}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2959}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1716}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5325}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Symbol
@@ -364,10 +364,19 @@ via \(|a+b|\le|a|+|b|\).
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{Standard metric on \(\mathbb R\)}, \(d(x,y)=|y-x|\). MS1:
-  \(|a|=0\iff a=0\). MS2: \(|-a|=|a|\).
+  \textbf{What we must check:} the three metric axioms MS1, MS2, MS3,
+  one at a time.
 \item
-  MS3: \(|a+b|\le|a|+|b|\) with \(a=y-x\) and \(b=z-y\).
+  \textbf{MS1 (distance 0 exactly when the points are equal):}
+  \(|y-x|=0\iff y-x=0\iff x=y\) ✓.
+\item
+  \textbf{MS2 (same distance both ways):} \(|x-y|=|-(y-x)|=|y-x|\) ✓.
+\item
+  \textbf{MS3 (triangle inequality):} we want \(|z-x|\le|y-x|+|z-y|\).
+  Write \(z-x=(y-x)+(z-y)\) and use \(|a+b|\le|a|+|b|\) with \(a=y-x\),
+  \(b=z-y\) ✓.
+\item
+  \textbf{Conclusion:} \(d\) is a metric. ∎
 \end{enumerate}
 
 \end{boxex}
@@ -461,15 +470,24 @@ inequality works entry by entry.
 \begin{enumerate}
 \tightlist
 \item
-  On \(N\times N\) matrices, \(\lVert A\rVert=\max_{i,j}|a_{ij}|\) is a
-  norm.
+  \textbf{Plan:} show it's a norm (three properties); then
+  \(d(A,B)=\lVert A-B\rVert\) is automatically a metric.
 \item
-  It is zero iff \(A=0\);
-  \(\lVert\lambda A\rVert=|\lambda|\lVert A\rVert\); and
-  \(|a_{ij}+b_{ij}|\le|a_{ij}|+|b_{ij}|\le\lVert A\rVert+\lVert B\rVert\),
-  then take the max.
+  \textbf{Zero only for the zero matrix:} the biggest \(|a_{ij}|\) is 0
+  exactly when every entry is 0 ✓.
 \item
-  So \(d(A,B)=\lVert A-B\rVert\) is a metric.
+  \textbf{Scaling:} multiplying by \(\lambda\) multiplies every
+  \(|a_{ij}|\) by \(|\lambda|\), so the biggest one too:
+  \(\lVert\lambda A\rVert=|\lambda|\lVert A\rVert\) ✓.
+\item
+  \textbf{Triangle inequality, one entry at a time:}
+  \(|a_{ij}+b_{ij}|\le|a_{ij}|+|b_{ij}|\le\lVert A\rVert+\lVert B\rVert\).
+\item
+  \textbf{This holds for every entry, so also for the biggest one:}
+  \(\lVert A+B\rVert\le\lVert A\rVert+\lVert B\rVert\) ✓.
+\item
+  \textbf{Conclusion:} a norm, so \(d(A,B)=\lVert A-B\rVert\) is a
+  metric. ∎
 \end{enumerate}
 
 \end{boxex}
@@ -526,17 +544,25 @@ conclude.
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{The discrete metric} \(d(s,t)=1\) for \(s\ne t\),
-  \(d(s,s)=0\), is a metric.
+  \textbf{MS1:} by definition \(d(s,t)=0\) only when \(s=t\) ✓.
 \item
-  MS0: its values are 0 or 1. MS1: by definition.
+  \textbf{MS2:} ``\(s\ne t\)'' means the same as ``\(t\ne s\)'', so
+  \(d(s,t)=d(t,s)\) ✓.
 \item
-  MS2: ``\(s\neq t\)'' is symmetric.
+  \textbf{MS3, \(d(x,z)\le d(x,y)+d(y,z)\). Split into two cases:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Case \(x=z\):} the left side is 0, and the right side is
+    never negative ✓.
+  \item
+    \textbf{Case \(x\ne z\):} the left side is 1. The point \(y\) can't
+    equal both \(x\) and \(z\) (they're different), so at least one of
+    \(d(x,y)\), \(d(y,z)\) is 1. The right side is at least 1 ✓.
+  \end{itemize}
 \item
-  MS3: if \(x=z\) the left side is 0.
-\item
-  If \(x\ne z\), then \(y\) differs from at least one of \(x,z\), so the
-  right side is at least 1. ∎
+  \textbf{Conclusion:} the discrete metric is a metric. ∎
 \end{enumerate}
 
 \end{boxex}
@@ -621,19 +647,34 @@ single-point spike.
 \begin{enumerate}
 \tightlist
 \item
-  Finiteness: \(|f-g|\) is continuous, hence bounded, on \([0,1]\).
+  \textbf{Finite?} \(|f-g|\) is continuous on \([0,1]\), hence bounded,
+  so the integral is a finite number ✓.
 \item
-  MS1: suppose \((|f-g|)(t_0)=c>0\).
+  \textbf{MS2:} \(|f-g|=|g-f|\) ✓.
 \item
-  By continuity there is an interval of length \(\delta>0\) around
-  \(t_0\) on which \(|f-g|>c/2\), so \(\int|f-g|\ge c\delta/2>0\).
+  \textbf{MS3:} at every point \(t\),
+  \(|f(t)-h(t)|\le|f(t)-g(t)|+|g(t)-h(t)|\). Integrating keeps the
+  inequality ✓.
 \item
-  Contrapositively, \(d_1=0\) forces \(f=g\).
+  \textbf{MS1, the only tricky one.} If \(f=g\) the integral is 0.
+  Conversely, suppose \(f\ne g\) somewhere, say \(|f-g|(t_0)=c>0\).
+
+  \begin{itemize}
+  \tightlist
+  \item
+    By continuity, \(|f-g|>c/2\) on a little interval around \(t_0\), of
+    length \(\delta>0\).
+  \item
+    So the integral is at least (height \(c/2\)) × (width \(\delta\))
+    \(>0\).
+  \item
+    Hence \(d_1(f,g)=0\) forces \(f=g\) ✓.
+  \end{itemize}
 \item
-  MS3: \(|f-h|\le|f-g|+|g-h|\) pointwise; integrate. ∎
-\item
-  On \emph{Riemann-integrable} functions MS1 fails: \(f=0\) and
-  \(g=\mathbf 1_{\{1/2\}}\) have \(d_1(f,g)=0\) but \(f\ne g\).
+  \textbf{Why continuity matters:} for merely integrable functions, take
+  \(f=0\) and \(g\) = 1 at the single point \(\frac12\), 0 elsewhere.
+  The integral of \(|f-g|\) is 0 (a single point has no width), but
+  \(f\ne g\). MS1 fails. ∎
 \end{enumerate}
 
 \end{boxex}
@@ -654,13 +695,20 @@ finite; MS3 holds pointwise.
 \begin{enumerate}
 \tightlist
 \item
-  Finite:
-  \(d(f(s),g(s))\le d(f(s),f(s_0))+d(f(s_0),g(s_0))+d(g(s_0),g(s))\le\operatorname{diam}f[S]+d(f(s_0),g(s_0))+\operatorname{diam}g[S]\),
-  which is a bound independent of \(s\).
+  \textbf{Why it's finite:} \(f\) and \(g\) are bounded, so their values
+  stay within some bounded regions. Fix a point \(s_0\). For any \(s\),
+  go from \(f(s)\) to \(g(s)\) via \(f(s_0)\) and \(g(s_0)\):
+  \(d(f(s),g(s))\le\operatorname{diam}f[S]+d(f(s_0),g(s_0))+\operatorname{diam}g[S]\).
+  The right side doesn't depend on \(s\), so the sup is finite ✓.
 \item
-  MS3: for each \(s\),
-  \(d(f(s),h(s))\le d(f(s),g(s))+d(g(s),h(s))\le d_{\sup}(f,g)+d_{\sup}(g,h)\);
-  take the sup over \(s\). ∎
+  \textbf{MS1 and MS2} come straight from those of \(d\), point by
+  point.
+\item
+  \textbf{MS3:} at each \(s\),
+  \(d(f(s),h(s))\le d(f(s),g(s))+d(g(s),h(s))\le d_{\sup}(f,g)+d_{\sup}(g,h)\).
+\item
+  \textbf{The right side doesn't depend on \(s\), so take the sup on the
+  left:} \(d_{\sup}(f,h)\le d_{\sup}(f,g)+d_{\sup}(g,h)\) ✓. ∎
 \end{enumerate}
 
 \end{boxex}
@@ -681,13 +729,15 @@ compare.
 \begin{enumerate}
 \tightlist
 \item
-  \(f_n(t)=t^n\) on \([0,1]\) and \(g=0\):
-  \(d_1(f_n,0)=\frac1{n+1}\to0\), but \(d_{\sup}(f_n,0)=1\) for every
-  \(n\).
+  \textbf{\(d_1\) = the area between the graphs:}
+  \(\int_0^1t^n\,dt=\frac1{n+1}\), which tends to 0.
 \item
-  Small area does not mean a small worst-case gap.
+  \textbf{\(d_{\sup}\) = the biggest vertical gap:} \(t^n\) reaches 1 at
+  \(t=1\), so \(d_{\sup}(f_n,0)=1\) for every \(n\).
 \item
-  (Always \(d_1\le(b-a)d_{\sup}\).)
+  \textbf{Comment:} in \(d_1\), \(f_n\to0\); in \(d_{\sup}\), it
+  doesn't. A thin spike has tiny area but a big height. The two metrics
+  measure ``closeness'' differently.
 \end{enumerate}
 
 \end{boxex}
@@ -749,11 +799,35 @@ max.
 \begin{enumerate}
 \tightlist
 \item
-  \(A=[0,1]\) and \(B=\{0\}\) in \(\mathbb R\):
-  \(\sup_{a}\operatorname{dist}(a,B)=1\) and
-  \(\sup_b\operatorname{dist}(b,A)=0\), so \(d_H=1\).
+  \textbf{Recipe:} (i) find the furthest any point of \(A\) is from
+  \(B\); (ii) find the furthest any point of \(B\) is from \(A\); (iii)
+  \(d_H\) is the bigger of the two.
 \item
-  \(A=[0,1]\), \(B=[0,2]\): \(d_H=1\), attained by the point \(2\in B\).
+  \textbf{(a) \(A=[0,1]\), \(B=\{0\}\):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    from \(A\) to \(B\): the point \(1\) is distance 1 from 0, the worst
+    case, so 1
+  \item
+    from \(B\) to \(A\): \(0\) is in \(A\), so 0
+  \item
+    \(d_H=\max(1,0)=\) \textbf{1}
+  \end{itemize}
+\item
+  \textbf{(b) \(A=[0,1]\), \(B=[0,2]\):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    from \(A\) to \(B\): every point of \(A\) is in \(B\), so 0
+  \item
+    from \(B\) to \(A\): the point 2 is distance 1 from \(A\), the worst
+    case, so 1
+  \item
+    \(d_H=\) \textbf{1}
+  \end{itemize}
 \end{enumerate}
 
 \end{boxex}
@@ -1017,11 +1091,29 @@ inclusion.
 \begin{enumerate}
 \tightlist
 \item
-  \(f(x)=x^2\) on \(\mathbb R\), \(X=\{-1\}\), \(X'=\{1\}\):
-  \(f[X\cap X']=\varnothing\) but \(f[X]\cap f[X']=\{1\}\).
+  \textbf{Why squaring is a good example:} it sends \(-1\) and \(1\) to
+  the same place, so it loses information.
 \item
-  Also \(f^{-1}[f[\{1\}]]=\{-1,1\}\supsetneq\{1\}\), and
-  \(f[f^{-1}[[-1,1]]]=[0,1]\subsetneq[-1,1]\).
+  \textbf{First inclusion.} Take \(X=\{-1\}\), \(X'=\{1\}\).
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(X\cap X'=\varnothing\), so \(f[X\cap X']=\varnothing\).
+  \item
+    \(f[X]=\{1\}\) and \(f[X']=\{1\}\), so \(f[X]\cap f[X']=\{1\}\).
+  \item
+    \(\varnothing\subsetneq\{1\}\) ✓.
+  \end{itemize}
+\item
+  \textbf{Second.} Take \(X=\{1\}\). \(f[X]=\{1\}\), and everything that
+  squares to 1 is \(\{-1,1\}\). So
+  \(f^{-1}[f[X]]=\{-1,1\}\supsetneq\{1\}\) ✓.
+\item
+  \textbf{Third.} Take \(Y=[-1,1]\). The numbers whose square lies in
+  \(Y\) are \([-1,1]\); squaring them gives \([0,1]\). So
+  \(f[f^{-1}[Y]]=[0,1]\subsetneq[-1,1]\) ✓ (negative numbers are never
+  squares).
 \end{enumerate}
 
 \end{boxex}
@@ -1155,21 +1247,25 @@ diagonal → \textbf{(3)} the new sequence isn't in the list.
 \begin{enumerate}
 \tightlist
 \item
-  \emph{Claim:} \(\{0,1\}^{\mathbb N}\) is uncountable.
+  \textbf{Goal:} show no list \(x^{(1)},x^{(2)},x^{(3)},\dots\) of 0-1
+  sequences can contain them all.
 \item
-  Take any \(n\mapsto x^{(n)}\) from \(\mathbb N\) into
-  \(\{0,1\}^{\mathbb N}\).
+  \textbf{Write the list as a grid:} row \(n\) is the sequence
+  \(x^{(n)}\).
 \item
-  Define \(y_n=1-x^{(n)}_n\).
+  \textbf{Build a new sequence \(y\) by going down the diagonal and
+  flipping:} \(y_n=1-x^{(n)}_n\) (swap 0 and 1).
 \item
-  For every \(n\), \(y\) differs from \(x^{(n)}\) in coordinate \(n\),
-  so \(y\ne x^{(n)}\).
+  \textbf{\(y\) is not in the list:} it differs from row 1 in place 1,
+  from row 2 in place 2, and in general from row \(n\) in place \(n\).
 \item
-  Hence no map \(\mathbb N\to\{0,1\}^{\mathbb N}\) is surjective. ∎
+  \textbf{So every list misses something:} \(\{0,1\}^{\mathbb N}\) is
+  uncountable. ∎
 \item
-  \textbf{\(\mathbb R\) is uncountable:} \(x\mapsto\sum_n2x_n3^{-n}\)
-  injects \(\{0,1\}^{\mathbb N}\) into \([0,1]\) (§6.6), and a set
-  containing an uncountable subset is uncountable.
+  \textbf{Deduce \(\mathbb R\) is uncountable:} the map
+  \(x\mapsto\sum_n2x_n3^{-n}\) sends different 0-1 sequences to
+  different real numbers (they're the points of the Cantor set). So
+  \(\mathbb R\) contains an uncountable set, and is uncountable. ∎
 \end{enumerate}
 
 \end{boxex}
@@ -1292,15 +1388,20 @@ smaller works' → \textbf{(3)} min and max.
 \begin{enumerate}
 \tightlist
 \item
-  \(A=\{1-\frac1n:n\in\mathbb N\}\) has \(\sup A=1\).
+  \textbf{List a few elements:}
+  \(0,\ \frac12,\ \frac23,\ \frac34,\dots\). They increase towards 1.
 \item
-  It is an upper bound since \(1-\frac1n<1\).
+  \textbf{1 is an upper bound:} \(1-\frac1n<1\) for every \(n\).
 \item
-  Approximation: given \(\varepsilon\), Archimedes gives
-  \(n>\frac1\varepsilon\), so \(1-\frac1n>1-\varepsilon\).
+  \textbf{No smaller upper bound works:} given any \(\varepsilon>0\),
+  pick \(n>\frac1\varepsilon\) (possible by Archimedes). Then
+  \(1-\frac1n>1-\varepsilon\), so \(1-\varepsilon\) is beaten.
 \item
-  The supremum is not attained, so there is no maximum.
-  \(\inf A=0=\min A\).
+  \textbf{So \(\sup A=1\)}, but 1 is never reached, so \textbf{there is
+  no maximum}.
+\item
+  \textbf{Smallest element:} \(n=1\) gives \(0\), and every element is
+  \(\ge0\). So \textbf{\(\inf A=\min A=0\)}.
 \end{enumerate}
 
 \end{boxex}
@@ -1503,22 +1604,26 @@ choose \(\delta\) → \textbf{(3)} uniform fails: \(x_n=n\),
 \begin{enumerate}
 \tightlist
 \item
-  \(|x^2-p^2|=|x-p||x+p|\).
+  \textbf{(a) Factor the difference:} \(|x^2-p^2|=|x-p|\cdot|x+p|\). We
+  control \(|x-p|\); we need to bound \(|x+p|\).
 \item
-  If \(|x-p|<1\) then \(|x+p|\le2|p|+1\).
+  \textbf{Keep \(x\) near \(p\):} if \(|x-p|<1\), then
+  \(|x+p|\le|x-p|+2|p|<2|p|+1\).
 \item
-  So take \(\delta=\min\{1,\frac{\varepsilon}{2|p|+1}\}\).
+  \textbf{Choose \(\delta=\min\{1,\frac{\varepsilon}{2|p|+1}\}\).} Then
+  \(|x-p|<\delta\) gives \(|x^2-p^2|<\delta(2|p|+1)\le\varepsilon\) ✓.
+  So \(x^2\) is continuous at \(p\).
 \item
-  Then \(|x^2-p^2|<\delta(2|p|+1)\le\varepsilon\).
+  \textbf{(b) Why not uniform:} \(\delta\) above depends on \(p\) and
+  shrinks as \(|p|\) grows; the graph gets steeper. Show it: let
+  \(\varepsilon=1\) and any \(\delta>0\). Take \(x=\frac1\delta\),
+  \(y=x+\frac\delta2\). They're closer than \(\delta\), but
+  \(|y^2-x^2|=\frac\delta2(2x+\frac\delta2)>\frac\delta2\cdot\frac2\delta=1\)
+  ✗.
 \item
-  \textbf{Not uniformly continuous on \(\mathbb R\):} with
-  \(\varepsilon=1\) and any \(\delta\), let \(x=\frac1\delta\) and
-  \(y=x+\frac\delta2\).
-\item
-  Then \(|y^2-x^2|=\frac\delta2(2x+\frac\delta2)>1\).
-\item
-  \textbf{\(\sqrt x\) is not Lipschitz on \([0,1]\):}
-  \(\frac{\sqrt x-0}{x-0}=\frac1{\sqrt x}\to\infty\) as \(x\to0^+\).
+  \textbf{(c) \(\sqrt x\) not Lipschitz:} the slope from \(0\) to \(x\)
+  is \(\frac{\sqrt x}{x}=\frac1{\sqrt x}\), which blows up as \(x\to0\).
+  No constant \(L\) bounds all slopes.
 \end{enumerate}
 
 \end{boxex}
@@ -1675,12 +1780,18 @@ too steep at 0.
 \begin{enumerate}
 \tightlist
 \item
-  \(f(x)=x^2\) on \(I=[0,1]\) is Lipschitz with constant 2, since
-  \(\frac{|y^2-x^2|}{|y-x|}=|y+x|\le2\).
+  \textbf{Idea:} find a map that is gentle everywhere but very flat
+  somewhere, so its inverse is very steep there.
 \item
-  Its inverse \(\sqrt x\) is not Lipschitz (§2.4).
+  \textbf{Try \(f(x)=x^2\) on \([0,1]\)} (a bijection onto \([0,1]\)).
 \item
-  So \(f\) is a Lipschitz bijection whose inverse is not Lipschitz.
+  \textbf{\(f\) is Lipschitz:} \(\frac{|y^2-x^2|}{|y-x|}=|x+y|\le2\), so
+  \(L=2\) works.
+\item
+  \textbf{The inverse is \(\sqrt x\)}, whose slope near 0 is
+  \(\frac1{\sqrt x}\to\infty\) (previous example). Not Lipschitz.
+\item
+  \textbf{Answer:} \(f(x)=x^2\) on \([0,1]\).
 \end{enumerate}
 
 \end{boxex}
@@ -1702,19 +1813,20 @@ square corners, anything in discrete.
 \begin{enumerate}
 \tightlist
 \item
-  In \((\mathbb R^2,d_2)\), at most \textbf{three} points can be
-  pairwise at distance 1.
+  \textbf{(a) Euclidean plane:} two points at distance 1, then a third
+  at distance 1 from both, gives an equilateral triangle. A fourth would
+  need to be at distance 1 from all three. The only points at distance 1
+  from two vertices are the third vertex and its mirror image, which is
+  \(\sqrt3\) away from the third vertex. So \textbf{at most 3}.
 \item
-  Three such points form an equilateral triangle, and the only points at
-  distance 1 from two vertices are the third vertex and its reflection,
-  which is at distance \(\sqrt3\) from it.
+  \textbf{(b) \(d_\infty\) (max of the coordinate gaps):} the corners of
+  the unit square \((0,0),(1,0),(0,1),(1,1)\) are pairwise at distance 1
+  (even the diagonal: \(\max(1,1)=1\)). So \textbf{4}.
 \item
-  In \((\mathbb R^2,d_\infty)\), \textbf{four} are possible:
-  \((0,0),(1,0),(0,1),(1,1)\).
+  \textbf{(c) Discrete:} any two different points are at distance 1, so
+  \textbf{as many as you like}.
 \item
-  In a discrete space, any number of points are pairwise at distance 1.
-\item
-  \emph{Moral:} ``the plane'' means different things under different
+  \textbf{Moral:} the same set looks very different under different
   metrics.
 \end{enumerate}
 
@@ -1861,19 +1973,38 @@ and in \((C[0,1],d_{\sup})\).
 \begin{enumerate}
 \tightlist
 \item
-  \(B_r(a)=\{a\}\) if \(0<r\le1\), and \(E\) if \(r>1\).
+  \textbf{Discrete space, open ball \(B_r(a)=\{x:d(x,a)<r\}\):}
+  distances are only 0 or 1.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(r\le1\): only \(a\) itself has distance \(<r\), so \(\{a\}\).
+  \item
+    \(r>1\): everything, so \(E\).
+  \end{itemize}
 \item
-  \(B_r[a]=\{a\}\) if \(0<r<1\), and \(E\) if \(r\ge1\).
+  \textbf{Closed ball \(B_r[a]=\{x:d(x,a)\le r\}\):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(r<1\): \(\{a\}\)
+  \item
+    \(r\ge1\): \(E\)
+  \end{itemize}
 \item
-  \(S_1(a)=E\setminus\{a\}\).
+  \textbf{Sphere \(S_1(a)=\{x:d(x,a)=1\}\):} every point except \(a\),
+  i.e.~\(E\setminus\{a\}\).
 \item
-  \textbf{\((\mathbb R^2,d_\infty)\):} \(B_1(0)\) is the open square
+  \textbf{\((\mathbb R^2,d_\infty)\):} \(d_\infty<1\) means both
+  coordinates differ by less than 1, so \(B_1(0)\) is the open square
   \(]-1,1[^2\).
 \item
   \textbf{\((C[0,1],d_{\sup})\):} \(B_\varepsilon(f)\) is the set of
-  functions inside the open band of half-width \(\varepsilon\) around
-  the graph of \(f\) (strictly inside, with uniform room to spare, since
-  the sup must be \(<\varepsilon\)).
+  functions whose graphs stay inside the band of half-width
+  \(\varepsilon\) around \(f\) (with some room to spare, since the sup
+  must be \(<\varepsilon\)).
 \end{enumerate}
 
 \end{boxex}
@@ -1895,12 +2026,18 @@ would be too close to both.
 \begin{enumerate}
 \tightlist
 \item
-  If \(d(a,b)=D>0\), then \(B_{D/2}(a)\cap B_{D/2}(b)=\varnothing\): a
-  common point \(x\) would give \(D\le d(a,x)+d(x,b)<D\).
+  \textbf{Suppose a point \(x\) were in both balls.} Then
+  \(d(a,x)<\frac D2\) and \(d(x,b)<\frac D2\).
 \item
-  Consequently every metric space with at least two points has an open
-  set other than \(\varnothing\) and \(E\) (take \(B_{D/2}(a)\), which
-  misses \(b\)).
+  \textbf{Triangle inequality:}
+  \(D=d(a,b)\le d(a,x)+d(x,b)<\frac D2+\frac D2=D\).
+\item
+  \textbf{\(D<D\) is impossible}, so no such \(x\) exists: the balls are
+  disjoint. ∎
+\item
+  \textbf{Non-trivial open set:} if \(E\) has two points \(a\ne b\), the
+  open ball \(B_{D/2}(a)\) contains \(a\) (so it's not \(\varnothing\))
+  and misses \(b\) (so it's not \(E\)). ∎
 \end{enumerate}
 
 \end{boxex}
@@ -1986,13 +2123,21 @@ constant ⇒ converges.
 \begin{enumerate}
 \tightlist
 \item
-  \(x_n\to a\) iff \((x_n)\) is eventually equal to \(a\).
+  \textbf{(⇒) Use a small \(\varepsilon\):} if \(x_n\to a\), take
+  \(\varepsilon=\frac12\). Eventually \(d(x_n,a)<\frac12\). But in a
+  discrete space distances are 0 or 1, so \(d(x_n,a)=0\), i.e.~\(x_n=a\)
+  eventually.
 \item
-  (⇒) Take \(\varepsilon=\frac12\): \(d(x_n,a)<\frac12\) forces
-  \(x_n=a\). (⇐) Trivial.
+  \textbf{(⇐)} If \(x_n=a\) from some point on, then \(d(x_n,a)=0\) from
+  then on, so \(x_n\to a\).
 \item
-  Likewise, Cauchy sequences are eventually constant, so \textbf{every
-  discrete space is complete}.
+  \textbf{Completeness, same trick:} a Cauchy sequence has
+  \(d(x_m,x_n)<\frac12\) eventually, so \(x_m=x_n\): it's eventually
+  constant.
+\item
+  \textbf{An eventually constant sequence converges} (to that constant).
+  So every Cauchy sequence converges: \textbf{discrete spaces are
+  complete}. ∎
 \end{enumerate}
 
 \end{boxex}
@@ -2066,10 +2211,16 @@ sum.
 \begin{enumerate}
 \tightlist
 \item
-  \((x_n,y_n)\to(x,y)\) ⟺ \(x_n\to x\) and \(y_n\to y\).
+  \textbf{Key inequalities:} each coordinate distance is at most the
+  total, \(d_1\le d\) and \(d_2\le d\), and the total is the sum,
+  \(d=d_1+d_2\).
 \item
-  Indeed \(d_i\le d\le d_1+d_2\): (⇒) each coordinate distance is at
-  most \(d\); (⇐) add the two coordinate distances.
+  \textbf{(⇒)} If \(d\big((x_n,y_n),(x,y)\big)\to0\), then
+  \(d_1(x_n,x)\le d\to0\) and \(d_2(y_n,y)\le d\to0\). So \(x_n\to x\)
+  and \(y_n\to y\).
+\item
+  \textbf{(⇐)} If both coordinate distances \(\to0\), their sum
+  \(\to0\), so \((x_n,y_n)\to(x,y)\). ∎
 \end{enumerate}
 
 \end{boxex}
@@ -2266,15 +2417,27 @@ closed, so \(U\setminus F=U\cap(E\setminus F)\) is open.
 \begin{enumerate}
 \tightlist
 \item
-  \(\bigcup_{n}B_{1-1/n}[0]=B_1(0)\) in \(\mathbb R^2\): a union of
-  \textbf{closed} balls that is open.
+  \textbf{Closed balls whose union is open:} take radii creeping up to
+  1, \(B_{1/2}[0]\subseteq B_{2/3}[0]\subseteq\dots\).
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Every point with \(\lVert x\rVert<1\) lies in one of them (choose
+    \(n\) with \(\lVert x\rVert\le1-\frac1n\)).
+  \item
+    No point with \(\lVert x\rVert\ge1\) does.
+  \item
+    So \(\bigcup_nB_{1-1/n}[0]=B_1(0)\), which is open.
+  \end{itemize}
 \item
-  Also \(\bigcup_nB_1(n)\) in \(\mathbb R\) is open (a union of open
-  sets).
+  \textbf{Union of open balls:} any union of open sets is open (that's
+  an axiom of open sets). E.g. \(\bigcup_nB_1(n)\) in \(\mathbb R\).
 \item
-  \textbf{Exercise 4.2:} removing finitely many points from an open
-  subset of \(\mathbb R^N\) leaves an open set, because each removed
-  point \(\{x\}\) is closed.
+  \textbf{Removing finitely many points:} a finite set \(F\) is closed,
+  so \(\mathbb R^N\setminus F\) is open. Then
+  \(U\setminus F=U\cap(\mathbb R^N\setminus F)\), the intersection of
+  two open sets, is open. ∎
 \end{enumerate}
 
 \end{boxex}
@@ -2378,16 +2541,25 @@ counterexample \(\mathbb Q\), irrationals.
 \begin{enumerate}
 \tightlist
 \item
-  \emph{Proof of the union rule:} \(\overline A\cup\overline B\) is
-  closed and contains \(A\cup B\), so it contains
-  \(\overline{A\cup B}\).
+  \textbf{Two facts about closure:} \(\overline A\) is the smallest
+  closed set containing \(A\); and if \(A\subseteq B\), then
+  \(\overline A\subseteq\overline B\).
 \item
-  Conversely, \(\overline A\subseteq\overline{A\cup B}\) and
-  \(\overline B\subseteq\overline{A\cup B}\).
+  \textbf{(\(\subseteq\))} \(\overline A\cup\overline B\) is closed (a
+  finite union of closed sets) and contains \(A\cup B\). Since
+  \(\overline{A\cup B}\) is the \emph{smallest} such set,
+  \(\overline{A\cup B}\subseteq\overline A\cup\overline B\).
 \item
-  \emph{Intersections:} \(A=\mathbb Q\),
-  \(B=\mathbb R\setminus\mathbb Q\) give
-  \(\overline{A\cap B}=\varnothing\ne\mathbb R=\overline A\cap\overline B\).
+  \textbf{(\(\supseteq\))} \(A\subseteq A\cup B\), so
+  \(\overline A\subseteq\overline{A\cup B}\). Same for \(B\). Put them
+  together: \(\overline A\cup\overline B\subseteq\overline{A\cup B}\).
+\item
+  \textbf{So they're equal.} ∎
+\item
+  \textbf{Intersections can fail:} \(A=\mathbb Q\), \(B=\) the
+  irrationals. They don't overlap, so
+  \(\overline{A\cap B}=\varnothing\). But both are dense, so
+  \(\overline A\cap\overline B=\mathbb R\cap\mathbb R=\mathbb R\).
 \end{enumerate}
 
 \end{boxex}
@@ -2409,15 +2581,29 @@ balls for interior.
 \begin{enumerate}
 \tightlist
 \item
-  \(A=[0,1[\,\cup\{2\}\subseteq\mathbb R\):
-  \(\operatorname{Int}A=]0,1[\); \(\overline A=[0,1]\cup\{2\}\);
-  \(\partial A=\{0,1,2\}\).
+  \textbf{Meanings:} interior = points with a whole ball inside \(A\);
+  closure = points you can approach from \(A\); boundary = closure minus
+  interior.
 \item
-  For \(\mathbb Q\): \(\operatorname{Int}=\varnothing\),
-  \(\overline{\mathbb Q}=\mathbb R\), \(\partial\mathbb Q=\mathbb R\).
+  \textbf{(a) \(A=[0,1[\,\cup\{2\}\):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    interior: \(]0,1[\) (0 has no room on the left; 2 is isolated)
+  \item
+    closure: \([0,1]\cup\{2\}\) (add the limit point 1)
+  \item
+    boundary: \(\{0,1,2\}\)
+  \end{itemize}
 \item
-  In a discrete space every set is open \textbf{and} closed, so
-  \(\partial A=\varnothing\).
+  \textbf{(b) \(\mathbb Q\):} every interval contains irrationals, so
+  interior \(=\varnothing\); every real is a limit of rationals, so
+  closure \(=\mathbb R\); boundary
+  \(=\mathbb R\setminus\varnothing=\mathbb R\).
+\item
+  \textbf{(c) Discrete space:} every set is both open and closed, so
+  interior \(=A\), closure \(=A\), boundary \(=\varnothing\).
 \end{enumerate}
 
 \end{boxex}
@@ -2440,12 +2626,21 @@ discrete counterexample.
 \begin{enumerate}
 \tightlist
 \item
-  In a normed space \(V\ne\{0\}\), \(\overline{B_r(a)}=B_r[a]\): for
-  \(\lVert x-a\rVert=r\), the points \(a+(1-\frac1n)(x-a)\) lie in the
-  open ball and converge to \(x\).
+  \textbf{(\(\subseteq\), always true):} \(B_r[a]\) is closed and
+  contains \(B_r(a)\), so it contains the closure.
 \item
-  In a discrete space with at least two points this fails:
-  \(\overline{B_1(a)}=\{a\}\) but \(B_1[a]=E\).
+  \textbf{(\(\supseteq\) in a normed space):} take \(x\) with
+  \(\lVert x-a\rVert=r\) (a point on the edge). Walk towards it from
+  \(a\): the points \(a+(1-\frac1n)(x-a)\) are at distance
+  \((1-\frac1n)r<r\), so inside the open ball, and they converge to
+  \(x\). So \(x\) is in the closure ✓.
+\item
+  \textbf{Discrete space with two points or more:} \(B_1(a)=\{a\}\),
+  which is already closed, so \(\overline{B_1(a)}=\{a\}\). But
+  \(B_1[a]=E\). Different ✗.
+\item
+  \textbf{Why it fails:} there's no ``walking towards'' \(x\) in a
+  discrete space; points can't be approached.
 \end{enumerate}
 
 \end{boxex}
@@ -2530,16 +2725,27 @@ and misses its limit \(\sqrt2\).
 \begin{enumerate}
 \tightlist
 \item
-  In \(A=\mathbb Q\), the set \(U=\mathbb Q\cap]\sqrt2,\pi[\) is
-  relatively open (\(=A\cap]\sqrt2,\pi[\)) and relatively closed
-  (\(=A\cap[\sqrt2,\pi]\)), since \(\sqrt2,\pi\notin\mathbb Q\).
+  \textbf{Idea:} use a subspace with gaps exactly where the set's
+  ``edges'' would be, so the edges don't count.
 \item
-  In \(\mathbb R\) it is \textbf{neither}: it contains no interval, so
-  it is not open, and rationals inside it converge to
-  \(\sqrt2\notin U\), so it is not closed.
+  \textbf{Choose \(A=\mathbb Q\) and \(U=\mathbb Q\cap\,]\sqrt2,\pi[\).}
+  The endpoints \(\sqrt2\) and \(\pi\) are irrational, so they aren't in
+  \(A\).
 \item
-  In \(A=[0,1]\cup[2,3]\), the set \([0,1]\) is relatively clopen:
-  \(A\cap]-1,1.5[\) and \(A\cap[0,1]\).
+  \textbf{Open in \(A\):} \(U=A\cap\,]\sqrt2,\pi[\), an open set
+  intersected with \(A\) ✓.
+\item
+  \textbf{Closed in \(A\):} \(U=A\cap[\sqrt2,\pi]\) too (adding the
+  endpoints adds nothing from \(A\)), a closed set intersected with
+  \(A\) ✓.
+\item
+  \textbf{Not open in \(\mathbb R\):} it contains no interval (every
+  interval has irrationals).
+\item
+  \textbf{Not closed in \(\mathbb R\):} rationals in \(U\) approach
+  \(\sqrt2\), which is not in \(U\).
+\item
+  \textbf{Answer:} \(U=\mathbb Q\cap\,]\sqrt2,\pi[\) in \(A=\mathbb Q\).
 \end{enumerate}
 
 \end{boxex}
@@ -2612,12 +2818,16 @@ counterexamples.
 \begin{enumerate}
 \tightlist
 \item
-  A continuous map need not send open sets to open sets: a constant
-  \(f:\mathbb R\to\mathbb R\) has \(f[\mathbb R]=\{c\}\), which is not
-  open.
+  \textbf{Open sets need not go to open sets:} a constant map \(f(x)=c\)
+  is continuous, but sends the open set \(\mathbb R\) to \(\{c\}\),
+  which isn't open.
 \item
-  Nor closed sets to closed sets:
-  \(\arctan[\mathbb R]=]-\frac\pi2,\frac\pi2[\).
+  \textbf{Closed sets need not go to closed sets:} \(\arctan\) is
+  continuous and \(\mathbb R\) is closed, but
+  \(\arctan[\mathbb R]=\,]-\frac\pi2,\frac\pi2[\), which isn't closed.
+\item
+  \textbf{Remember:} continuity is about \emph{preimages} of open sets,
+  not images.
 \end{enumerate}
 
 \end{boxex}
@@ -2639,12 +2849,17 @@ set in the target → \textbf{(3)} preimage.
 \begin{enumerate}
 \tightlist
 \item
-  \(\{(x,y):x^2+y^2<1,\ y>x\}\) is open: it is the preimage of an open
-  set under a continuous map into \(\mathbb R^2\).
+  \textbf{Tool:} if \(f\) is continuous, the preimage of an open set is
+  open and the preimage of a closed set is closed.
 \item
-  The equidistance set \(\{x:d(x,a)=d(x,b)\}\) is closed: it is the
-  preimage of \(\{0\}\) under the continuous map
-  \(x\mapsto d(x,a)-d(x,b)\).
+  \textbf{First set.} Use \(F(x,y)=(x^2+y^2,\ y-x)\), which is
+  continuous. The set is
+  \(F^{-1}\big[\,]-\infty,1[\,\times\,]0,\infty[\,\big]\), the preimage
+  of an open set. \textbf{Open} ✓.
+\item
+  \textbf{Second set.} Use \(g(x)=d(x,a)-d(x,b)\), continuous (distance
+  functions are continuous). The set is \(g^{-1}[\{0\}]\), and \(\{0\}\)
+  is closed. \textbf{Closed} ✓.
 \end{enumerate}
 
 \end{boxex}
@@ -2817,15 +3032,25 @@ completeness.
 \begin{enumerate}
 \tightlist
 \item
-  \(d'=\min\{d,1\}\) is topologically equivalent to \(d\), and Lipschitz
-  equivalent iff \(d\) is bounded.
+  \textbf{\(d'=\min\{d,1\}\) vs \(d\), topologically.} For radii
+  \(r\le1\), the balls are the same: \(d'<r\iff d<r\). Open sets only
+  need small balls, so the \textbf{open sets are the same} ✓.
 \item
-  On \(\mathbb R\), \(d''(x,y)=|\arctan x-\arctan y|\) is topologically
-  equivalent to \(|\cdot|\), but \(x_n=n\) is \(d''\)-Cauchy and not
-  \(|\cdot|\)-Cauchy.
+  \textbf{Lipschitz?} Always \(d'\le d\). For the other way we'd need
+  \(d\le C\,d'\le C\), i.e.~\(d\) bounded. So \textbf{Lipschitz
+  equivalent iff \(d\) is bounded}.
 \item
-  So the two metrics are not Lipschitz equivalent, and
-  \((\mathbb R,d'')\) is \textbf{not complete}.
+  \textbf{\(d''=|\arctan x-\arctan y|\) on \(\mathbb R\).} \(\arctan\)
+  is a continuous bijection onto \(]-\frac\pi2,\frac\pi2[\) with
+  continuous inverse, so small \(d''\)-balls and small usual balls
+  match: \textbf{topologically equivalent} ✓.
+\item
+  \textbf{Not complete:} \(x_n=n\). Then \(\arctan n\to\frac\pi2\), so
+  the \(d''\)-distances between terms shrink: Cauchy. But \(n\) doesn't
+  converge to any real number.
+\item
+  \textbf{Answer:} not Lipschitz equivalent (one space is complete, the
+  other isn't), and \textbf{\((\mathbb R,d'')\) is not complete}.
 \end{enumerate}
 
 \end{boxex}
@@ -3123,13 +3348,21 @@ is a jump.
 \begin{enumerate}
 \tightlist
 \item
-  Let \(f_n\) be 0 on \([0,\frac12]\), rise linearly to 1 at
-  \(\frac12+\frac1n\), and equal 1 after that.
+  \textbf{Plan:} build a Cauchy sequence of continuous functions whose
+  limit ``wants'' to be a jump.
 \item
-  Then \(d_1(f_n,f_m)\le\frac1{\min(m,n)}\), so the sequence is Cauchy.
+  \textbf{Ramps:} \(f_n=0\) on \([0,\frac12]\), then a straight line up
+  to 1 at \(\frac12+\frac1n\), then 1.
 \item
-  Its only possible \(d_1\)-limit is the step function
-  \(\mathbf 1_{]1/2,1]}\), which is not continuous.
+  \textbf{Cauchy:} \(f_n\) and \(f_m\) differ only on the ramp part, of
+  width at most \(\frac1{\min(m,n)}\), and by at most 1 there. So
+  \(d_1(f_n,f_m)\le\frac1{\min(m,n)}\to0\) ✓.
+\item
+  \textbf{The limit would be the step} (0 up to \(\frac12\), then 1),
+  which jumps, so it isn't continuous.
+\item
+  \textbf{Conclusion:} a Cauchy sequence with no limit in \(C[0,1]\), so
+  \textbf{not complete}. ∎
 \end{enumerate}
 
 \end{boxex}
@@ -3308,12 +3541,20 @@ contraction (\(|\phi'|\le\frac12\)).
 \begin{enumerate}
 \tightlist
 \item
-  \(E=\mathbb R\) is complete.
+  \textbf{Set-up:} \(\phi(x)=\frac12\cos x\) on \(E=\mathbb R\), which
+  is complete.
 \item
-  \(|\phi'(x)|=\frac12|\sin x|\le\frac12\), so \(L=\frac12\).
+  \textbf{Contraction:} by the mean value theorem,
+  \(|\phi(x)-\phi(y)|\le\sup|\phi'|\cdot|x-y|\), and
+  \(|\phi'(x)|=\frac12|\sin x|\le\frac12\). So \(L=\frac12<1\) ✓.
 \item
-  From \(x_0=0\): \(x_1=\frac12\), and
-  \(d(x_n,a)\le\frac{(1/2)^n}{1/2}\cdot\frac12=2^{-n}\).
+  \textbf{Banach:} exactly one solution of \(x=\phi(x)\).
+\item
+  \textbf{Error bound:} \(d(x_n,a)\le\frac{L^n}{1-L}\,d(x_1,x_0)\). From
+  \(x_0=0\): \(x_1=\frac12\), so the bound is
+  \(\frac{(1/2)^n}{1/2}\cdot\frac12=2^{-n}\).
+\item
+  \textbf{Answer:} a unique solution, and \(|x_n-a|\le2^{-n}\).
 \end{enumerate}
 
 \end{boxex}
@@ -3335,15 +3576,20 @@ a contraction.
 \begin{enumerate}
 \tightlist
 \item
-  \(E\) is closed in \(\mathbb R\), hence complete, and
-  \(\phi(x)=\sqrt{2+x}\ge\sqrt2\ge0\), so \(\phi(E)\subseteq E\).
+  \textbf{Space:} \(E=[0,\infty[\) is closed in \(\mathbb R\), so it is
+  complete.
 \item
-  \(|\phi'(x)|=\frac1{2\sqrt{2+x}}\le\frac1{2\sqrt2}<1\).
+  \textbf{Maps into itself:} \(\phi(x)=\sqrt{2+x}\ge0\) ✓.
 \item
-  So there is a unique fixed point: \(a=\sqrt{2+a}\) gives
-  \(a^2-a-2=0\), so \(a=2\).
+  \textbf{Contraction:}
+  \(\phi'(x)=\frac1{2\sqrt{2+x}}\le\frac1{2\sqrt2}<1\) on \(E\) ✓.
 \item
-  Every iteration \(x_{n+1}=\sqrt{2+x_n}\) converges to 2.
+  \textbf{Banach:} a unique fixed point.
+\item
+  \textbf{Find it:} square \(a=\sqrt{2+a}\): \(a^2-a-2=0\),
+  i.e.~\((a-2)(a+1)=0\). Only \(a=2\) is in \(E\).
+\item
+  \textbf{Answer:} \(x=2\).
 \end{enumerate}
 
 \end{boxex}
@@ -3365,12 +3611,18 @@ gives the fixed point 0.
 \begin{enumerate}
 \tightlist
 \item
-  \(\phi(x)=x^2\) on \(\mathbb R\) is not a contraction.
+  \textbf{Problem:} on \(\mathbb R\), \(|\phi'(x)|=2|x|\) gets big, so
+  \(\phi\) isn't a contraction there.
 \item
-  On \(E=[0,\frac13]\): \(\phi(E)=[0,\frac19]\subseteq E\) and
-  \(|\phi'|\le\frac23\), so the unique fixed point in \(E\) is 0.
+  \textbf{Fix: shrink the domain} to where the slope is small and
+  \(\phi\) stays inside. Take \(E=[0,\frac13]\) (closed, so complete).
 \item
-  (The fixed point 1 is outside \(E\).)
+  \textbf{Stays inside:} \(\phi(E)=[0,\frac19]\subseteq E\) ✓.
+\item
+  \textbf{Contraction:} \(|\phi'|\le\frac23<1\) on \(E\) ✓.
+\item
+  \textbf{Answer:} Banach gives the unique fixed point \textbf{0} in
+  \(E\). (The other fixed point, 1, lies outside \(E\).)
 \end{enumerate}
 
 \end{boxex}
@@ -3470,16 +3722,24 @@ differentiate to find the fixed point.
 \begin{enumerate}
 \tightlist
 \item
-  \(\phi(f)(t)=t+\frac12\int_0^tf\) on \(C[0,1]\):
-  \(|\phi f(t)-\phi g(t)|\le\frac12\int_0^t|f-g|\le\frac12d_{\sup}(f,g)\),
-  so \(L=\frac12\).
+  \textbf{Space:} \(C[0,1]\) with \(d_{\sup}\) is complete, and
+  \(\phi f\) is continuous, so \(\phi\) maps the space into itself.
 \item
-  The unique fixed point satisfies \(y=t+\frac12\int_0^ty\), so
-  \(y'=1+\frac y2\) with \(y(0)=0\).
+  \textbf{Contraction:}
+  \(|\phi f(t)-\phi g(t)|=\frac12\Big|\int_0^t(f-g)\Big|\le\frac12\int_0^t|f-g|\le\frac12\,t\,d_{\sup}(f,g)\le\frac12d_{\sup}(f,g)\).
+  So \(L=\frac12\) ✓.
 \item
-  Hence \textbf{\(y=2(e^{t/2}-1)\)}.
+  \textbf{Banach:} exactly one fixed point \(y\).
 \item
-  Check: \(t+\frac12\int_0^t2(e^{s/2}-1)\,ds=t+2e^{t/2}-2-t\) ✓.
+  \textbf{Find it:} \(y=t+\frac12\int_0^ty\). Differentiate both sides:
+  \(y'=1+\frac12y\), and \(t=0\) gives \(y(0)=0\).
+\item
+  \textbf{Solve the ODE:} \(y'-\frac12y=1\); integrating factor
+  \(e^{-t/2}\): \((ye^{-t/2})'=e^{-t/2}\), so
+  \(ye^{-t/2}=-2e^{-t/2}+2\).
+\item
+  \textbf{Answer:} \(y=2(e^{t/2}-1)\). Check:
+  \(t+\frac12\int_0^t2(e^{s/2}-1)\,ds=t+2e^{t/2}-2-t=y\) ✓.
 \end{enumerate}
 
 \end{boxex}
@@ -3656,15 +3916,18 @@ to \(a\in K\).
 \begin{enumerate}
 \tightlist
 \item
-  if \(x_n\to a\), then \(K=\{a\}\cup\{x_n:n\in\mathbb N\}\) is
-  sequentially compact (hence closed).
+  \textbf{Take any sequence \((y_k)\) in \(K\).} We need a subsequence
+  converging to a point of \(K\).
 \item
-  Given a sequence \((y_k)\) in \(K\): if some single point occurs
-  infinitely often, take that constant subsequence.
+  \textbf{Case 1: some point appears infinitely often.} Take that
+  constant subsequence; it converges to that point, which is in \(K\) ✓.
 \item
-  Otherwise the sequence visits infinitely many distinct \(x_n\); pick
-  those with increasing indices \(n\), which form a subsequence
-  converging to \(a\in K\).
+  \textbf{Case 2: no point repeats infinitely often.} Then \((y_k)\)
+  visits infinitely many different \(x_n\). Pick them so the indices
+  \(n\) increase: that's a subsequence of \((x_n)\), so it converges to
+  \(a\in K\) ✓.
+\item
+  \textbf{Conclusion:} \(K\) is sequentially compact. ∎
 \end{enumerate}
 
 \end{boxex}
@@ -3780,15 +4043,23 @@ convergent subsequence.
 \begin{enumerate}
 \tightlist
 \item
-  \(f[K]\) is compact, hence closed, so
-  \(\varepsilon=\operatorname{dist}(y,f[K])>0\).
+  \textbf{Suppose not:} some \(y\in K\) is missed by \(f\).
 \item
-  Let \(y_0=y\) and \(y_{n+1}=f(y_n)\).
+  \textbf{\(f[K]\) is compact (continuous image), hence closed.} So
+  \(y\) is a positive distance \(\varepsilon\) from it.
 \item
-  For \(m<n\), \(d(y_m,y_n)=d(y_0,y_{n-m})\) (apply the isometry \(m\)
-  times), and \(y_{n-m}\in f[K]\), so this is at least \(\varepsilon\).
+  \textbf{Follow \(y\)'s orbit:} \(y_0=y\), \(y_1=f(y)\),
+  \(y_2=f(f(y))\), \ldots{}
 \item
-  So \((y_n)\) has no Cauchy subsequence, contradicting compactness. ∎
+  \textbf{The orbit points are all far apart.} For \(m<n\):
+  \(y_m=f^m(y_0)\) and \(y_n=f^m(y_{n-m})\), and \(f\) keeps distances,
+  so \(d(y_m,y_n)=d(y_0,y_{n-m})\). And \(y_{n-m}\in f[K]\), so this is
+  \(\ge\varepsilon\).
+\item
+  \textbf{So no subsequence is Cauchy}, hence none converges. That
+  contradicts sequential compactness.
+\item
+  \textbf{Conclusion:} \(f\) is onto. ∎
 \end{enumerate}
 
 \end{boxex}
@@ -3811,14 +4082,28 @@ other property find a one-line counterexample.
 \begin{enumerate}
 \tightlist
 \item
-  They preserve \textbf{compactness}, but not closedness (\(e^x\) maps
-  \(\mathbb R\) onto \(]0,\infty[\)), not boundedness (\(\frac1x\) maps
-  \(]0,1]\) onto \([1,\infty[\)) and not openness (constant maps).
+  \textbf{Preserved: compactness} (continuous image of compact is
+  compact).
 \item
-  \textbf{Compactness of the domain matters:}
+  \textbf{Not preserved, with one-line counterexamples:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    closed: \(e^x\) sends the closed set \(\mathbb R\) to
+    \(]0,\infty[\), not closed
+  \item
+    bounded: \(\frac1x\) sends the bounded set \(]0,1]\) to
+    \([1,\infty[\), unbounded
+  \item
+    open: a constant map sends \(\mathbb R\) to a point
+  \end{itemize}
+\item
+  \textbf{Why compactness of the domain matters:}
   \(t\mapsto(\cos t,\sin t)\) from \([0,2\pi[\) onto the circle is a
-  continuous bijection, but not a homeomorphism (its inverse jumps at
-  \((1,0)\)); \([0,2\pi[\) is not compact.
+  continuous bijection, but its inverse jumps at \((1,0)\) (nearby
+  points have \(t\) near 0 or near \(2\pi\)). The domain \([0,2\pi[\)
+  isn't compact, which is what lets this happen.
 \end{enumerate}
 
 \end{boxex}
@@ -3984,12 +4269,17 @@ compact.
 \begin{enumerate}
 \tightlist
 \item
-  If the closed unit ball of a normed space \(V\) is compact, then every
-  closed bounded set is compact.
+  \textbf{Any closed bounded \(A\) fits inside some big ball}
+  \(B_R[0]\).
 \item
-  A closed bounded \(A\subseteq B_R[0]=R\cdot B_1[0]\); scaling by \(R\)
-  is continuous, so \(B_R[0]\) is compact, and \(A\) is a closed subset
-  of it.
+  \textbf{Big ball = stretched unit ball:} \(B_R[0]=R\cdot B_1[0]\), and
+  stretching by \(R\) is continuous.
+\item
+  \textbf{So \(B_R[0]\) is compact} (continuous image of the compact
+  unit ball).
+\item
+  \textbf{\(A\) is a closed subset of a compact set, so it is compact.}
+  ∎
 \end{enumerate}
 
 \end{boxex}
@@ -4273,15 +4563,16 @@ different points at distance 0 → \textbf{(3)} done.
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{PsM1:} \(d_\varphi(p,p)=|x-x|=0\).
+  \textbf{PsM1:} \(d_\varphi(p,p)=|x-x|=0\) ✓.
 \item
-  \textbf{PsM2:} \(|x-x'|=|x'-x|\).
+  \textbf{PsM2:} \(|x-x'|=|x'-x|\) ✓.
 \item
-  \textbf{PsM3:} \(|x-x''|\le|x-x'|+|x'-x''|\), the triangle inequality
-  in \(\mathbb R\).
+  \textbf{PsM3:} \(|x-x''|\le|x-x'|+|x'-x''|\), the usual triangle
+  inequality on \(\mathbb R\) ✓.
 \item
-  \textbf{Not a metric:} \((0,0)\ne(0,1)\) but \(d_\varphi=|0-0|=0\).
-  The reason is that \(\varphi\) is not injective.
+  \textbf{Not a metric:} \((0,0)\) and \((0,1)\) are different points,
+  but \(d_\varphi=|0-0|=0\). It only looks at the \(x\)-coordinate
+  (\(\varphi\) isn't injective).
 \end{enumerate}
 
 \end{boxex}
@@ -4366,21 +4657,20 @@ are the whole space.
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{Balls:} \(B_r(a)=\{x:0<r\}=E\) for every \(r>0\). So every
-  ball is the whole space.
+  \textbf{Balls:} every distance is 0, so \(B_r(a)=\{x:0<r\}=E\).
+  \textbf{Every ball is everything.}
 \item
-  \textbf{Open sets:} \(U\) is open if it contains a ball around each of
-  its points. A non-empty \(U\) therefore contains \(E\). So
-  \(\mathcal O(E)=\{\varnothing,E\}\), and the closed sets are also
-  \(\{\varnothing,E\}\).
+  \textbf{Open sets:} a non-empty open set contains a ball, hence all of
+  \(E\). So the only open sets are \(\varnothing\) and \(E\) (and the
+  same for closed sets).
 \item
   \textbf{Convergence:} \(d(x_n,a)=0<\varepsilon\) always, so
   \textbf{every sequence converges to every point}.
 \item
-  \textbf{Complete and compact:} every sequence converges, so yes to
-  both.
+  \textbf{Complete? Compact?} Every sequence converges, so \textbf{yes
+  and yes}.
 \item
-  \textbf{Metric?} Only if \(d(x,y)=0\) forces \(x=y\),
+  \textbf{Metric?} Only if distance 0 forces equal points,
   i.e.~\textbf{\(E\) has at most one point}.
 \end{enumerate}
 
@@ -4665,25 +4955,28 @@ build \(d\) → \textbf{(3)} continuous \(f\) can't separate.
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{(a, ⇒)} If \(d(a,b)=0\), then \(b\in B_r(a)\) for every \(r\),
-  so \(b\) lies in every nbd. \textbf{(⇐)} If \(d(a,b)>0\), the nbd
-  \(B_{d(a,b)}(a)\) misses \(b\).
+  \textbf{(a, ⇒)} If \(d(a,b)=0\), then \(b\) is in every ball
+  \(B_r(a)\), and every nbd contains such a ball, so \(b\) is in every
+  nbd.
 \item
-  \textbf{(b) Guess from (a):} points in the same group must be at
-  distance 0, and points in different groups at positive distance. Try
-  \(d=0\) within \(P\) and within \(N\), and \(d=1\) between them.
+  \textbf{(a, ⇐)} If \(d(a,b)>0\), the ball \(B_{d(a,b)}(a)\) is a nbd
+  of \(a\) that misses \(b\).
 \item
-  \textbf{Check PsM3:} it could only fail if \(d(x,z)=1\) with
-  \(d(x,y)=d(y,z)=0\). But then \(x,y\) are in the same group and
-  \(y,z\) are in the same group, so \(x,z\) are too, a contradiction.
+  \textbf{(b) Use (a) to guess the pseudometric:} points in the same
+  group must be at distance 0; points in different groups at a positive
+  distance. Try 0 within \(P\) and within \(N\), and 1 between them.
 \item
-  \textbf{Balls:} for \(r\le1\), \(B_r(\pm)\) is that point's group; for
-  \(r>1\) it is \(S\). So \(\mathcal O=\{\varnothing,P,N,S\}\).
+  \textbf{Check the triangle inequality:} it could only fail as
+  \(1\le0+0\), i.e.~\(x,y\) in the same group and \(y,z\) in the same
+  group but \(x,z\) not. Impossible ✓.
 \item
-  \textbf{No injective continuous \(f\):} if \(f\) were injective, then
-  \(f^{-1}[\{f(+)\}]=\{+\}\). Taking a small interval around \(f(+)\)
-  that contains no other value of \(f\) gives an open set whose preimage
-  is \(\{+\}\), which is not open. So \(f\) is not continuous.
+  \textbf{Open sets:} small balls are the groups, big balls are \(S\).
+  So \(\mathcal O=\{\varnothing,P,N,S\}\).
+\item
+  \textbf{No injective continuous \(f\):} if \(f\) were injective, a
+  small interval around \(f(+)\) missing the other values would have
+  preimage \(\{+\}\). But \(\{+\}\) isn't open. So \(f\) isn't
+  continuous.
 \end{enumerate}
 
 \end{boxex}
@@ -4757,9 +5050,9 @@ A \textbf{nbd system for a topology on \(S\)} is
 \textbf{Examples:}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1860}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3721}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4419}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2637}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4176}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3187}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 System
@@ -4799,19 +5092,22 @@ intersection non-empty → \textbf{(3)} so not pseudometrisable.
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{Two nbds:} \(H\in\mathcal N_a\) and \(H'\in\mathcal N_{a'}\)
-  have finite complements \(F\) and \(F'\).
+  \textbf{Two nbds always overlap:} \(H\in\mathcal N_a\) and
+  \(H'\in\mathcal N_{a'}\) each miss only finitely many points. Together
+  they miss only finitely many, and \(S\) is infinite, so
+  \(H\cap H'\ne\varnothing\).
 \item
-  \textbf{Their intersection} has complement \(F\cup F'\), which is
-  finite. Since \(S\) is infinite, \(H\cap H'\ne\varnothing\).
+  \textbf{Suppose a pseudometric \(d\) produced this system.} Take two
+  points \(a\ne a'\).
 \item
-  \textbf{If it were pseudometrisable} by \(d\): take \(a\ne a'\). If
-  \(d(a,a')=r>0\), the balls \(B_{r/2}(a)\) and \(B_{r/2}(a')\) are
-  disjoint nbds, contradicting step 2.
+  \textbf{Case \(d(a,a')=r>0\):} the balls \(B_{r/2}(a)\),
+  \(B_{r/2}(a')\) would be disjoint nbds, contradicting step 1.
 \item
-  \textbf{So \(d(a,a')=0\) for all \(a,a'\)}, and every nbd of \(a\)
-  contains \(a'\) (Exercise 8.3(a)). But \(S\setminus\{a'\}\) is a
-  finite-closed nbd of \(a\) that misses \(a'\). Contradiction.
+  \textbf{Case \(d(a,a')=0\):} then \(a'\) is in every nbd of \(a\)
+  (Exercise 8.3). But \(S\setminus\{a'\}\) misses only one point, so it
+  is a nbd of \(a\), and it misses \(a'\). Contradiction.
+\item
+  \textbf{Both cases fail}, so it's \textbf{not pseudometrisable}. ∎
 \end{enumerate}
 
 \end{boxex}
@@ -4904,18 +5200,20 @@ continuous → \textbf{(3)} preimage of a singleton not open.
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{Convergent sequences are eventually constant:} suppose
-  \(x_n\to a\). Let \(H=\{a\}\cup(S\setminus\{x_1,x_2,\dots\})\). Its
-  complement is contained in \(\{x_n\}\), which is countable, so
-  \(H\in\mathcal N_a\). Eventually \(x_n\in H\), and \(x_n\) is not in
-  \(S\setminus\{x_1,\dots\}\), so \(x_n=a\) eventually.
+  \textbf{Convergent sequences are eventually constant.} Suppose
+  \(x_n\to a\). The set \(H=\{a\}\cup(S\setminus\{x_1,x_2,\dots\})\)
+  misses only countably many points, so it is a nbd of \(a\).
 \item
-  \textbf{Sequentially continuous:} an eventually constant sequence
-  converges in the discrete system too.
+  \textbf{Eventually \(x_n\in H\).} But no \(x_n\) lies in
+  \(S\setminus\{x_1,x_2,\dots\}\), so eventually \(x_n=a\).
 \item
-  \textbf{Not continuous:} \(\{a\}\in\mathcal N'_a\) (discrete), but
-  \(\mathrm{id}^{-1}[\{a\}]=\{a\}\) has uncountable complement, so it is
-  not in \(\mathcal N_a\).
+  \textbf{Sequentially continuous:} an eventually constant sequence also
+  converges in the discrete system, so \(\mathrm{id}\) preserves
+  convergent sequences ✓.
+\item
+  \textbf{Not continuous:} \(\{a\}\) is a nbd of \(a\) in the discrete
+  system, but its preimage \(\{a\}\) misses uncountably many points, so
+  it isn't a nbd in \(\mathcal N\) ✗. ∎
 \end{enumerate}
 
 \end{boxex}
@@ -5348,15 +5646,25 @@ closed under unions and intersections → \textbf{(3)} same topology.
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{Initial topology for \(\iota\):} its subbase is
-  \(\{\iota^{-1}[U]:U\in\mathcal O(T)\}\).
+  \textbf{Initial topology for \(\iota\):} generated by the preimages
+  \(\iota^{-1}[U]\) of open sets \(U\) of \(T\).
 \item
-  \textbf{Compute:} \(\iota^{-1}[U]=U\cap A\).
+  \textbf{Compute a preimage:} \(\iota^{-1}[U]\) is just the part of
+  \(U\) inside \(A\): \(U\cap A\).
 \item
-  \textbf{These sets are already closed under} finite intersections and
-  unions: \((U\cap A)\cap(V\cap A)=(U\cap V)\cap A\) and
-  \(\bigcup(U_i\cap A)=(\bigcup U_i)\cap A\). So they form the whole
-  topology, which is exactly the subspace topology.
+  \textbf{These sets already form a topology:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \((U\cap A)\cap(V\cap A)=(U\cap V)\cap A\)
+  \item
+    \(\bigcup_i(U_i\cap A)=(\bigcup_iU_i)\cap A\) So no extra sets get
+    generated.
+  \end{itemize}
+\item
+  \textbf{And \(\{U\cap A\}\) is exactly the definition of the subspace
+  topology.} ∎
 \end{enumerate}
 
 \end{boxex}
@@ -5617,15 +5925,17 @@ Hausdorff → \textbf{(3)} not metrisable.
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{T1:} finite sets are closed, so singletons are closed.
+  \textbf{Plan:} metric spaces are Hausdorff; show this space isn't.
 \item
-  \textbf{Not Hausdorff:} non-empty open sets \(U,U'\) have finite
-  complements, so \(U\cap U'\) has finite complement in the infinite set
-  \(\mathbb N\), and is therefore non-empty. Distinct points cannot be
-  separated.
+  \textbf{Non-empty open sets always meet:} each misses only finitely
+  many numbers, so two of them together miss only finitely many, and
+  \(\mathbb N\) is infinite.
 \item
-  \textbf{Metrisable ⇒ Hausdorff} (11.3(a)). It is not Hausdorff, so it
-  is \textbf{not metrisable}.
+  \textbf{So two different points can't be put in disjoint open sets:}
+  not Hausdorff.
+\item
+  \textbf{Conclusion:} not metrisable. (It is T1, since finite sets are
+  closed, which shows T1 is weaker than Hausdorff.) ∎
 \end{enumerate}
 
 \end{boxex}
