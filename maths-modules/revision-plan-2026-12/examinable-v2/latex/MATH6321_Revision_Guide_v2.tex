@@ -107,6 +107,7 @@
 \mkbox{boxnut}{magenta}{This chapter in a nutshell}{}
 \mkbox{boxlink}{brown}{How this connects}{}
 \mkbox{boxdeep}{violet}{Understanding it more deeply}{}
+\mkbox{boxlesson}{teal}{Lesson: the ideas explained}{}
 \ifLuaTeX
   \usepackage{selnolig}  % disable illegal ligatures
 \fi
@@ -482,6 +483,41 @@ neither is 1, so 2 is a primitive root.
 \hypertarget{the-caesar-cipher}{%
 \subsection{The Caesar cipher}\label{the-caesar-cipher}}
 
+\begin{boxlesson}
+
+\textbf{The words of cryptography.} Alice wants to send a
+\emph{plaintext} message to Bob so that an eavesdropper, Eve, cannot
+read it. She turns it into \emph{ciphertext} using an \emph{encryption}
+rule and a secret \emph{key}; Bob turns it back using \emph{decryption}
+and the same key. A \emph{cipher} is the pair of rules.
+
+\textbf{Letters as numbers.} We number the alphabet A=0, B=1, \ldots,
+Z=25 and work \emph{mod 26}: after 25 we wrap round to 0, like a clock
+with 26 hours. So \(25+3=28\equiv2\), i.e.~Z shifted by 3 is C.
+
+\textbf{The Caesar cipher.} Pick a key \(k\in\{0,\dots,25\}\). Encrypt
+each letter \(m\) as \(c=m+k\bmod26\); decrypt with \(m=c-k\bmod26\).
+With \(k=3\): HELLO → KHOOR. Julius Caesar reportedly used \(k=3\).
+
+\textbf{Why it is weak.} There are only 26 keys, and one of them
+(\(k=0\)) does nothing. Eve can simply try all of them (an
+\emph{exhaustive key search} or \emph{brute-force attack}) and see which
+one gives English. With a computer that takes microseconds; by hand, a
+few minutes. A useful short cut: guess a short word, e.g.~a two-letter
+word is very likely IS, IT, OF, TO, IN, AN, BE, and read off the shift.
+
+\textbf{Kerckhoffs' principle.} Always assume the enemy knows \emph{how}
+the cipher works; only the key is secret. A cipher that is only safe
+while its method is secret is not safe. Caesar fails Kerckhoffs' test
+immediately, because knowing the method leaves only 26 possibilities.
+
+\textbf{What to take forward.} Two lessons shape the whole module: (1)
+the key space must be huge, and (2) the ciphertext must not leak
+patterns of the plaintext. Caesar fails both: it has few keys, and it
+keeps every letter frequency (just relabelled).
+
+\end{boxlesson}
+
 \textbf{In plain English.} Shift every letter the same number of places
 along the alphabet, wrapping round from Z to A. The key is the shift.
 
@@ -629,6 +665,52 @@ to:} substitution (any permutation instead of a shift) and Vigenère
 
 \hypertarget{substitution-ciphers}{%
 \subsection{Substitution ciphers}\label{substitution-ciphers}}
+
+\begin{boxlesson}
+
+\textbf{The idea.} Instead of shifting, replace each letter by another
+letter according to any fixed rearrangement of the alphabet. The key is
+a \emph{permutation} \(\sigma\) of \(\{0,\dots,25\}\); encryption is
+\(c=\sigma(m)\) letter by letter, decryption is \(m=\sigma^{-1}(c)\).
+Caesar is the special case where \(\sigma\) is a shift.
+
+\textbf{A huge key space.} There are \(26!\approx4\times10^{26}\)
+permutations, more than \(2^{88}\). Trying them all is impossible even
+for a computer. So brute force is out.
+
+\textbf{Yet it is easy to break.} The cipher is \emph{monoalphabetic}: E
+always becomes the same letter, say X. So the \emph{frequencies} of
+letters survive, just relabelled. English is very uneven: E ≈ 12.7\%, T
+≈ 9.1\%, A ≈ 8.2\%, O ≈ 7.5\%, \ldots, Z ≈ 0.07\%. In a long ciphertext
+the commonest letter is very probably E, the next T, and so on.
+
+\textbf{Frequency analysis, step by step.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Count each ciphertext letter.
+\item
+  Match the top few with E, T, A, O, I, N.
+\item
+  Use common pairs (TH, HE, IN, ER) and short words (THE, AND) to
+  confirm.
+\item
+  Fill in letters as you go; the text gradually becomes readable, and
+  you fix mistakes as words appear.
+\end{enumerate}
+
+\textbf{The lesson.} A large key space is necessary but not sufficient.
+A secure cipher must also \emph{hide the statistics} of the plaintext.
+That is the motivation for Vigenère (next), which uses several alphabets
+to flatten the frequencies.
+
+\textbf{Inverses.} To decrypt you need \(\sigma^{-1}\): read the key
+table backwards. If \(\sigma\) is made of swaps (pairs), then
+\(\sigma^{-1}=\sigma\) and encryption and decryption are the same
+operation, an idea that reappears in Enigma.
+
+\end{boxlesson}
 
 \textbf{In plain English.} Replace each letter by another letter
 according to a fixed scrambled alphabet (a permutation). The key is the
@@ -778,6 +860,53 @@ measures the same frequency effect.
 
 \hypertarget{the-vigenuxe8re-cipher}{%
 \subsection{The Vigenère cipher}\label{the-vigenuxe8re-cipher}}
+
+\begin{boxlesson}
+
+\textbf{The idea.} Use a \emph{keyword} of length \(n\), say MATH = (12,
+0, 19, 7). Write it repeatedly under the message and shift each letter
+by the key letter beneath it. The first letter is shifted by 12, the
+second by 0, the third by 19, the fourth by 7, the fifth by 12 again,
+and so on. Decryption subtracts the same shifts.
+
+\textbf{Why it beats frequency analysis.} The same plaintext letter is
+shifted differently depending on its position, so E might become Q in
+one place and X in another. The letter counts get mixed together and the
+histogram flattens out. Such a cipher is called \emph{polyalphabetic}.
+For about 300 years it was called ``le chiffre indéchiffrable''.
+
+\textbf{Its fatal weakness: repetition.} The shifts repeat every \(n\)
+letters. So letters \(1, 1+n, 1+2n,\dots\) are all shifted by the same
+key letter \(k_1\): together they form an ordinary Caesar cipher. The
+same goes for every other position. \textbf{Once you know \(n\),
+Vigenère splits into \(n\) separate Caesar ciphers}, each of which is
+easy.
+
+\textbf{Finding the key length.}
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Kasiski test:} look for repeated strings (three or more letters)
+  in the ciphertext. A repeat usually means the same plaintext lined up
+  with the same part of the key, so the distance between repeats is a
+  multiple of \(n\). Take the gcd of the distances.
+\item
+  \emph{Index of coincidence} (§1.5): split the text into \(n\) columns
+  for each guess of \(n\); the right \(n\) makes every column look like
+  English.
+\end{itemize}
+
+\textbf{Recovering the key.} Either attack each column by frequency
+analysis, or (as in this course) use the \emph{mutual index of
+coincidence} (§1.6) to find the differences between key letters, leaving
+just 26 candidate keywords to try.
+
+\textbf{Lesson.} Periodic structure is a weakness. The one-time pad
+(next) removes periodicity entirely by using a key as long as the
+message.
+
+\end{boxlesson}
 
 \textbf{In plain English.} Use several Caesar shifts in rotation. The
 keyword says which shift to use for each position.
@@ -1063,6 +1192,43 @@ Vigenère.
 \hypertarget{the-one-time-pad}{%
 \subsection{The one-time pad}\label{the-one-time-pad}}
 
+\begin{boxlesson}
+
+\textbf{The idea.} Use a Vigenère cipher whose key is \emph{truly
+random} and \emph{as long as the message}, and never use it again. With
+letters: add the key letters mod 26. With bits: XOR the message with the
+key (\(c=m\oplus k\), where \(\oplus\) means ``add mod 2'':
+\(0\oplus0=1\oplus1=0\), \(0\oplus1=1\oplus0=1\)).
+
+\textbf{Perfect secrecy, in plain words.} Given a ciphertext,
+\emph{every} plaintext of the same length is equally possible, because
+for each candidate message there is exactly one key that produces this
+ciphertext. If all keys are equally likely, Eve learns nothing at all
+from the ciphertext except its length. No amount of computing power
+helps. This is called \emph{perfect} or \emph{information-theoretic}
+security, and it is a theorem, not an assumption.
+
+\textbf{Why it isn't used everywhere.} The key must be (1) truly random,
+(2) at least as long as all the messages, (3) delivered to Bob in
+advance by a secure route, and (4) destroyed after use. Delivering that
+much key safely is as hard as delivering the messages. It has been used
+for diplomatic hotlines, with keys carried by courier.
+
+\textbf{Never reuse the key.} If two messages use the same key, then
+\(c\oplus c'=(m\oplus k)\oplus(m'\oplus k)=m\oplus m'\): the key
+cancels. Natural language (or images) has so much structure that
+\(m\oplus m'\) can usually be split back into \(m\) and \(m'\). And if
+Eve knows one message (e.g.~a standard header), she gets the other
+immediately. This mistake broke real Soviet traffic (the Venona
+project).
+
+\textbf{Link forward.} Stream ciphers (Chapter 3) try to imitate a
+one-time pad with a long \emph{pseudo-random} key stream generated from
+a short secret. That makes key distribution easy, but the security is no
+longer perfect: it depends on the stream being unpredictable.
+
+\end{boxlesson}
+
 \textbf{In plain English.} A Vigenère cipher whose key is completely
 random, as long as the message, and never reused.
 
@@ -1221,6 +1387,55 @@ Chapter 3.
 
 \hypertarget{the-index-of-coincidence}{%
 \subsection{The Index of Coincidence}\label{the-index-of-coincidence}}
+
+\begin{boxlesson}
+
+\textbf{The question it answers.} ``Does this string of letters look
+like English (or like an English text with its letters relabelled), or
+does it look random?''
+
+\textbf{Definition.} Pick two letters from the text at random (different
+positions). The \emph{index of coincidence} is the probability that they
+are the same letter:
+\[\operatorname{IoC}=\frac{\sum_iN_i(N_i-1)}{t(t-1)},\] where \(N_i\) is
+the number of times letter \(i\) occurs and \(t\) is the length. Reason:
+there are \(N_i(N_i-1)\) ordered ways to pick two copies of letter
+\(i\), out of \(t(t-1)\) ordered pairs overall.
+
+\textbf{The two reference values.}
+
+\begin{itemize}
+\tightlist
+\item
+  Truly random letters: each has probability \(\frac1{26}\), so a match
+  has probability \(26\times\frac1{26^2}=\frac1{26}\approx0.0385\).
+\item
+  English: \(\sum p_i^2\approx0.0656\), noticeably higher, because
+  common letters (E, T, A) match each other often.
+\end{itemize}
+
+\textbf{Key property.} Relabelling letters (any substitution, including
+a Caesar shift) does not change the IoC, because it only permutes the
+counts \(N_i\). So a Caesar-shifted English text still has IoC ≈ 0.0656.
+
+\textbf{Finding the Vigenère key length.} For a guess \(n\), split the
+ciphertext into \(n\) columns (positions \(1, 1+n, \dots\);
+\(2, 2+n,\dots\); \ldots) and compute each column's IoC.
+
+\begin{itemize}
+\tightlist
+\item
+  If \(n\) is right, each column is a Caesar shift of English: IoC ≈
+  0.066 in every column.
+\item
+  If \(n\) is wrong, each column mixes several shifts: IoC ≈ 0.04.
+\end{itemize}
+
+Look at the pattern over all columns, not one value; short columns are
+noisy. Multiples of the true length also score well, so choose the
+smallest \(n\) that works.
+
+\end{boxlesson}
 
 \textbf{In plain English.} The IoC measures how ``lumpy'' the letter
 counts are: the chance that two letters picked at random from the text
@@ -1398,6 +1613,41 @@ MutIoC (§1.6) compares two strings to recover the keyword.
 \hypertarget{the-mutual-index-of-coincidence}{%
 \subsection{The Mutual Index of
 Coincidence}\label{the-mutual-index-of-coincidence}}
+
+\begin{boxlesson}
+
+\textbf{The question it answers.} ``Are these two strings encrypted with
+the \emph{same} Caesar shift?'' Once we know the key length, this lets
+us find how the key letters relate to each other.
+
+\textbf{Definition.} Pick one letter from string \(s\) and one from
+string \(r\) at random. The mutual index is the probability they match:
+\[\operatorname{MutIoC}(s,r)=\frac{\sum_iN_i(s)\,N_i(r)}{|s|\,|r|}.\]
+
+\textbf{Reference values.} If \(s\) and \(r\) are both English shifted
+by the \emph{same} amount, their histograms line up: MutIoC ≈ 0.066. If
+they are shifted by \emph{different} amounts, the peaks are misaligned:
+MutIoC ≈ 0.04.
+
+\textbf{How it finds key differences.} Column \(i\) is English shifted
+by \(k_i\); column \(j\) by \(k_j\). Shift column \(j\) further by
+\(\beta\) (for each \(\beta=0,\dots,25\)) and compute MutIoC with column
+\(i\). The peak occurs when both have the same total shift, i.e.~when
+\(\beta\equiv k_i-k_j\). So each peak gives one equation
+\(k_i-k_j\equiv\beta\pmod{26}\).
+
+\textbf{Solving for the key.} Set \(k_1=\lambda\) and express all other
+\(k_j\) in terms of \(\lambda\). Any extra equation is a
+\emph{consistency check} (it should agree; if not, one table entry was
+wrong). The equations only fix \emph{differences}, so there are 26
+candidate keys (one for each \(\lambda\)). Decrypt a few letters with
+each, or look for a real word: exactly one will read as English.
+
+\textbf{Why this is easier than frequency analysis on each column.}
+Columns can be short, and short frequency counts are unreliable.
+Comparing columns with each other uses all the data at once.
+
+\end{boxlesson}
 
 \textbf{In plain English.} The MutIoC compares \emph{two} strings: the
 chance that a random letter from one equals a random letter from the
@@ -1640,6 +1890,59 @@ Enigma}\label{mechanical-cryptography-enigma}}
 
 \hypertarget{the-enigma-cipher}{%
 \subsection{The Enigma cipher}\label{the-enigma-cipher}}
+
+\begin{boxlesson}
+
+\textbf{What Enigma was.} An electro-mechanical cipher machine used by
+Germany in World War II. Pressing a key lit up the encrypted letter.
+Each press also rotated the rotors, so the substitution changed from
+letter to letter.
+
+\textbf{The parts, in order the signal meets them.}
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Plugboard} \(\pi\): up to 13 cables, each swapping a pair of
+  letters.
+\item
+  \emph{Rotors} \(\rho\): three wired wheels, each a fixed permutation
+  of 26 letters. The right one steps on every key press, like an
+  odometer, with the others stepping occasionally.
+\item
+  \emph{Reflector} \(R\): swaps letters in 13 fixed pairs and sends the
+  signal back through the rotors and plugboard.
+\end{itemize}
+
+\textbf{The formula.} On the \(i\)th letter, the substitution is
+\(\sigma_i=\pi^{-1}\rho_i^{-1}R\rho_i\pi\). This is a \emph{conjugate}
+of \(R\): the same ``pairing'' structure as \(R\), just relabelled.
+
+\textbf{Two consequences of the reflector.}
+
+\begin{enumerate}
+\tightlist
+\item
+  \(\sigma_i\) is a product of 13 swaps, so \(\sigma_i^2=\) identity.
+  \textbf{Encrypting twice gives back the plaintext}: the same machine
+  settings decrypt. That was convenient for operators.
+\item
+  Since \(R\) has no fixed letters, \(\sigma_i\) doesn't either:
+  \textbf{no letter is ever encrypted to itself}. This was a serious
+  weakness. A guessed piece of plaintext (a \emph{crib}, such as WETTER,
+  ``weather'') can be ruled out at any position where a letter lines up
+  with itself.
+\end{enumerate}
+
+\textbf{Counting settings.} Multiply the independent choices. Plugboard
+with \(m\) cables: choose the \(2m\) letters, \(\binom{26}{2m}\) ways,
+then pair them, \((2m-1)(2m-3)\cdots1\) ways. Rotors: order matters, so
+\(8\times7\times6\) for three of eight; starting positions \(26^3\). The
+total is astronomically large, yet the structure (no self-encryption,
+known cribs, operator habits) let the codebreakers at Bletchley Park
+read the traffic.
+
+\end{boxlesson}
 
 \textbf{In plain English.} Enigma is an electrical machine that applies
 a \emph{different} substitution cipher to every letter, because its
@@ -1925,6 +2228,55 @@ registers}\label{linear-feedback-shift-registers}}
 \hypertarget{the-basics}{%
 \subsection{The basics}\label{the-basics}}
 
+\begin{boxlesson}
+
+\textbf{The goal.} Imitate a one-time pad using a short secret: generate
+a long, random-looking stream of bits \(s_0,s_1,s_2,\dots\) and XOR it
+with the message. That is a \emph{stream cipher}. A \textbf{linear
+feedback shift register (LFSR)} is the simplest generator.
+
+\textbf{How an LFSR works.} It holds \(n\) bits, the \emph{state}
+\((a_i,\dots,a_{i+n-1})\). On each tick:
+
+\begin{enumerate}
+\tightlist
+\item
+  output the left-most bit \(a_i\);
+\item
+  compute a new bit as the XOR of some chosen positions, the
+  \emph{taps};
+\item
+  shift everything one place left and put the new bit at the right.
+\end{enumerate}
+
+\textbf{The recurrence.} With taps \(b=(b_0,\dots,b_{n-1})\) (1 means
+``use this position''),
+\[a_{i+n}=b_0a_i\oplus b_1a_{i+1}\oplus\dots\oplus b_{n-1}a_{i+n-1}.\]
+Always write this down before simulating; it prevents most mistakes.
+
+\textbf{Example.} Length 4, taps \((1,0,0,1)\): new bit = first ⊕ last.
+From 0001: new bit \(0\oplus1=1\), next state 0011; then 0111; then
+1111; then 1110; \ldots{} The output stream is the left bits: 0, 0, 0,
+1, 1, \ldots{}
+
+\textbf{Why it must repeat.} There are only \(2^n\) possible states and
+each state determines the next. So eventually a state repeats and from
+then on the stream is periodic. The all-zero state is stuck forever, so
+a good LFSR cycles through all \(2^n-1\) non-zero states: period
+\(2^n-1\).
+
+\textbf{Encryption and decryption.} \(c=m\oplus s\) bit by bit; decrypt
+with the same stream, since \(s\oplus s=0\). Text is first turned into
+bits with ASCII (8 bits per character), pictures with 1 = black, 0 =
+white.
+
+\textbf{Security warning.} LFSRs are fast and statistically good, but
+\emph{linear}: from about \(2n\) consecutive output bits, Eve can solve
+linear equations for the taps and predict everything. Real stream
+ciphers combine LFSRs non-linearly.
+
+\end{boxlesson}
+
 \textbf{In plain English.} An LFSR is a row of \(n\) bits. At each step
 it outputs the leftmost bit, shifts everything left, and puts a new bit
 on the right. The new bit is the XOR of some chosen positions, called
@@ -2152,6 +2504,53 @@ state is stuck with period 1.)
 
 \hypertarget{the-main-theorem}{%
 \subsection{The main theorem}\label{the-main-theorem}}
+
+\begin{boxlesson}
+
+\textbf{Turning bits into algebra.} The tap vector gives the
+\emph{characteristic polynomial}
+\[c_b(x)=x^n+b_{n-1}x^{n-1}+\dots+b_1x+b_0\] over \(\mathbb F_2\)
+(coefficients 0 or 1, arithmetic mod 2, so \(1+1=0\) and \(-1=1\)).
+
+\textbf{The main theorem (irreducible case).} If \(c_b(x)\) is
+irreducible, every non-zero fill has the same period \(j\), namely the
+smallest \(j\ge1\) such that \(c_b(x)\) divides \(x^j+1\). Moreover
+\(j\) divides \(2^n-1\).
+
+\textbf{Why (intuition).} One step of the LFSR is ``multiply by \(x\)''
+in the world of polynomials modulo \(c_b(x)\). When \(c_b\) is
+irreducible, that world is a \emph{field} with \(2^n\) elements, whose
+non-zero elements form a group of size \(2^n-1\). Returning to the start
+after \(j\) steps means \(x^j=1\) there, i.e.~\(c_b\mid x^j-1=x^j+1\).
+Lagrange's theorem says the order of \(x\) divides the group size
+\(2^n-1\).
+
+\textbf{Testing irreducibility (small degrees).}
+
+\begin{itemize}
+\tightlist
+\item
+  Degree 2 or 3: irreducible ⟺ no roots, i.e.~\(c(0)=1\) and \(c(1)=1\)
+  (odd number of terms).
+\item
+  Degree 4: no roots \emph{and} not equal to \((x^2+x+1)^2=x^4+x^2+1\),
+  the only product of two irreducible quadratics.
+\end{itemize}
+
+\textbf{Finding the period.} List the divisors of \(2^n-1\) in
+increasing order and test \(c_b\mid x^j+1\). Useful factorisations:
+\(x^3+1=(x+1)(x^2+x+1)\), \(x^5+1=(x+1)(x^4+x^3+x^2+x+1)\), \(x^{15}+1\)
+contains all irreducible quartics except \(x^4+x^3+x^2+x+1\).
+
+\textbf{Maximum period.} Period \(2^n-1\) happens exactly when \(c_b\)
+is \emph{primitive}. For \(n=4\): \(x^4+x+1\) and \(x^4+x^3+1\) (period
+15), but not \(x^4+x^3+x^2+x+1\) (period 5).
+
+\textbf{Reducible case.} If \(c_b\) factors, different fills can have
+different periods; all periods divide the order of the update matrix.
+Then you simulate.
+
+\end{boxlesson}
 
 \textbf{In plain English.} The period is controlled by a polynomial
 built from the taps. When that polynomial cannot be factorised, every
@@ -2468,6 +2867,53 @@ mathematical problem}.
 \subsection{Diffie--Hellman key
 exchange}\label{diffiehellman-key-exchange}}
 
+\begin{boxlesson}
+
+\textbf{The problem it solves.} Alice and Bob have never met and can
+only talk over a public channel. How can they agree on a secret key?
+Diffie and Hellman (1976) showed it's possible: the birth of
+\emph{public-key} cryptography.
+
+\textbf{The tool: modular powers are one-way.} Fix a prime \(p\) and a
+\emph{primitive root} \(g\) (its powers \(g,g^2,\dots,g^{p-1}\) run
+through all non-zero residues). Computing \(g^k\bmod p\) is fast, by
+square-and-multiply. But going back, finding \(k\) from \(g^k\), the
+\textbf{discrete logarithm}, is believed to be very hard for large
+\(p\).
+
+\textbf{The protocol.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Publicly agree on \(p\) and \(g\).
+\item
+  Alice picks a secret \(k_A\) and sends \(c_A=g^{k_A}\). Bob picks
+  \(k_B\) and sends \(c_B=g^{k_B}\).
+\item
+  Alice computes \(c_B^{k_A}=g^{k_Ak_B}\); Bob computes
+  \(c_A^{k_B}=g^{k_Ak_B}\). They share the same number.
+\end{enumerate}
+
+\textbf{Why Eve is stuck.} She sees \(p,g,g^{k_A},g^{k_B}\) but wants
+\(g^{k_Ak_B}\). Multiplying gives \(g^{k_A+k_B}\), the wrong thing. She
+seems to need a discrete log.
+
+\textbf{Why a primitive root.} If \(g\) had small order, \(g^{k_Ak_B}\)
+could take only a few values and Eve could try them all. Test: \(g\) is
+primitive mod \(p\) ⟺ \(g^{(p-1)/q}\ne1\) for every prime \(q\) dividing
+\(p-1\).
+
+\textbf{What DH doesn't do.} It doesn't prove who you're talking to. A
+``man in the middle'' can run one exchange with Alice and another with
+Bob, relaying and reading everything. The fix is to sign the exchanged
+values (§4.4).
+
+\textbf{Exam technique.} Write out the squares of \(g\) once, reuse
+them, and compute the shared key \emph{both ways} as a check.
+
+\end{boxlesson}
+
 \textbf{In plain English.} Alice and Bob each mix a secret exponent into
 a public base. They swap the results in public, and each applies their
 own secret again. Both end up with \(g^{k_Ak_B}\), while Eve only sees
@@ -2703,6 +3149,50 @@ Chapter 6 rely on.
 \hypertarget{rsa}{%
 \subsection{RSA}\label{rsa}}
 
+\begin{boxlesson}
+
+\textbf{The setup (Bob makes keys).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Choose two large primes \(p,q\); let \(N=pq\).
+\item
+  Compute \(\varphi(N)=(p-1)(q-1)\): the number of residues mod \(N\)
+  coprime to \(N\).
+\item
+  Choose \(e\) with \(\gcd(e,\varphi(N))=1\).
+\item
+  Compute \(d=e^{-1}\bmod\varphi(N)\) by extended Euclid.
+\end{enumerate}
+
+Public key: \((N,e)\). Private key: \(d\) (and \(p,q\), which are then
+destroyed or kept secret).
+
+\textbf{Encrypt and decrypt.} Anyone encrypts \(m\) (a number \(<N\)) as
+\(c=m^e\bmod N\). Bob decrypts with \(m=c^d\bmod N\).
+
+\textbf{Why it works.} \(ed=1+k\varphi(N)\) for some \(k\). By Euler's
+theorem \(m^{\varphi(N)}\equiv1\) (when \(\gcd(m,N)=1\)), so
+\(c^d=m^{ed}=m\cdot(m^{\varphi(N)})^k\equiv m\).
+
+\textbf{Why it's secure (we believe).} To find \(d\), Eve needs
+\(\varphi(N)\). Knowing \(\varphi(N)\) and \(N\) is equivalent to
+knowing \(p\) and \(q\) (they're the roots of \(x^2-(N-\varphi+1)x+N\)).
+So breaking RSA this way means \textbf{factoring \(N\)}, which is
+believed hard for 600-digit numbers.
+
+\textbf{Making decryption faster (CRT).} Compute \(c^d\) mod \(p\) and
+mod \(q\) separately, where you can reduce the exponent mod \(p-1\) and
+\(q-1\) (Fermat), then combine with the Chinese remainder theorem.
+Numbers are half the size, so it's about four times faster.
+
+\textbf{Practical rules.} \(p,q\) random and not close together; never
+share \(N\) between users; never encrypt small messages with small \(e\)
+without padding. Each of these has a matching attack (§4.5).
+
+\end{boxlesson}
+
 \textbf{In plain English.} Anyone can encrypt by raising to a public
 power \(e\) mod \(N\). Undoing it needs \(d\), and computing \(d\) needs
 \(\varphi(N)=(p-1)(q-1)\), i.e.~the factorisation of \(N\). That is the
@@ -2891,6 +3381,50 @@ factoring attacks (Chapter 5).
 know how to use
 it)}\label{el-gamal-the-scheme-is-on-the-useful-information-sheet-know-how-to-use-it}}
 
+\begin{boxlesson}
+
+\textbf{The idea.} Turn Diffie--Hellman into encryption. Alice's public
+key is a DH ``half'': \(h=g^k\), with \(k\) secret. To send \(m\), Bob
+runs his half of DH on the fly.
+
+\textbf{The scheme.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Bob picks a fresh random \(s\) (used once).
+\item
+  He sends \(c_1=g^s\) (the ``hint'') and \(c_2=m\cdot h^s\) (the
+  message hidden behind a \emph{mask} \(h^s=g^{ks}\)).
+\item
+  Alice computes the mask herself from the hint: \(c_1^k=g^{sk}\).
+\item
+  She removes it: \(m=c_2\cdot(c_1^k)^{-1}\).
+\end{enumerate}
+
+\textbf{Why it's secure.} Eve sees \(g,h=g^k,c_1=g^s\) and needs the
+mask \(g^{ks}\): exactly the Diffie--Hellman problem.
+
+\textbf{Randomised encryption.} The same \(m\) encrypts differently each
+time (different \(s\)). That's a strength: Eve can't spot repeated
+messages. But \textbf{\(s\) must never be reused}: if two messages share
+\(s\), they share the mask, so \(c_2/c_2'=m/m'\); knowing one message
+reveals the other.
+
+\textbf{Works in any cyclic group.} Only ``multiply, power, invert'' are
+used, so El-Gamal works in \((\mathbb Z/p)^\times\), on elliptic curves,
+etc. Security depends on how hard discrete logs are in that group. In
+the additive group \(\mathbb Z/N\), ``\(g^k\)'' is just \(kg\), and
+division recovers \(k\) instantly, so it's useless there.
+
+\textbf{Cost.} The ciphertext is two group elements, twice the length of
+the message.
+
+\textbf{Exam tip.} The final step needs a modular inverse; compute it by
+Euclid and check by multiplying.
+
+\end{boxlesson}
+
 \textbf{In plain English.} This is Diffie--Hellman turned into a cipher.
 Bob creates a fresh one-off DH key \(h^s\) and uses it to mask the
 message by multiplication. Alice can remove the mask because she knows
@@ -3056,6 +3590,49 @@ presented.} Use \((\mathbb Z/p)^\times\) or elliptic curves, never
 
 \hypertarget{digital-signatures}{%
 \subsection{Digital signatures}\label{digital-signatures}}
+
+\begin{boxlesson}
+
+\textbf{What a signature must do.} Prove that a message came from Alice
+and wasn't changed, in a way anyone can check but nobody else can forge.
+Signing uses Alice's \emph{private} key; verifying uses her
+\emph{public} key --- the reverse of encryption.
+
+\textbf{RSA signatures.} Alice signs \(m_0\) by computing
+\(m_1=m_0^d\bmod N\). Anyone verifies by checking \(m_1^e\equiv m_0\).
+Only someone with \(d\) could produce \(m_1\). In practice Alice signs a
+\emph{hash} \(H(m)\) (a short fingerprint of the message), which keeps
+signatures short and stops forgeries made by multiplying old signatures
+together.
+
+\textbf{El-Gamal signatures.} Public \(p,g,h=g^k\). To sign \(m_0\):
+
+\begin{enumerate}
+\tightlist
+\item
+  pick a random \(s\) coprime to \(p-1\); set \(m_1=g^s\bmod p\);
+\item
+  solve \(k\,m_1+s\,m_2\equiv m_0\pmod{p-1}\) for \(m_2\),
+  i.e.~\(m_2=(m_0-km_1)s^{-1}\bmod(p-1)\).
+\end{enumerate}
+
+The signature is \((m_1,m_2)\). Verify by checking
+\(h^{m_1}m_1^{m_2}\equiv g^{m_0}\pmod p\).
+
+\textbf{Why verification works.}
+\(h^{m_1}m_1^{m_2}=g^{km_1}g^{sm_2}=g^{km_1+sm_2}\), and the exponent
+equals \(m_0\) modulo \(p-1\) --- which is all that matters, because
+\(g^{p-1}=1\). \textbf{That is why \(m_2\) is computed mod \(p-1\), not
+mod \(p\).} Mixing them up is the most common exam slip.
+
+\textbf{Reusing \(s\) is fatal.} Two signatures with the same \(s\) give
+two linear equations in the unknowns \(s\) and \(k\), which Eve can
+solve to get the private key.
+
+\textbf{Link.} Signatures fix the man-in-the-middle problem of
+Diffie--Hellman: sign the values you exchange.
+
+\end{boxlesson}
 
 \textbf{In plain English.} A signature proves \emph{who} sent a message.
 Only Alice can do something with her \textbf{private} key, and anyone
@@ -3271,6 +3848,60 @@ key. \textbf{Leads to:} the weak-key bank (§4.5).
 \subsection{Hard problems and weak keys (unseen-question
 bank)}\label{hard-problems-and-weak-keys-unseen-question-bank}}
 
+\begin{boxlesson}
+
+\textbf{Every public-key scheme rests on a hard problem.}
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+scheme & hard problem it relies on \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+RSA & factoring \(N\) (equivalently finding \(\varphi(N)\)) \\
+Diffie--Hellman & computing \(g^{ab}\) from \(g^a,g^b\) \\
+El-Gamal & the same DH problem \\
+signatures & forging without the private exponent \\
+\end{longtable}
+
+\textbf{``Hard'' means hard in general, not always.} Badly chosen keys
+make the problem easy. Exams love ``show this key is weak'' questions.
+Common weaknesses:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\(p\) and \(q\) close together:} Fermat's method factors \(N\)
+  almost instantly (§5.2).
+\item
+  \textbf{Two users share a prime:} \(\gcd(N_1,N_2)\) reveals it.
+\item
+  \textbf{Small \(e\), small \(m\):} if \(m^e<N\), then \(c=m^e\)
+  exactly, and Eve takes an ordinary \(e\)th root.
+\item
+  \textbf{Same message, same \(N\), coprime exponents \(e_1,e_2\):}
+  Bezout \(ae_1+be_2=1\) gives \(m=c_1^ac_2^b\) (common-modulus attack).
+\item
+  \textbf{Reused El-Gamal \(s\):} ratios of ciphertexts reveal ratios of
+  messages.
+\item
+  \textbf{Generator of small order:} brute force over the few possible
+  keys.
+\end{itemize}
+
+\textbf{How to answer.} (1) Name the hard problem. (2) Identify which
+feature of this key breaks it. (3) \textbf{Demonstrate with the given
+numbers}: actually factor \(N\) or recover \(m\). The demonstration is
+where most marks are.
+
+\textbf{Looking ahead.} Chapters 5 and 6 study the general attacks
+(factoring and discrete log algorithms), which tell us how big keys must
+be. Chapter 7 deals with quantum computers, which would break all of
+these.
+
+\end{boxlesson}
+
 \begin{itemize}
 \tightlist
 \item
@@ -3418,6 +4049,27 @@ factors than testing every possibility.
 \hypertarget{trial-division}{%
 \subsection{Trial division}\label{trial-division}}
 
+\begin{boxlesson}
+
+\textbf{The simplest factoring method.} Divide \(N\) by 2, 3, 5, 7,
+\ldots{} until something divides exactly.
+
+\textbf{Why you can stop at \(\sqrt N\).} If \(N=ab\) with \(1<a\le b\),
+then \(a\cdot a\le a\cdot b=N\), so \(a\le\sqrt N\). So a composite
+number \emph{always} has a prime factor at most \(\sqrt N\). If no prime
+up to \(\sqrt N\) divides \(N\), then \(N\) is prime.
+
+\textbf{Quick divisibility tricks.} 2: last digit even. 3: digit sum
+divisible by 3. 5: last digit 0 or 5. 11: alternating digit sum
+divisible by 11. For 7, 13, 17, \ldots{} just divide.
+
+\textbf{Cost.} Up to about \(\sqrt N\) divisions. For a 600-digit RSA
+modulus that is around \(10^{300}\), utterly impossible. Trial division
+only removes small factors; the cleverer methods below exist because
+it's so slow.
+
+\end{boxlesson}
+
 \textbf{In plain English.} Try dividing by each prime in turn, stopping
 at \(\sqrt N\).
 
@@ -3499,6 +4151,35 @@ method (§5.2) is fast when \(p\approx q\).
 
 \hypertarget{fermats-method}{%
 \subsection{Fermat's method}\label{fermats-method}}
+
+\begin{boxlesson}
+
+\textbf{The idea.} If \(N=a^2-b^2\), then \(N=(a-b)(a+b)\), a
+factorisation. Every odd \(N=pq\) can be written this way:
+\(a=\frac{p+q}2\), \(b=\frac{q-p}2\).
+
+\textbf{The search.} Try \(b=1,2,3,\dots\) and test whether \(N+b^2\) is
+a perfect square. When it is, say \(a^2\), you have \(N=(a-b)(a+b)\).
+Equivalently, start at \(a=\lceil\sqrt N\rceil\) and test whether
+\(a^2-N\) is a square.
+
+\textbf{When it is fast.} The number of steps is about
+\(b=\frac{q-p}2\). If \(p\) and \(q\) are close, \(b\) is small and the
+method finishes in a few steps, even for huge \(N\). \textbf{Lesson for
+RSA: don't choose \(p\) and \(q\) close together.}
+
+\textbf{Recognising squares by hand.} Know squares up to about
+\(100^2\). Squares end in 0, 1, 4, 5, 6 or 9, so anything ending in 2,
+3, 7, 8 can be skipped instantly.
+
+\textbf{The deeper idea: Fermat mod \(N\).} It is enough to find
+\(a^2\equiv b^2\pmod N\) with \(a\not\equiv\pm b\). Then \(N\) divides
+\((a-b)(a+b)\) but neither factor alone, so \(\gcd(a-b,N)\) is a proper
+factor. Pollard rho, Dixon's method and the most powerful modern methods
+(quadratic and number field sieves) are all clever ways of
+\emph{manufacturing} such congruences.
+
+\end{boxlesson}
 
 \textbf{In plain English.} If \(N=a^2-b^2\), then \(N=(a-b)(a+b)\). When
 \(p\) and \(q\) are close, \(b=\frac{q-p}2\) is small, so a short search
@@ -3601,6 +4282,39 @@ are.
 \hypertarget{the-pollard-rho-method-for-factoring-memorise}{%
 \subsection{The Pollard rho method for factoring
 (memorise)}\label{the-pollard-rho-method-for-factoring-memorise}}
+
+\begin{boxlesson}
+
+\textbf{The idea.} Walk pseudo-randomly through numbers mod \(N\) using
+\(x\mapsto x^2+1\). Secretly, the walk also happens mod the unknown
+prime \(p\). Mod \(p\) there are only \(p\) values, so the walk must
+repeat after roughly \(\sqrt p\) steps (the \emph{birthday paradox}: in
+a room of 23 people, two probably share a birthday). Mod \(N\) it takes
+far longer to repeat.
+
+\textbf{Detecting the repeat without knowing \(p\).} If
+\(x_i\equiv x_j\pmod p\) but not mod \(N\), then \(p\) divides
+\(x_i-x_j\) but \(N\) doesn't, so \(\gcd(x_i-x_j,N)=p\). We look for a
+gcd bigger than 1.
+
+\textbf{Floyd's tortoise and hare.} Checking every pair is slow. Instead
+move a tortoise \(x\) one step at a time and a hare \(y\) two steps at a
+time. Once both are on the cycle, the hare gains one step per tick and
+must land on the tortoise. So we only compute one gcd per step:
+\(\gcd(|x_i-y_i|,N)\).
+
+\textbf{The name.} Drawn out, the walk mod \(p\) is a tail leading into
+a loop, like the Greek letter ρ.
+
+\textbf{Cost.} About \(\sqrt p\le N^{1/4}\) steps, much better than
+trial division's \(\sqrt N\). If the gcd ever comes out as \(N\) itself
+(both primes found at once), restart with a different function or start
+value.
+
+\textbf{Exam technique.} Use a table: step, \(x\), \(y\), \(|x-y|\),
+gcd. Reduce mod \(N\) after every squaring.
+
+\end{boxlesson}
 
 \textbf{In plain English.} Iterate a ``random-looking'' map
 \(f(x)=x^2+1\) mod \(N\). Secretly, the sequence also lives mod \(p\),
@@ -3747,6 +4461,46 @@ to:} Pollard rho for discrete logs (§6.3) uses the same collision idea.
 \hypertarget{dixons-method-on-the-useful-information-sheet}{%
 \subsection{Dixon's method (on the Useful Information
 sheet)}\label{dixons-method-on-the-useful-information-sheet}}
+
+\begin{boxlesson}
+
+\textbf{The goal.} Manufacture \(a^2\equiv b^2\pmod N\) with
+\(a\not\equiv\pm b\), then use \(\gcd(a-b,N)\).
+
+\textbf{Smooth numbers.} A number is \emph{\(B\)-smooth} if all its
+prime factors are at most \(B\). The \emph{factor base} is the list of
+primes up to \(B\).
+
+\textbf{Step 1: collect relations.} For various \(a\) (usually just
+above \(\sqrt N\) so \(a^2\bmod N\) is small), compute \(a^2\bmod N\)
+and keep it only if it is \(B\)-smooth. Record its exponent vector,
+e.g.~\(200=2^3\cdot5^2\) gives (3, 0, 2) over the base (2, 3, 5).
+
+\textbf{Step 2: combine to get a square.} A product of these numbers is
+a perfect square when every prime appears to an even power. So only the
+exponents \emph{mod 2} matter: (3, 0, 2) becomes (1, 0, 0). We want a
+set of rows whose mod-2 vectors add to zero --- linear algebra over
+\(\mathbb F_2\). With more relations than primes, such a set always
+exists.
+
+\textbf{Step 3: the congruence.} Multiply the chosen \(a\)'s to get the
+left side \(a\); take the square root of the product of the chosen
+\(a^2\bmod N\) values (halve the exponents) to get \(b\). Then
+\(a^2\equiv b^2\).
+
+\textbf{Step 4: gcd.} \(\gcd(a-b,N)\). If it's 1 or \(N\) (because
+\(a\equiv\pm b\)), try a different combination.
+
+\textbf{Spotting combinations by eye.} Two rows with the \emph{same}
+mod-2 vector always combine; so does a row that is already all-even (a
+square on its own).
+
+\textbf{Choosing \(B\).} Small \(B\): few smooth numbers, long search.
+Large \(B\): big linear algebra. Balancing the two is the art behind the
+quadratic sieve, the fastest general method for numbers up to about 100
+digits.
+
+\end{boxlesson}
 
 \textbf{In plain English.} Collect squares \(a^2\bmod N\) that factor
 completely into small primes. Then multiply together a selection whose
@@ -3989,6 +4743,25 @@ discrete logs.
 \hypertarget{brute-force}{%
 \subsection{Brute force}\label{brute-force}}
 
+\begin{boxlesson}
+
+\textbf{The discrete log problem.} In a cyclic group with generator
+\(g\), given \(h\), find \(k\) with \(g^k=h\). Example: in
+\((\mathbb Z/101)^\times\), \(\operatorname{dlog}_237=56\) because
+\(2^{56}\equiv37\).
+
+\textbf{Brute force.} Compute \(g,g^2,g^3,\dots\) until you hit \(h\).
+Each step is one multiplication, so up to \(|G|\) steps. Fine for tiny
+groups, impossible for groups of size \(2^{256}\).
+
+\textbf{Why it matters.} It is the baseline: Diffie--Hellman and
+El-Gamal are only secure if every attack is far slower than we can
+afford. The next methods reduce the cost to about \(\sqrt{|G|}\), and
+index calculus does even better in \((\mathbb Z/p)^\times\) --- which is
+why real key sizes are so large.
+
+\end{boxlesson}
+
 Compute \(g,g^2,g^3,\dots\) until you reach \(h\): \(O(|G|)\) steps.
 Example 6.1: in \((\mathbb Z/37)^\times\) with \(g=5\) and \(h=18\), the
 powers are 5, 25, 14, 33, 17, 11, \textbf{18}, so
@@ -4016,6 +4789,41 @@ giant-step (§6.2) cuts the work to \(\sqrt{|G|}\).
 \hypertarget{baby-step-giant-step-memorise}{%
 \subsection{Baby-step giant-step
 (memorise)}\label{baby-step-giant-step-memorise}}
+
+\begin{boxlesson}
+
+\textbf{The trick: meet in the middle.} Choose \(m\approx\sqrt{|G|}\)
+and write the unknown exponent as \(k=i+jm\) with \(0\le i,j<m\). Then
+\[g^k=h\iff g^i=h\cdot(g^{-m})^j.\] The left side only involves small
+\(i\); the right side only involves \(j\).
+
+\textbf{The steps.}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Baby steps:} compute and store \(g^0,g^1,\dots,g^{m-1}\) in a
+  table.
+\item
+  \textbf{Giant-step multiplier:} compute \(x=g^{-m}\) (find \(g^m\),
+  then invert it with Euclid).
+\item
+  \textbf{Giant steps:} compute \(h,\ hx,\ hx^2,\dots\) and after each,
+  look it up in the table.
+\item
+  \textbf{Match:} if \(hx^j=g^i\), then \(k=i+jm\).
+\end{enumerate}
+
+\textbf{Why it's faster.} About \(m\) baby steps and at most \(m\) giant
+steps: roughly \(2\sqrt{|G|}\) work instead of \(|G|\). The price is
+memory to store the table: a \emph{time--memory trade-off}.
+
+\textbf{Common slips.} Using \(p\) instead of \(|G|=p-1\) to choose
+\(m\); multiplying by \(g^m\) instead of \(g^{-m}\); forgetting that
+baby steps start at \(g^0=1\). Always check your final \(k\) by
+computing \(g^k\).
+
+\end{boxlesson}
 
 \textbf{In plain English.} Write the unknown exponent as \(k=i+jm\) with
 both \(i,j<m\approx\sqrt{|G|}\). Make a short table of \(g^i\) (baby
@@ -4161,6 +4969,38 @@ Pollard rho (§6.3) and index calculus (§6.4).
 \subsection{Pollard rho for discrete logs (on the Useful Information
 sheet)}\label{pollard-rho-for-discrete-logs-on-the-useful-information-sheet}}
 
+\begin{boxlesson}
+
+\textbf{The idea.} Like rho for factoring: walk pseudo-randomly until a
+value repeats, but keep track of \emph{how} each value was built. Every
+value is \(x=g^ah^b\) for known \(a,b\).
+
+\textbf{The walk (three-region rule).} Split the residues into three
+roughly equal parts. If \(x\) is in the first part, multiply by \(g\)
+(\(a\to a+1\)); second part, square (\(a\to2a\), \(b\to2b\)); third
+part, multiply by \(h\) (\(b\to b+1\)). All exponents are mod
+\(|G|=p-1\).
+
+\textbf{The collision gives an equation.} If \(g^ah^b=g^{a'}h^{b'}\),
+then with \(h=g^k\): \(a+bk\equiv a'+b'k\pmod{p-1}\), i.e.
+\[(b-b')k\equiv a'-a\pmod{p-1}.\] One linear congruence in the unknown
+\(k\).
+
+\textbf{Solving it.} If \(\gcd(b-b',p-1)=1\), invert and multiply. If
+the gcd is \(t>1\), the congruence has \(t\) solutions mod \(p-1\) (or
+none): divide through by \(t\), solve mod \(\frac{p-1}t\), list the
+\(t\) candidates and test each with \(g^k\).
+
+\textbf{Why it's good.} Like baby-step giant-step it needs about
+\(\sqrt{p}\) steps, but almost no memory (just the current values, or
+tortoise and hare).
+
+\textbf{Exam technique.} Use a table with columns \(i\), \(x_i\), which
+rule, \(a_i\), \(b_i\). Stop at the first repeated \(x\) and write the
+congruence.
+
+\end{boxlesson}
+
 \textbf{In plain English.} Wander through elements of the form
 \(x=g^ah^b\) using a fixed ``random'' rule, recording \(a\) and \(b\).
 When an element repeats, two different expressions
@@ -4263,6 +5103,41 @@ mod \(p-1\). \textbf{Leads to:} index calculus (§6.4).
 \hypertarget{index-calculus-on-the-useful-information-sheet}{%
 \subsection{Index calculus (on the Useful Information
 sheet)}\label{index-calculus-on-the-useful-information-sheet}}
+
+\begin{boxlesson}
+
+\textbf{The analogy.} Index calculus is Dixon's method for logs. The
+discrete log turns multiplication into addition:
+\(\operatorname{dlog}(xy)=\operatorname{dlog}x+\operatorname{dlog}y\pmod{p-1}\).
+So if we know the logs of small primes, we know the log of any smooth
+number.
+
+\textbf{Stage 1: logs of the factor base.} Compute powers \(g^a\bmod p\)
+and keep those that factor over small primes,
+e.g.~\(g^{10}\equiv21=3\cdot7\). Each gives a linear equation:
+\(10\equiv\operatorname{dlog}3+\operatorname{dlog}7\pmod{p-1}\). Collect
+enough equations and solve for all the \(\operatorname{dlog}\)'s of the
+small primes.
+
+\textbf{Stage 2: the target.} Find \(s\) such that \(h\cdot g^s\) is
+smooth, factor it, and add up the known logs:
+\(\operatorname{dlog}h+s\equiv\sum e_i\operatorname{dlog}p_i\).
+
+\textbf{Non-invertible coefficients.} Working mod \(p-1\) (which is
+even), you can't always divide. If a relation gives
+\(3x\equiv6\pmod{36}\), you only learn \(x\equiv2\pmod{12}\): three
+candidates. Use another relation, or test candidates with \(g^x\).
+
+\textbf{Why it's faster.} Its running time is \emph{sub-exponential},
+far better than \(\sqrt p\). That's why DH in \((\mathbb Z/p)^\times\)
+needs primes of 2048+ bits.
+
+\textbf{Why it doesn't work everywhere.} It needs ``small primes'' and
+unique factorisation. In elliptic-curve groups there is nothing like
+that, so only \(\sqrt{|G|}\) methods apply, and much smaller keys
+suffice.
+
+\end{boxlesson}
 
 \textbf{In plain English.} First find the dlogs of the small primes (the
 ``factor base'') by collecting smooth powers of \(g\) and solving linear
@@ -4483,6 +5358,46 @@ polynomial time. Schemes based on \textbf{lattice problems} and
 \hypertarget{knapsack-schemes-scheme-on-the-useful-information-sheet}{%
 \subsection{Knapsack schemes (scheme on the Useful Information
 sheet)}\label{knapsack-schemes-scheme-on-the-useful-information-sheet}}
+
+\begin{boxlesson}
+
+\textbf{The subset-sum (knapsack) problem.} Given numbers
+\(b_1,\dots,b_n\) and a target \(s\), find which ones add up to \(s\).
+In general this is very hard (it is NP-complete).
+
+\textbf{The easy case: superincreasing lists.} A list is
+\emph{superincreasing} if each term is bigger than the sum of all
+earlier terms: e.g.~1, 2, 4, 8, \ldots{} or 3, 7, 12, 25, 51. Then a
+greedy method works: the largest term that fits \emph{must} be used (all
+the smaller ones together are too small to make up for leaving it out).
+Subtract it and repeat.
+
+\textbf{The trapdoor (Merkle--Hellman).} Bob takes a secret
+superincreasing list \(a_i\), a modulus \(M>\sum a_i\) and a multiplier
+\(w\) coprime to \(M\). His public key is \(b_i=wa_i\bmod M\), which
+looks random.
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Encrypt} bits \(x_i\): \(c=\sum x_ib_i\).
+\item
+  \emph{Decrypt:} \(w^{-1}c\equiv\sum x_ia_i\pmod M\). Because \(M\)
+  exceeds \(\sum a_i\), this is the actual sum, so greedy on the easy
+  list recovers the \(x_i\).
+\end{itemize}
+
+\textbf{Why the scheme was broken.} The secret solution corresponds to
+an unusually \emph{short vector} in a lattice built from the public key,
+and lattice reduction finds such vectors efficiently in the dimensions
+used. A lesson: hiding an easy problem inside a hard-looking one is
+risky if the disguise is linear.
+
+\textbf{Link forward.} Lattices themselves became the basis of modern
+post-quantum schemes, with parameters chosen so that short vectors
+really are hard to find.
+
+\end{boxlesson}
 
 \textbf{In plain English.} Finding which numbers from a list add up to a
 target is hard in general, but easy when each number is bigger than the
@@ -4750,6 +5665,44 @@ vector problem (§7.3).
 \subsection{A simple noisy scheme
 (memorise)}\label{a-simple-noisy-scheme-memorise}}
 
+\begin{boxlesson}
+
+\textbf{Why ``noisy''.} Quantum computers (Shor's algorithm) break RSA
+and DH by finding hidden \emph{periods}. Adding a little random
+\emph{noise} to a ciphertext destroys clean periodic structure. This is
+the core idea of modern lattice-based (post-quantum) cryptography.
+
+\textbf{The scheme.} Public: a prime \(p\). Alice's private key: small
+numbers \(s,t\) with \(\sqrt{p/4}<s<\sqrt{p/2}\), \(t<\sqrt{p/2}\) and
+\(\gcd(s,t)=1\). Her public key is \(v=s\,t^{-1}\bmod p\).
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Bob encrypts} a small message \(r\) (with \(r<\sqrt{p/4}\))
+  using a random small \(a\): \(e=av+r\bmod p\).
+\item
+  \emph{Alice decrypts:} \(b=te\bmod p\). Since \(tv\equiv s\),
+  \(b\equiv as+tr\). The size limits make \(as+tr<p\), so \(b\) is
+  \emph{exactly} \(as+tr\), an honest integer.
+\item
+  Reduce \(b\) mod \(s\): the \(as\) part disappears, leaving
+  \(tr\bmod s\). Multiply by \(t^{-1}\bmod s\) to get \(r\).
+\end{itemize}
+
+\textbf{Why the size conditions matter.} If \(as+tr\) were bigger than
+\(p\), reducing mod \(p\) would scramble it and decryption would fail.
+The bounds guarantee it fits.
+
+\textbf{Why this toy version is insecure.} \((s,t)\) is a short vector
+in the 2-dimensional lattice spanned by \((v,1)\) and \((p,0)\). In two
+dimensions, Gauss reduction (next section) finds the shortest vector
+instantly, revealing the key. Real schemes (Kyber, NTRU) use lattices of
+dimension several hundred, where finding short vectors is believed hard
+even for quantum computers.
+
+\end{boxlesson}
+
 \textbf{In plain English.} A multiple of a big random number \(v\) plus
 a little noise looks completely random mod \(p\). But multiplying by
 Alice's secret \(t\) turns it into ``small multiple of small \(s\) plus
@@ -4908,6 +5861,52 @@ to:} Gauss reduction (§7.3) breaks it.
 \hypertarget{lattices-and-gauss-reduction-memorise-the-algorithm}{%
 \subsection{Lattices and Gauss reduction (memorise the
 algorithm)}\label{lattices-and-gauss-reduction-memorise-the-algorithm}}
+
+\begin{boxlesson}
+
+\textbf{Lattices.} Given two independent vectors \(v_1,v_2\) in
+\(\mathbb R^2\), the \emph{lattice} they span is all integer
+combinations \(av_1+bv_2\): a regular grid of points. Many different
+bases give the same lattice (e.g.~\((1,0),(0,1)\) and \((1,0),(1,1)\)
+both give \(\mathbb Z^2\)). Some bases are ``good'' (short, nearly
+perpendicular), others ``bad'' (long, nearly parallel).
+
+\textbf{The shortest vector problem.} Find the shortest non-zero point
+of the lattice. In high dimensions this is believed very hard; in two
+dimensions Gauss solved it.
+
+\textbf{Gauss reduction = Euclid's algorithm for vectors.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Order the basis so \(v_1\) is the shorter.
+\item
+  Compute \(\alpha=\frac{v_1\cdot v_2}{v_1\cdot v_1}\) (how much of
+  \(v_1\) is ``inside'' \(v_2\)) and round it to the nearest integer
+  \(m\).
+\item
+  Replace \(v_2\) by \(v_2-mv_1\). This is still a basis of the same
+  lattice (an integer change with determinant 1), and \(v_2\) is now as
+  short as possible against \(v_1\).
+\item
+  If the new \(v_2\) is shorter than \(v_1\), swap and repeat. Stop when
+  \(m=0\).
+\end{enumerate}
+
+\textbf{Why we round.} The best \emph{real} multiple \(\alpha\) would
+make \(v_2\) exactly perpendicular, but would leave the lattice. The
+nearest integer is the best we can do inside it.
+
+\textbf{Why the result is shortest.} At the end, \(|\alpha|\le\frac12\)
+and \(\lVert v_1\rVert\le\lVert v_2\rVert\): the basis is nearly
+orthogonal, and then no integer combination can be shorter than \(v_1\).
+
+\textbf{Checks.} The determinant \(|\det(v_1,v_2)|\) (area of the basic
+parallelogram) never changes: check it at the end. Interpret the short
+vector in context, e.g.~as a recovered private key.
+
+\end{boxlesson}
 
 \begin{boxdefn}
 
