@@ -1,0 +1,360 @@
+                   ·
+Metric Spaces & Topology
+              (MATH6310)
+
+                   ·
+
+       Section 8.
+Pseudometric Space Nbds
+   — From Local to Global, and Back
+
+
+       Lecture Notes & Exercises
+        Last edited: 24.xi.2026
+
+
+
+
+                                      Introduction
+                                      We have already seen that, whilst continuity for a map be-
+                                      tween metric spaces f : E → E ′ means continuity at each
+                                      point of its domain space E, it is nevertheless captured by
+                                      a global property of its inverse-image set map, namely that
+                                      this takes open sets of the codomain space to open sets of the
+                                      domain space or, alternatively (in view of an exercise which
+                                      you really should do if you have not already done so) that the
+                                      inverse-image set map takes each closed set of E ′ to a closed
+                                      set of E.
+                                          Continuity of f at a point of E is defined in terms of
+                                      the open balls of E ′ and those of E (which are specific to the
+                                      metrics). However, the global characterisation of continuity is
+                                      unaffected if the metrics of E and E ′ are replaced by topolog-
+                                      ically equivalent metrics. (Thus E = (S, d) and E ′ = (S ′, d′)
+                                      are replaced by E  e = (S, d)
+                                                                  e and Ee′ = (S ′, de′) for metrics de
+                                      and d topologically equivalent to d and d′ respectively.)
+                                            e′
+
+                                          In this section we introduce the idea of the E-nbd system
+                                      of a metric space E (which is to be thought of as a generalisa-
+                                      tion of the notion of open balls and their centres), and show
+                                      that (a) the E-nbds are unchanged by passing to a topolog-
+                                      iclly equivalent metric, and (b) continuity of f at a point a
+                                      of E is describably just in terms of the nbds of f (a) and a.
+                                          All together this provides us with an ample gateway to
+                                      pass from Metric Space Theory to General Topology.
+
+                                                                     1
+Definition. Let E be a pseudometric space, and let a be         Remarks. Some immediate consequences of the definition.
+a point of E and H a subset of E. Then H is an E-
+neighbourhood of a (abbreviated to E-nbd of a) if                 0. Each E-ball is an E-nbd of its centre:
+
+                        ∃r>0 : BrE (a) ⊂ H.              (∗)                       ∀a∈E NaE ⊃ B E (a) ∪ B E [a].
+
+In words:                                                         1. Each E-nbd of a point of E contains that point:
+“There is an open ball centred at a which is contained in H”,
+                                                                                       ∀a∈E ∀H∈NaE a ∈ H.
+or
+“H is a superset of some open ball centred at a”.
+                                                                  2. The collection of E-nbds of a point of E is superset-
+Easy exercise. An equivalent definition is                           closed :
+“There is a closed ball centred at a and contained in H”.
+                                                                         ∀a∈E ∀H∈NaE H ⊂ A ⊂ E =⇒ A ∈ NaE .
+                                                                                                                   
+Why is this equivalent?
+Notation. For a ∈ E we write NaE for the collection of all
+E-nbds of a. We also set
+
+                     B E (a) := {BrE (a) | r > 0}
+
+and
+                     B E [a] := {BrE [a] | r ⩾ 0}.
+
+
+
+
+                                   2                                                           3
+
+
+
+
+                                                                                                                  ′
+Proposition. (PsM continuity in terms of PsM nbds)              Proof. Suppose that (i) holds. Let H ′ ∈ NfE(a). Then (by
+Let f : E → E ′ and a ∈ E, for pseudometric spaces E and                                                           ′
+                                                                the definition of nbd) there is R > 0 such that BRE (f (a)) ⊂
+E ′. Then TFAE                                                  H ′ and (since f is E-E ′ continuous) there is r > 0 such
+                                                                                      ′
+                                                                that f [BrE (a)] ⊂ BRE (f (a)). Now set H := BrE (a). Then
+  (i) f is continuous at a.
+                                                                H ∈ NaE (because B E (a) ⊂ NaE ) and f [H] ⊂ H ′. Therefore
+ (ii) ∀H ′∈N E ′ ∃H∈NaE : f [H] ⊂ H ′                           (i) implies (ii).
+                                                                                                            ′
+             f (a)
+                                                                    Suppose that (ii) holds. Let H ′ ∈ NfE(a). Then there is
+(iii) ∀H ′∈N E ′     f −1[H ′] ∈ NaE .                          H ∈ NaE such that f [H] ⊂ H ′. Since H ∈ NaE there is
+             f (a)
+                                                                r > 0 such that BrE (a) ⊂ H so
+
+                                                                                    f [BrE (a)] (⊂ f [H]) ⊂ H ′
+
+                                                                and, by Exercise 4.3, BrE (a) ⊂ f −1 f [BrE (a)] . This means
+                                                                                                                  
+
+                                                                that there is r > 0 such that BrE (a) ⊂ f −1[H ′], in other
+                                                                words f −1[H ′] ∈ NaE . Therefore (ii) implies (iii).
+                                                                   Finally, suppose that (iii)   holds.    Let R > 0. Then
+                                                                   ′                ′               ′
+                                                                BRE (f (a)) ∈ NfE(a) so f −1 BRE (f (a)) ∈ NaE . Hence (by
+                                                                                                                       E
+                                                                 −1     E′
+                                                                                  nbd) there is r > 0 such that Br (a) ⊂
+                                                                the definition of
+                                                                f BR (f (a)) so
+                                                                                                          ′
+                                                                                f [BrE (a)] ⊂ f f −1[BRE (f (a))] .
+                                                                                                                
+
+                                                                Thus (by Exercise 4.3 again) there is r > 0 such that f [BrE (a)] ⊂
+                                                                   ′
+                                                                BRE (f (a)). Therefore (iii) implies (i).
+
+
+
+
+                                   4                                                           5
+Notation / Terminology. The family                             Corollary. (Topological equivalence ≡ identical nbd-systems)
+                                                               Let E = (S, d) and E ′ = (S, d′) for pseudometrics d and d′
+                     N E := (NaE )a∈E                          on a set S. Then TFAE
+is called the nbd-system of E.                                   (i) d and d′ are topologically equivalent.
+                                                                                ′
+                                                                (ii) N E = N E .
+
+                                                               Proof. Let f be the identity function E → E ′ and let g
+                                                               be its inverse, the identity function E ′ → E.
+                                                                   Let x ∈ S. By symmetry, it suffices to show that the
+                                                               following are equivalent:
+                                                                (i)′ f is continuous at x,
+                                                                         ′
+                                                                (ii)′ NxE ⊂ NxE i.e. ∀H ′∈N E ′ H ′ ∈ NxE .
+                                                                                             x
+
+                                                                   Since f (x) = x for all x ∈ S and f −1[H ′] = H ′ for all
+                                                                         ′
+                                                               H ∈ NfE(x), the equivalence of (i)′ and (ii)′ is a special case
+                                                                 ′
+
+                                                               of the equivalence of (i) and (iii) of the proposition.
+
+
+
+
+                             6                                                                   7
+
+
+
+
+Definition. For a pseudometric space E, point a of E and       Proposition. (Open E-nbds)
+subset V of E, V is an open E-nbd of a if                      Let a ∈ E for a pseudometric space E. Then
+
+               a ∈ V and ∀x∈V V ∈ NxE .                                             ON E           E
+                                                                                       a = O(E) ∩ Na .
+
+The collection of open E-nbds of a is denoted ON E
+                                                 a , and the   Proof. We show that, for a subset V of E, if V is in one
+family                                                         of these two collections then it is in the other.
+                    ON E := (ON E  a )a∈E                           Let V ∈ ON E  a . Then (1) a ∈ V , and (2) for all x ∈ V
+                                                                                                  E
+is called the open nbd system of E.                            there is r(x) > 0 such that Br(x)      (x) ⊂ V , in particular
+                                                                  ′
+                                                               (1) there is r(a) > 0 such that Br(a)(a) ⊂ V , i.e. V ∈ NaE .
+                                                                                                    E
+
+Remark. ON E    E
+           a ⊂ Na for all a ∈ E.                               Hence V ∈ O(E) (by (2)) and V ∈ NaE , so V ∈ O(E)∩NaE .
+                                                                    Conversely, let V ∈ O(E) ∩ NaE . Then a ∈ V (by
+                                                               Remark 1) and ∀x∈V ∃r>0 : BrE (x) ⊂ V , so ∀x∈V V ∈ NxE .
+                                                               Hence V ∈ ON E    a.
+
+
+
+
+                             8                                                                   9
+Recall that, for a metric or pseudometric space E, we singled   Theorem. (E-nbd-systems)
+out 3 key properties enjoyed by O(E), the open-set system       Let E be a pseudometric space. Then the following hold.
+of E. We next do the same for N E , the nbd-system of E
+(building on Remarks 1 and 2 above). This time there are 5       (o) ∀a∈E NaE ̸= ∅
+key properties rather than 3.                                        “every point has a nbd”
+                                                                  (i) ∀a∈E ∀H∈NaE : a ∈ H
+                                                                      “every nbd of a contains a”
+                                                                 (ii) ∀a∈E ∀H,H ′∈NaE H ∩ H ′ ∈ NaE
+                                                                      “NaE is finite-intersection closed”
+                                                                                                                
+                                                                (iii) ∀a∈E ∀H∈NaE H ⊂ R ⊂ E =⇒ R ∈ NaE
+                                                                      “NaE is superset-closed”
+                                                                                                                  
+                                                                (iv) ∀a∈E ∀H∈NaE ∃V ⊂E : a ∈ V ⊂ H & ∀x∈V V ∈ NxE
+                                                                      “every nbd of a contains an open nbd of a”
+
+                                                                Proof. This is a Week 8 WS exercise.
+
+
+
+
+                             10                                                               11
+
+
+
+
+Theorem. (Nbd-system ≡ Open-set system, for E)                  Remark 1. By part (a) of the above theorem, the open-set
+Let E be a pseudometric space.                                  system of E determines the nbd-system of E. Note that “ball
+                                                                centred at a” has been replaced by “open set containing a”.
+ (a) For a ∈ E and H ⊂ E,                                       Conversely, by part (b) of the theorem, the nbd-system of E
+             H ∈ NaE ⇐⇒ ∃U ∈O(E) : a ∈ U ⊂ H.                   determines the open-set system of E.
+                                                                Remark 2. We have seen that, for a function between pseu-
+ (b) For U ⊂ E,                                                 dometric spaces, continuity at a point is describable just in
+                                                                terms of the nbd-systems of the two spaces. Under Remark
+                U ∈ O(E) ⇐⇒ ∀x∈U U ∈ NxE .                      1, this corresponds to our earlier theorem telling us that con-
+                                                                tinuity everywhere is describable just in terms of the open-set
+Proof. This is a CW6 Exercise (for Week 10).                    systems of each space.
+
+
+
+
+                             12                                                               13
+To the (a) and (b) of the above theorem, we may add the   Let us return to the fundamental ‘topological’ notion of con-
+following.                                                tinuity.
+                                                          One may think of the nbd-system of a pseudometric space E
+ (c) For U ⊂ E,                                           as providing the ‘local’ view of the ‘topology’ of E, in con-
+                U ∈ O(E) ⇐⇒ E \ U ∈ C(E),                 trast to the open-set system which provides the ‘global’ view.
+                                                          Above we see that the totality of local viewpoints gives a
+ (c)′ For C ⊂ E,                                          mathematically equivalent picture to that of the global view-
+                                                          point. To re-state this more succinctly, for f : E → E ′,
+                C ∈ C(E) ⇐⇒ E \ C ∈ O(E),                                                                      ′
+                                                               f −1[H ′] ∈ NaE for all a ∈ E and H ′ ∈ NfE(a)
+ (d) For a ∈ E and H ⊂ E,                                   ⇐⇒ f −1[U ′] ∈ O(E) for all U ′ ∈ O(E ′)
+                                                            ⇐⇒ f −1[C ′] ∈ C(E) for all C ′ ∈ C(E ′)
+              H ∈ NaE ⇐⇒ ∃V ∈ON Ea : V ⊂ H,                                                                        ′
+                                                            ⇐⇒ f −1[V ′] ∈ ON E                    ′     E
+                                                                              a for all a ∈ E and V ∈ ON f (a) .
+
+and (by definition) we have
+(d)′ For a ∈ E and V ⊂ E,
+
+           V ∈ ON E                      E
+                  a ⇐⇒ a ∈ V & ∀x∈V V ∈ Nx .
+
+
+
+
+                              14                                                       15
+
+
+
+
+                                                          Exercises for Section 8
+
+
+
+
+                              16                                                       17
+Exercise. 8.1 (E-nbd systems).                                Exercise. 8.3 (From nbd system to pseudometric).
+Prove this theorem, i.e. let E be a pseudometric space, and   (a) Show that, for elements a and b of a pseudometric space
+prove that N E enjoys the properties (o)-(iv) listed in the   E, TFAE.
+theorem.
+                                                                (i) d(a, b) = 0,
+Exercise. 8.2 (Nbd system ≡ Open-set system, for E).           (ii) {a, b} ⊂ H for all H ∈ NaE .
+Prove this theorem, i.e. let E be a pseudometric space, and
+show the following.                                           (b) Let S be the 4-element set P ∪ N , where P = {+, ++}
+                                                              and N = {−, −−}, and set N = (Nx)x∈S where
+ (a) For a ∈ E and H ⊂ E,                                                                
+                                                                           N+ = N++ = A ⊂ S A ⊃ P
+            H ∈ NaE ⇐⇒ ∃U ∈O(E) : a ∈ U ⊂ H.                                             
+                                                                           N− = N−− = A ⊂ S A ⊃ N .
+ (b) For U ⊂ E,                                                (1) Find a pseudometric d on S whose nbd system equals
+                                                                   N.
+               U ∈ O(E) ⇐⇒ ∀x∈U        U ∈ NxE .
+                                                               (2) List the open sets of the pseudometric space E = (S, d).
+                                                               (3) Let f ∈ C(E; R). Show that f cannot be injective.
+
+
+
+
+                            18                                                            19
+
+
+
+
+                                                              Model Solutions for Section 8
+
+
+
+
+                            20                                                            21
+Solution. 8.1 (Nbd-system ≡ Open-set system for E)              Solution. 8.2 (Nbd-system ≡ Open-set system for E)
+ (o) Let a ∈ E. Then, for all r > 0, BrE (a) ∈ NaE . Thus        (a) Suppose that LHS(a) holds. Then (by the definition of
+NaE ̸= ∅. [Remark. For any metric space E and point a of        E-nbd) there is r > 0 such that BrE (a) ⊂ H. Since an open
+E, E ∈ NaE . Thus, the whole metric space is a neighbour-       ball is an open set containing its centre, RHS(a) holds.
+hood of each of its points.]                                        Conversely, suppose that RHS(a) holds. Then (by the
+    (i) Let a ∈ E and H ∈ NaE . Then, by definition, there      definition of E-open), there is r > 0 such that BrE (a) ⊂ U ,
+is r > 0 such that BrE (a) ⊂ H. Since a ∈ BrE (a), a ∈ H.       so also BrE (a) ⊂ H. Thus H ∈ NaE (by the definition of
+Hence (i) holds. [This was Remark 1 in the Notes.]              E-nbd), so LHS(a) holds.
+    (ii) Let a ∈ E and H, H ′ ∈ NaE . Then there are R, R′ >        (b) Suppose that LHS(b) holds. Let x ∈ U . Then, (by the
+0 such that BRE (a) ⊂ H and BRE′ (a) ⊂ H ′. Setting r :=        definition of E-open) there is r > 0 such that BrE (x) ⊂ U .
+min{R, R′} we have r > 0 and BrE (a) ⊂ H ∩ H ′. Hence           Hence (by the definition of E-nbd) U ∈ NxE . Thus RHS(b)
+H ∩ H ′ ∈ NaE .                                                 holds.
+    (iii) Let a ∈ E, H ∈ NaE and H ⊂ R ⊂ E. Then there              Conversely, suppose that RHS(b) holds. Let x ∈ U . Then
+is r > 0 such that BrE (a) ⊂ H, so BrE (a) ⊂ R. Hence           U ∈ NxE , so there is r > 0 such that BrE (x) ⊂ U . Therefore
+R ∈ NaE . [This was Remark 2 in the notes.]                     U is E-open (by the definition of E-open), i.e. LHS(b) holds.
+    (iv) Let a ∈ E and H ∈ NaE . Then there is r > 0 such
+that BrE (a) ⊂ H. Set V := BrE (a). Then V is E-open so,
+                                               E
+for all x ∈ V there is r(x) > 0 such that Br(x)    (x) ⊂ V .
+Hence, for all x ∈ V , V ∈ NxE . Also a ∈ V (because balls
+contain their centres). Hence V ∈ ON E  a.
+
+
+
+
+                             22                                                                 23
+
+
+
+
+Solution. 8.3 (From nbd system to pseudometric)                    (b2) If r ⩽ 1 then
+ (a) Suppose that d(a, b) = 0 and let H ∈ NaE . Then there
+is r > 0 such that BrE (a) ⊂ H. Since b ∈ BrE (a) we have         BrE (+) = P = BrE (++) and BrE (−) = N = BrE (−−),
+{a, b} ⊂ BrE (a) ⊂ H. Thus (i) implies (ii).                    and if r > 1 then BrE (x) = E(= P ∪ N ) for all x ∈ E. Since
+    Conversely, suppose that d(a, b) > 0. Then, setting r :=    open sets are unions of open balls, it follows that
+           / BrE (a) so {a, b} ̸⊂ H for H := BrE (a) ∈ NaE .
+d(a, b), b ∈
+Thus (ii) implies (i), by the contrapositive.                                      O(E) = {∅, P, N, E}.
+    (b1) By Part (a), any such pseudometric d on S must
+satisfy                                                            (b3) This is so because if f is injective then
+
+                                                                               r := min |f (y) − f (x)| > 0
+                (
+                 = 0 if (x, y) ∈ P × P ∪ N × N                                      x̸=y in E
+        d(x, y)
+                 > 0 if (x, y) ∈ P × N ∪ N × P.
+                                                                and
+Thus the following is an ‘intelligent guess’. define the map
+                                                                       f −1 BrE (+) = f −1 {f (+)} = {+} ∈
+                                                                                               
+                                                                                                         / O(E),
+d : S × S → R+ by
+                 (                                              so f is not continuous.
+                  0 if (x, y) ∈ P × P ∪ N × N
+       (x, y) 7→
+                  1 if (x, y) ∈ P × N ∪ N × P.
+
+Evidently, d satisfies (PsM 1) and (PsM 2). The only way
+that (PsM 3) could fail is if there are x, y, z ∈ S such that
+d(x, z) = 1 but d(x, y) = 0 = d(y, z). This cannot happen
+because it would imply that either x, y ∈ P or x, y ∈ N ,
+and either y, z ∈ P or y, z ∈ N , which means that either
+x, y, z ∈ P or x, y, z ∈ N , so d(x, z) = 0.
+
+
+
+                             24                                                                 25
+

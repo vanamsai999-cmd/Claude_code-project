@@ -1,0 +1,206 @@
+                  ·
+Metric Spaces & Topology
+            (MATH6310)
+
+                  ·
+
+       Section 7.
+  Pseudometric Spaces
+
+
+     Lecture Notes & Exercises
+       Last edited: 22.xi.2026
+
+
+
+
+                                 Introduction
+                                 If we drop the definiteness condition on a metric, we obtain
+                                 a ‘pseudometric’. Much of the theory of pseudometric spaces
+                                 mimics that of metric spaces. In this section we give a rapid
+                                 review of pseudometric space theory, and discuss two signif-
+                                 icant classes of pseudometric spaces. This section and the
+                                 next provide our path into General Topology.
+
+
+
+
+                                                              1
+Definition. Let S be a set. A pseudometric on S is a map           Example 0. Every metric is a pseudometric.
+
+                    d : S × S −→ R+ = [0, ∞[                       Example 1 (Antidiscrete pseudometrics). For any set S,
+                                                                   the constant function 0 on S × S (viewed as a map S × S →
+satisfying the conditions                                          R+) is a pseudometric on S.
+(PsM 1) ∀x∈S d(x, x) = 0,                                          Example 2. Let φ ∈ F (S; E ′) for a set S and (pseudo-)
+                                                                   metric space E ′. Then the following prescription defines a
+(PsM 2) ∀x,y∈S d(y, x) = d(x, y),                                  pseudometric dφ on S:
+(PsM 3) ∀x,y,z∈S d(x, z) ≤ d(x, y) + d(y, z).                                       (x, y) 7−→ d′ φ(x), φ(y) .
+                                                                                                            
+
+To underline what a pseudometric is, one can add the implicit      E.g. for φ : S → R, dφ(s, t) = |φ(t) − φ(s)|.
+condition
+                                                                   Remarks.
+(PsM 0) ∀x,y∈S              0 ≤ d(x, y) < ∞.
+                                                                     (i) dφ = d′ ◦(φ×φ), where φ×φ denotes the map S×S →
+A pseudometric space is a set with a designated pseudomet-               E ′ × E ′, (s, t) 7→ φ(s), φ(t) .
+ric on it.
+                                                                    (ii) When E ′ is a metric space, dφ is a metric iff φ is injec-
+Remark. Thus a pseudometric is a metric except that defi-                tive.
+niteness is not assumed. To put this another way, a metric
+is a pseudometric satisfying the further condition                 (iii) Example 1 is the special case of Example 2 in which E ′
+                                                                         is a singleton metric space, and φ is the unique function
+               ∀x,y∈S         d(x, y) = 0 =⇒ y = x.                      from S to E ′.
+
+
+
+
+                                    2                                                             3
+
+
+
+
+                                                   
+Example 3. The pseudometric space R(I; R), d1 of Riemann-
+integrable functions on the closed unit interval, under the in-
+tegration metric,
+              R is not a metric space because, for example,
+d1(1{0}, 0) = 1{0} = 0.                                 
+    However, its pseudometric subspace C(I; R), d1 is a
+metric space, as was shown in a Section 0 Exercise.
+Nonuniqueness of limits. In a pseudometric space E,
+                           
+           xn → a & xn → b ̸⇒ a = b.
+
+To see this, let x ̸= y in E satisfying d(x, y) = 0. Then
+
+           x, x, x, . . .     converges to x (of course!)
+
+but also
+                   x, x, x, . . .   converges to y !
+However, by the triangle inequality — as in the proof of
+uniqueness of limits in the metric space case, if xn → a and
+xn → b, then
+
+  0 ≤ d(a, b) ≤ d(a, xn) + d(xn, b) −→ 0               as n → ∞,
+
+so d(a, b) = 0.
+
+
+
+
+                                    4                                                             5
+Definitions and theorems transferring directly from                 Banach’s fixed point theorem (the contraction mapping
+metric spaces to pseudometric spaces E = (S, d)                      theorem) has the following modified conclusion:
+                                                                          ∃a∈E d(f (a), a) = 0 & ∀x∈E f ◦n(x) −→ a .
+                                                                                                                    
+   Balls: BrE (a), BrE [a].
+
+   Diameter of a subset, boundedness of a subset, distance-        Let f : E → E ′ and A ⊂ E. If f is continuous then
+      from-function, for a nonempty subset A of S, distA.            f [A] is sequentially compact if A is. (If f is Cauchy
+                                                                     continuous then f [A] is totally bounded if A is.)
+   1 ∧ d : (x, y) 7−→ min{1, d(x, y)}.
+                                                                    For a dense subset E0 of a pseudometric space E and
+   supn(1 ∧ dn) : (x, y) 7−→ supn(1 ∧ dn(x, y)), for a se-          a complete pseudometric space E ′, let f0 : E0 → E ′ be
+      quence of pseudometrics (dn) on S.                             uniformly continuous (respectively Cauchy continuous).
+                                                                     Then the following hold:
+   Convergence and Cauchyness, for a sequence in E.
+                                                                     (1) f0 has a continuous extension to a map f : E → E ′.
+   Continuity, (Cauchy continuity,) uniform continuity, Lip-        (2) f is uniformly continuous (resp. Cauchy continu-
+      schitz continuity and isometry, for a function.                ous).
+      [Warning. An isometry between pseudometric spaces              (3) f is respectively uniformly continuous/Lipschitz con-
+      need not be injective!]                                        tinuous/isometric if f0 is.
+   Interior and closure, openness and closedness, density           (4) Uniqueness is replaced by the following: If f1, f2 are
+      and separability, total boundedness and completeness,          two such functions then
+      and sequential compactness.                                                 ∀x∈E d′ f1(x), f2(x) = 0.
+                                                                                                         
+      [The identity A = {x ∈ E : distA(x) = 0} still holds.]
+                                                                    Pseudometric spaces have pseudometric completions.
+   Cantor’s intersection theorem holds – however the in-
+                                                                     Exercise: To what extent are completions unique?
+      tersection need not be a singleton set (instead, it is a
+      nonempty set, necessarily having zero diameter).              The Baire category theorem holds for pseudometric spaces.
+
+                               6                                                              7
+
+
+
+
+  ·
+
+
+
+
+                                                                 Exercises for Section 7
+
+
+
+
+                               8                                                              9
+Exercise. 7.1 (Pseudo-metric to metric)                        Exercise. 7.2 (Pseudometric generated by a function)
+For a set S, let d be a pseudometric on S.                     Let S be a set, let E ′ = (S ′, d′) be a pseudometric space, let
+                                                               φ ∈ F (S; S ′) and set Eφ := (S, dφ) where dφ := d′ ◦ (φ × φ),
+ (a) Show that                                                 as in Example 2.
+                        x ∼ y if d(x, y) = 0
+     defines an equivalence relation on S.                      (a) Show that φ is continuous as a map Eφ → E ′.
+
+ (b) Show that there is a well-defined metric de on the quo-    (b) Let E = (S, d) for another metric d on S, and suppose
+                                                                    that φ is continuous as a map E → E ′. Show that
+     tient space Se := S/∼ satisfying
+                                                                    xn → a in E implies xn → a in Eφ.
+                        
+             de [x], [y] = d(x, y) for all x, y ∈ S.
+                                                               Exercise. 7.3 (Converse to nonuniqueness of limits)
+                                                               Let E be a pseudometric space, with pseudometric d. Sup-
+ (c) Set E
+         e = (S,
+              e d).
+                 e Show that the quotient map
+                                                               pose that a, b ∈ E satisfy d(a, b) = 0 and (xn) is a sequence
+                        q : E → E,
+                                e x 7→ [x]                     in E. Show that (xn) converges to a if and only if (xn) con-
+                                                               verges to b.
+     is continuous.
+                                   R
+ (d) In the case where d(f, g) := |g − f | on the space of
+     Riemann integrable functions from an interval [a, b] to
+     R, (i) give examples where d(f, g) = 0 but g ̸= f , and
+     (ii) describe the quotient space and metric d induced
+     as above.
+
+
+
+
+                                10                                                           11
+
+
+
+
+Exercise. 7.4                                                  Exercise. 7.5 (Antidiscrete pseudometric spaces)
+(Bounded real sequences with nonstandard seminorm)             Let E be an antidiscrete pseudometric space.
+Let V be the vector space of bounded real sequences, and let
+U be its subspace of real sequences which converge to 0.        (a) What are the open balls of E?
+
+ (a) Show that the prescription                                 (b) What are the open sets of E and the closed sets of E?
+
+                          x 7→ lim supn |xn|                    (c) Which sequences (xn) in E converge?
+
+     defines a seminorm ∥ · ∥′ on V (i.e. a norm except that    (d) Is E complete?
+     (N 1) is not assumed).
+                                                                (e) Is E sequentially compact?
+ (b) Show that, for x ∈ V ,
+                                                                 (f) Can E be a metric space? If so, exactly when?
+                            ′
+                        ∥x∥ = 0 ⇐⇒ x ∈ U.
+
+ (c) Show that ∥ · ∥′ is not a norm.
+ (d) Deduce that the pseudometric on V given by
+
+                      (x, y) 7→ lim supn |yn − xn|
+
+     is not a metric.
+
+
+
+
+                                12                                                           13
+

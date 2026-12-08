@@ -1,0 +1,3928 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=2cm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\usepackage[most]{tcolorbox}
+\usepackage{amssymb,amsmath}
+\usepackage{newunicodechar}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\definecolor{navy}{HTML}{123D6A}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.6em}{}[{\color{navy}\titlerule[1pt]}]
+\titleformat{\subsection}{\large\bfseries\color{navy!80}}{\thesubsection}{0.6em}{}
+\newcommand{\mkbox}[4]{\newtcolorbox{#1}{enhanced,breakable,colback=#2!6,colframe=#2!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,before skip=6pt,after skip=6pt,fontupper=\normalsize,title={#3},coltitle=#2!70!black,fonttitle=\bfseries\small,attach title to upper={\ \ },#4}}
+\mkbox{boxdefn}{blue}{Definition}{}
+\mkbox{boxthm}{violet}{Theorem / Result}{}
+\mkbox{boxex}{teal}{Worked example}{}
+\mkbox{boxtip}{orange}{Exam tip}{}
+\mkbox{boxwarn}{red}{Common mistake}{}
+\mkbox{boxproof}{gray}{Proof}{}
+\mkbox{boxq}{cyan}{Exam-style question}{}
+\mkbox{boxsol}{olive}{Model answer}{}
+\newunicodechar{→}{\ensuremath{\to}}
+\newunicodechar{∎}{\ensuremath{\blacksquare}}
+\newunicodechar{·}{\ensuremath{\cdot}}
+\newunicodechar{⇒}{\ensuremath{\Rightarrow}}
+\newunicodechar{⇐}{\ensuremath{\Leftarrow}}
+\newunicodechar{⟺}{\ensuremath{\Longleftrightarrow}}
+\newunicodechar{✓}{\ensuremath{\checkmark}}
+\newunicodechar{≡}{\ensuremath{\equiv}}
+\newunicodechar{ε}{\ensuremath{\varepsilon}}
+\newunicodechar{δ}{\ensuremath{\delta}}
+\newunicodechar{ρ}{\ensuremath{\rho}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{∩}{\ensuremath{\cap}}
+\newunicodechar{☐}{\ensuremath{\square}}
+\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\newunicodechar{′}{\ensuremath{'}}
+\newunicodechar{✗}{\ensuremath{\times}}
+\newunicodechar{⊆}{\ensuremath{\subseteq}}
+\newunicodechar{Σ}{\ensuremath{\Sigma}}
+\newunicodechar{⊕}{\ensuremath{\oplus}}
+\newunicodechar{•}{\textbullet}
+\newunicodechar{°}{\ensuremath{^\circ}}
+\newunicodechar{−}{\ensuremath{-}}
+\newcommand{\R}{\mathbb{R}}\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}
+\makeatletter\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\small\thepage}\fancyhead[L]{\small\color{gray}\@title}\renewcommand{\headrulewidth}{0.3pt}
+\makeatother\setlength{\parskip}{4pt}
+\mkbox{boxtpl}{teal}{Template}{}
+\mkbox{boxnut}{magenta}{This chapter in a nutshell}{}
+\mkbox{boxlink}{brown}{How this connects}{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={MATH6321 Mathematical Cryptography -\/- Revision Guide (examinable content)},
+  colorlinks=true,
+  linkcolor={navy},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{MATH6321 Mathematical Cryptography -\/- Revision Guide
+(examinable content)}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Detailed exam-style revision guide · Dr Dan Fretwell's notes
+2026/27 · every subchapter 1.1--7.4 · all numerical examples
+machine-checked}
+\author{}
+\date{2026/27}
+
+\begin{document}
+\maketitle
+
+{
+\hypersetup{linkcolor=navy}
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\hypertarget{how-to-use-this-guide}{%
+\section*{How to use this guide}\label{how-to-use-this-guide}}
+\addcontentsline{toc}{section}{How to use this guide}
+
+\textbf{The exam} (official MATH6321 Exam Information sheet): 2 hours,
+\textbf{five multi-part questions}, one per block:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.0625}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2812}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.6562}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Question
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Chapters
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Typical parts
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Q1 & Ch 1 Classical cryptography & encrypt/decrypt; advantages and
+disadvantages; IoC; MutIoC table → keyword \\
+Q2 & Ch 2--3 Enigma and LFSRs & count Enigma settings; LFSR output,
+encryption, periods, main theorem \\
+Q3 & Ch 4 Public key & Diffie--Hellman, RSA, signatures, El-Gamal; ``why
+is this key insecure?'' \\
+Q4 & Ch 5--6 Factorising and discrete logs & Fermat, Pollard rho, Dixon;
+baby-step giant-step, Pollard rho (dlog), index calculus \\
+Q5 & Ch 7 Post-quantum & knapsack scheme, knapsack as a lattice, simple
+noisy scheme, Gauss reduction attack \\
+\end{longtable}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{No proofs are examinable.} Almost every mark is for
+  \emph{running a scheme or algorithm correctly with full working}. Any
+  valid method scores unless a specific algorithm is named.
+\item
+  \textbf{Calculator allowed.} You also get a \textbf{Useful Information
+  sheet} with: El-Gamal, Dixon's method, Pollard rho for discrete logs,
+  index calculus and the knapsack scheme.
+\item
+  \textbf{Learn by heart} everything else: Caesar, substitution,
+  Vigenère, one-time pad, IoC and MutIoC, Enigma counting, LFSRs and the
+  main theorem, Diffie--Hellman, RSA, RSA signatures, Fermat's method,
+  Pollard rho for factoring, baby-step giant-step, the simple noisy
+  scheme and Gauss reduction.
+\item
+  \textbf{Non-examinable:} §2.2 Attacking Enigma and §7.4 NTRU. They are
+  summarised briefly here for context only.
+\item
+  \textbf{Unseen parts} ask you to \emph{apply} ideas, typically
+  ``explain why this key choice is insecure''. §4.5 collects all of
+  these in one place.
+\end{itemize}
+
+\textbf{Layout of every subchapter:} \emph{In plain English} →
+definitions and results → method → worked examples → exam tips and
+common mistakes → practice questions with full solutions. Every number
+in every example has been checked by computer.
+
+\begin{boxtip}
+
+Letters are numbers: \textbf{A=0, B=1, \ldots, Z=25}. Write this line at
+the top of any Chapter 1 answer. Keep this table handy: A0 B1 C2 D3 E4
+F5 G6 H7 I8 J9 K10 L11 M12 N13 O14 P15 Q16 R17 S18 T19 U20 V21 W22 X23
+Y24 Z25.
+
+\end{boxtip}
+
+\hypertarget{start-here-a-beginners-map-of-the-module}{%
+\section*{Start here: a beginner's map of the
+module}\label{start-here-a-beginners-map-of-the-module}}
+\addcontentsline{toc}{section}{Start here: a beginner's map of the
+module}
+
+\textbf{What this module is about, in one paragraph.} Cryptography is
+about sending secret messages. Chapters 1--3 are \emph{symmetric}
+ciphers, where the same key locks and unlocks: shifting letters (Caesar,
+Vigenère), a machine (Enigma), and bit streams (LFSRs). Chapter 4 is
+\emph{public-key} cryptography (Diffie--Hellman, RSA, El-Gamal), where
+anyone can lock but only you can unlock, and its security rests on hard
+maths problems. Chapters 5--6 are the attacks on those hard problems
+(factorising numbers, discrete logs). Chapter 7 covers schemes that
+should survive quantum computers (knapsacks, noisy schemes, lattices).
+
+\textbf{How to work through each subchapter (do it in this order).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Read \textbf{``In plain English''}: what the idea is, in everyday
+  words.
+\item
+  Read the blue \textbf{Definition} box and copy the formula into your
+  notes.
+\item
+  For each green \textbf{Worked example}: read the \textbf{Question},
+  cover the solution, try it yourself, then compare \textbf{step by
+  step}.
+\item
+  Do the cyan \textbf{Exam-style question} without looking, then mark it
+  with the \textbf{Model answer}.
+\item
+  Read the orange \textbf{Exam tip} and the red \textbf{Common mistake}
+  boxes last.
+\end{enumerate}
+
+\textbf{Symbols and notation decoder}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2313}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2463}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5224}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Symbol
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Read it as
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Meaning, with an example
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(a\equiv b\pmod n\) & ``\(a\) is congruent to \(b\) mod \(n\)'' & \(n\)
+divides \(a-b\); e.g.~\(17\equiv2\pmod5\) \\
+\(a\bmod n\) & ``\(a\) mod \(n\)'' & the remainder in \(0,\dots,n-1\);
+e.g.~\(17\bmod5=2\) \\
+\(a^{-1}\bmod n\) & ``inverse of \(a\) mod \(n\)'' & the \(x\) with
+\(ax\equiv1\); e.g.~\(3^{-1}\equiv5\pmod7\) since \(15\equiv1\) \\
+\(\gcd(a,b)\) & ``greatest common divisor'' & e.g.~\(\gcd(12,18)=6\) \\
+\((\mathbb Z/p\mathbb Z)^\times\) & ``units mod \(p\)'' &
+\(\{1,2,\dots,p-1\}\) under multiplication mod \(p\) \\
+\(\varphi(N)\) & ``phi of \(N\)'' & how many of \(1,\dots,N\) are
+coprime to \(N\); \(\varphi(pq)=(p-1)(q-1)\) \\
+\(\operatorname{dlog}_g h\) & ``discrete log of \(h\) base \(g\)'' & the
+\(k\) with \(g^k=h\) \\
+\(\oplus\) & ``XOR'' & addition of bits mod 2: \(1\oplus1=0\) \\
+\(\mathbb F_2\) & ``the field with two elements'' & \(\{0,1\}\) with
+arithmetic mod 2 \\
+\(\binom nk\) & ``\(n\) choose \(k\)'' & the number of ways to choose
+\(k\) items from \(n\) \\
+\(\lfloor x\rceil\) & ``nearest integer to \(x\)'' &
+e.g.~\(\lfloor2.73\rceil=3\) \\
+\end{longtable}
+
+\textbf{What you need to know beforehand:} basic modular arithmetic
+(remainders) and solving a linear system by row reduction. The
+\emph{toolkit} section below teaches the rest.
+
+\hypertarget{modular-arithmetic-toolkit}{%
+\section*{Modular arithmetic toolkit}\label{modular-arithmetic-toolkit}}
+\addcontentsline{toc}{section}{Modular arithmetic toolkit}
+
+You will use these skills in Chapters 3--7. Practise them until they are
+automatic.
+
+\textbf{Reduce often, and use negative residues.} Mod 89, \(88\equiv-1\)
+and \(81\equiv-8\). Mod 23, \(22\equiv-1\). Small numbers mean fewer
+calculator slips.
+
+\textbf{Square-and-multiply for \(a^n \bmod N\).} Write \(n\) in binary.
+Compute \(a,a^2,a^4,a^8,\dots\) by repeated squaring (reduce each time),
+then multiply together the powers whose bits are 1.
+
+\begin{boxex}
+
+\textbf{Question.} Compute \(10^7 \bmod 187\) by square-and-multiply.
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Write the exponent in binary.} \(7=4+2+1\), so
+  \(10^7=10^4\cdot10^2\cdot10^1\). We only need \(10^1\), \(10^2\) and
+  \(10^4\).
+\item
+  \textbf{Repeated squaring, reducing mod 187 each time.} \(10^1=10\).
+  \(10^2=100\), which is already less than 187.
+  \(10^4=(10^2)^2=100^2=10000\). Since \(187\times53=9911\), we get
+  \(10000-9911=89\), so \(10^4\equiv89\).
+\item
+  \textbf{Multiply the needed powers, reducing after every
+  multiplication.} \(10^4\cdot10^2=89\cdot100=8900\). Since
+  \(187\times47=8789\), \(8900-8789=111\). Then \(111\cdot10=1110\), and
+  \(187\times5=935\), so \(1110-935=175\).
+\item
+  \textbf{Answer:} \(10^7\equiv\mathbf{175}\pmod{187}\).
+\end{enumerate}
+
+\end{boxex}
+
+\textbf{Extended Euclid for \(e^{-1}\bmod M\).} Divide repeatedly, then
+back-substitute.
+
+\begin{boxex}
+
+\textbf{Question.} Use the extended Euclidean algorithm to find (a)
+\(7^{-1}\bmod160\) and (b) \(11^{-1}\bmod48\).
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{(a) Run Euclid on (160, 7).} \(160=22\cdot7+6\) (because
+  \(22\cdot7=154\) and \(160-154=6\)). Then \(7=1\cdot6+1\). The
+  remainder is 1, so \(\gcd=1\) and an inverse exists.
+\item
+  \textbf{Back-substitute.} From the last line, \(1=7-6\). From the
+  first line, \(6=160-22\cdot7\). So
+  \(1=7-(160-22\cdot7)=23\cdot7-160\).
+\item
+  \textbf{Read off the inverse.} \(23\cdot7=161\equiv1\pmod{160}\), so
+  \(7^{-1}\equiv\mathbf{23}\).
+\item
+  \textbf{(b) Run Euclid on (48, 11).} \(48=4\cdot11+4\);
+  \(11=2\cdot4+3\); \(4=1\cdot3+1\).
+\item
+  \textbf{Back-substitute.} \(1=4-3\). Next, \(3=11-2\cdot4\), so
+  \(1=4-(11-2\cdot4)=3\cdot4-11\). Next, \(4=48-4\cdot11\), so
+  \(1=3(48-4\cdot11)-11=3\cdot48-13\cdot11\).
+\item
+  \textbf{Read off the inverse.} \(-13\cdot11\equiv1\), so
+  \(11^{-1}\equiv-13\equiv-13+48=\mathbf{35}\). Check:
+  \(11\cdot35=385=8\cdot48+1\) ✓.
+\end{enumerate}
+
+\end{boxex}
+
+\textbf{Fermat--Euler.} If \(\gcd(a,N)=1\) then
+\(a^{\varphi(N)}\equiv1\). For a prime \(p\), \(a^{p-1}\equiv1\), so
+exponents can be reduced mod \(p-1\) and \(c^{-k}\equiv c^{\,p-1-k}\).
+For distinct primes, \(\varphi(pq)=(p-1)(q-1)\).
+
+\textbf{Primitive roots.} \(g\) is a primitive root mod \(p\) iff
+\(g^{(p-1)/\ell}\not\equiv1\) for every prime \(\ell\mid p-1\). Example:
+mod 29, \(p-1=28=2^2\cdot7\). \(2^{14}\equiv-1\) and \(2^{4}=16\),
+neither is 1, so 2 is a primitive root.
+
+\textbf{Chinese remainder trick (optional speed-up for RSA).} To compute
+\(c^d \bmod pq\), compute \(c^{d \bmod (p-1)} \bmod p\) and
+\(c^{d\bmod(q-1)}\bmod q\), then combine the two residues.
+
+\hypertarget{classical-cryptography}{%
+\section{Classical cryptography}\label{classical-cryptography}}
+
+\begin{boxnut}
+
+\begin{itemize}
+\tightlist
+\item
+  Letters become numbers (A=0, \ldots, Z=25), and encryption is adding a
+  key mod 26.
+\item
+  Caesar uses one shift; substitution uses one scrambled alphabet;
+  Vigenère uses several shifts in rotation; the one-time pad uses a
+  random shift for every letter.
+\item
+  The Index of Coincidence tells random text (≈0.0385) from English
+  (≈0.0656). It finds the Vigenère key length, and the Mutual IoC then
+  finds the keyword.
+\item
+  \textbf{Exam Q1:} encrypt and decrypt, list pros and cons, compute IoC
+  and MutIoC, solve for the keyword.
+\end{itemize}
+
+\end{boxnut}
+
+\hypertarget{the-caesar-cipher}{%
+\subsection{The Caesar cipher}\label{the-caesar-cipher}}
+
+\textbf{In plain English.} Shift every letter the same number of places
+along the alphabet, wrapping round from Z to A. The key is the shift.
+
+\begin{boxdefn}
+
+Key \(k\in\{0,1,\dots,25\}\). Encryption \(e_k(m)\equiv m+k\pmod{26}\).
+Decryption \(d_k(c)\equiv c-k\pmod{26}\). Then
+\(d_k\circ e_k=\mathrm{id}\) (Exercise 1.3).
+
+\end{boxdefn}
+
+\begin{boxex}
+
+\textbf{Question.} (a) Encrypt MATHS with the Caesar cipher, key
+\(k=7\). (b) Decrypt WKLV LV IXQ, which was encrypted with key \(k=3\).
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Convert letters to numbers} (A=0, \ldots, Z=25): M=12, A=0,
+  T=19, H=7, S=18.
+\item
+  \textbf{Encrypt: add \(k=7\) and reduce mod 26.} \(12+7=19\) (T);
+  \(0+7=7\) (H); \(19+7=26\equiv0\) (A); \(7+7=14\) (O); \(18+7=25\)
+  (Z).
+\item
+  \textbf{Ciphertext: THAOZ.}
+\item
+  \textbf{(b) Decrypt: subtract \(k=3\).} W=22 gives 19 (T); K=10 gives
+  7 (H); L=11 gives 8 (I); V=21 gives 18 (S). So WKLV becomes THIS, and
+  LV becomes IS.
+\item
+  I=8 gives 5 (F); X=23 gives 20 (U); Q=16 gives 13 (N).
+  \textbf{Plaintext: THIS IS FUN.}
+\end{enumerate}
+
+\end{boxex}
+
+\begin{boxex}
+
+\textbf{Question.} The ciphertext BPQA QA ZWUIV was made with a Caesar
+cipher whose key is unknown. Find the key and the plaintext.
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Idea:} there are only 26 keys, so try each shift back and stop
+  when the text reads as English.
+\item
+  \textbf{Try \(k=8\)} (shift every letter back by 8). B=1 gives
+  \(1-8=-7\equiv19\) (T); P=15 gives 7 (H); Q=16 gives 8 (I); A=0 gives
+  \(-8\equiv18\) (S). So BPQA becomes THIS.
+\item
+  QA becomes IS. Z=25 gives 17 (R); W=22 gives 14 (O); U=20 gives 12
+  (M); I=8 gives 0 (A); V=21 gives 13 (N). So ZWUIV becomes ROMAN.
+\item
+  \textbf{Answer:} key \(k=8\), plaintext \textbf{THIS IS ROMAN}. (In an
+  exam, show a couple of wrong shifts that give nonsense, then the right
+  one.)
+\end{enumerate}
+
+\end{boxex}
+
+\textbf{Advantages:} very easy and fast to use by hand.
+\textbf{Disadvantages:} only 26 keys, so brute force is trivial. It also
+preserves letter frequencies, so frequency analysis works too.
+
+\begin{boxwarn}
+
+Wrap-around: \(19+7=26\equiv0\) (A), not 26. When decrypting,
+\(3-7=-4\equiv22\) (W). Always reduce into \(0,\dots,25\).
+
+\end{boxwarn}
+
+\begin{boxlink}
+
+\textbf{Builds on:} letters as numbers mod 26 (toolkit). \textbf{Leads
+to:} substitution (any permutation instead of a shift) and Vigenère
+(several shifts).
+
+\end{boxlink}
+
+\hypertarget{substitution-ciphers}{%
+\subsection{Substitution ciphers}\label{substitution-ciphers}}
+
+\textbf{In plain English.} Replace each letter by another letter
+according to a fixed scrambled alphabet (a permutation). The key is the
+whole scrambled alphabet.
+
+\begin{boxdefn}
+
+Key \(\sigma\in S_{26}\). \(e_\sigma(m)=\sigma(m)\) and
+\(d_\sigma(c)=\sigma^{-1}(c)\). Caesar is the special case
+\(\sigma(x)=x+k\).
+
+\end{boxdefn}
+
+\begin{boxex}
+
+\textbf{Question.} The substitution key is
+\(\sigma=(0\,1)(2\,3)\cdots(24\,25)\) (swap A↔B, C↔D, \ldots). Encrypt
+CAT and HELLO, and explain how to decrypt.
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{What \(\sigma\) does:} it swaps \(0\leftrightarrow1\),
+  \(2\leftrightarrow3\), \ldots, i.e.~A↔B, C↔D, E↔F, \ldots, Y↔Z. An
+  even number \(2j\) goes to \(2j+1\), and an odd number goes down by 1.
+\item
+  \textbf{CAT:} C=2 goes to 3 (D); A=0 goes to 1 (B); T=19 is odd, so it
+  goes to 18 (S). \textbf{CAT → DBS.}
+\item
+  \textbf{HELLO:} H=7 → 6 (G); E=4 → 5 (F); L=11 → 10 (K); L → K; O=14 →
+  15 (P). \textbf{HELLO → GFKKP.}
+\item
+  \textbf{Decrypt} with \(\sigma^{-1}\). Applying a swap twice changes
+  nothing, so \(\sigma^{-1}=\sigma\): decrypt by applying the same swaps
+  again.
+\end{enumerate}
+
+\end{boxex}
+
+\textbf{Number of keys:} \(|S_{26}|=26!\approx4.03\times10^{26}\), far
+too many to brute force.
+
+\textbf{Frequency analysis (the attack).} Every occurrence of a
+plaintext letter becomes the \emph{same} ciphertext letter, so the
+letter counts are only relabelled. English frequencies are roughly E
+12.7\%, T 9.1\%, A 8.2\%, O 7.5\%, I 7.0\%, N 6.7\%, S 6.3\%, H 6.1\%, R
+6.0\%. Method:
+
+\begin{enumerate}
+\tightlist
+\item
+  Count the ciphertext letters.
+\item
+  Guess the most common letter is E, then T and A.
+\item
+  Use structure: one-letter words (A, I), common words (THE, AND),
+  double letters (LL, EE, SS) and common endings (-ING, -ED).
+\item
+  Fill in a partial decryption and correct your guesses as words appear.
+\end{enumerate}
+
+Notes Exercise 1.8: repeating a word like LIKE gives Eve a \emph{crib},
+a known piece of plaintext that fixes several letters of \(\sigma\) at
+once.
+
+\begin{boxtip}
+
+\textbf{Typical 3-mark question:} ``Compare the substitution cipher with
+the Caesar cipher.'' Answer: substitution has \(26!\) keys rather than
+26, so brute force is infeasible. However, both are monoalphabetic, so
+both preserve letter frequencies and both are broken by frequency
+analysis given enough ciphertext.
+
+\end{boxtip}
+
+\begin{boxq}
+
+The key \(\sigma\) sends A→Q, E→T, H→X, T→M, and fixes all other
+letters. Encrypt THE HEAT. What happens to letter frequencies?
+
+\end{boxq}
+
+\begin{boxsol}
+
+\textbf{Step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Apply \(\sigma\) letter by letter.} T→M, H→X, E→T (from the
+  key), so THE → \textbf{MXT}.
+\item
+  H→X, E→T, A→Q, T→M, so HEAT → \textbf{XTQM}. Ciphertext: \textbf{MXT
+  XTQM}.
+\item
+  \textbf{Frequencies:} every plaintext E becomes T, so the number of Ts
+  in the ciphertext equals the number of Es in the plaintext, and
+  likewise for every letter. The list of counts is the same, only
+  relabelled. That is exactly why frequency analysis works.
+\end{enumerate}
+
+\end{boxsol}
+
+\begin{boxlink}
+
+\textbf{Builds on:} Caesar (a shift is one particular permutation).
+\textbf{Leads to:} frequency analysis motivates Vigenère; the IoC (§1.5)
+measures the same frequency effect.
+
+\end{boxlink}
+
+\hypertarget{the-vigenuxe8re-cipher}{%
+\subsection{The Vigenère cipher}\label{the-vigenuxe8re-cipher}}
+
+\textbf{In plain English.} Use several Caesar shifts in rotation. The
+keyword says which shift to use for each position.
+
+\begin{boxdefn}
+
+Key \(k=(k_1,\dots,k_n)\), with key length \(n\).
+\(c_i\equiv m_i+k_{i\bmod n}\) and
+\(m_i\equiv c_i-k_{i\bmod n}\pmod{26}\). A keyword stands for its
+letters' numbers (BOB = (1,14,1)). Caesar is the case \(n=1\) (Exercise
+1.10).
+
+\end{boxdefn}
+
+\begin{boxex}
+
+\textbf{Question.} Encrypt ATTACKATDAWN with the Vigenère cipher,
+keyword KEY. Then check the answer by decrypting.
+
+\textbf{Solution.} ATTACKATDAWN with keyword KEY = (10,4,24):
+
+\begin{longtable}[]{@{}lllllllllllll@{}}
+\toprule\noalign{}
+m & A & T & T & A & C & K & A & T & D & A & W & N \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+k & K & E & Y & K & E & Y & K & E & Y & K & E & Y \\
+c & K & X & R & K & G & I & K & X & B & K & A & L \\
+\end{longtable}
+
+Ciphertext \textbf{KXRKGIKXBKAL}. Decrypting (subtracting KEY again)
+returns ATTACKATDAWN ✓. The plaintext letter A became K, K, K, K and A
+in different positions, which is why single-letter frequencies are
+hidden.
+
+\end{boxex}
+
+\begin{boxex}
+
+\textbf{Question.} Encrypt THESUNANDTHEMAN with the Vigenère keyword
+MATH, and explain why the two copies of THE encrypt differently.
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Keyword numbers:} M=12, A=0, T=19, H=7. Repeat them under the
+  plaintext: positions 1--4 use 12, 0, 19, 7; positions 5--8 use them
+  again; and so on.
+\item
+  \textbf{Add mod 26, letter by letter:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    T19+12=31≡5 F; H7+0=7 H; E4+19=23 X; S18+7=25 Z;
+  \item
+    U20+12=32≡6 G; N13+0=13 N; A0+19=19 T; N13+7=20 U;
+  \item
+    D3+12=15 P; T19+0=19 T; H7+19=26≡0 A; E4+7=11 L;
+  \item
+    M12+12=24 Y; A0+0=0 A; N13+19=32≡6 G.
+  \end{itemize}
+\item
+  \textbf{Ciphertext: FHXZGNTUPTALYAG.}
+\item
+  \textbf{Why the two THEs differ:} the first THE is at positions 1--3
+  and uses key letters M, A, T. The second is at positions 10--12.
+  Position 10 is \(10\equiv2\pmod4\), so it uses key letters A, T, H.
+  The shift between them is 9, which is not a multiple of 4, so
+  different key letters are used.
+\end{enumerate}
+
+\end{boxex}
+
+\textbf{Kasiski test (finding \(n\)).} If a plaintext word lines up with
+the same part of the key twice, it produces a repeated ciphertext
+string. So: find repeated strings of length ≥ 3, record the distances
+between their starting positions, and take the gcd. The key length is
+probably a divisor of that gcd.
+
+\begin{boxex}
+
+\textbf{Question.} A Vigenère ciphertext contains the trigram QXV
+starting at positions 4, 22 and 40, and the trigram BRM at positions 9
+and 33. Use the Kasiski test to suggest the key length.
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Distances between repeats.} QXV: \(22-4=18\), \(40-22=18\) and
+  \(40-4=36\). BRM: \(33-9=24\).
+\item
+  \textbf{Why distances matter:} a repeat usually means the same
+  plaintext lined up with the same part of the key. That happens when
+  the distance is a multiple of the key length \(n\).
+\item
+  \textbf{Take the gcd:} \(\gcd(18,36,24)\). The factorisations are
+  \(18=2\cdot3^2\), \(36=2^2\cdot3^2\) and \(24=2^3\cdot3\), so the gcd
+  is \(2\cdot3=6\).
+\item
+  \textbf{Conclusion:} \(n\) is probably \textbf{6}, or a divisor of it
+  (2 or 3). Confirm with the IoC test (§1.5).
+\end{enumerate}
+
+\end{boxex}
+
+\textbf{Advantages:} frequency analysis on the whole text fails, and
+there are \(26^n\) keys. \textbf{Disadvantages:} the key repeats. Once
+\(n\) is known, the text splits into \(n\) Caesar ciphers, which are
+easy to break (§1.5--1.6). Also, a crib reveals part of the key.
+
+\begin{boxlink}
+
+\textbf{Builds on:} Caesar shifts used in rotation. \textbf{Leads to:}
+the one-time pad (key as long as the message); IoC and MutIoC break
+Vigenère.
+
+\end{boxlink}
+
+\hypertarget{the-one-time-pad}{%
+\subsection{The one-time pad}\label{the-one-time-pad}}
+
+\textbf{In plain English.} A Vigenère cipher whose key is completely
+random, as long as the message, and never reused.
+
+\begin{boxdefn}
+
+For a message \(m_1\dots m_t\) and a key \(k=(k_1,\dots,k_t)\) chosen
+\textbf{uniformly at random}: \(c_i\equiv m_i+k_i\pmod{26}\).
+
+\end{boxdefn}
+
+\begin{boxex}
+
+\textbf{Question.} Encrypt HELLO with the one-time pad key XMCKL.
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Numbers:} H=7, E=4, L=11, L=11, O=14. Key: X=23, M=12, C=2,
+  K=10, L=11.
+\item
+  \textbf{Add pairwise mod 26:} \(7+23=30\equiv4\) (E); \(4+12=16\) (Q);
+  \(11+2=13\) (N); \(11+10=21\) (V); \(14+11=25\) (Z).
+\item
+  \textbf{Ciphertext: EQNVZ.}
+\end{enumerate}
+
+\end{boxex}
+
+\textbf{Why it is perfectly secure (Example 1.17).} For any ciphertext
+and any candidate plaintext of the same length, there is exactly one key
+linking them, and every key is equally likely. So the ciphertext gives
+\textbf{no information} about the plaintext. AAA is equally likely to
+come from CAT (key YAH) or DOG (key XMU).
+
+\textbf{Disadvantages:} the key must be as long as the message,
+generated truly at random, shared securely in advance, and \textbf{never
+reused}. Reuse breaks it: subtracting two ciphertexts gives
+\(c-c'=m-m'\), and the key cancels.
+
+\begin{boxex}
+
+\textbf{Question.} Two bit-strings \(m\) and \(m'\) are encrypted with
+the \textbf{same} one-time pad key \(k\), giving \(c\) and \(c'\). Show
+what Eve learns, and how she recovers \(m\) if she knows \(m'\).
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Key reuse with bits} (XOR is the mod-2 version).
+\item
+  Suppose \(c=m\oplus k\) and \(c'=m'\oplus k\).
+\item
+  Then \(c\oplus c'=m\oplus m'\).
+\item
+  If Eve knows \(m'\) (e.g.~a standard header), she gets
+  \(m=c\oplus c'\oplus m'\).
+\item
+  For pictures encrypted with the same pad, XOR-ing the two ciphertexts
+  shows the overlay of both pictures.
+\end{enumerate}
+
+\end{boxex}
+
+\begin{boxq}
+
+(a) Ciphertext JQT was made by a one-time pad. Which key would make the
+plaintext CAT? (b) Why doesn't this help Eve?
+
+\end{boxq}
+
+\begin{boxsol}
+
+\textbf{Step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Key = ciphertext − plaintext (mod 26),} letter by letter.
+\item
+  J=9, C=2: \(9-2=7\) (H). Q=16, A=0: \(16-0=16\) (Q). T=19, T=19: \(0\)
+  (A). \textbf{Key HQA.}
+\item
+  \textbf{(b)} For \emph{every} three-letter word \(w\) there is exactly
+  one key with JQT \(=w+\)key. All \(26^3\) keys are equally likely, so
+  every plaintext is equally likely. The ciphertext tells Eve nothing.
+\end{enumerate}
+
+\end{boxsol}
+
+\begin{boxlink}
+
+\textbf{Builds on:} Vigenère with a random key the length of the
+message. \textbf{Leads to:} the same XOR idea drives LFSR encryption in
+Chapter 3.
+
+\end{boxlink}
+
+\hypertarget{the-index-of-coincidence}{%
+\subsection{The Index of Coincidence}\label{the-index-of-coincidence}}
+
+\textbf{In plain English.} The IoC measures how ``lumpy'' the letter
+counts are: the chance that two letters picked at random from the text
+are the same. English is lumpy (lots of E and T); random letters are
+flat.
+
+\begin{boxdefn}
+
+For a string \(s\) of length \(t\), with \(N_i(s)\) the number of times
+letter \(i\) occurs:
+\[\operatorname{IoC}(s)=\frac{\sum_{i=1}^{26}N_i(s)\,(N_i(s)-1)}{t(t-1)}.\]
+\textbf{Lemma 1.22:} this is the probability that two symbols picked
+(without replacement) from \(s\) are equal.
+
+\end{boxdefn}
+
+\begin{boxthm}
+
+\textbf{Theorem 1.24.} For uniformly random text,
+\(\operatorname{IoC}\approx\frac1{26}\approx0.0385\). For English,
+\textbf{or any monoalphabetic substitution of English},
+\(\operatorname{IoC}\approx\sum p_i^2\approx0.0656\). (A substitution
+only permutes the \(N_i\), so the IoC is unchanged.)
+
+\end{boxthm}
+
+\begin{boxex}
+
+\textbf{Question.} Compute the Index of Coincidence of (a) HELLOWORLD
+and (b) MISSISSIPPI.
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Formula:}
+  \(\operatorname{IoC}=\dfrac{\sum N_i(N_i-1)}{t(t-1)}\). Only letters
+  that appear at least twice contribute, because \(N_i(N_i-1)=0\) when
+  \(N_i\le1\).
+\item
+  \textbf{(a) HELLOWORLD:} \(t=10\). Counts: H1, E1, L3, O2, W1, R1, D1.
+  Numerator \(=3\cdot2+2\cdot1=8\). Denominator \(=10\cdot9=90\). IoC
+  \(=8/90\approx\mathbf{0.089}\).
+\item
+  \textbf{(b) MISSISSIPPI:} \(t=11\). Counts: M1, I4, S4, P2. Numerator
+  \(=4\cdot3+4\cdot3+2\cdot1=26\). Denominator \(=11\cdot10=110\). IoC
+  \(=26/110\approx\mathbf{0.236}\).
+\item
+  \textbf{Interpretation:} both values are far above 0.0656, because
+  short words with repeated letters are very ``lumpy''.
+\end{enumerate}
+
+\end{boxex}
+
+\textbf{Finding the Vigenère key length with the IoC.}
+
+\begin{enumerate}
+\tightlist
+\item
+  For each candidate \(n=1,2,3,\dots\), split \(c\) into the \(n\)
+  partial ciphertexts \(s_j=c_jc_{j+n}c_{j+2n}\cdots\) (Definition
+  1.18).
+\item
+  Compute every \(\operatorname{IoC}(s_j)\).
+\item
+  At the correct \(n\), each \(s_j\) is a single Caesar cipher, so all
+  its values are near \textbf{0.0656}. At a wrong \(n\), they are near
+  \textbf{0.0385}.
+\end{enumerate}
+
+Notes Example 1.25: the row for \(n=7\) is 0.062, 0.057, 0.065, 0.059,
+0.060, 0.064, 0.064; every other row is around 0.03--0.04. So \(n=7\).
+
+\begin{boxtip}
+
+Always \textbf{justify} your choice in words (``all values are close to
+0.0656, the value for substituted English''). Multiples of the true
+\(n\) also give high values, so choose the \textbf{smallest} good row.
+Small samples are noisy: a single 0.056 in an otherwise high row is
+fine.
+
+\end{boxtip}
+
+\begin{boxq}
+
+IoC rows for a Vigenère ciphertext: \(n=2\): 0.044, 0.041. \(n=3\):
+0.039, 0.036, 0.042. \(n=5\): 0.067, 0.061, 0.058, 0.069, 0.064.
+\(n=10\): ten values between 0.055 and 0.072. Predict the key length.
+
+\end{boxq}
+
+\begin{boxsol}
+
+\textbf{Step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Rule:} at the correct key length, all the partial-ciphertext
+  IoCs are near 0.0656 (English); at wrong lengths they are near 0.0385
+  (random).
+\item
+  \(n=2\): 0.044 and 0.041, near random. \(n=3\): 0.039, 0.036, 0.042,
+  near random.
+\item
+  \(n=5\): 0.067, 0.061, 0.058, 0.069, 0.064, all near 0.0656.
+\item
+  \(n=10\) is also high, but \(10=2\cdot5\), and a multiple of the true
+  length always looks good. Choose the \textbf{smallest}:
+  \textbf{\(n=5\)}.
+\end{enumerate}
+
+\end{boxsol}
+
+\begin{boxlink}
+
+\textbf{Builds on:} letter frequencies from §1.2. \textbf{Leads to:}
+MutIoC (§1.6) compares two strings to recover the keyword.
+
+\end{boxlink}
+
+\hypertarget{the-mutual-index-of-coincidence}{%
+\subsection{The Mutual Index of
+Coincidence}\label{the-mutual-index-of-coincidence}}
+
+\textbf{In plain English.} The MutIoC compares \emph{two} strings: the
+chance that a random letter from one equals a random letter from the
+other. It is high when both strings were scrambled by the same
+substitution.
+
+\begin{boxdefn}
+
+\[\operatorname{MutIoC}(s,r)=\frac{\sum_{i=1}^{26}N_i(s)\,N_i(r)}{t_1t_2}.\]
+\textbf{Theorem 1.29:} if \(s,r\) are English encrypted with the
+\textbf{same} substitution, the value is \(\approx0.0656\). With
+different keys it is usually \(\approx0.0385\).
+
+\end{boxdefn}
+
+\begin{boxex}
+
+\textbf{Question.} Compute \(\operatorname{MutIoC}(s,r)\) for \(s=\)
+ABBA and \(r=\) BAAC.
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Formula:}
+  \(\operatorname{MutIoC}(s,r)=\dfrac{\sum_iN_i(s)N_i(r)}{t_1t_2}\).
+\item
+  \textbf{Counts.} In ABBA: A2, B2. In BAAC: A2, B1, C1.
+\item
+  \textbf{Products, letter by letter:} A: \(2\cdot2=4\); B:
+  \(2\cdot1=2\); C: \(0\cdot1=0\). Sum \(=6\).
+\item
+  \textbf{Divide by \(t_1t_2=4\cdot4=16\):}
+  \(\operatorname{MutIoC}=6/16=\mathbf{0.375}\).
+\end{enumerate}
+
+\end{boxex}
+
+\textbf{Method (key length \(n\) known).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Partial ciphertext \(s_i\) is Caesar-shifted by \(k_i\). Shifting
+  \(s_j\) by \(\beta\) makes it shifted by \(k_j+\beta\), which matches
+  \(s_i\) exactly when \(\beta\equiv k_i-k_j\).
+\item
+  For each pair \(i<j\) and each \(\beta=0,\dots,25\), compute
+  \(\operatorname{MutIoC}(s_i,e_\beta(s_j))\). Each \(\beta\) with a
+  value near 0.0656 gives an equation \(k_i-k_j\equiv\beta\pmod{26}\).
+\item
+  Solve the equations: express everything in terms of \(k_1=\lambda\).
+\item
+  Try \(\lambda=0,\dots,25\). Exactly one keyword gives readable text
+  (Example 1.31: DICKENS).
+\end{enumerate}
+
+\begin{boxex}
+
+\textbf{Question.} A Vigenère ciphertext has key length \(n=4\). The
+MutIoC table gives the best shifts \((i,j,\beta)\): (1,2,12), (1,3,19),
+(2,4,19) and (3,4,12). Find the general key, check consistency, and
+identify the keyword.
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Turn each table line into a congruence.} A shift \(\beta\) for
+  the pair \((i,j)\) means \(k_i-k_j\equiv\beta\pmod{26}\):
+  \(k_1-k_2\equiv12\), \(k_1-k_3\equiv19\), \(k_2-k_4\equiv19\),
+  \(k_3-k_4\equiv12\).
+\item
+  \textbf{Put \(k_1=\lambda\)} and solve for the others.
+  \(k_2=\lambda-12\). \(k_3=\lambda-19\). From \(k_2-k_4\equiv19\):
+  \(k_4=k_2-19=\lambda-31\equiv\lambda-5\).
+\item
+  \textbf{Check with the unused equation:}
+  \(k_3-k_4=(\lambda-19)-(\lambda-5)=-14\equiv12\) ✓, so the table is
+  consistent.
+\item
+  \textbf{General key:}
+  \((\lambda,\ \lambda-12,\ \lambda-19,\ \lambda-5)\), i.e.~26
+  candidates.
+\item
+  \textbf{Try values of \(\lambda\)} and decrypt. \(\lambda=12\) gives
+  \((12,0,-7,7)\equiv(12,0,19,7)\) = M A T H. \textbf{Keyword MATH.}
+\end{enumerate}
+
+\end{boxex}
+
+\begin{boxtip}
+
+Marks come from: writing each table line as a congruence; expressing
+every \(k_i\) in terms of \(\lambda\); \textbf{checking a redundant
+equation}; and naming the keyword. If two equations contradict, drop the
+one with the lower MutIoC value and say so.
+
+\end{boxtip}
+
+\begin{boxq}
+
+For \(n=3\) the best shifts are (1,2,4) with MutIoC 0.068, (1,3,22) with
+0.064, and (2,3,18) with 0.066. (a) Find the general key. (b) The first
+letter of the keyword is K. Find the keyword.
+
+\end{boxq}
+
+\begin{boxsol}
+
+\textbf{Step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Equations:} \(k_1-k_2\equiv4\), \(k_1-k_3\equiv22\),
+  \(k_2-k_3\equiv18\).
+\item
+  \textbf{Put \(k_1=\lambda\):} \(k_2=\lambda-4\) and
+  \(k_3=\lambda-22\equiv\lambda+4\).
+\item
+  \textbf{Consistency:} \(k_2-k_3=(\lambda-4)-(\lambda+4)=-8\equiv18\)
+  ✓.
+\item
+  \textbf{(b)} The first letter is K, so \(\lambda=10\). Then \(k_2=6\)
+  (G) and \(k_3=14\) (O). \textbf{Keyword KGO.}
+\end{enumerate}
+
+\end{boxsol}
+
+\begin{boxlink}
+
+\textbf{Builds on:} IoC (§1.5) and partial ciphertexts. \textbf{Leads
+to:} solving congruences mod 26, the first taste of the modular algebra
+used in Chapter 4.
+
+\end{boxlink}
+
+\hypertarget{mechanical-cryptography-enigma}{%
+\section{Mechanical cryptography:
+Enigma}\label{mechanical-cryptography-enigma}}
+
+\begin{boxnut}
+
+\begin{itemize}
+\tightlist
+\item
+  Enigma applies a new substitution to every letter (plugboard → three
+  rotors → reflector → back again).
+\item
+  Because of the reflector, encryption = decryption, and no letter is
+  ever encrypted to itself.
+\item
+  \textbf{Exam Q2(a):} count the possible settings with combinations,
+  e.g.~\(\binom{26}{2m}(2m-1)(2m-3)\cdots1\) plugboard settings for
+  \(m\) plugs.
+\end{itemize}
+
+\end{boxnut}
+
+\hypertarget{the-enigma-cipher}{%
+\subsection{The Enigma cipher}\label{the-enigma-cipher}}
+
+\textbf{In plain English.} Enigma is an electrical machine that applies
+a \emph{different} substitution cipher to every letter, because its
+rotors turn after each key press. Enigma is to substitution what
+Vigenère is to Caesar.
+
+\textbf{The signal path (learn this order):}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Keyboard → plugboard (Stecker).} Some pairs of letters are
+  swapped by plug cables: a substitution made of disjoint swaps.
+\item
+  \textbf{Three rotors.} Each rotor is a fixed wiring, i.e.~a
+  permutation of A--Z. The \textbf{right rotor steps once on every key
+  press}. After 26 steps of the right rotor, the middle rotor steps
+  once. After 26 steps of the middle rotor, the left rotor steps once.
+  So the overall permutation changes with every letter.
+\item
+  \textbf{Reflector (Umkehrwalze).} Pairs up all 26 letters (13 swaps)
+  and sends the signal \textbf{back} through the rotors and the
+  plugboard to a lamp.
+\end{enumerate}
+
+The settings (plugs, choice, order and starting positions of the rotors,
+and the reflector) are the \textbf{key}. They were given in daily
+codebooks. Before the \(i\)th key press the machine realises a
+permutation \(\sigma_i\), with \(c_i=\sigma_i(m_i)\) and
+\(m_i=\sigma_i^{-1}(c_i)\).
+
+\begin{boxthm}
+
+\textbf{Structure.} With plugboard \(\pi\), rotor permutation \(\rho_i\)
+and reflector \(R\): \(\sigma_i=\pi^{-1}\rho_i^{-1}R\,\rho_i\,\pi\), a
+\textbf{conjugate} of \(R\). (1) \(R\) is an involution
+(\(R^2=\mathrm{id}\)), so \(\sigma_i^2=\mathrm{id}\). Hence
+\textbf{encryption = decryption}: type the ciphertext with the same
+settings to get the plaintext back. This was why the reflector was
+included. (2) Conjugates have the same cycle type (Theorem 2.8). \(R\)
+has no fixed points (13 transpositions), so neither does \(\sigma_i\).
+Hence \textbf{no letter is ever encrypted to itself} (Corollary 2.10).
+
+\end{boxthm}
+
+\begin{boxex}
+
+\textbf{Question.} A suspected crib WETTER is placed under a stretch of
+Enigma ciphertext, and the ciphertext letter directly below the
+plaintext E is also E. Can the crib be in this position?
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Fact used:} Enigma never encrypts a letter to itself
+  (Corollary 2.10).
+\item
+  In the proposed alignment, plaintext E sits directly above ciphertext
+  E, so E would have been encrypted to E.
+\item
+  \textbf{Conclusion:} impossible, so the crib cannot be in this
+  position. Slide it to a different position and test again.
+\end{enumerate}
+
+\end{boxex}
+
+\hypertarget{counting-key-settings-the-examinable-computations}{%
+\subsubsection{Counting key settings (the examinable
+computations)}\label{counting-key-settings-the-examinable-computations}}
+
+\begin{boxthm}
+
+\textbf{Lemma 2.1 (plugboard with exactly \(m\) plugs):}
+\[\binom{26}{2m}\,(2m-1)(2m-3)\cdots3\cdot1.\] \textbf{Why:} choose the
+\(2m\) letters that get a plug, then pair them up. The first chosen
+letter has \(2m-1\) possible partners, the next unpaired letter has
+\(2m-3\), and so on.
+
+\end{boxthm}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.0514}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4629}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4857}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Component
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+General count
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Historical practice
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Plugboard & up to 13 plugs:
+\(1+\sum_{m=1}^{13}\binom{26}{2m}(2m-1)!!=532\,985\,208\,200\,576\) &
+exactly 10 plugs: \(\binom{26}{20}\cdot19!!=150\,738\,274\,937\,250\) \\
+Rotors & arbitrary wirings: \((26!)^3\) & choose 3 of 5 in order, plus
+starting positions: \(5\cdot4\cdot3\cdot26^3=1\,054\,560\) \\
+Reflector & any full pairing: \(25!!=7\,905\,853\,580\,625\) & 2 choices
+(B or C) \\
+\textbf{Total} & the product of the three (Corollary 2.5) &
+\(317\,925\,110\,435\,652\,720\,000\) \\
+\end{longtable}
+
+\begin{boxex}
+
+\textbf{Question.} How many Enigma plugboard settings use (a) exactly 2
+plugs, (b) exactly 3 plugs, (c) exactly 6 plugs? (d) How many rotor
+settings does a machine have that chooses 3 of 8 rotors in order, each
+with 26 starting positions?
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Formula:} exactly \(m\) plugs give
+  \(\binom{26}{2m}\times(2m-1)(2m-3)\cdots3\cdot1\) settings. First
+  choose the \(2m\) letters, then pair them up.
+\item
+  \textbf{(a) \(m=2\):}
+  \(\binom{26}{4}=\frac{26\cdot25\cdot24\cdot23}{4!}=\frac{358800}{24}=14950\).
+  There are \(3\cdot1=3\) pairings of 4 letters, so the total is
+  \(14950\cdot3=\mathbf{44\,850}\).
+\item
+  \textbf{(b) \(m=3\):} \(\binom{26}{6}=230230\), and there are
+  \(5\cdot3\cdot1=15\) pairings, so the total is
+  \(230230\cdot15=\mathbf{3\,453\,450}\).
+\item
+  \textbf{(c) \(m=6\):} \(\binom{26}{12}=9\,657\,700\), and there are
+  \(11\cdot9\cdot7\cdot5\cdot3\cdot1=10\,395\) pairings, so the total is
+  \(\mathbf{100\,391\,791\,500}\).
+\item
+  \textbf{(d) Rotors:} order matters, so choose 3 of 8 in order:
+  \(8\cdot7\cdot6=336\). Starting positions: \(26^3=17\,576\). Total
+  \(336\cdot17\,576=\mathbf{5\,905\,536}\).
+\end{enumerate}
+
+\end{boxex}
+
+\begin{boxq}
+
+A toy Enigma uses a 6-letter alphabet. It has a plugboard with up to 3
+plugs; 2 rotors chosen in order from 4 available fixed rotors, each with
+6 starting positions; and one reflector that is any complete pairing of
+the 6 letters. How many keys are there? Explain each factor.
+
+\end{boxq}
+
+\begin{boxsol}
+
+\textbf{Step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Plugboard, by number of plugs \(m\):} \(\binom{6}{2m}\) ways
+  to choose the letters, times the number of ways to pair them.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(m=0\): 1.
+  \item
+    \(m=1\): \(\binom62=15\) (1 pairing).
+  \item
+    \(m=2\): \(\binom64=15\), times 3 pairings \(=45\).
+  \item
+    \(m=3\): \(\binom66=1\), times \(5\cdot3\cdot1=15\) pairings
+    \(=15\).
+  \item
+    Total \(1+15+45+15=\) \textbf{76}.
+  \end{itemize}
+\item
+  \textbf{Rotors:} choose an ordered pair from 4 rotors, \(4\cdot3=12\);
+  each rotor has 6 starting positions, \(6^2=36\). Total \(12\cdot36=\)
+  \textbf{432}.
+\item
+  \textbf{Reflector:} a complete pairing of 6 letters:
+  \(5\cdot3\cdot1=\) \textbf{15}.
+\item
+  \textbf{Total keys} = the product of independent choices
+  \(=76\cdot432\cdot15=\) \textbf{492 480}.
+\end{enumerate}
+
+\end{boxsol}
+
+\begin{boxtip}
+
+Say whether order matters: rotor slots are ordered, so use \(4\cdot3\)
+rather than \(\binom42\). Read ``exactly \(m\) plugs'' versus ``up to
+\(m\)'' carefully. Give a one-line reason for every factor. Most of the
+marks are for the reasoning.
+
+\end{boxtip}
+
+\begin{boxlink}
+
+\textbf{Builds on:} substitution ciphers (each key press is a
+permutation) and counting. \textbf{Leads to:} Chapter 3 replaces
+mechanical rotors with bit streams.
+
+\end{boxlink}
+
+\hypertarget{linear-feedback-shift-registers}{%
+\section{Linear feedback shift
+registers}\label{linear-feedback-shift-registers}}
+
+\begin{boxnut}
+
+\begin{itemize}
+\tightlist
+\item
+  An LFSR is a row of bits: output the left bit, shift left, and put the
+  XOR of the tapped bits on the right.
+\item
+  The output stream is XOR-ed with the message (a pseudo one-time pad).
+\item
+  The period (how soon the stream repeats) comes from the polynomial
+  \(c_b(x)\): if it is irreducible, every non-zero fill has the same
+  period.
+\item
+  \textbf{Exam Q2(b):} generate bits, encrypt, state the main theorem,
+  find periods.
+\end{itemize}
+
+\end{boxnut}
+
+\hypertarget{the-basics}{%
+\subsection{The basics}\label{the-basics}}
+
+\textbf{In plain English.} An LFSR is a row of \(n\) bits. At each step
+it outputs the leftmost bit, shifts everything left, and puts a new bit
+on the right. The new bit is the XOR of some chosen positions, called
+the \textbf{taps}. Because it is so simple and fast, it can make long
+random-looking keys from a short secret.
+
+\begin{boxdefn}
+
+\(a\oplus b\) = XOR = addition mod 2. An \textbf{LFSR of length \(n\)
+with taps \(b=(b_0,\dots,b_{n-1})\)} has state
+\(\mathbf a_i=(a_i,\dots,a_{i+n-1})\) and update rule
+\[a_{i+n}=b_0a_i\oplus b_1a_{i+1}\oplus\cdots\oplus b_{n-1}a_{i+n-1}.\]
+\(\mathbf a_0\) is the \textbf{initial fill}. The output stream is
+\(s=a_0a_1a_2\cdots\) (the bits that leave on the left).
+
+\end{boxdefn}
+
+\begin{boxex}
+
+\textbf{Question.} (Notes Example 3.3.) An LFSR has length 6, taps
+\(b=(1,0,1,1,0,0)\) and initial fill 011010. Write the update rule, the
+first few states and the output stream.
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Update rule:} the taps \(b=(1,0,1,1,0,0)\) select \(a_i\),
+  \(a_{i+2}\) and \(a_{i+3}\), so
+  \(a_{i+6}=a_i\oplus a_{i+2}\oplus a_{i+3}\).
+\item
+  \textbf{Step 1:} the state is \(a_0\dots a_5=011010\). New bit
+  \(a_6=a_0\oplus a_2\oplus a_3=0\oplus1\oplus0=1\). Shift left and
+  append it: \textbf{110101}.
+\item
+  \textbf{Step 2:} \(a_7=a_1\oplus a_3\oplus a_4=1\oplus0\oplus1=0\),
+  giving \textbf{101010}.
+\item
+  \textbf{Step 3:} \(a_8=a_2\oplus a_4\oplus a_5=1\oplus1\oplus0=0\),
+  giving \textbf{010100}.
+\item
+  \textbf{Output} = the leftmost bit at each step:
+  \(s=0110101001000101111101\ldots\)
+\end{enumerate}
+
+\end{boxex}
+
+\begin{boxex}
+
+\textbf{Question.} An LFSR has length 4, taps \(b=(1,0,0,1)\) and
+initial fill 0001. Write the update rule, the first states and output
+bits, and find when the stream repeats.
+
+\textbf{Solution.} \(b=(1,0,0,1)\), so \(a_{i+4}=a_i\oplus a_{i+3}\).
+Fill 0001:
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+step & state & output bit \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & 0001 & 0 \\
+1 & 0011 & 0 \\
+2 & 0111 & 0 \\
+3 & 1111 & 1 \\
+4 & 1110 & 1 \\
+5 & 1101 & 1 \\
+\end{longtable}
+
+(e.g.~from 0001: new bit \(a_4=a_0\oplus a_3=0\oplus1=1\), so the next
+state is 0011.) The output is \(s=000111101011001\,000111\ldots\), and
+it repeats after \textbf{15} steps.
+
+\end{boxex}
+
+\textbf{Encrypting.} Convert the message to bits (ASCII: H=01001000,
+I=01001001) and XOR with \(s\). Decryption is the same XOR, since
+\((m\oplus s)\oplus s=m\).
+
+\begin{boxex}
+
+\textbf{Question.} (a) Encrypt the ASCII text HI using the stream from
+the LFSR with taps \((1,1,0,0)\) and fill 1000. (b) Encrypt the
+\(2\times4\) black-and-white picture 10110100 (read row by row) using
+the stream from taps \((1,0,0,1)\) and fill 0001.
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{(a) Plaintext bits:} H = 01001000 and I = 01001001 (ASCII), so
+  \(m=0100100001001001\).
+\item
+  \textbf{Key stream} (taps \((1,1,0,0)\),
+  i.e.~\(a_{i+4}=a_i\oplus a_{i+1}\), fill 1000): the states are 1000,
+  0001, 0010, 0100, 1001, 0011, \ldots, so the first 16 output bits are
+  \(1000100110101111\).
+\item
+  \textbf{XOR bit by bit} (1 where the bits differ, 0 where they agree):
+  \(0100100001001001\oplus1000100110101111=\mathbf{1100000111100110}\).
+\item
+  \textbf{(b) Picture:} \(m=10110100\). The key from taps \((1,0,0,1)\)
+  with fill 0001 is \(00011110\) (see the previous example). XOR:
+  \(10110100\oplus00011110=\mathbf{10101010}\).
+\item
+  \textbf{Decryption} is the same XOR with the same key, since
+  \(c\oplus s=m\oplus s\oplus s=m\).
+\end{enumerate}
+
+\end{boxex}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Good:} a short secret (the fill and the taps) produces a long
+  key.
+\item
+  \textbf{Bad:} the output is deterministic and \textbf{periodic}. The
+  all-zero fill gives \(000\ldots\), which performs no encryption at
+  all. Badly chosen taps give short periods: notes Example 3.6, taps
+  \((1,1,0,0,0)\) with fill 01101, gives \(s=011011011\ldots\), with
+  period 3.
+\end{itemize}
+
+\begin{boxdefn}
+
+The \textbf{period} \(\operatorname{Per}(\mathbf a_0)\) is the smallest
+\(j\ge1\) with \(\mathbf a_{i+j}=\mathbf a_i\) for some \(i\).
+
+\end{boxdefn}
+
+\begin{boxthm}
+
+\textbf{Proposition 3.9:} \(\operatorname{Per}(\mathbf a_0)\le2^n-1\).
+(Pigeonhole: there are only \(2^n-1\) non-zero states, and the zero
+state is stuck with period 1.)
+
+\end{boxthm}
+
+\begin{boxlink}
+
+\textbf{Builds on:} the one-time pad (XOR with a key stream).
+\textbf{Leads to:} the main theorem (§3.2) predicts the period from
+\(c_b(x)\).
+
+\end{boxlink}
+
+\hypertarget{the-main-theorem}{%
+\subsection{The main theorem}\label{the-main-theorem}}
+
+\textbf{In plain English.} The period is controlled by a polynomial
+built from the taps. When that polynomial cannot be factorised, every
+non-zero starting fill has the \emph{same} period, and you can find it
+by divisibility checks instead of simulating.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Lemma 3.10 (if \(b_0=0\)):} the first bit is never used in
+  feedback, so after outputting the first few bits the register behaves
+  like a shorter LFSR with taps \((b_k,\dots,b_{n-1})\), and the period
+  is the same. \emph{Example:} taps \((0,1,1)\) with fill 101 output
+  \(1\) followed by the stream of the length-2 LFSR with taps \((1,1)\)
+  and fill 01, namely \(011011\ldots\) (period 3). So from now on assume
+  \(b_0=1\).
+\item
+  \textbf{Companion matrix:} \(\mathbf a_{i+1}=\mathbf a_i\,B_b\), where
+  \[B_b=\begin{pmatrix}0&0&\cdots&0&b_0\\1&0&\cdots&0&b_1\\0&1&\cdots&0&b_2\\\vdots&&\ddots&&\vdots\\0&0&\cdots&1&b_{n-1}\end{pmatrix}\in M_n(\mathbb F_2).\]
+\end{itemize}
+
+\begin{boxthm}
+
+\textbf{Proposition 3.13 (\(b_0=1\)).} (1)
+\(\operatorname{Per}(\mathbf a_0)\mid\operatorname{ord}(B_b)\), the
+smallest \(k\) with \(B_b^k=I\). (2) Because \(\det B_b=b_0=1\), \(B_b\)
+is invertible, so the \textbf{first repeat is a return to
+\(\mathbf a_0\) itself}: the period is the smallest \(j\) with
+\(\mathbf a_j=\mathbf a_0\).
+
+\end{boxthm}
+
+\begin{boxdefn}
+
+The \textbf{characteristic polynomial} is
+\(c_b(x)=x^n+b_{n-1}x^{n-1}+\cdots+b_1x+b_0\in\mathbb F_2[x]\). It is
+also the characteristic polynomial of \(B_b\). \textbf{The constant term
+is \(b_0\) and the \(x^{n-1}\) coefficient is \(b_{n-1}\).}
+
+\end{boxdefn}
+
+\begin{boxthm}
+
+\textbf{Theorem 3.16 (main theorem).} If \(c_b(x)\) is
+\textbf{irreducible} over \(\mathbb F_2\), then \textbf{every non-zero}
+initial fill has period \(j\), where \(j\) is the \textbf{smallest
+divisor of \(2^n-1\) with \(c_b(x)\mid x^j+1\)}.
+
+\end{boxthm}
+
+\textbf{Irreducibility toolkit over \(\mathbb F_2\).}
+
+\begin{itemize}
+\tightlist
+\item
+  Degree 2 or 3: irreducible iff there is no root, i.e.~\(c(0)=1\) and
+  \(c(1)=1\) (an odd number of terms).
+\item
+  Degree 4: no root, \textbf{and} not equal to
+  \((x^2+x+1)^2=x^4+x^2+1\).
+\item
+  The irreducible quadratic is \(x^2+x+1\); the cubics are \(x^3+x+1\)
+  and \(x^3+x^2+1\); the quartics are \(x^4+x+1\), \(x^4+x^3+1\) and
+  \(x^4+x^3+x^2+x+1\).
+\item
+  Useful factorisations: \(x^3+1=(x+1)(x^2+x+1)\);
+  \(x^5+1=(x+1)(x^4+x^3+x^2+x+1)\); \(x^7+1=(x+1)(x^3+x+1)(x^3+x^2+1)\);
+  \(x^{15}+1=(x+1)(x^2+x+1)(x^4+x+1)(x^4+x^3+1)(x^4+x^3+x^2+x+1)\).
+\end{itemize}
+
+\textbf{Method for ``find the period''.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Write \(c_b(x)\), with the constant term \(b_0\) first.
+\item
+  Check irreducibility, and \textbf{say so explicitly}.
+\item
+  List the divisors of \(2^n-1\) in increasing order and test
+  \(c_b\mid x^j+1\), using the factorisations above or long division mod
+  2.
+\item
+  If \(c_b\) is reducible, the theorem does \textbf{not} apply. Use
+  \(\operatorname{Per}\mid\operatorname{ord}(B_b)\) and simulate the
+  states.
+\end{enumerate}
+
+\begin{boxex}
+
+\textbf{Question.} Use the main theorem to find the period of every
+non-zero fill for the LFSRs with taps (a) \((1,1,0,0)\), (b)
+\((1,0,0,1)\), (c) \((1,1,1,1)\), (d) \((1,1)\).
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Recipe:} (i) write \(c_b(x)=x^n+b_{n-1}x^{n-1}+\dots+b_0\);
+  (ii) check it is irreducible; (iii) find the smallest divisor \(j\) of
+  \(2^n-1\) with \(c_b\mid x^j+1\).
+\item
+  \textbf{(a) \(b=(1,1,0,0)\):} \(b_0=1\), \(b_1=1\), \(b_2=0\),
+  \(b_3=0\), so \(c_b=x^4+x+1\). No root: \(c(0)=1\) and
+  \(c(1)=1+1+1=1\). It is not \((x^2+x+1)^2=x^4+x^2+1\), so it is
+  \textbf{irreducible}. Divisors of 15: 1, 3, 5, 15. The factorisations
+  of \(x+1\), \(x^3+1\) and \(x^5+1\) do not contain it, so \(j=15\):
+  \textbf{period 15}.
+\item
+  \textbf{(b) \(b=(1,0,0,1)\):} \(c_b=x^4+x^3+1\). No root (\(c(1)=1\)),
+  and it is not \(x^4+x^2+1\), so it is irreducible. Again it divides
+  none of \(x+1\), \(x^3+1\), \(x^5+1\), so the \textbf{period is 15}.
+\item
+  \textbf{(c) \(b=(1,1,1,1)\):} \(c_b=x^4+x^3+x^2+x+1\), which is
+  irreducible. It appears in \(x^5+1=(x+1)(x^4+x^3+x^2+x+1)\) but not in
+  \(x+1\), so the \textbf{period is 5}.
+\item
+  \textbf{(d) \(b=(1,1)\), \(n=2\):} \(c_b=x^2+x+1\), irreducible (no
+  root). Divisors of 3: 1, 3. It divides \(x^3+1=(x+1)(x^2+x+1)\), so
+  the \textbf{period is 3}.
+\end{enumerate}
+
+\end{boxex}
+
+\begin{boxex}
+
+\textbf{Question.} Find the possible periods for the LFSRs with taps (a)
+\((1,0,1,0)\) and (b) \((1,1,0,1)\), where \(c_b(x)\) is reducible.
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{(a) \(b=(1,0,1,0)\):} \(c_b=x^4+x^2+1=(x^2+x+1)^2\), which is
+  reducible, so the main theorem does \textbf{not} apply.
+\item
+  Use \(\operatorname{Per}\mid\operatorname{ord}(B_b)\). Computing
+  powers of \(B_b\) gives \(\operatorname{ord}=6\), so every period
+  divides 6.
+\item
+  \textbf{Simulate} (\(a_{i+4}=a_i\oplus a_{i+2}\)). Fill 0110: 0110 →
+  1101 → 1011 → 0110, \textbf{period 3}. Fill 1000: 1000 → 0001 → 0010 →
+  0101 → 1010 → 0100 → 1000, \textbf{period 6}.
+\item
+  \textbf{(b) \(b=(1,1,0,1)\):} \(c_b=x^4+x^3+x+1=(x+1)^2(x^2+x+1)\),
+  reducible. Simulation gives periods 1 (fill 1111), 6 (fills 1000 and
+  0111), and also 2 and 3 for other fills.
+\item
+  \textbf{Lesson:} reducible polynomials give \emph{different} periods
+  for different fills.
+\end{enumerate}
+
+\end{boxex}
+
+\begin{boxwarn}
+
+The most common lost marks: writing \(c_b\) backwards (putting \(b_0\)
+on \(x^{n-1}\)); forgetting to check irreducibility; applying the
+theorem to a reducible polynomial; forgetting the hypothesis ``non-zero
+fill''.
+
+\end{boxwarn}
+
+\begin{boxq}
+
+An LFSR has length 3 and taps \(b=(1,0,1)\). (a) Give the update rule
+and \(c_b(x)\). (b) Write the output for 8 steps from fill 100. (c) Find
+the period of every non-zero fill. (d) Encrypt the bits 10110011 with
+this stream.
+
+\end{boxq}
+
+\begin{boxsol}
+
+\textbf{Step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{(a) Update rule:} the taps \((1,0,1)\) select \(a_i\) and
+  \(a_{i+2}\), so \(a_{i+3}=a_i\oplus a_{i+2}\). The polynomial is
+  \(c_b=x^3+b_2x^2+b_1x+b_0=x^3+x^2+1\).
+\item
+  \textbf{(b) Run it from 100:} the new bit is \(1\oplus0=1\), giving
+  001; then \(0\oplus1=1\), giving 011; then \(0\oplus1=1\), giving 111;
+  then \(1\oplus1=0\), giving 110; then \(1\oplus0=1\), giving 101; then
+  \(1\oplus1=0\), giving 010; then \(0\oplus0=0\), giving 100 (back to
+  the start). The output bits (leftmost each time) are
+  \(1,0,0,1,1,1,0\), then 1 again.
+\item
+  \textbf{(c)} \(c_b(0)=1\) and \(c_b(1)=1+1+1=1\), so there is no root,
+  and a cubic with no root is \textbf{irreducible}. \(2^3-1=7\) is
+  prime, so \(j\in\{1,7\}\); \(c_b\nmid x+1\), so \textbf{every non-zero
+  fill has period 7} (the simulation agrees).
+\item
+  \textbf{(d)} Stream \(10011101\). XOR: \(10110011\oplus10011101=\)
+  \textbf{00101110}.
+\end{enumerate}
+
+\end{boxsol}
+
+\begin{boxlink}
+
+\textbf{Builds on:} LFSR states and the companion matrix (§3.1);
+polynomials over \(\mathbb F_2\). \textbf{Leads to:} public-key
+cryptography (Chapter 4) moves from \(\mathbb F_2\) to arithmetic mod
+\(p\) and mod \(N\).
+
+\end{boxlink}
+
+\hypertarget{public-key-cryptography}{%
+\section{Public key cryptography}\label{public-key-cryptography}}
+
+\begin{boxnut}
+
+\begin{itemize}
+\tightlist
+\item
+  Diffie--Hellman: agree on a shared key \(g^{k_Ak_B}\) in public.
+\item
+  RSA: encrypt with \(m^e\) and decrypt with \(c^d\), where
+  \(ed\equiv1\pmod{(p-1)(q-1)}\).
+\item
+  El-Gamal: mask the message with a one-off key \(h^s\). Signatures
+  prove who sent a message.
+\item
+  Security rests on two hard problems: factorising \(N=pq\), and
+  discrete logs.
+\item
+  \textbf{Exam Q3:} full numerical runs of each scheme, plus ``why is
+  this key weak?''.
+\end{itemize}
+
+\end{boxnut}
+
+\textbf{The big idea.} Classical ciphers are \emph{symmetric}: whoever
+can encrypt can also decrypt, so the key itself must be shared secretly.
+Public-key schemes are \emph{asymmetric}: some information is public and
+some is private. Security comes from making Eve solve a \textbf{hard
+mathematical problem}.
+
+\hypertarget{diffiehellman-key-exchange}{%
+\subsection{Diffie--Hellman key
+exchange}\label{diffiehellman-key-exchange}}
+
+\textbf{In plain English.} Alice and Bob each mix a secret exponent into
+a public base. They swap the results in public, and each applies their
+own secret again. Both end up with \(g^{k_Ak_B}\), while Eve only sees
+\(g^{k_A}\) and \(g^{k_B}\).
+
+\begin{boxdefn}
+
+\((\mathbb Z/p\mathbb Z)^\times=\{1,\dots,p-1\}\) is \textbf{cyclic}
+(Theorem 4.2). A generator \(g\) is a \textbf{primitive root}: every
+\(h\) equals \(g^n\) for some \(n\).
+
+\end{boxdefn}
+
+\textbf{Protocol.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Publicly agree on a prime \(p\) and a primitive root \(g\).
+\item
+  Alice picks a secret \(k_A\) and sends \(c_A=g^{k_A}\).
+\item
+  Bob picks a secret \(k_B\) and sends \(c_B=g^{k_B}\).
+\item
+  Alice computes \(c_B^{k_A}\) and Bob computes \(c_A^{k_B}\). Both
+  equal \(g^{k_Ak_B}\) (Proposition 4.5), the \textbf{shared key}.
+\end{enumerate}
+
+\begin{boxex}
+
+\textbf{Question.} (Notes Example 4.4.) Show that 2 is not a primitive
+root mod 7, but 3 is.
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Primitive root mod 7} means the powers of \(g\) give all of 1,
+  \ldots, 6.
+\item
+  \textbf{Powers of 2:} \(2^1=2\), \(2^2=4\), \(2^3=8\equiv1\), and then
+  they repeat 2, 4, 1. We never get 3, 5 or 6, so 2 is \textbf{not} a
+  primitive root (its order is 3).
+\item
+  \textbf{Powers of 3:} \(3^1=3\); \(3^2=9\equiv2\); \(3^3=6\);
+  \(3^4=18\equiv4\); \(3^5=12\equiv5\); \(3^6=15\equiv1\). All six
+  residues appear, so 3 \textbf{is} a primitive root.
+\end{enumerate}
+
+\end{boxex}
+
+\begin{boxex}
+
+\textbf{Question.} Diffie--Hellman with \(p=23\), \(g=5\): Alice's
+secret is \(k_A=6\) and Bob's is \(k_B=15\). What do they send, and what
+is the shared key?
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Alice sends \(c_A=5^6\bmod23\).} Squares: \(5^2=25\equiv2\)
+  and \(5^4=2^2=4\). Since \(6=4+2\), \(5^6=5^4\cdot5^2=4\cdot2=\)
+  \textbf{8}.
+\item
+  \textbf{Bob sends \(c_B=5^{15}\).} \(15=8+4+2+1\), and \(5^8=4^2=16\).
+  So \(5^{15}=16\cdot4\cdot2\cdot5\). Step by step:
+  \(16\cdot4=64\equiv18\); \(18\cdot2=36\equiv13\);
+  \(13\cdot5=65\equiv\) \textbf{19}.
+\item
+  \textbf{Alice computes \(c_B^{k_A}=19^6\).} \(19^2=361\equiv16\) and
+  \(19^4=16^2=256\equiv3\), so \(19^6=3\cdot16=48\equiv\) \textbf{2}.
+\item
+  \textbf{Bob computes \(c_A^{k_B}=8^{15}\).} \(8^2=64\equiv18\),
+  \(8^4=18^2=324\equiv2\), \(8^8=4\), so
+  \(8^{15}=4\cdot2\cdot18\cdot8\): \(8\), then \(144\equiv6\), then
+  \(48\equiv2\). \textbf{Both get the shared key 2} ✓.
+\end{enumerate}
+
+\end{boxex}
+
+\begin{boxex}
+
+\textbf{Question.} Diffie--Hellman with \(p=29\), \(g=2\), \(k_A=5\),
+\(k_B=9\). Check that \(g\) is a primitive root, then find \(c_A\),
+\(c_B\) and the shared key.
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Check that 2 is a primitive root mod 29.}
+  \(p-1=28=2^2\cdot7\), so check \(2^{28/2}=2^{14}\) and
+  \(2^{28/7}=2^4\). \(2^4=16\ne1\). \(2^{14}\): \(2^8=256\equiv24\), so
+  \(2^{14}=2^8\cdot2^4\cdot2^2=24\cdot16\cdot4\), which gives
+  \(28\equiv-1\ne1\). So 2 is primitive.
+\item
+  \textbf{Alice:} \(c_A=2^5=32\equiv\) \textbf{3}.
+\item
+  \textbf{Bob:} \(c_B=2^9=2^8\cdot2=24\cdot2=48\equiv\) \textbf{19}.
+\item
+  \textbf{Shared key, Alice's way:} \(19^5\). \(19^2=361\equiv13\) and
+  \(19^4=13^2=169\equiv24\), so \(19^5=24\cdot19=456\equiv\)
+  \textbf{21}.
+\item
+  \textbf{Check, Bob's way:} \(3^9=3^8\cdot3\). \(3^2=9\),
+  \(3^4=81\equiv23\), \(3^8=23^2=529\equiv7\), so \(3^9=7\cdot3=\)
+  \textbf{21} ✓.
+\end{enumerate}
+
+\end{boxex}
+
+\textbf{Security.} Eve knows \(p,g,g^x,g^y\) and must solve the
+\textbf{Diffie--Hellman problem}: compute \(g^{xy}\). This would be easy
+if she could solve the \textbf{discrete log problem (DLP)}: given \(h\),
+find \(x=\operatorname{dlog}_g h\) (defined mod \(p-1\)). Example 4.8:
+mod 11 with \(g=2\), \(\operatorname{dlog}_23=8\) and
+\(\operatorname{dlog}_210=5\). The DLP is believed to be hard for large
+\(p\) (600--700 digits).
+
+\begin{boxwarn}
+
+DH has \textbf{no authentication}. A man in the middle can run one
+exchange with Alice and another with Bob, and read everything. If \(g\)
+is not a primitive root but has small order, the key can only take a few
+values, which Eve can try one by one.
+
+\end{boxwarn}
+
+\begin{boxlink}
+
+\textbf{Builds on:} powers mod \(p\) and primitive roots (toolkit).
+\textbf{Leads to:} the discrete log problem, which El-Gamal (§4.3) and
+Chapter 6 rely on.
+
+\end{boxlink}
+
+\hypertarget{rsa}{%
+\subsection{RSA}\label{rsa}}
+
+\textbf{In plain English.} Anyone can encrypt by raising to a public
+power \(e\) mod \(N\). Undoing it needs \(d\), and computing \(d\) needs
+\(\varphi(N)=(p-1)(q-1)\), i.e.~the factorisation of \(N\). That is the
+trapdoor.
+
+\begin{boxdefn}
+
+\((\mathbb Z/N\mathbb Z)^\times=\{a:\gcd(a,N)=1\}\) and
+\(\varphi(N)=|(\mathbb Z/N)^\times|\). For distinct primes,
+\(\varphi(pq)=(p-1)(q-1)\). \textbf{Fermat--Euler (4.11):}
+\(a^{\varphi(N)}\equiv1\) when \(\gcd(a,N)=1\). \textbf{Lemma 4.12:} if
+\(ed\equiv1\pmod{\varphi(N)}\), then \(m\mapsto m^e\) and
+\(c\mapsto c^d\) are inverse maps.
+
+\end{boxdefn}
+
+\textbf{Protocol.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Alice picks distinct primes \(p,q\), sets \(N=pq\), and chooses \(e\)
+  with \(\gcd(e,(p-1)(q-1))=1\).
+\item
+  \textbf{Public key \((N,e)\).} \textbf{Private key \((p,q,d)\)}, where
+  \(d\equiv e^{-1}\pmod{(p-1)(q-1)}\) (extended Euclid).
+\item
+  Bob sends \(c\equiv m^e\pmod N\).
+\item
+  Alice recovers \(m\equiv c^d\pmod N\).
+\end{enumerate}
+
+\begin{boxex}
+
+\textbf{Question.} RSA with \(p=11\), \(q=17\) and \(e=7\). Find \(N\),
+\(\varphi(N)\) and \(d\); encrypt \(m=10\), and decrypt the result.
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Keys.} \(N=11\cdot17=187\) and \(\varphi(N)=10\cdot16=160\).
+  Check \(\gcd(7,160)=1\). Then \(d=7^{-1}\bmod160=23\) (Euclid, toolkit
+  example).
+\item
+  \textbf{Encrypt \(m=10\):} \(c=10^7\bmod187=\) \textbf{175}
+  (square-and-multiply, toolkit example).
+\item
+  \textbf{Decrypt \(175^{23}\).} \(23=16+4+2+1\). Squares mod 187:
+  \(175^2\equiv144\), \(175^4\equiv166\), \(175^8\equiv67\),
+  \(175^{16}\equiv1\).
+\item
+  \textbf{Multiply:}
+  \(175^{16}\cdot175^4\cdot175^2\cdot175\equiv1\cdot166\cdot144\cdot175\).
+  \(166\cdot144=23904\equiv155\), then \(155\cdot175=27125\equiv\)
+  \textbf{10} ✓. We recover \(m=10\).
+\end{enumerate}
+
+\end{boxex}
+
+\begin{boxex}
+
+\textbf{Question.} RSA with \(p=7\), \(q=13\) and \(e=5\). Find \(d\),
+encrypt \(m=10\), and decrypt using the Chinese remainder theorem.
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{\(\varphi\) and \(d\).} \(N=91\) and \(\varphi=6\cdot12=72\).
+  Euclid: \(72=14\cdot5+2\), \(5=2\cdot2+1\). Back:
+  \(1=5-2\cdot2=5-2(72-14\cdot5)=29\cdot5-2\cdot72\), so
+  \textbf{\(d=29\)}.
+\item
+  \textbf{Encrypt:} \(10^2=100\equiv9\), \(10^4=81\), so
+  \(10^5=81\cdot10=810\equiv\) \textbf{82}.
+\item
+  \textbf{Decrypt mod 7:} \(82\equiv82-77=5\). Reduce the exponent mod
+  \(p-1=6\): \(29\equiv5\). Then \(5^5\): \(5^2=25\equiv4\),
+  \(5^4\equiv16\equiv2\), so \(5^5=2\cdot5=10\equiv\) \textbf{3}.
+\item
+  \textbf{Decrypt mod 13:} \(82\equiv82-78=4\). Reduce the exponent mod
+  12: \(29\equiv5\). Then \(4^5\): \(4^2=16\equiv3\), \(4^4=9\), so
+  \(4^5=9\cdot4=36\equiv\) \textbf{10}.
+\item
+  \textbf{Combine (CRT):} we need \(x\equiv3\pmod7\) and
+  \(x\equiv10\pmod{13}\). Try \(x=10\): \(10\equiv3\pmod7\) ✓. So \(m=\)
+  \textbf{10} ✓.
+\end{enumerate}
+
+\end{boxex}
+
+Notes Example 4.14: \((N,e)=(55,3)\), \(m=12\) gives \(c=23\); \(d=27\)
+recovers 12.
+
+\textbf{Security.} The \textbf{RSA problem} is to find \(m\) from
+\(m^e\). The only known route is to find \(d\), which needs
+\(\varphi(N)\), which needs the factors of \(N\): the \textbf{semiprime
+factorisation problem}. Real primes have 300--400 digits.
+
+\begin{boxlink}
+
+\textbf{Builds on:} Fermat--Euler, inverses by Euclid,
+square-and-multiply (toolkit). \textbf{Leads to:} RSA signatures (§4.4);
+factoring attacks (Chapter 5).
+
+\end{boxlink}
+
+\hypertarget{el-gamal-the-scheme-is-on-the-useful-information-sheet-know-how-to-use-it}{%
+\subsection{El-Gamal (the scheme is on the Useful Information sheet;
+know how to use
+it)}\label{el-gamal-the-scheme-is-on-the-useful-information-sheet-know-how-to-use-it}}
+
+\textbf{In plain English.} This is Diffie--Hellman turned into a cipher.
+Bob creates a fresh one-off DH key \(h^s\) and uses it to mask the
+message by multiplication. Alice can remove the mask because she knows
+\(k\).
+
+\begin{boxdefn}
+
+For a finite cyclic group \(G\) of order \(q\) with generator \(g\):
+\(\operatorname{dlog}_g h\) is a congruence class mod \(|G|\) (Theorem
+4.17). Here \(g^k\) means ``apply the group operation \(k\) times''
+(Remark 4.16), which is \(kg\) in an additive group.
+
+\end{boxdefn}
+
+\textbf{Protocol.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Alice chooses \(G\), \(q=|G|\), a generator \(g\) and a secret \(k\),
+  and sets \(h=g^k\). \textbf{Public key \((G,q,g,h)\); private key
+  \(k\).}
+\item
+  Bob picks a random secret \(s\) and sends
+  \((c_1,c_2)=(g^s,\;m\,h^s)\).
+\item
+  Alice computes \(m=c_2\,(c_1^{k})^{-1}\), since \(c_1^k=g^{sk}=h^s\).
+\end{enumerate}
+
+\begin{boxex}
+
+\textbf{Question.} El-Gamal in \((\mathbb Z/23)^\times\) with \(g=5\)
+and Alice's private key \(k=6\). Find her public \(h\). Bob sends
+\(m=10\) using \(s=3\): compute \((c_1,c_2)\) and show how Alice
+decrypts.
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Public key:} \(h=g^k=5^6\). \(5^2\equiv2\) and \(5^4\equiv4\),
+  so \(h=4\cdot2=\) \textbf{8}.
+\item
+  \textbf{Bob's \(c_1=g^s=5^3=125\).} \(125-5\cdot23=10\), so \(c_1=\)
+  \textbf{10}.
+\item
+  \textbf{Bob's \(c_2=m\,h^s\).} \(h^3=8^3=512\), and
+  \(512-22\cdot23=6\). So \(c_2=10\cdot6=60\equiv60-46=\) \textbf{14}.
+\item
+  \textbf{Alice decrypts.} She needs \(c_1^k=10^6\):
+  \(10^2=100\equiv8\), \(10^4=64\equiv18\), so
+  \(10^6=18\cdot8=144\equiv6\). (This equals \(h^s=6\), as it must.)
+\item
+  \textbf{Invert and multiply.} \(6^{-1}\bmod23=4\), since
+  \(6\cdot4=24\equiv1\). Then \(m=c_2\cdot4=14\cdot4=56\equiv56-46=\)
+  \textbf{10} ✓.
+\end{enumerate}
+
+\end{boxex}
+
+\begin{boxex}
+
+\textbf{Question.} El-Gamal in \((\mathbb Z/29)^\times\) with \(g=2\)
+and private key \(k=7\). Find \(h\), encrypt \(m=12\) with \(s=3\), and
+decrypt.
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Public key:} \(h=2^7=128\), and \(128-4\cdot29=12\), so \(h=\)
+  \textbf{12}.
+\item
+  \textbf{Encrypt \(m=12\) with \(s=3\):} \(c_1=2^3=\) \textbf{8}.
+  \(h^3=12^3\): \(12^2=144\equiv144-116=28\), then
+  \(28\cdot12=336\equiv336-319=17\). So
+  \(c_2=12\cdot17=204\equiv204-203=\) \textbf{1}.
+\item
+  \textbf{Decrypt:} \(c_1^7=8^7\). \(8^2=64\equiv6\), \(8^4=36\equiv7\),
+  so \(8^7=8^4\cdot8^2\cdot8=7\cdot6\cdot8=336\equiv17\).
+\item
+  \textbf{Invert 17 mod 29.} Euclid: \(29=17+12\), \(17=12+5\),
+  \(12=2\cdot5+2\), \(5=2\cdot2+1\), which gives \(17^{-1}=12\). Check:
+  \(17\cdot12=204=7\cdot29+1\) ✓.
+\item
+  \textbf{Message:} \(m=c_2\cdot12=1\cdot12=\) \textbf{12} ✓.
+\end{enumerate}
+
+\end{boxex}
+
+\begin{boxwarn}
+
+\textbf{Choice of group matters (Example 4.24).} In \(G=\mathbb Z/N\)
+under \emph{addition}, ``\(g^x=h\)'' means \(gx\equiv h\), which is
+solved by one inverse: \(x\equiv hg^{-1}\). With \(N=13\) and \(g=7\):
+\(\operatorname{dlog}_79=9\cdot7^{-1}=9\cdot2=18\equiv5\). Yet
+\((\mathbb Z/p)^\times\) is isomorphic to the additive group
+\(\mathbb Z/(p-1)\), and there the DLP is believed hard. \textbf{The
+same abstract group can be easy or hard, depending on how it is
+presented.} Use \((\mathbb Z/p)^\times\) or elliptic curves, never
+\(\mathbb Z/N\) under addition.
+
+\end{boxwarn}
+
+\begin{boxlink}
+
+\textbf{Builds on:} Diffie--Hellman (§4.1) used as a one-off mask.
+\textbf{Leads to:} El-Gamal signatures (§4.4); discrete log attacks
+(Chapter 6).
+
+\end{boxlink}
+
+\hypertarget{digital-signatures}{%
+\subsection{Digital signatures}\label{digital-signatures}}
+
+\textbf{In plain English.} A signature proves \emph{who} sent a message.
+Only Alice can do something with her \textbf{private} key, and anyone
+can check it with her \textbf{public} key.
+
+\textbf{RSA signature.}
+
+\begin{itemize}
+\tightlist
+\item
+  Bob chooses an auxiliary message \(m_0\). Alice sends \((m_0,m_1)\)
+  with \(m_1=m_0^{d_A}\bmod N_A\).
+\item
+  Bob verifies \(m_1^{e_A}\equiv m_0\pmod{N_A}\).
+\item
+  The actual message is encrypted separately with \textbf{Bob's} public
+  key. In practice \(m_0=H(m)\) for a hash function \(H\).
+\end{itemize}
+
+\begin{boxex}
+
+\textbf{Question.} (a) Alice's RSA key is \((N,e)=(91,5)\) with
+\(d=29\). Sign the auxiliary message \(m_0=3\) and verify. (b) Repeat
+for the key \((187,7)\), \(d=23\), \(m_0=5\).
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{RSA signature rule:} \(m_1=m_0^{d}\bmod N\) (private key), and
+  anyone verifies \(m_1^{e}\equiv m_0\) (public key).
+\item
+  \textbf{(a) Sign \(m_0=3\):} \(3^{29}\bmod91\), with \(29=16+8+4+1\).
+  Squares: \(3^2=9\), \(3^4=81\), \(3^8=81^2=6561\equiv9\),
+  \(3^{16}=81\). Multiply: \(3\cdot81=243\equiv61\);
+  \(61\cdot9=549\equiv3\); \(3\cdot81=243\equiv\) \textbf{61}. So
+  \(m_1=61\).
+\item
+  \textbf{Verify:} \(61^5\), with \(5=4+1\). \(61^2=3721\equiv81\) and
+  \(61^4=81^2\equiv9\). So \(61^5=9\cdot61=549\equiv\) \textbf{3}
+  \(=m_0\) ✓.
+\item
+  \textbf{(b)} \(5^{23}\bmod187\): squares \(25\), \(64\), \(169\),
+  \(137\) (for \(5^2,5^4,5^8,5^{16}\)), with \(23=16+4+2+1\). Multiply:
+  \(5\cdot25=125\); \(125\cdot64=8000\equiv146\);
+  \(146\cdot137=20002\equiv\) \textbf{180}.
+\item
+  \textbf{Verify} \(180^7\): \(180^2\equiv49\) and \(180^4\equiv157\).
+  Then \(180\cdot49=8820\equiv31\), and \(31\cdot157=4867\equiv\)
+  \textbf{5} ✓.
+\end{enumerate}
+
+\end{boxex}
+
+\textbf{El-Gamal signature} (\(G=(\mathbb Z/p)^\times\), \(q=p-1\)).
+
+\begin{itemize}
+\tightlist
+\item
+  Alice picks \(m_0\) and a secret \(s\) with \(\gcd(s,p-1)=1\).
+\item
+  She computes \(m_1=g^s\bmod p\) and
+  \(m_2\equiv(m_0-k\,m_1)\,s^{-1}\pmod{p-1}\), and sends
+  \((m_0,m_1,m_2)\).
+\item
+  \textbf{Verify:} \(h^{m_1}\,m_1^{m_2}\equiv g^{m_0}\pmod p\). (Why:
+  \(g^{km_1+s m_2}=g^{km_1+(m_0-km_1)}=g^{m_0}\).)
+\end{itemize}
+
+\begin{boxex}
+
+\textbf{Question.} El-Gamal signature with \(p=23\), \(g=5\), \(k=6\)
+(so \(h=8\)). Sign \(m_0=7\) using \(s=5\), and verify the signature.
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{\(m_1=g^s=5^5\).} \(5^4\equiv4\), so \(5^5=4\cdot5=\)
+  \textbf{20}.
+\item
+  \textbf{\(m_2\equiv(m_0-k\,m_1)\,s^{-1}\pmod{p-1=22}\).} First
+  \(m_0-km_1=7-6\cdot20=-113\). Reduce mod 22: \(-113+6\cdot22=19\).
+\item
+  \textbf{\(s^{-1}=5^{-1}\bmod22\):} \(5\cdot9=45=2\cdot22+1\), so
+  \(5^{-1}=9\).
+\item
+  \textbf{\(m_2=19\cdot9=171\)}, and \(171-7\cdot22=17\), so \(m_2=\)
+  \textbf{17}. Signature: \((7,20,17)\).
+\item
+  \textbf{Verify \(h^{m_1}m_1^{m_2}\equiv g^{m_0}\pmod{23}\).}
+  \(8^{20}\): \(8^4\equiv2\) and \(8^{16}\equiv16\), so
+  \(8^{20}=2\cdot16=32\equiv9\). \(20^{17}=20^{16}\cdot20\):
+  \(20^{16}\equiv13\), so \(13\cdot20=260\equiv7\). Product
+  \(9\cdot7=63\equiv17\).
+\item
+  \textbf{Right side:} \(5^7=5^4\cdot5^2\cdot5=4\cdot2\cdot5=40\equiv\)
+  \textbf{17} ✓. Valid.
+\end{enumerate}
+
+\end{boxex}
+
+\begin{boxex}
+
+\textbf{Question.} El-Gamal signature with \(p=29\), \(g=2\), \(k=7\)
+(so \(h=12\)). Sign \(m_0=10\) using \(s=3\), and verify the signature.
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{\(m_1=g^s=2^3=\) 8.}
+\item
+  \textbf{\(s^{-1}\bmod28\):} \(28=9\cdot3+1\), so \(1=28-9\cdot3\),
+  giving \(3^{-1}\equiv-9\equiv\) \textbf{19}. Check:
+  \(3\cdot19=57=2\cdot28+1\) ✓.
+\item
+  \textbf{\(m_2\equiv(m_0-km_1)s^{-1}\pmod{28}\):}
+  \(10-7\cdot8=-46\equiv-46+56=10\). Then \(10\cdot19=190\), and
+  \(190-6\cdot28=22\). So \(m_2=\) \textbf{22}.
+\item
+  \textbf{Verify the left side:} \(h^{m_1}=12^8\).
+  \(12^2\equiv28\equiv-1\), so \(12^8=(-1)^4=1\). And
+  \(m_1^{m_2}=8^{22}\): with \(22=16+4+2\), the squares \(8^2\equiv6\),
+  \(8^4\equiv7\), \(8^{16}\equiv23\) give \(6\cdot7=42\equiv13\) and
+  \(13\cdot23=299\equiv9\). Left side \(=1\cdot9=\) \textbf{9}.
+\item
+  \textbf{Right side:} \(2^{10}=2^8\cdot2^2=24\cdot4=96\equiv\)
+  \textbf{9} ✓. Valid.
+\end{enumerate}
+
+\end{boxex}
+
+\begin{boxwarn}
+
+\(m_2\) is computed \textbf{mod \(p-1\)}, while \(m_1\) and the
+verification are \textbf{mod \(p\)}. \(s\) must be invertible mod
+\(p-1\). These are the two most common errors.
+
+\end{boxwarn}
+
+\begin{boxlink}
+
+\textbf{Builds on:} RSA (§4.2) and El-Gamal (§4.3) run with the private
+key. \textbf{Leads to:} the weak-key bank (§4.5).
+
+\end{boxlink}
+
+\hypertarget{hard-problems-and-weak-keys-unseen-question-bank}{%
+\subsection{Hard problems and weak keys (unseen-question
+bank)}\label{hard-problems-and-weak-keys-unseen-question-bank}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{DLP} → Diffie--Hellman and El-Gamal. \textbf{Semiprime
+  factorisation} → RSA. The best classical algorithms are
+  sub-exponential, which is too slow for real sizes. \textbf{Shor's
+  algorithm} breaks both on a quantum computer (this motivates Chapter
+  7).
+\end{itemize}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2242}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2303}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5455}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Bad choice
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What Eve does
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Numerical illustration
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+RSA primes close together & Fermat's method finds \(a,b\) fast &
+\(5959=80^2-21^2=59\cdot101\) \\
+Small \(e\) with small \(m\) (\(m^e<N\)) & ordinary integer \(e\)th root
+& \(N=187\), \(e=3\), \(c=64\), so \(m=4\) \\
+Known \(\varphi(N)\) & \(p+q=N-\varphi+1\); solve the quadratic &
+\(N=221\), \(\varphi=192\): \(p+q=30\),
+\(p,q=\frac{30\pm\sqrt{900-884}}2=17,13\) \\
+Two moduli share a prime & \(\gcd(N_1,N_2)\) & \(\gcd(143,187)=11\) \\
+Same \(m\), same \(N\), coprime \(e_1,e_2\) & \(ue_1+ve_2=1\), then
+\(c_1^uc_2^v=m\) & \(N=187\), \(m=15\), \(e_1=3\), \(e_2=7\): \(c_1=9\),
+\(c_2=93\), \(u=-2\), \(v=1\), \(9^{-2}\cdot93\equiv15\) \\
+\(\gcd(m,N)>1\) & \(\gcd(c,N)\) reveals a factor & --- \\
+El-Gamal reusing \(s\) & \(c_2/c_2'=m/m'\) & in the \(p=29\) example,
+\(m'=5\) gives \(c_2'=27\); then
+\(m=c_2\cdot m'\cdot c_2'^{-1}=1\cdot5\cdot14\equiv12\) \\
+\(g\) of small order & key space tiny & --- \\
+Additive group \(\mathbb Z/N\) & dlog by one inverse &
+\(\operatorname{dlog}_79=5\) mod 13 \\
+\(e=1\), \(d=1\), or \(m\in\{0,1,N-1\}\) & encryption does nothing &
+\(1^e=1\) and \((-1)^e=-1\) for odd \(e\) \\
+\end{longtable}
+
+\begin{boxq}
+
+\textbf{Full Q3-style question.} Alice's RSA key is \((N,e)=(5959,7)\).
+(a) Factor \(N\) by Fermat's method. (b) Find \(d\). (c) Explain why
+this key is weak. (d) Alice also uses El-Gamal in
+\((\mathbb Z/29)^\times\) with \(g=2\), \(h=12\). Bob sends
+\((c_1,c_2)=(8,1)\). Given \(k=7\), decrypt.
+
+\end{boxq}
+
+\begin{boxsol}
+
+\textbf{Step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  Test \(N+b^2\): at \(b=21\), \(5959+441=6400=80^2\).
+\item
+  So \(N=(80-21)(80+21)=\) \textbf{59 · 101}.
+\item
+  (b) \(\varphi=58\cdot100=5800\).
+\item
+  Euclid: \(5800=828\cdot7+4\), \(7=4+3\), \(4=3+1\).
+\item
+  Back-substitute: \(1=4-3=2\cdot4-7=2\cdot5800-1657\cdot7\).
+\item
+  So \(d\equiv-1657\equiv\) \textbf{4143}.
+\item
+  Check: \(7\cdot4143=29001=5\cdot5800+1\) ✓.
+\item
+  (c) The primes are close, so \(b=(q-p)/2=21\) is tiny and Fermat's
+  method succeeds almost at once.
+\item
+  (d) \(c_1^k=8^7\equiv17\) and \(17^{-1}\equiv12\), so \(m=1\cdot12=\)
+  \textbf{12}.
+\end{enumerate}
+
+\end{boxsol}
+
+\begin{boxlink}
+
+\textbf{Builds on:} every scheme in Chapter 4. \textbf{Leads to:}
+Chapter 5 attacks factoring and Chapter 6 attacks discrete logs; Chapter
+7 is why quantum computers matter.
+
+\end{boxlink}
+
+\hypertarget{factorisation-methods}{%
+\section{Factorisation methods}\label{factorisation-methods}}
+
+\begin{boxnut}
+
+\begin{itemize}
+\tightlist
+\item
+  Goal: given \(N=pq\), find \(p\) and \(q\) (this breaks RSA).
+\item
+  Trial division is slow; Fermat is fast when \(p\approx q\); Pollard
+  rho finds a factor through a gcd; Dixon combines squares using linear
+  algebra mod 2.
+\item
+  \textbf{Exam Q4(a):} run Fermat and Pollard rho by hand; run Dixon
+  from the Useful Information sheet.
+\end{itemize}
+
+\end{boxnut}
+
+\textbf{Goal.} Given a semiprime \(N=pq\), find \(p\) and \(q\). This
+would break RSA. Every method below is a smarter way of finding the
+factors than testing every possibility.
+
+\hypertarget{trial-division}{%
+\subsection{Trial division}\label{trial-division}}
+
+\textbf{In plain English.} Try dividing by each prime in turn, stopping
+at \(\sqrt N\).
+
+\begin{boxthm}
+
+\textbf{Lemma 5.1.} A composite \(M\ge2\) has a prime factor
+\(p\le\sqrt M\). (If all its prime factors exceeded \(\sqrt M\), their
+product would exceed \(M\).)
+
+\end{boxthm}
+
+\begin{boxex}
+
+\textbf{Question.} Factor (a) 143 and (b) 391 by trial division.
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Rule:} a composite \(N\) has a prime factor \(\le\sqrt N\), so
+  test only the primes up to \(\sqrt N\).
+\item
+  \textbf{143:} \(\sqrt{143}\approx11.96\). Test 2 (143 is odd), 3
+  (digit sum 8), 5 (it doesn't end in 0 or 5), 7 (\(7\cdot20=140\),
+  remainder 3): all fail. Test 11: \(11\cdot13=143\) ✓. So
+  \textbf{\(143=11\cdot13\)}.
+\item
+  \textbf{391:} \(\sqrt{391}\approx19.8\). 2, 3, 5 fail; 7 leaves
+  remainder 6; 11 leaves 6; 13 leaves 1. Test 17: \(17\cdot23=391\) ✓.
+  So \textbf{\(391=17\cdot23\)}.
+\end{enumerate}
+
+\end{boxex}
+
+\textbf{Cost:} about \(\pi(\sqrt N)\sim\frac{\sqrt N}{\log\sqrt N}\)
+divisions. That is hopeless for 600-digit \(N\).
+
+\begin{boxlink}
+
+\textbf{Builds on:} primes and \(\sqrt N\). \textbf{Leads to:} Fermat's
+method (§5.2) is fast when \(p\approx q\).
+
+\end{boxlink}
+
+\hypertarget{fermats-method}{%
+\subsection{Fermat's method}\label{fermats-method}}
+
+\textbf{In plain English.} If \(N=a^2-b^2\), then \(N=(a-b)(a+b)\). When
+\(p\) and \(q\) are close, \(b=\frac{q-p}2\) is small, so a short search
+finds it.
+
+\begin{boxthm}
+
+\textbf{Lemma 5.3.} If \(N=pq=a^2-b^2\) with
+\((a,b)\ne(\frac{N+1}2,\frac{N-1}2)\), then \(\{a-b,a+b\}=\{p,q\}\).
+
+\end{boxthm}
+
+\textbf{Method (memorise).} For \(b=1,2,3,\dots\), test whether
+\(N+b^2\) is a perfect square \(a^2\). If it is, the factors are
+\(a\mp b\). (Equivalently, start at \(a=\lceil\sqrt N\rceil\) and test
+whether \(a^2-N\) is a square.)
+
+\begin{boxex}
+
+\textbf{Question.} Factor 143, 2021, 1927 and 5959 by Fermat's method.
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Method:} for \(b=1,2,3,\dots\), test whether \(N+b^2\) is a
+  perfect square \(a^2\). If so, \(N=(a-b)(a+b)\).
+\item
+  \textbf{143:} \(b=1\): \(143+1=144=12^2\), so \(a=12\) and
+  \(143=(12-1)(12+1)=\) \textbf{11 · 13}.
+\item
+  \textbf{2021:} \(b=1\): 2022, not a square. \(b=2\): \(2025=45^2\). So
+  \(2021=\) \textbf{43 · 47}.
+\item
+  \textbf{1927:} \(b=1\): 1928 (\(43^2=1849\) and \(44^2=1936\), so not
+  a square). \(b=2\): 1931, no. \(b=3\): \(1936=44^2\) ✓. So
+  \(1927=(44-3)(44+3)=\) \textbf{41 · 47}.
+\item
+  \textbf{5959:} keep going until \(b=21\): \(5959+441=6400=80^2\). So
+  \(5959=\) \textbf{59 · 101}. It took longer because \(59\) and \(101\)
+  are further apart.
+\end{enumerate}
+
+\end{boxex}
+
+\textbf{Fermat mod \(N\) (Lemma 5.5).} If \(a^2\equiv b^2\pmod N\) but
+\(a\not\equiv\pm b\), then \(\gcd(a\pm b,N)\in\{p,q\}\). Example:
+\(12^2\equiv1^2\pmod{143}\), \(\gcd(11,143)=11\) and
+\(\gcd(13,143)=13\). \textbf{Both Pollard rho and Dixon are ways to find
+such pairs.}
+
+\begin{boxtip}
+
+Why RSA primes must not be close: Fermat's method finds
+\(b=\frac{q-p}2\) after about \(b\) tries, however large \(p\) and \(q\)
+are.
+
+\end{boxtip}
+
+\begin{boxlink}
+
+\textbf{Builds on:} difference of squares. \textbf{Leads to:} Fermat mod
+\(N\) (\(a^2\equiv b^2\)), the goal of Pollard rho (§5.3) and Dixon
+(§5.4).
+
+\end{boxlink}
+
+\hypertarget{the-pollard-rho-method-for-factoring-memorise}{%
+\subsection{The Pollard rho method for factoring
+(memorise)}\label{the-pollard-rho-method-for-factoring-memorise}}
+
+\textbf{In plain English.} Iterate a ``random-looking'' map
+\(f(x)=x^2+1\) mod \(N\). Secretly, the sequence also lives mod \(p\),
+where it must repeat quickly. When two terms agree mod \(p\) but not mod
+\(N\), their difference shares the factor \(p\) with \(N\), and a gcd
+reveals it.
+
+\textbf{Baby version (Example 5.7).} Compute \(x_0,x_1=f(x_0),\dots\)
+and check \(\gcd(x_i\pm x_j,N)\) for pairs. With \(N=143\) and
+\(x_0=2\): the terms are 5, 26 and 105, and \(\gcd(105+5,143)=11\).
+
+\textbf{Two-speed version (the one to use).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Start with \(x_0=y_0\) (usually 2).
+\item
+  Iterate \(x_i=f(x_{i-1})\) (one step) and \(y_i=f(f(y_{i-1}))\) (two
+  steps).
+\item
+  At each step compute \(\gcd(|x_i-y_i|,N)\) (the notes also check
+  \(x_i+y_i\)). Stop when it is strictly between 1 and \(N\).
+\end{enumerate}
+
+\begin{boxex}
+
+\textbf{Question.} Factor \(N=8051\) by Pollard rho with \(f(x)=x^2+1\)
+and \(x_0=y_0=2\).
+
+\textbf{Solution.} \(N=8051\), \(x_0=y_0=2\).
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+\(i\) & \(x_i\) & \(y_i\) & \(\gcd(\lvert x_i-y_i\rvert,N)\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 5 & 26 & \(\gcd(21,8051)=1\) \\
+2 & 26 & 7474 & 1 \\
+3 & 677 & 871 & \(\gcd(194,8051)=\) \textbf{97} \\
+\end{longtable}
+
+So \(8051=97\cdot83\). (Example step:
+\(y_2=f(f(26))=f(677)=677^2+1=458330\equiv7474\).)
+
+\end{boxex}
+
+\begin{boxex}
+
+\textbf{Question.} Factor \(N=2021\) by Pollard rho with \(f(x)=x^2+1\)
+and \(x_0=y_0=2\).
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Rule:} \(x_{i}=x_{i-1}^2+1\) and \(y_i=f(f(y_{i-1}))\) (two
+  steps), all mod 2021. At each step compute \(\gcd(|x_i-y_i|,2021)\).
+\item
+  \(i=1\): \(x=5\), \(y=f(f(2))=f(5)=26\). \(\gcd(21,2021)=1\).
+\item
+  \(i=2\): \(x=26\), \(y=f(f(26))=f(677)\). \(677^2+1=458330\), which is
+  \(1584\pmod{2021}\). \(\gcd(1558,2021)=1\).
+\item
+  \(i=3\): \(x=677\), \(y=1727\). \(\gcd(1050,2021)=1\). \(i=4\):
+  \(x=1584\), \(y=910\). \(\gcd(674,2021)=1\).
+\item
+  \(i=5\): \(x=996\), \(y=394\). \(|996-394|=602=2\cdot7\cdot43\), and
+  \(\gcd(602,2021)=\) \textbf{43}.
+\item
+  \textbf{Answer:} \(2021=43\cdot47\).
+\end{enumerate}
+
+\end{boxex}
+
+\begin{boxtip}
+
+Lay the work out as a table with columns \(i\), \(x_i\), \(y_i\) and
+gcd. Show at least one squaring explicitly. If you reach \(\gcd=N\), the
+method has failed for this start: say so and restart with a different
+\(x_0\) (or with \(f(x)=x^2+c\)).
+
+\end{boxtip}
+
+\begin{boxlink}
+
+\textbf{Builds on:} gcds (toolkit) and Fermat mod \(N\). \textbf{Leads
+to:} Pollard rho for discrete logs (§6.3) uses the same collision idea.
+
+\end{boxlink}
+
+\hypertarget{dixons-method-on-the-useful-information-sheet}{%
+\subsection{Dixon's method (on the Useful Information
+sheet)}\label{dixons-method-on-the-useful-information-sheet}}
+
+\textbf{In plain English.} Collect squares \(a^2\bmod N\) that factor
+completely into small primes. Then multiply together a selection whose
+prime exponents are all even. The product of the right-hand sides is a
+perfect square \(b^2\), so \(a^2\equiv b^2\), and Fermat mod \(N\)
+applies. Finding the selection is linear algebra mod 2.
+
+\begin{boxdefn}
+
+\(n\) is \textbf{\(B\)-smooth} if every prime factor of \(n\) is at most
+\(B\). Example: \(1024=2^{10}\) is \(B\)-smooth for every \(B\ge2\);
+\(1025=5^2\cdot41\) is \(B\)-smooth iff \(B\ge41\).
+
+\end{boxdefn}
+
+\textbf{Method.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Choose \(B\) and list the primes up to \(B\).
+\item
+  For \(a>\sqrt N\), compute \(a^2\bmod N\) and keep only the
+  \(B\)-smooth values.
+\item
+  Write each kept value's exponent vector \textbf{mod 2} as a column of
+  the matrix \(E\).
+\item
+  Find a non-zero null vector \(v\) (\(Ev=0\) over \(\mathbb F_2\)).
+\item
+  Set \(a=\prod_{v_m=1}a_m\bmod N\) and \(b=\sqrt{\prod_{v_m=1}b_m}\)
+  (an integer).
+\item
+  Compute \(\gcd(a-b,N)\). If you get 1 or \(N\), try another null
+  vector.
+\end{enumerate}
+
+\begin{boxex}
+
+\textbf{Question.} Factor \(N=1649\) by Dixon's method with smoothness
+bound \(B=5\), using \(a=41,42,43\).
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Factor base:} primes \(\le5\), i.e.~2, 3, 5.
+\item
+  \textbf{Squares mod 1649:} \(41^2=1681\), and \(1681-1649=32=2^5\),
+  which is smooth: exponents \((5,0,0)\), mod 2 \((1,0,0)\).
+  \(42^2=1764\equiv115=5\cdot23\): 23 is too big, so discard.
+  \(43^2=1849\equiv200=2^3\cdot5^2\): exponents \((3,0,2)\), mod 2
+  \((1,0,0)\).
+\item
+  \textbf{Combine to make all exponents even:}
+  \((1,0,0)+(1,0,0)=(0,0,0)\), so use both. \(32\cdot200=6400=80^2\).
+\item
+  \textbf{Congruence of squares:} \((41\cdot43)^2\equiv80^2\).
+  \(41\cdot43=1763\equiv1763-1649=114\). So \(a=114\) and \(b=80\).
+\item
+  \textbf{gcd:} \(\gcd(114-80,1649)=\gcd(34,1649)\).
+  \(1649=48\cdot34+17\), and \(34=2\cdot17\), so the gcd is \textbf{17}.
+  Then \(1649=17\cdot97\).
+\end{enumerate}
+
+\end{boxex}
+
+\begin{boxex}
+
+\textbf{Question.} Factor \(N=2041\) by Dixon's method with \(B=7\),
+using \(a=46,\dots,54\).
+
+\textbf{Solution.} The squares \(46^2,\dots,54^2\) mod 2041:
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+\(a\) & \(a^2\bmod N\) & factorisation & vector mod 2 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+46 & 75 & \(3\cdot5^2\) & (0,1,0,0) \\
+47 & 168 & \(2^3\cdot3\cdot7\) & (1,1,0,1) \\
+49 & 360 & \(2^3\cdot3^2\cdot5\) & (1,0,1,0) \\
+51 & 560 & \(2^4\cdot5\cdot7\) & (0,0,1,1) \\
+53 & 768 & \(2^8\cdot3\) & (0,1,0,0) \\
+54 & 875 & \(5^3\cdot7\) & (0,0,1,1) \\
+\end{longtable}
+
+(\(48^2\equiv263\), \(50^2\equiv459=3^3\cdot17\),
+\(52^2\equiv663=3\cdot13\cdot17\): not 7-smooth, discarded.)
+\textbf{Null vector 1 (rows 46 and 53):} \(75\cdot768=57600=240^2\).
+\(a=46\cdot53=2438\equiv397\) and \(b=240\); \(\gcd(157,2041)=\)
+\textbf{157}. So \(2041=13\cdot157\). \textbf{Null vector 2 (rows 51 and
+54):} \(560\cdot875=490000=700^2\). \(a=51\cdot54=2754\equiv713\);
+\(\gcd(713-700,2041)=\) \textbf{13} ✓.
+
+\end{boxex}
+
+\textbf{Trade-off.} Increasing \(B\) gives more smooth numbers but
+bigger matrices; decreasing \(B\) makes smooth numbers rare. Dixon's
+ideas lead to the quadratic sieve and the number field sieve, the best
+known methods. They are still too slow for real RSA.
+
+\begin{boxq}
+
+\textbf{Q4(a)-style.} (a) Factor \(N=1927\) by Fermat's method. (b) Run
+two steps of Pollard rho on \(N=1927\) with \(x_0=y_0=2\) and explain
+why you would continue. (c) In Dixon's method, why must every exponent
+in the product be even?
+
+\end{boxq}
+
+\begin{boxsol}
+
+\textbf{Step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{(a) Fermat:} \(\sqrt{1927}\approx43.9\). \(b=1\): 1928 (not a
+  square); \(b=2\): 1931 (no); \(b=3\): \(1936=44^2\) ✓. So
+  \(1927=(44-3)(44+3)=\) \textbf{41 · 47}.
+\item
+  \textbf{(b) Pollard rho, step 1:} \(x_1=f(2)=5\) and
+  \(y_1=f(f(2))=f(5)=26\). \(\gcd(|5-26|,1927)=\gcd(21,1927)=1\), since
+  \(1927=41\cdot47\) shares no factor with \(21=3\cdot7\).
+\item
+  \textbf{Step 2:} \(x_2=f(5)=26\). \(y_2=f(f(26))\): \(f(26)=677\), and
+  \(f(677)=677^2+1=458330\equiv1631\pmod{1927}\).
+  \(\gcd(|26-1631|,1927)=\gcd(1605,1927)=1\).
+\item
+  \textbf{Continue:} no factor yet, so keep iterating. The factor 41
+  appears at step 7.
+\item
+  \textbf{(c)} If every exponent is even, the product of the \(b_m\) is
+  a perfect square \(b^2\). Then \(a^2\equiv b^2\pmod N\), and
+  \(\gcd(a-b,N)\) gives a factor (Fermat mod \(N\)).
+\end{enumerate}
+
+\end{boxsol}
+
+\begin{boxlink}
+
+\textbf{Builds on:} Fermat mod \(N\), smooth numbers, linear algebra mod
+2. \textbf{Leads to:} index calculus (§6.4) is Dixon's idea applied to
+discrete logs.
+
+\end{boxlink}
+
+\hypertarget{discrete-log-methods}{%
+\section{Discrete log methods}\label{discrete-log-methods}}
+
+\begin{boxnut}
+
+\begin{itemize}
+\tightlist
+\item
+  Goal: given \(g\) and \(h=g^k\), find \(k\) (this breaks DH and
+  El-Gamal).
+\item
+  Baby-step giant-step: two lists of about \(\sqrt{p}\) items each, and
+  look for a match.
+\item
+  Pollard rho and index calculus are on the Useful Information sheet.
+  Work mod \(p-1\).
+\item
+  \textbf{Exam Q4(b):} run BSGS in full; run the other methods from the
+  sheet.
+\end{itemize}
+
+\end{boxnut}
+
+\textbf{Goal.} Given \(g\) and \(h=g^k\) in a cyclic group, find \(k\)
+(mod \(|G|\)). This would break DH and El-Gamal.
+
+\hypertarget{brute-force}{%
+\subsection{Brute force}\label{brute-force}}
+
+Compute \(g,g^2,g^3,\dots\) until you reach \(h\): \(O(|G|)\) steps.
+Example 6.1: in \((\mathbb Z/37)^\times\) with \(g=5\) and \(h=18\), the
+powers are 5, 25, 14, 33, 17, 11, \textbf{18}, so
+\(\operatorname{dlog}=7+36\mathbb Z\).
+
+\begin{boxlink}
+
+\textbf{Builds on:} the DLP (§4.1, §4.3). \textbf{Leads to:} baby-step
+giant-step (§6.2) cuts the work to \(\sqrt{|G|}\).
+
+\end{boxlink}
+
+\hypertarget{baby-step-giant-step-memorise}{%
+\subsection{Baby-step giant-step
+(memorise)}\label{baby-step-giant-step-memorise}}
+
+\textbf{In plain English.} Write the unknown exponent as \(k=i+jm\) with
+both \(i,j<m\approx\sqrt{|G|}\). Make a short table of \(g^i\) (baby
+steps), then walk \(h\cdot(g^{-m})^j\) (giant steps) until you land in
+the table. This takes about \(2\sqrt{|G|}\) steps instead of \(|G|\).
+
+\textbf{Method.}
+
+\begin{enumerate}
+\tightlist
+\item
+  \(m=\lceil\sqrt{|G|}\rceil\), where \(|G|=p-1\).
+\item
+  Baby list: \(g^0,g^1,\dots,g^{m-1}\).
+\item
+  Compute \(x=g^{-m}\): find \(g^m\), then invert it with Euclid.
+\item
+  Giant list: \(h,hx,hx^2,\dots\) until some \(hx^j=g^i\).
+\item
+  Answer: \(k=i+jm\).
+\end{enumerate}
+
+\begin{boxex}
+
+\textbf{Question.} Use baby-step giant-step to find
+\(\operatorname{dlog}_2 37\) in \((\mathbb Z/101)^\times\).
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Size:} \(|G|=p-1=100\), so \(m=\lceil\sqrt{100}\rceil=10\).
+\item
+  \textbf{Baby steps} \(2^i\) for \(i=0..9\): 1, 2, 4, 8, 16, 32, 64,
+  128−101=27, 54, 108−101=7.
+\item
+  \textbf{Giant-step multiplier \(x=2^{-10}\).} \(2^{10}=1024\), and
+  \(1024-10\cdot101=14\). Invert 14 mod 101 by Euclid:
+  \(101=7\cdot14+3\), \(14=4\cdot3+2\), \(3=2+1\), which gives
+  \(14^{-1}=65\). Check: \(14\cdot65=910=9\cdot101+1\) ✓.
+\item
+  \textbf{Giant steps} \(37\cdot65^j\): \(j=0\): 37. \(j=1\):
+  \(37\cdot65=2405\equiv82\). \(j=2\): \(82\cdot65=5330\equiv78\).
+  \(j=3\): \(78\cdot65\equiv20\). \(j=4\): \(20\cdot65\equiv88\).
+  \(j=5\): \(88\cdot65\equiv\) \textbf{64}.
+\item
+  \textbf{Match:} 64 is in the baby list at \(i=6\). So
+  \(37\cdot2^{-50}=2^6\), i.e.~\(37=2^{56}\).
+  \textbf{\(k=6+5\cdot10=56\).}
+\end{enumerate}
+
+\end{boxex}
+
+\begin{boxex}
+
+\textbf{Question.} Use baby-step giant-step to find
+\(\operatorname{dlog}_2 45\) in \((\mathbb Z/53)^\times\).
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Size:} \(|G|=52\), so \(m=\lceil\sqrt{52}\rceil=8\) (since
+  \(7^2=49<52\)).
+\item
+  \textbf{Baby steps} \(2^0..2^7\): 1, 2, 4, 8, 16, 32, \(64-53=11\),
+  22.
+\item
+  \textbf{\(x=2^{-8}\):} \(2^8=256\), and \(256-4\cdot53=44\). Euclid:
+  \(53=44+9\), \(44=4\cdot9+8\), \(9=8+1\), which gives \(44^{-1}=47\).
+  Check: \(44\cdot47=2068=39\cdot53+1\) ✓.
+\item
+  \textbf{Giant steps} \(45\cdot47^j\): 45; \(45\cdot47=2115\equiv48\);
+  \(48\cdot47=2256\equiv30\); \(30\cdot47=1410\equiv\) \textbf{32}.
+\item
+  \textbf{Match:} \(32=2^5\), so \(i=5\) and \(j=3\), giving
+  \(k=5+3\cdot8=\) \textbf{29}. Check:
+  \(2^{29}=2^{16}\cdot2^8\cdot2^4\cdot2\equiv28\cdot44\cdot16\cdot2\equiv45\)
+  ✓.
+\end{enumerate}
+
+\end{boxex}
+
+\begin{boxwarn}
+
+\(m\) uses \(|G|=p-1\), not \(p\). The giant step multiplies by
+\(g^{-m}\), not \(g^m\). Stop at the \textbf{first} match.
+
+\end{boxwarn}
+
+\begin{boxlink}
+
+\textbf{Builds on:} powers and inverses mod \(p\). \textbf{Leads to:}
+Pollard rho (§6.3) and index calculus (§6.4).
+
+\end{boxlink}
+
+\hypertarget{pollard-rho-for-discrete-logs-on-the-useful-information-sheet}{%
+\subsection{Pollard rho for discrete logs (on the Useful Information
+sheet)}\label{pollard-rho-for-discrete-logs-on-the-useful-information-sheet}}
+
+\textbf{In plain English.} Wander through elements of the form
+\(x=g^ah^b\) using a fixed ``random'' rule, recording \(a\) and \(b\).
+When an element repeats, two different expressions
+\(g^{a}h^{b}=g^{a'}h^{b'}\) give a linear congruence for \(k\).
+
+Rule for \(G=(\mathbb Z/p)^\times\) (with \(a,b\) reduced mod \(p-1\)):
+\[f(x)=\left\{\begin{array}{lll}gx, & (a,b)\mapsto(a+1,b), & 1\le x<p/3\\ x^2, & (a,b)\mapsto(2a,2b), & p/3<x<2p/3\\ hx, & (a,b)\mapsto(a,b+1), & 2p/3<x\le p-1\end{array}\right.\]
+At a collision \(x_i=x_j\): solve
+\((b_i-b_j)k\equiv a_j-a_i\pmod{p-1}\). If \(t=\gcd(b_i-b_j,p-1)>1\),
+there are \(t\) candidate solutions: test each with \(g^k\).
+
+\begin{boxex}
+
+\textbf{Question.} Use the Pollard rho method (with the notes'
+three-region rule) to find \(\operatorname{dlog}_2 30\) in
+\((\mathbb Z/53)^\times\), starting from \((a_0,b_0)=(1,1)\).
+
+\textbf{Solution.} \(x_0=60\equiv7\). Thresholds: \(17.67\) and
+\(35.33\).
+
+\begin{longtable}[]{@{}lllllllll@{}}
+\toprule\noalign{}
+\(i\) & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(x_i\) & 7 & 14 & 28 & 42 & 41 & 11 & 22 & \textbf{7} \\
+rule & \(g\) & \(g\) & sq & \(h\) & \(h\) & \(g\) & sq & --- \\
+\(a_i\) & 1 & 2 & 3 & 6 & 6 & 6 & 7 & 14 \\
+\(b_i\) & 1 & 1 & 1 & 2 & 3 & 4 & 4 & 8 \\
+\end{longtable}
+
+Collision \(x_0=x_7\): \((1-8)k\equiv14-1\),
+i.e.~\(-7k\equiv13\pmod{52}\). Since \(\gcd(7,52)=1\),
+\((-7)^{-1}=45^{-1}\equiv37\), and \(k\equiv13\cdot37=481\equiv\)
+\textbf{13}. Check: \(2^{13}=8192\equiv30\) ✓. Notes Example 6.3:
+\(p=97\), \(g=5\), \(h=69\), collision \(x_2=x_9\), gives
+\(-11k\equiv15\) mod 96, so \(k=51\).
+
+\end{boxex}
+
+\begin{boxlink}
+
+\textbf{Builds on:} Pollard rho for factoring (§5.3); linear congruences
+mod \(p-1\). \textbf{Leads to:} index calculus (§6.4).
+
+\end{boxlink}
+
+\hypertarget{index-calculus-on-the-useful-information-sheet}{%
+\subsection{Index calculus (on the Useful Information
+sheet)}\label{index-calculus-on-the-useful-information-sheet}}
+
+\textbf{In plain English.} First find the dlogs of the small primes (the
+``factor base'') by collecting smooth powers of \(g\) and solving linear
+equations mod \(p-1\). Then find one \(s\) for which \(hg^s\) is smooth,
+and read off \(\operatorname{dlog}h\).
+
+\textbf{Method.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Step 1:} for various \(a\), factor \(g^a\bmod p\). Each
+  \(B\)-smooth one gives
+  \(a\equiv\sum_ie_i\operatorname{dlog}(p_i)\pmod{p-1}\). Solve this
+  system (Gaussian elimination \textbf{mod \(p-1\)}).
+\item
+  \textbf{Step 2:} find \(s\) with \(hg^s\equiv\prod p_i^{e_i}\) smooth.
+  Then
+  \(\operatorname{dlog}h\equiv\sum e_i\operatorname{dlog}(p_i)-s\pmod{p-1}\).
+\end{itemize}
+
+\begin{boxex}
+
+\textbf{Question.} Use index calculus with \(B=7\) to find
+\(\operatorname{dlog}_2 37\) in \((\mathbb Z/59)^\times\).
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Goal:} first the dlogs of the small primes 2, 3, 5, 7 (mod
+  \(p-1=58\)), then the dlog of 37.
+\item
+  \textbf{Smooth powers of 2:} \(2^1=2\), so \(\operatorname{dlog}2=1\).
+  \(2^6=64\equiv5\), so \(\operatorname{dlog}5=6\). \(2^{18}\equiv7\),
+  so \(\operatorname{dlog}7=18\).
+\item
+  \textbf{A relation involving 3:}
+  \(2^{10}=1024\equiv1024-17\cdot59=21=3\cdot7\). Taking dlogs,
+  \(10\equiv\operatorname{dlog}3+\operatorname{dlog}7\), so
+  \(\operatorname{dlog}3\equiv10-18=-8\equiv\) \textbf{50} (mod 58).
+\item
+  \textbf{Make \(h\,g^s\) smooth:} try \(s=1\):
+  \(37\cdot2=74\equiv15=3\cdot5\) ✓.
+\item
+  \textbf{Read off:}
+  \(\operatorname{dlog}37+1\equiv\operatorname{dlog}3+\operatorname{dlog}5=50+6\),
+  so \(\operatorname{dlog}37\equiv55\).
+\item
+  \textbf{Check:}
+  \(2^{55}=2^{32}\cdot2^{16}\cdot2^4\cdot2^2\cdot2\equiv51\cdot46\cdot16\cdot4\cdot2\equiv\)
+  \textbf{37} ✓.
+\end{enumerate}
+
+\end{boxex}
+
+\begin{boxex}
+
+\textbf{Question.} Use index calculus to find
+\(\operatorname{dlog}_2 3\) and then \(\operatorname{dlog}_2 29\) in
+\((\mathbb Z/37)^\times\), dealing with a relation whose coefficient is
+not invertible mod 36.
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Relation from \(2^6=64\equiv27=3^3\):}
+  \(6\equiv3\operatorname{dlog}3\pmod{36}\).
+\item
+  \textbf{Problem:} \(\gcd(3,36)=3\), so we cannot divide by 3. Dividing
+  the whole congruence by 3 gives
+  \(\operatorname{dlog}3\equiv2\pmod{12}\), i.e.~three candidates: 2,
+  14, 26.
+\item
+  \textbf{Use more relations instead.} \(2^{23}\equiv5\), so
+  \(\operatorname{dlog}5=23\). \(2^{13}\equiv15=3\cdot5\), so
+  \(\operatorname{dlog}3\equiv13-23=-10\equiv\) \textbf{26}, one of the
+  candidates ✓.
+\item
+  \textbf{Check:} \(2^{26}=2^{16}\cdot2^8\cdot2^2\equiv9\cdot34\cdot4\).
+  \(4\cdot34=136\equiv25\) and \(25\cdot9=225\equiv3\) ✓.
+\item
+  \textbf{Step 2 for \(h=29\):} \(29\cdot2^5=928\), and
+  \(928-25\cdot37=3\). So
+  \(\operatorname{dlog}29+5\equiv\operatorname{dlog}3=26\), giving
+  \(\operatorname{dlog}29\equiv\) \textbf{21}. Check:
+  \(2^{21}=2^{16}\cdot2^4\cdot2\equiv9\cdot16\cdot2=288\equiv29\) ✓.
+\end{enumerate}
+
+\end{boxex}
+
+\begin{boxtip}
+
+In a composite modulus \(p-1\), only divide by numbers coprime to
+\(p-1\). Otherwise you get several candidates, which you narrow down
+with another relation or a direct check. Show the matrix and the row
+operations: that is where the method marks are.
+
+\end{boxtip}
+
+\begin{boxq}
+
+\textbf{Q4(b)-style.} In \((\mathbb Z/101)^\times\) with \(g=2\), use
+baby-step giant-step to find \(\operatorname{dlog}_2 37\). State the
+time complexity compared with brute force.
+
+\end{boxq}
+
+\begin{boxsol}
+
+\textbf{Step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Set-up:} \(|G|=100\) and \(m=10\). Baby steps
+  \(2^0,\dots,2^9\): 1, 2, 4, 8, 16, 32, 64, 27, 54, 7.
+\item
+  \textbf{Giant multiplier:} \(2^{10}\equiv14\) and \(14^{-1}\equiv65\).
+\item
+  \textbf{Giant steps:} 37, 82, 78, 20, 88, 64. The value 64 matches the
+  baby step \(2^6\) at \(j=5\).
+\item
+  \textbf{Answer:} \(k=6+5\cdot10=\) \textbf{56}.
+\item
+  \textbf{Cost:} about \(2\sqrt{|G|}=20\) group operations (plus a table
+  of 10), versus up to 100 for brute force: \(O(\sqrt{|G|})\) instead of
+  \(O(|G|)\).
+\end{enumerate}
+
+\end{boxsol}
+
+\begin{boxlink}
+
+\textbf{Builds on:} Dixon's method (§5.4) and linear algebra mod
+\(p-1\). \textbf{Leads to:} Chapter 7: quantum attacks make all of
+Chapters 5--6 easy, so we need new hard problems.
+
+\end{boxlink}
+
+\hypertarget{post-quantum-cryptography}{%
+\section{Post-quantum cryptography}\label{post-quantum-cryptography}}
+
+\begin{boxnut}
+
+\begin{itemize}
+\tightlist
+\item
+  Quantum computers would break RSA and DH, so we need new hard
+  problems.
+\item
+  Knapsack: subset sums are easy for superincreasing lists, and \(w\),
+  \(M\) disguise them.
+\item
+  Simple noisy scheme: hide a small multiple plus small noise mod \(p\).
+  Gauss reduction (a 2-D lattice algorithm) breaks it.
+\item
+  \textbf{Exam Q5:} knapsack encryption and decryption, the noisy
+  scheme, Gauss reduction and the attack.
+\end{itemize}
+
+\end{boxnut}
+
+\textbf{Why it matters.} Shor's algorithm (quantum period-finding with
+the quantum Fourier transform) solves factoring and the DLP in
+polynomial time. Schemes based on \textbf{lattice problems} and
+\textbf{noise} are believed to be quantum-safe.
+
+\hypertarget{knapsack-schemes-scheme-on-the-useful-information-sheet}{%
+\subsection{Knapsack schemes (scheme on the Useful Information
+sheet)}\label{knapsack-schemes-scheme-on-the-useful-information-sheet}}
+
+\textbf{In plain English.} Finding which numbers from a list add up to a
+target is hard in general, but easy when each number is bigger than the
+sum of all the earlier ones. Bob disguises such an easy list by
+multiplying it by \(w\) mod \(M\), and only he can undo the disguise.
+
+\begin{boxdefn}
+
+\textbf{Knapsack problem:} given \(a_1<\dots<a_n\) and a subset sum
+\(s\), find the subset. In general there are \(2^n\) subsets to search.
+\textbf{Superincreasing:} \(a_{m+1}>a_1+\cdots+a_m\) for every \(m\).
+For superincreasing lists, the \textbf{greedy algorithm} (repeatedly
+take the largest term that fits) solves it (Theorem 7.3).
+
+\end{boxdefn}
+
+\begin{boxex}
+
+\textbf{Question.} (a) Which of \(1,4,6,20,34,70\) and
+\(1,4,6,20,30,70\) is superincreasing? (b) Solve the knapsack problem
+for \(3,5,9,20,41\) with \(s=53\). (c) Show greedy can fail on \(2,3,4\)
+with \(s=5\).
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Superincreasing test:} each term must exceed the sum of all
+  the earlier terms.
+\item
+  \textbf{1, 4, 6, 20, 34, 70:} \(4>1\); \(6>5\); \(20>11\); \(34>31\);
+  \(70>65\). \textbf{Superincreasing.}
+\item
+  \textbf{1, 4, 6, 20, 30, 70:} \(30\) versus \(1+4+6+20=31\):
+  \(30<31\), so it is \textbf{not} superincreasing.
+\item
+  \textbf{Greedy on 3, 5, 9, 20, 41 with \(s=53\):} the largest term
+  \(\le53\) is 41 (12 left); the largest \(\le12\) is 9 (3 left); the
+  largest \(\le3\) is 3 (0 left). \textbf{\(s=3+9+41\).}
+\item
+  \textbf{Failure on 2, 3, 4 with \(s=5\):} greedy takes 4 and leaves 1,
+  which no term matches. Yet \(5=2+3\) works. Greedy is only guaranteed
+  for superincreasing lists.
+\end{enumerate}
+
+\end{boxex}
+
+\textbf{Scheme.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Bob chooses a superincreasing \((a_i)\), \(M>\sum a_i\), and \(w\)
+  with \(\gcd(w,M)=1\). \textbf{Public key:} \(b_i=wa_i\bmod M\).
+  \textbf{Private key:} \((M,w)\).
+\item
+  Alice sends the bit string \(x\) as \(c=\sum x_ib_i\) (an ordinary
+  integer, not reduced).
+\item
+  Bob computes \(c'\equiv w^{-1}c\pmod M\) and runs greedy on \((a_i)\)
+  with target \(c'\).
+\end{enumerate}
+
+\emph{Why it works (Lemma 7.6):}
+\(c'\equiv\sum x_iw^{-1}b_i\equiv\sum x_ia_i\pmod M\), and
+\(0\le\sum x_ia_i<M\), so they are equal.
+
+\begin{boxex}
+
+\textbf{Question.} (Notes Example 7.7.) Bob uses \(a=(1,2,4,8,16,32)\),
+\(M=65\), \(w=11\). Find his public key, encrypt \(x=100110\), and
+decrypt.
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Public key \(b_i=11a_i\bmod65\):}
+  \(11, 22, 44, 88-65=23, 176-130=46, 352-325=27\). So
+  \(b=(11,22,44,23,46,27)\).
+\item
+  \textbf{Encrypt \(x=100110\):} add \(b_i\) wherever \(x_i=1\)
+  (positions 1, 4, 5): \(c=11+23+46=\) \textbf{80}.
+\item
+  \textbf{\(w^{-1}=11^{-1}\bmod65=6\)}, since \(66=65+1\).
+\item
+  \textbf{\(c'=6\cdot80=480\)}, and \(480-7\cdot65=25\).
+\item
+  \textbf{Greedy on \((1,2,4,8,16,32)\) with 25:} take 16 (9 left), 8 (1
+  left), 1 (0 left). That uses positions 1, 4, 5, so
+  \textbf{\(x=100110\)} ✓.
+\end{enumerate}
+
+\end{boxex}
+
+\begin{boxex}
+
+\textbf{Question.} Bob uses the superincreasing \(a=(3,7,12,25,51)\),
+\(M=101\), \(w=33\). Find the public key, encrypt \(x=01101\), and
+decrypt.
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Check the setup:} \(7>3\), \(12>10\), \(25>22\), \(51>47\), so
+  the list is superincreasing. The sum is \(98<M=101\) ✓, and
+  \(\gcd(33,101)=1\) ✓.
+\item
+  \textbf{Public key \(b_i=33a_i\bmod101\):} \(33\cdot3=99\);
+  \(33\cdot7=231-202=29\); \(33\cdot12=396-303=93\);
+  \(33\cdot25=825-808=17\); \(33\cdot51=1683-1616=67\). So
+  \(b=(99,29,93,17,67)\).
+\item
+  \textbf{Encrypt \(x=01101\)} (positions 2, 3, 5): \(c=29+93+67=\)
+  \textbf{189}.
+\item
+  \textbf{\(33^{-1}\bmod101\):} \(101=3\cdot33+2\), \(33=16\cdot2+1\).
+  Back: \(1=33-16\cdot2=33-16(101-3\cdot33)=49\cdot33-16\cdot101\), so
+  the inverse is \textbf{49}.
+\item
+  \textbf{\(c'=49\cdot189=9261\)}, and \(9261-91\cdot101=70\).
+\item
+  \textbf{Greedy with 70:} 51 (19 left), 12 (7 left), 7 (0 left).
+  Positions 2, 3, 5, so \textbf{\(x=01101\)} ✓.
+\end{enumerate}
+
+\end{boxex}
+
+\textbf{Knapsack as a short vector problem.} Build the
+\((n+1)\times(n+1)\) matrix with rows \(r_i=(0,\dots,2,\dots,0,b_i)\) (a
+2 in place \(i\)) and last row \(r_{n+1}=(1,\dots,1,s)\). Then
+\[v=\sum_ix_ir_i-r_{n+1}=(2x_1-1,\dots,2x_n-1,0)\] lies in the lattice
+\(L\) spanned by the rows. All its entries are \(\pm1\) (and the last is
+0), so its length is \(\sqrt n\). That is tiny compared with the rows,
+which contain the large \(b_i\), so \(v\) is very likely the
+\textbf{shortest vector}. Lattice reduction finds it for practical \(n\)
+(rank above 300 is still easy), which breaks knapsack schemes.
+
+\begin{boxex}
+
+\textbf{Question.} For the public key \((99,29,93,17,67)\) and target
+\(s=189\), write down the short lattice vector that corresponds to the
+solution \(x=01101\), and compare its length with the rows.
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  With the public key \((99,29,93,17,67)\) and \(s=189\) from above, the
+  solution \(x=01101\) corresponds to \(v=(-1,1,1,-1,1,0)\), of length
+  \(\sqrt5\approx2.24\).
+\item
+  The rows have lengths around 100.
+\end{enumerate}
+
+\end{boxex}
+
+\begin{boxlink}
+
+\textbf{Builds on:} public-key ideas (Chapter 4) with a new hard
+problem. \textbf{Leads to:} the knapsack lattice leads to the short
+vector problem (§7.3).
+
+\end{boxlink}
+
+\hypertarget{a-simple-noisy-scheme-memorise}{%
+\subsection{A simple noisy scheme
+(memorise)}\label{a-simple-noisy-scheme-memorise}}
+
+\textbf{In plain English.} A multiple of a big random number \(v\) plus
+a little noise looks completely random mod \(p\). But multiplying by
+Alice's secret \(t\) turns it into ``small multiple of small \(s\) plus
+small noise'', which is honest integer arithmetic that she can untangle.
+
+\textbf{Scheme.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Alice picks a large prime \(p\) and coprime \(s,t\) with
+  \(\sqrt{p/4}<s<\sqrt{p/2}\) and \(1<t<\sqrt{p/2}\). \textbf{Private
+  key \((s,t)\).}
+\item
+  \textbf{Public key \((p,v)\)} with \(v\equiv s\,t^{-1}\pmod p\).
+\item
+  Bob encodes his message as a small \(r<\sqrt{p/4}\), picks a random
+  \(1<a<\sqrt{p/2}\), and sends \(e\equiv av+r\pmod p\).
+\item
+  Alice computes \(b\equiv te\pmod p\) with \(0<b<p\), then
+  \(r\equiv t^{-1}b\pmod s\).
+\end{enumerate}
+
+\emph{Why it works (Proposition 7.11):} \(te\equiv as+tr\pmod p\), and
+\(0<as+tr<\frac p2+\frac p{2\sqrt2}<p\). So \(b=as+tr\) \textbf{exactly
+as integers}, and then \(b\equiv tr\pmod s\).
+
+\begin{boxex}
+
+\textbf{Question.} (Notes Example 7.12.) Simple noisy scheme with
+\(p=137\) and private key \((s,t)=(7,3)\). Find the public key; encrypt
+\(r=2\) with \(a=5\); decrypt.
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Check the sizes:} \(\sqrt{137/4}\approx5.85\) and
+  \(\sqrt{137/2}\approx8.28\). \(s=7\) lies in \((5.85,8.28)\) ✓;
+  \(t=3<8.28\) ✓; \(\gcd(7,3)=1\) ✓.
+\item
+  \textbf{\(3^{-1}\bmod137\):} \(137=45\cdot3+2\) and \(3=2+1\), which
+  gives \(3^{-1}=46\). Check: \(138=137+1\) ✓.
+\item
+  \textbf{Public \(v=7\cdot46=322\)}, and \(322-2\cdot137=48\). Public
+  key \((137,48)\).
+\item
+  \textbf{Bob:} \(e=5\cdot48+2=242\), and \(242-137=\) \textbf{105}.
+\item
+  \textbf{Alice:} \(b=3\cdot105=315\), and \(315-2\cdot137=41\) (indeed
+  \(as+tr=35+6=41\) ✓).
+\item
+  \textbf{Recover \(r\):} \(3^{-1}\bmod7=5\) (since \(15\equiv1\)), and
+  \(5\cdot41=205\), with \(205-29\cdot7=2\). So \textbf{\(r=2\)} ✓.
+\end{enumerate}
+
+\end{boxex}
+
+\begin{boxex}
+
+\textbf{Question.} Simple noisy scheme with \(p=163\). Choose a valid
+private key, find the public key, encrypt \(r=4\) with \(a=9\), and
+decrypt.
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Size limits:} \(\sqrt{163/4}\approx6.38\) and
+  \(\sqrt{163/2}\approx9.03\). Choose \(s=8\) (between them) and \(t=5\)
+  (less than 9.03); \(\gcd(8,5)=1\) ✓.
+\item
+  \textbf{\(5^{-1}\bmod163\):} \(163=32\cdot5+3\), \(5=3+2\), \(3=2+1\),
+  which gives \(5^{-1}=98\). Check: \(5\cdot98=490=3\cdot163+1\) ✓.
+\item
+  \textbf{Public \(v=8\cdot98=784\)}, and \(784-4\cdot163=132\). Public
+  key \((163,132)\).
+\item
+  \textbf{Bob} (needs \(r<6.38\) and \(a<9.03\)): \(r=4\), \(a=9\).
+  \(e=9\cdot132+4=1192\), and \(1192-7\cdot163=\) \textbf{51}.
+\item
+  \textbf{Alice:} \(b=5\cdot51=255\), and \(255-163=92\). Check:
+  \(as+tr=9\cdot8+5\cdot4=72+20=92\) ✓.
+\item
+  \textbf{Recover \(r\):} \(5^{-1}\bmod8=5\) (since \(25=3\cdot8+1\)),
+  and \(5\cdot92=460\), with \(460-57\cdot8=4\). So \textbf{\(r=4\)} ✓.
+\end{enumerate}
+
+\end{boxex}
+
+\begin{boxwarn}
+
+There are \textbf{two different inverses}: \(t^{-1}\) mod \(p\) (used to
+make the key) and \(t^{-1}\) mod \(s\) (used to decrypt). Reduce \(b\)
+into \(0<b<p\) \textbf{before} reducing mod \(s\). Check every size
+condition when choosing parameters; these checks earn marks.
+
+\end{boxwarn}
+
+\begin{boxlink}
+
+\textbf{Builds on:} inverses mod \(p\) and size estimates. \textbf{Leads
+to:} Gauss reduction (§7.3) breaks it.
+
+\end{boxlink}
+
+\hypertarget{lattices-and-gauss-reduction-memorise-the-algorithm}{%
+\subsection{Lattices and Gauss reduction (memorise the
+algorithm)}\label{lattices-and-gauss-reduction-memorise-the-algorithm}}
+
+\begin{boxdefn}
+
+For a basis \(v_1,\dots,v_n\) of \(\mathbb R^n\), the \textbf{lattice}
+is \(L=\{\sum\alpha_iv_i:\alpha_i\in\mathbb Z\}\). \textbf{Shortest
+vector problem (SVP):} find the shortest non-zero \(v\in L\). It is
+believed hard in high dimension, even for quantum computers, but
+\textbf{easy in dimension 2}. Example 7.15: \((121,164)\) and
+\((197,267)\) span the ordinary square lattice \(\mathbb Z^2\) ``in
+disguise''.
+
+\end{boxdefn}
+
+\textbf{Gauss reduction} (like Euclid's algorithm for vectors).
+
+\begin{enumerate}
+\tightlist
+\item
+  Order the vectors so that \(\|v_1\|\le\|v_2\|\).
+\item
+  Replace \(v_2\) by \(v_2-\alpha v_1\) with
+  \(\alpha=\big\lfloor\frac{v_1\cdot v_2}{\|v_1\|^2}\big\rceil\) (the
+  nearest integer to the best real multiple, Lemma 7.16).
+\item
+  Repeat until \(\alpha=0\).
+\end{enumerate}
+
+\textbf{Theorem 7.18:} the final \(w_1\) is a shortest non-zero vector,
+and \(|\cos\theta|\le\frac12\) between \(w_1\) and \(w_2\).
+
+\begin{boxex}
+
+\textbf{Question.} (Notes Example 7.17.) Apply Gauss reduction to the
+basis \(v_1=(121,164)\), \(v_2=(197,267)\).
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \((197,267)-2(121,164)=(-45,-61)\);
+  \((121,164)+3(-45,-61)=(-14,-19)\); \((-45,-61)-3(-14,-19)=(-3,-4)\);
+  \((-14,-19)-5(-3,-4)=(1,1)\); \((-3,-4)+4(1,1)=(1,0)\);
+  \((1,1)-(1,0)=(0,1)\).
+\item
+  The reduced basis is \((1,0),(0,1)\).
+\end{enumerate}
+
+\end{boxex}
+
+\begin{boxex}
+
+\textbf{Question.} Apply Gauss reduction to \(v_1=(31,59)\),
+\(v_2=(37,70)\) and find a shortest non-zero vector of the lattice.
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Order the vectors:} \(\|v_1\|^2=31^2+59^2=961+3481=4442\) and
+  \(\|v_2\|^2=37^2+70^2=1369+4900=6269\), so \(v_1\) is shorter.
+\item
+  \textbf{Step 1:}
+  \(\alpha=\frac{v_1\cdot v_2}{\|v_1\|^2}=\frac{31\cdot37+59\cdot70}{4442}=\frac{1147+4130}{4442}=\frac{5277}{4442}\approx1.19\),
+  which rounds to 1. New \(v_2=(37,70)-(31,59)=(6,11)\).
+\item
+  \textbf{Swap} (since \(\|(6,11)\|^2=157<4442\)).
+  \(\alpha=\frac{6\cdot31+11\cdot59}{157}=\frac{835}{157}\approx5.32\),
+  rounding to 5: \((31,59)-5(6,11)=(1,4)\).
+\item
+  \textbf{Swap} (\(\|(1,4)\|^2=17\)).
+  \(\alpha=\frac{6+44}{17}=\frac{50}{17}\approx2.94\), rounding to 3:
+  \((6,11)-3(1,4)=(3,-1)\).
+\item
+  \textbf{Swap} (\(\|(3,-1)\|^2=10<17\)).
+  \(\alpha=\frac{3-4}{10}=-0.1\), which rounds to 0, so \textbf{stop}.
+\item
+  \textbf{Answer:} a shortest vector is \textbf{\((3,-1)\)}, of length
+  \(\sqrt{10}\). Check: \(|\det|=|31\cdot70-59\cdot37|=|2170-2183|=13\),
+  and \(\det\begin{pmatrix}3&-1\\1&4\end{pmatrix}=13\) ✓, so it is the
+  same lattice.
+\end{enumerate}
+
+\end{boxex}
+
+\textbf{Breaking the simple noisy scheme.} Eve needs any small \((S,T)\)
+with \(Tv\equiv S\pmod p\). Every such pair is the lattice vector
+\((S,T)=T(v,1)-R(p,0)\), of length at most \(\sqrt p\). So she runs
+\textbf{Gauss reduction on \((v,1)\) and \((p,0)\)}; the shortest vector
+works as Alice's private key.
+
+\begin{boxex}
+
+\textbf{Question.} Eve sees the public key \((p,v)=(163,132)\) of the
+simple noisy scheme. Use Gauss reduction to recover a working private
+key.
+
+\textbf{Solution, step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Set up the lattice:} \(v_1=(v,1)=(132,1)\) and
+  \(v_2=(p,0)=(163,0)\). Alice's key \((s,t)\) is a short vector in it.
+\item
+  \textbf{Step 1:} \(\|v_1\|^2=132^2+1=17425\) and
+  \(v_1\cdot v_2=132\cdot163=21516\). \(\alpha=21516/17425\approx1.23\),
+  rounding to 1: \(v_2=(163,0)-(132,1)=(31,-1)\).
+\item
+  \textbf{Swap} (\(\|(31,-1)\|^2=962\)).
+  \(\alpha=\frac{31\cdot132-1}{962}=\frac{4091}{962}\approx4.25\),
+  rounding to 4: \((132,1)-4(31,-1)=(132-124,1+4)=(8,5)\).
+\item
+  \textbf{Swap} (\(\|(8,5)\|^2=89\)).
+  \(\alpha=\frac{8\cdot31-5}{89}=\frac{243}{89}\approx2.73\), rounding
+  to 3: \((31,-1)-3(8,5)=(7,-16)\).
+\item
+  \textbf{Next}
+  \(\alpha=\frac{8\cdot7+5\cdot(-16)}{89}=\frac{-24}{89}\), which rounds
+  to 0, so \textbf{stop}.
+\item
+  \textbf{Answer:} the shortest vector is \((8,5)\), which is exactly
+  Alice's \((s,t)\). Check: \(5\cdot132=660=4\cdot163+8\), so
+  \(tv\equiv s\) ✓. Eve can now decrypt.
+\end{enumerate}
+
+\end{boxex}
+
+\begin{boxq}
+
+\textbf{Full Q5-style question.} (a) Is \(1,3,5,10,20\) superincreasing?
+(b) Bob uses \(a=(1,3,6,13,27)\), \(M=53\), \(w=10\). Find the public
+key and decrypt \(c=41\). (c) Alice's noisy-scheme key is \(p=137\),
+\(v=48\), \((s,t)=(7,3)\). Decrypt \(e=105\). (d) Show how Eve recovers
+a working private key from \((137,48)\).
+
+\end{boxq}
+
+\begin{boxsol}
+
+\textbf{Step by step:}
+
+\begin{enumerate}
+\tightlist
+\item
+  (a) \(3>1\), \(5>4\), \(10>9\), \(20>19\): \textbf{yes}.
+\item
+  (b) \(b=(10,30,60\equiv7,130\equiv24,270\equiv5)\).
+\item
+  \(10^{-1}\equiv16\) (\(160=3\cdot53+1\)).
+\item
+  \(c'=16\cdot41=656\equiv20\).
+\item
+  Greedy: 13, 6, 1, so \textbf{\(x=10110\)}. Check: \(10+7+24=41\) ✓.
+\item
+  (c) \(b=3\cdot105=315\equiv41\), \(3^{-1}\equiv5\pmod7\), so
+  \(r=205\equiv\) \textbf{2}.
+\item
+  (d) Gauss on \((48,1)\) and \((137,0)\): \((137,0)-3(48,1)=(-7,-3)\),
+  then \((48,1)+6(-7,-3)=(6,-17)\), and the next multiplier is 0.
+\item
+  The shortest vector \(\pm(7,3)\) satisfies
+  \(3\cdot48=144\equiv7\pmod{137}\), so it works as \((s,t)\).
+\end{enumerate}
+
+\end{boxsol}
+
+\begin{boxlink}
+
+\textbf{Builds on:} the dot product, and Euclid's algorithm as an
+analogy. \textbf{Leads to:} the knapsack (§7.1) and noisy-scheme (§7.2)
+attacks; this completes the course.
+
+\end{boxlink}
+
+\hypertarget{final-checklist}{%
+\section*{Final checklist}\label{final-checklist}}
+\addcontentsline{toc}{section}{Final checklist}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  Caesar, substitution, Vigenère, one-time pad: encrypt and decrypt
+  quickly; 2--3 pros and cons each
+\item[$\square$]
+  IoC formula; the values 0.0385 and 0.0656; key length from an IoC
+  table; MutIoC equations → keyword (with a consistency check)
+\item[$\square$]
+  Enigma: the components, encryption = decryption, no fixed points;
+  every counting formula
+\item[$\square$]
+  LFSR: recurrence, output, XOR encryption, period, companion matrix,
+  \(c_b(x)\) the right way round, main theorem with its hypotheses
+\item[$\square$]
+  Square-and-multiply, extended Euclid, CRT
+\item[$\square$]
+  Diffie--Hellman, RSA, RSA signatures, El-Gamal encryption and
+  signature; all the weak-key attacks in §4.5
+\item[$\square$]
+  Trial division, Fermat, Pollard rho, Dixon (smooth numbers, mod-2
+  matrix, gcd)
+\item[$\square$]
+  Brute force, baby-step giant-step, Pollard rho for dlogs, index
+  calculus (mod \(p-1\))
+\item[$\square$]
+  Knapsack scheme, the knapsack lattice, simple noisy scheme, Gauss
+  reduction and the attack
+\end{itemize}
+
+\hypertarget{final-self-test-can-you-answer-every-question}{%
+\section*{Final self-test: can you answer every
+question?}\label{final-self-test-can-you-answer-every-question}}
+\addcontentsline{toc}{section}{Final self-test: can you answer every
+question?}
+
+Work through this list at the end of the week. \textbf{Proof} items:
+close the guide, write the full proof, then compare. Cover the solution
+in the guide, answer each question on paper, then check. \textbf{Tick a
+box only when your answer matches the model answer without looking.}
+When every box is ticked, you have answered every question in this guide
+and covered every examinable topic.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Start} (worked example): Compute \(10^7 \bmod 187\) by
+  square-and-multiply.
+\item[$\square$]
+  \textbf{Start} (worked example): Use the extended Euclidean algorithm
+  to find (a) \(7^{-1}\bmod160\) and (b) \(11^{-1}\bmod48\).
+\item[$\square$]
+  \textbf{§1.1} (worked example): (a) Encrypt MATHS with the Caesar
+  cipher, key \(k=7\). (b) Decrypt WKLV LV IXQ, which was encrypted with
+  key \(k=3\).
+\item[$\square$]
+  \textbf{§1.1} (worked example): The ciphertext BPQA QA ZWUIV was made
+  with a Caesar cipher whose key is unknown. Find the key and the
+  plaintext.
+\item[$\square$]
+  \textbf{§1.2} (worked example): The substitution key is
+  \(\sigma=(0\,1)(2\,3)\cdots(24\,25)\) (swap A↔B, C↔D, \ldots). Encrypt
+  CAT and HELLO, and explain how to decrypt.
+\item[$\square$]
+  \textbf{§1.2} (exam-style question): The key \(\sigma\) sends A→Q,
+  E→T, H→X, T→M, and fixes all other letters. Encrypt THE HEAT. What
+  happens to letter frequencies?
+\item[$\square$]
+  \textbf{§1.3} (worked example): Encrypt ATTACKATDAWN with the Vigenère
+  cipher, keyword KEY. Then check the answer by decrypting.
+\item[$\square$]
+  \textbf{§1.3} (worked example): Encrypt THESUNANDTHEMAN with the
+  Vigenère keyword MATH, and explain why the two copies of THE encrypt
+  differently.
+\item[$\square$]
+  \textbf{§1.3} (worked example): A Vigenère ciphertext contains the
+  trigram QXV starting at positions 4, 22 and 40, and the trigram BRM at
+  positions 9 and 33. Use the Kasiski test to suggest the key length.
+\item[$\square$]
+  \textbf{§1.4} (worked example): Encrypt HELLO with the one-time pad
+  key XMCKL.
+\item[$\square$]
+  \textbf{§1.4} (worked example): Two bit-strings \(m\) and \(m'\) are
+  encrypted with the \textbf{same} one-time pad key \(k\), giving \(c\)
+  and \(c'\). Show what Eve learns, and how she recovers \(m\) if she
+  knows \(m'\).
+\item[$\square$]
+  \textbf{§1.4} (exam-style question): (a) Ciphertext JQT was made by a
+  one-time pad. Which key would make the plaintext CAT? (b) Why doesn't
+  this help Eve?
+\item[$\square$]
+  \textbf{§1.5} (worked example): Compute the Index of Coincidence of
+  (a) HELLOWORLD and (b) MISSISSIPPI.
+\item[$\square$]
+  \textbf{§1.5} (exam-style question): IoC rows for a Vigenère
+  ciphertext: \(n=2\): 0.044, 0.041. \(n=3\): 0.039, 0.036, 0.042.
+  \(n=5\): 0.067, 0.061, 0.058, 0.069, 0.064. \(n=10\): ten values
+  between 0.055 and 0.072. Predict the key length.
+\item[$\square$]
+  \textbf{§1.6} (worked example): Compute \(\operatorname{MutIoC}(s,r)\)
+  for \(s=\) ABBA and \(r=\) BAAC.
+\item[$\square$]
+  \textbf{§1.6} (worked example): A Vigenère ciphertext has key length
+  \(n=4\). The MutIoC table gives the best shifts \((i,j,\beta)\):
+  (1,2,12), (1,3,19), (2,4,19) and (3,4,12). Find the general key, check
+  consistency, and identify the keyword.
+\item[$\square$]
+  \textbf{§1.6} (exam-style question): For \(n=3\) the best shifts are
+  (1,2,4) with MutIoC 0.068, (1,3,22) with 0.064, and (2,3,18) with
+  0.066. (a) Find the general key. (b) The first letter of the keyword
+  is K. Find the keyword.
+\item[$\square$]
+  \textbf{§2.1} (worked example): A suspected crib WETTER is placed
+  under a stretch of Enigma ciphertext, and the ciphertext letter
+  directly below the plaintext E is also E. Can the crib be in this
+  position?
+\item[$\square$]
+  \textbf{§2.1} (worked example): How many Enigma plugboard settings use
+  (a) exactly 2 plugs, (b) exactly 3 plugs, (c) exactly 6 plugs? (d) How
+  many rotor settings does a machine have that chooses 3 of 8 rotors in
+  order, each with 26 starting positions?
+\item[$\square$]
+  \textbf{§2.1} (exam-style question): A toy Enigma uses a 6-letter
+  alphabet. It has a plugboard with up to 3 plugs; 2 rotors chosen in
+  order from 4 available fixed rotors, each with 6 starting positions;
+  and one reflector that is any complete pairing of the 6 letters. How
+  many keys are there? Explain each factor.
+\item[$\square$]
+  \textbf{§3.1} (worked example): (Notes Example 3.3.) An LFSR has
+  length 6, taps \(b=(1,0,1,1,0,0)\) and initial fill 011010. Write the
+  update rule, the first few states and the output stream.
+\item[$\square$]
+  \textbf{§3.1} (worked example): An LFSR has length 4, taps
+  \(b=(1,0,0,1)\) and initial fill 0001. Write the update rule, the
+  first states and output bits, and find when the stream repeats.
+\item[$\square$]
+  \textbf{§3.1} (worked example): (a) Encrypt the ASCII text HI using
+  the stream from the LFSR with taps \((1,1,0,0)\) and fill 1000. (b)
+  Encrypt the \(2\times4\) black-and-white picture 10110100 (read row by
+  row) using the stream from taps \((1,0,0,1)\) and fill 0001.
+\item[$\square$]
+  \textbf{§3.2} (worked example): Use the main theorem to find the
+  period of every non-zero fill for the LFSRs with taps (a)
+  \((1,1,0,0)\), (b) \((1,0,0,1)\), (c) \((1,1,1,1)\), (d) \((1,1)\).
+\item[$\square$]
+  \textbf{§3.2} (worked example): Find the possible periods for the
+  LFSRs with taps (a) \((1,0,1,0)\) and (b) \((1,1,0,1)\), where
+  \(c_b(x)\) is reducible.
+\item[$\square$]
+  \textbf{§3.2} (exam-style question): An LFSR has length 3 and taps
+  \(b=(1,0,1)\). (a) Give the update rule and \(c_b(x)\). (b) Write the
+  output for 8 steps from fill 100. (c) Find the period of every
+  non-zero fill. (d) Encrypt the bits 10110011 with this stream.
+\item[$\square$]
+  \textbf{§4.1} (worked example): (Notes Example 4.4.) Show that 2 is
+  not a primitive root mod 7, but 3 is.
+\item[$\square$]
+  \textbf{§4.1} (worked example): Diffie--Hellman with \(p=23\),
+  \(g=5\): Alice's secret is \(k_A=6\) and Bob's is \(k_B=15\). What do
+  they send, and what is the shared key?
+\item[$\square$]
+  \textbf{§4.1} (worked example): Diffie--Hellman with \(p=29\),
+  \(g=2\), \(k_A=5\), \(k_B=9\). Check that \(g\) is a primitive root,
+  then find \(c_A\), \(c_B\) and the shared key.
+\item[$\square$]
+  \textbf{§4.2} (worked example): RSA with \(p=11\), \(q=17\) and
+  \(e=7\). Find \(N\), \(\varphi(N)\) and \(d\); encrypt \(m=10\), and
+  decrypt the result.
+\item[$\square$]
+  \textbf{§4.2} (worked example): RSA with \(p=7\), \(q=13\) and
+  \(e=5\). Find \(d\), encrypt \(m=10\), and decrypt using the Chinese
+  remainder theorem.
+\item[$\square$]
+  \textbf{§4.3} (worked example): El-Gamal in \((\mathbb Z/23)^\times\)
+  with \(g=5\) and Alice's private key \(k=6\). Find her public \(h\).
+  Bob sends \(m=10\) using \(s=3\): compute \((c_1,c_2)\) and show how
+  Alice decrypts.
+\item[$\square$]
+  \textbf{§4.3} (worked example): El-Gamal in \((\mathbb Z/29)^\times\)
+  with \(g=2\) and private key \(k=7\). Find \(h\), encrypt \(m=12\)
+  with \(s=3\), and decrypt.
+\item[$\square$]
+  \textbf{§4.4} (worked example): (a) Alice's RSA key is
+  \((N,e)=(91,5)\) with \(d=29\). Sign the auxiliary message \(m_0=3\)
+  and verify. (b) Repeat for the key \((187,7)\), \(d=23\), \(m_0=5\).
+\item[$\square$]
+  \textbf{§4.4} (worked example): El-Gamal signature with \(p=23\),
+  \(g=5\), \(k=6\) (so \(h=8\)). Sign \(m_0=7\) using \(s=5\), and
+  verify the signature.
+\item[$\square$]
+  \textbf{§4.4} (worked example): El-Gamal signature with \(p=29\),
+  \(g=2\), \(k=7\) (so \(h=12\)). Sign \(m_0=10\) using \(s=3\), and
+  verify the signature.
+\item[$\square$]
+  \textbf{§4.5} (exam-style question): \textbf{Full Q3-style question.}
+  Alice's RSA key is \((N,e)=(5959,7)\). (a) Factor \(N\) by Fermat's
+  method. (b) Find \(d\). (c) Explain why this key is weak. (d) Alice
+  also uses El-Gamal in \((\mathbb Z/29)^\times\) with \(g=2\),
+  \(h=12\). Bob sends \((c_1,c_2)=(8,1)\). Given \(k=7\), decrypt.
+\item[$\square$]
+  \textbf{§5.1} (worked example): Factor (a) 143 and (b) 391 by trial
+  division.
+\item[$\square$]
+  \textbf{§5.2} (worked example): Factor 143, 2021, 1927 and 5959 by
+  Fermat's method.
+\item[$\square$]
+  \textbf{§5.3} (worked example): Factor \(N=8051\) by Pollard rho with
+  \(f(x)=x^2+1\) and \(x_0=y_0=2\).
+\item[$\square$]
+  \textbf{§5.3} (worked example): Factor \(N=2021\) by Pollard rho with
+  \(f(x)=x^2+1\) and \(x_0=y_0=2\).
+\item[$\square$]
+  \textbf{§5.4} (worked example): Factor \(N=1649\) by Dixon's method
+  with smoothness bound \(B=5\), using \(a=41,42,43\).
+\item[$\square$]
+  \textbf{§5.4} (worked example): Factor \(N=2041\) by Dixon's method
+  with \(B=7\), using \(a=46,\dots,54\).
+\item[$\square$]
+  \textbf{§5.4} (exam-style question): \textbf{Q4(a)-style.} (a) Factor
+  \(N=1927\) by Fermat's method. (b) Run two steps of Pollard rho on
+  \(N=1927\) with \(x_0=y_0=2\) and explain why you would continue. (c)
+  In Dixon's method, why must every exponent in the product be even?
+\item[$\square$]
+  \textbf{§6.2} (worked example): Use baby-step giant-step to find
+  \(\operatorname{dlog}_2 37\) in \((\mathbb Z/101)^\times\).
+\item[$\square$]
+  \textbf{§6.2} (worked example): Use baby-step giant-step to find
+  \(\operatorname{dlog}_2 45\) in \((\mathbb Z/53)^\times\).
+\item[$\square$]
+  \textbf{§6.3} (worked example): Use the Pollard rho method (with the
+  notes' three-region rule) to find \(\operatorname{dlog}_2 30\) in
+  \((\mathbb Z/53)^\times\), starting from \((a_0,b_0)=(1,1)\).
+\item[$\square$]
+  \textbf{§6.4} (worked example): Use index calculus with \(B=7\) to
+  find \(\operatorname{dlog}_2 37\) in \((\mathbb Z/59)^\times\).
+\item[$\square$]
+  \textbf{§6.4} (worked example): Use index calculus to find
+  \(\operatorname{dlog}_2 3\) and then \(\operatorname{dlog}_2 29\) in
+  \((\mathbb Z/37)^\times\), dealing with a relation whose coefficient
+  is not invertible mod 36.
+\item[$\square$]
+  \textbf{§6.4} (exam-style question): \textbf{Q4(b)-style.} In
+  \((\mathbb Z/101)^\times\) with \(g=2\), use baby-step giant-step to
+  find \(\operatorname{dlog}_2 37\). State the time complexity compared
+  with brute force.
+\item[$\square$]
+  \textbf{§7.1} (worked example): (a) Which of \(1,4,6,20,34,70\) and
+  \(1,4,6,20,30,70\) is superincreasing? (b) Solve the knapsack problem
+  for \(3,5,9,20,41\) with \(s=53\). (c) Show greedy can fail on
+  \(2,3,4\) with \(s=5\).
+\item[$\square$]
+  \textbf{§7.1} (worked example): (Notes Example 7.7.) Bob uses
+  \(a=(1,2,4,8,16,32)\), \(M=65\), \(w=11\). Find his public key,
+  encrypt \(x=100110\), and decrypt.
+\item[$\square$]
+  \textbf{§7.1} (worked example): Bob uses the superincreasing
+  \(a=(3,7,12,25,51)\), \(M=101\), \(w=33\). Find the public key,
+  encrypt \(x=01101\), and decrypt.
+\item[$\square$]
+  \textbf{§7.1} (worked example): For the public key
+  \((99,29,93,17,67)\) and target \(s=189\), write down the short
+  lattice vector that corresponds to the solution \(x=01101\), and
+  compare its length with the rows.
+\item[$\square$]
+  \textbf{§7.2} (worked example): (Notes Example 7.12.) Simple noisy
+  scheme with \(p=137\) and private key \((s,t)=(7,3)\). Find the public
+  key; encrypt \(r=2\) with \(a=5\); decrypt.
+\item[$\square$]
+  \textbf{§7.2} (worked example): Simple noisy scheme with \(p=163\).
+  Choose a valid private key, find the public key, encrypt \(r=4\) with
+  \(a=9\), and decrypt.
+\item[$\square$]
+  \textbf{§7.3} (worked example): (Notes Example 7.17.) Apply Gauss
+  reduction to the basis \(v_1=(121,164)\), \(v_2=(197,267)\).
+\item[$\square$]
+  \textbf{§7.3} (worked example): Apply Gauss reduction to
+  \(v_1=(31,59)\), \(v_2=(37,70)\) and find a shortest non-zero vector
+  of the lattice.
+\item[$\square$]
+  \textbf{§7.3} (worked example): Eve sees the public key
+  \((p,v)=(163,132)\) of the simple noisy scheme. Use Gauss reduction to
+  recover a working private key.
+\item[$\square$]
+  \textbf{§7.3} (exam-style question): \textbf{Full Q5-style question.}
+  (a) Is \(1,3,5,10,20\) superincreasing? (b) Bob uses
+  \(a=(1,3,6,13,27)\), \(M=53\), \(w=10\). Find the public key and
+  decrypt \(c=41\). (c) Alice's noisy-scheme key is \(p=137\), \(v=48\),
+  \((s,t)=(7,3)\). Decrypt \(e=105\). (d) Show how Eve recovers a
+  working private key from \((137,48)\).
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,247 @@
+                 ·
+Metric Spaces & Topology
+            (MATH6310)
+
+                 ·
+
+           Part II
+                 ·
+        Section 11.
+  Topological Separation
+     Lecture Notes & Exercises
+       Last edited: 8.xii.2026
+
+
+
+
+                                 Introduction
+                                 In this short section we shall introduce and explore properties
+                                 which topologically separate points of a topological space,
+                                 concentrating on the Hausdorff property.
+
+
+
+
+                                                               1
+Recall that, in a topological space T , the following hold:           As with pseudometric spaces, the open nbds of a point of
+                                                                  a topological space (i.e. the nbds of the point which are also
+ (1) By definition, the open nbds of a point are the nbds         nbds of each of their elements) are precisely the nbds of the
+     which are nbds of each of their members:                     point which are open sets. We prove this next.
+       ONaT := {V ∈ NaT | ∀x∈V V ∈ NxT },          for a ∈ T.     Proposition.
+                                                                  (Open nbd system in terms of its open sets and nbd system)
+ (2) Nbd system of T in terms of its open nbd system:             Let T be a topological space. Then, for all a ∈ T ,
+         NaT = {H ⊂ T | ∃V ∈ONaT V ⊂ H},         for a ∈ T.                           ONaT = O(T ) ∩ NaT .                    (7)
+
+ (3) Open sets of T in terms of its nbd system:                   Proof. Let a ∈ T . Suppose that V ∈ ONaT . Then (a)
+                                                                  V ∈ NaT , and (b) ∀x∈V V ∈ NxT so, by (2), V ∈ O(T ).
+                O(T ) = {U ⊂ T | ∀x∈U U ∈ NxT }.
+                                                                  Thus V ∈ O(T ) ∩ NaT . Therefore ONaT ⊂ O(T ) ∩ NaT .
+                                                                     Conversely, suppose that V ∈ O(T )∩NaT . Then V ∈ NaT
+ (4) Nbd system of T in terms of its open sets:
+                                                                  and V ∈ O(T ) so, for all x ∈ V , V ∈ NxT . Thus V ∈ ONaT .
+             NaT = {H ⊂ T | ∃V ∈O(T ) a ∈ V ⊂ H}.                 Therefore O(T ) ∩ NaT ⊂ ONaT . Hence (7) follows.
+
+ (5) Closed sets of T in terms of its open sets:
+
+                    C(T ) = {U ∁ | U ∈ O(T )}.
+
+ (6) Open sets of T in terms of its closed sets:
+
+                    O(T ) = {F ∁ | F ∈ C(T )}.
+
+
+
+                              2                                                                  3
+
+
+
+
+Topologies on a set                                                   4. The discrete and antidiscrete topologies on a set S
+    1. Every set S may be endowed with the discrete topol-        coincide if and only if #S ⩽ 1.
+ogy. This is the one whose closed-set system is P(S) “all sub-       In case S = ∅, the resulting topological space T satisfies
+sets are closed”, whose nbd system is {A ⊂ S | x ∈ A} x∈S
+                                                                                  C(T ) = {S} = {∅} = O(T ).
+“every subset containing a point is a nbd of that point”, and
+whose open-set system is P(S) “all subsets are open”.                In case #S = 1, i.e. S is a singleton set, the resulting
+    2. Every set S may be endowed with the antidiscrete           topological space T satisfies
+topology. This is the one whose closed-set system is {∅, S}
+                                                                  C(T ) = {∅, S} = P(S) = O(T ), and NaT = {S} for a ∈ S.
+“no nonempty
+               proper subset is closed”, whose nbd system is
+  {S} x∈S “the only nbd of each point is the whole set”, and
+                                                                     5. Let #S = 2, i.e. S is a pair set, say {a, b} where a ̸= b.
+whose open-set system is {∅, S} “no nonempty proper subset
+                                                                  Then there are two topologies on S other than the discrete
+is open”.
+                                                                  and antidiscrete topologies. The resulting topological spaces
+    3. For any topology on a set S, the resulting topological     Ta and Tb satisfy
+space T satisfies
+                                                                  C(Ta) = {∅, {a}, S}, NaTa = {S},
+                  {∅, S} ⊂ C(T ) ⊂ P(S).
+                                                                                       NbTa = {{b}, S}, O(Ta) = {∅, {b}, S}
+
+                                                                  and
+                                                                                           T
+                                                                        C(Tb) = O(Ta), Nb b = {S},
+                                                                                       NaTb = {{a}, S}, O(Tb) = C(Ta).
+
+                                                                  The ‘flip map’ S → S given by a 7→ b and b 7→ a defines a
+                                                                  homeomorphism Ta → Tb (equal to its inverse map).
+
+
+
+                              4                                                                  5
+    The following particular case of 5 above is a very use-        Definition. (Hausdorff property)
+ful ‘reference space’ which also has application in Computer       A topological space T is Hausdorff if
+Science.
+                                                                              ∀x̸=x′ in T ∃H∈NxT , H ′∈N T′ : H ∩ H ′ = ∅.
+                                                                                                       x
+Definition. (Sierpinski space) This is the topological space T
+with underlying set {0, 1} for which C(T ) = {∅, {0}, {0, 1}}.     In words, “distinct points of T have disjoint nbds” or, in
+                                                                   popular form, “distinct points can be housed off”!
+
+
+
+
+                                                                   We call a Hausdorff topological space simply a Hausdorff
+                                                                   space.
+
+
+
+
+                               6                                                                   7
+
+
+
+
+Proposition. (Equivalents to the Hausdorff property) Let T be      Proof.
+a topological space. Then TFAE:                                       (i) =⇒ (ii): This follows since N T satisfies (N4): every
+                                                                   nbd of a point contains an open nbd of that point.
+  (i) T is Hausdorff:
+                                                                      (ii) =⇒ (iii): This follows from the identity ONaT =
+             ∀x̸=x′ in T ∃H∈NxT , H ′∈N T′ : H ∩ H ′ = ∅.          O(T ) ∩ NaT for all a ∈ T , and the fact that N T satisfies
+                                      x
+                                                                   (N1): “each nbd of a point contains that point”.
+ (ii) Distinct points of T have disjoint open nbds:                   (iii) =⇒ (i): This follows from the identity (4) above,
+                                                                   expressing NaT in terms of O(T ) for each point a of T : “every
+            ∀x̸=x′ in T ∃V ∈ONxT , V ′∈ON T′ : V ∩ V ′ = ∅.        nbd of a point of T contains an open set containing that
+                                          x
+                                                                   point”.
+(iii) Distinct points of T are contained in disjoint open sets:
+
+      ∀x̸=x′ in T ∃U,U ′∈O(T ) : x ∈ U, x′ ∈ U ′ & U ∩ U ′ = ∅ .
+                                                             
+
+
+
+
+                               8                                                                   9
+The first desirable property of Hausdorff spaces is that, as      Proof. Let x ∈ T . For a ∈ T \{x}, (since T is Hausdorff),
+in metric spaces (but not in pseudometric spaces) singleton       there are Vxa, Uax ∈ O(T ) such that
+subsets are closed.
+                                                                             x ∈ Vxa, a ∈ Uax and Vxa ∩ Uax = ∅,
+Proposition. Let T be a Hausdorff space. Then
+                                                                                   / Uax (because x ∈ Vxa) or, equivalently,
+                                                                  in particular, x ∈
+                     ∀x∈T {x} ∈ C(T ),                              x
+                                                                  Ua ⊂ T \ {x}. Thus, setting
+                                                                                           [
+in words, “singleton subsets of T are closed”.                                       U :=           Uax,
+                                                                                               a∈T \{x}
+
+                                                                  x∈/ U.
+                                                                     Now U ∈ O(T ) (because O(T ) satisfies (O3)), and we
+                                                                  have
+                                                                              [              [
+                                                                    T \ {x} =        {a} ⊂              Uax ⊂ T \ {x},
+                                                                                  a∈T \{x}           a∈T \{x}
+
+                                                                  so T \ {x} = U ∈ O(T ). Therefore {x} = T \ U ∈ C(T )
+                                                                  (because C(T ) = {T \ U | U ∈ O(T )}).
+
+
+
+
+                             10                                                                11
+
+
+
+
+Definition. (T1 property)                                         Example. (A class of T1-spaces which are not Hausdorff)
+A topological space T has the T1-property, or simply is T1,       Let S be an infinite set, such as N or R. Let T be the
+if its singleton subsets are closed:                              topological space whose nbd system is the finite-closed nbd
+                                                                  system (for a topology) on S, thus
+                     ∀x∈T {x} ∈ C(T ).
+                                                                           NxT = {A ⊂ S | x ∈ A & S \ A is finite}
+We call a T1 topological space a T1 space.
+                                                                  for all x ∈ S. Then
+Remarks.
+                                                                     O(T ) = {A ⊂ S | S \ A is finite} ∪ {∅},
+ (0) We just proved that all Hausdorff spaces are T1 spaces.         ONxT = NxT for all x ∈ S, and
+     The converse is false, as we next show.                         C(T ) = P00(S) ∪ {S} = {A ⊂ S | A is finite} ∪ {S}
+ (1) In a T1-space all finite subsets are closed (because C(T )   — hence the name!
+     satisfies axiom (C2) – it is stable under taking finite
+                                                                  Easy exercise. Show that T is not Hausdorff.
+     unions).
+                                                                  [HINT: Show that if x, x′ ∈ T , H ∈ NxT and H ′ ∈ NxT′ , then
+ (2) We shall see that                                            H ∩ H ′ is infinite, and thus cannot be empty.]
+
+              Metrisable =⇒ Hausdorff =⇒ T1 ,                     Remark. We deduce that an alternative description of the
+                                                                  finite-closed topological space with underlying set S (which
+     and in the converse direction,                               we earlier introduced via its nbd system) is the topological
+            T1 & Pseudometrisable =⇒ Metrisable.                  space T whose closed-set system C(T ) is P00(S) ∪ {S}, the
+                                                                  collection of subsets of S which are either finite or equal to
+                                                                  S.
+
+
+
+
+                             12                                                                13
+Proposition. Let T be a pseudometrisable space. Then TFAE         Proof. Let S be the underlying set of T and let d be a pseu-
+                                                                  dometric on S such that N T = N E where E = (S, d) (we
+  (i) T is Hausdorff                                              say that “d is a pseudometric compatible with the topology
+ (ii) T is T1                                                     of T ”).
+                                                                      (iii) =⇒ (i): Suppose that (iii) holds. Then (the pseudo-
+(iii) T is metrisable.                                            metric) d is actually a metric (why exactly?). Let x ̸= x′ in
+                                                                  T . Set r := d(x, x′)/2. Then r > 0 and BrE (x)∩BrE (x′) = ∅,
+                                                                  because for a ∈ BrE (x′), d(a, x′) < r so, by the triangle in-
+                                                                  equality, d(a, x) ⩾ d(x′, x) − d(x′, a) > 2r − r = r. Thus
+                                                                  a∈ / BrE (x), so
+
+                                                                                H := BrE (x) ∈ NxE = NxT ,
+                                                                                H ′ := BrE (x′) ∈ NxE′ = NxT′ , and
+                                                                                H ∩ H ′ = ∅.
+
+                                                                  Therefore T is Hausdorff.
+                                                                      (ii) =⇒ (iii): Suppose that T is a T1-space. Let x ∈ S.
+                                                                  Then S \ {x} ∈ O(T ) = O(E). Thus, for all a ̸= x in
+                                                                  S, there is r > 0 such that BrE (a) ⊂ S \ {x}, in other
+                                                                  words x ∈ / BrE (a), so d(x, a) ⩾ r > 0. It follows that the
+                                                                  pseudometric d is actually a metric.
+                                                                      (i) =⇒ (ii): We already showed that all Hausdorff spaces
+                                                                  are T1.
+
+
+
+
+                              14                                                                15
+
+
+
+
+We shall see the following important consequence of Haus-
+dorffness.
+   If f : T → T ′, for topological spaces T and T ′, is contin-
+uous and T ′ is Hausdorff, then
+                           
+             Graph(f ) := (x, f (x)) | x ∈ T
+
+is a closed subset of T × T ′.
+    We cannot prove this yet because we first need to describe
+the ‘product topology’ for the Cartesian product.
+
+
+
+
+                              16
+

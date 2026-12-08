@@ -1,0 +1,567 @@
+                               ·
+     Metric Spaces & Topology
+                          (MATH6310)
+
+                               ·
+                         Part II
+                               ·
+             Section 9.
+    What is a topological space?
+                 Lecture Notes & Exercises
+                     (master version)
+                   Last edited: 01.xii.2026
+
+
+
+
+Introduction. General topology is the study of continu-            The upshot is that we will be able to say, let T be the topolog-
+ity and convergence — in abstract form, going beyond their         ical space whose nbd system is N , or let T be the topological
+metric and pseudometric manifestations. Roughly speaking,          space whose closure operation is Cl, etc. And we shall be
+a topological space is a set endowed with the structure which      able to express continuity for a map f : T → T ′ between
+is necessary and sufficient for such a study.                      topological spaces in terms of any of these determining struc-
+There are many ways of arriving at this structure — that fact,     tures, for example — now familiarly from the metric space
+in itself, is a testament to its robustness and mathematical       setting, as
+‘essentialness’. We shall systematically use three of them,                       f −1[U ′] ∈ O for all U ′ ∈ O′,
+and make reference to one or two others via exercises and          or intuitively, I hope, but not yet familiarly, as
+asides.                                                                                            
+Finally, we shall see a topological space T as a set having a                  f Cl(A) ⊂ Cl f [A] for all A ⊂ T,
+‘nbd system’ N T , an ‘open-set system’ O(T ), a ‘closed-set       or, a little scarily, as
+system’ C(T ), a ‘closure operation’ ClT (particularly associ-
+ated with Kuratowski), an ‘interior operation’ IntT , a ‘con-              f (xλ) → f (a) in T ′ whenever xλ → a in T,
+vergence structure’ ΣT , . . . , each governed by its own axioms
+with any one of them uniquely determining each of the oth-         for a ‘generalised sequence’ (xλ)λ∈Λ in T .
+ers.                                                               This introduction is designed to give you some idea of what
+                                                                   is to come, and to provoke many questions — and hopefully
+                                                                   much discussion!
+
+
+
+
+                               1                                                                  2
+Topology via nbd systems                                         Definition. (Nbd system for a (topology on a) set) Let S be
+                                                                 a set. A nbd system for a topology on S (or topological
+For pseudometric spaces we have seen (in Section 8) that
+                                                                 nbd system for S) is an indexed collection N = (Nx)x∈S of
+continuity between two such spaces is captured by any one of
+                                                                 subfamilies of P(S) which enjoys the following properties
+four aspects of such a space, namely its nbd system, its open-
+set system, its open nbd system, or its closed-set system.       (N0) ∀x∈S S ∈ Nx
+Moreover, we have also seen that any one of these determines
+the other three. We take this as our cue, starting with an       (N1) ∀x∈S ∀H∈Nx x ∈ H
+abstraction of pseudometric nbd systems.                         (N2) ∀x∈S ∀H,H ′∈Nx H ∩ H ′ ∈ Nx
+                                                                                                        
+                                                                 (N3) ∀x∈S ∀H∈Nx ∀A⊂S A ⊃ H =⇒ A ∈ Nx
+                                                                                                            
+                                                                 (N4) ∀x∈S ∀H∈Nx ∃V ∈Nx : V ⊂ H & ∀z∈V V ∈ Nz .
+                                                                 The sets in Nx are then called the N -nbds of x, and the
+                                                                 sets V in Nx which are N -nbds of each of their elements are
+                                                                 called open N -nbds.
+
+
+
+
+                              3                                                                4
+
+
+
+
+In words these then say                                          Remark 1. The axiom (N0) may be replaced by
+     “S is an N -nbd of each of its points”                                         (N0)′ ∀x∈S Nx ̸= ∅
+     “every N -nbd of a point contains that point”               because (N0)′ and (N3) together imply (N0) and (obviously)
+                                                                 (N0) implies (N0)′.
+     “the intersection of two N -nbds of a point is an N -nbd
+     of that point”                                              Remark 2. The axiom (N2) is equivalent to
+
+     “any superset of an N -nbd of a point (within S) is an         (N2)′ ∀x∈S ∀n∈N ∀H1,...,Hn∈Nx H1 ∩ · · · ∩ Hn ∈ Nx,
+     N -nbd of that point”                                       by repeated application of (N 2) (and the associativity of
+     “every N -nbd of a point contains an open N -nbd of         intersection). Or, if one is being a little too cute, (N0) and
+     that point”.                                                (N2) may be replaced by
+
+                                                                              (N2)′′ ∀x∈S ∀H⊂⊂Nx
+                                                                                                       \
+                                                                                                           H ∈ Nx ,
+                                                                                       T
+                                                                 with the convention H = S if H = ∅ (but we won’t go
+                                                                 there).
+
+
+
+
+                              5                                                                6
+Example 0 (Pseudometric nbd systems). Let N = N E , the          Remark. (The two extremes) Every nbd system N for a topol-
+nbd system of a pseudometric space E = (S, d). Then N            ogy on the set S satisfies
+is a nbd system for a topology on S. This is the content of
+Theorem/Exercise (E-nbd systems) of Section 8.                          Nxantidiscrete ⊂ Nx ⊂ Nxdiscrete,   for all x ∈ S,
+
+Example 1 (Discrete nbd systems). Let S be a set, and let        where Nxantidiscrete and Nxdiscrete respectively denote the an-
+                                                                 tidiscrete nbd system for S and the discrete nbd system for
+        Nx := {A ⊂ S | x ∈ A},       for each x ∈ S.             S.
+                                                                     This is a direct consequence of axioms (N1) and (N2).
+Then N := (Nx)x∈S is a nbd system for a topology on S.
+Example 2 (Antidiscrete nbd systems). Let S be a set, and
+let
+             Nx := {S}, for each x ∈ S.
+Then N := (Nx)x∈S is a nbd system for a topology on S.
+Example 3 (Finite-closed nbd systems). Let S be a set, and
+let
+        Nx := {A ⊂ S | x ∈ A & S \ A is finite}
+Then N := (Nx)x∈S is a nbd system for a topology on S.
+Example 4 (Countable-closed nbd systems). Let S be a set,
+and let
+
+       Nx := {A ⊂ S | x ∈ A & S \ A is countable}
+
+Then N := (Nx)x∈S is a nbd system for a topology on S.
+
+
+
+                             7                                                                  8
+
+
+
+
+Definition. (Pseudometrisable nbd systems)
+A nbd system N for a topology on a set S is pseudometris-
+able (respectively, metrisable) if there is a pseudometric
+(resp. metric) d on S such that N = N E where E = (S, d).
+
+Exercise.
+Let S be a set.
+ (a) The discrete nbd system for S is the nbd system of the
+     discrete metric on S, and therefore is metrisable.
+ (b) The antidiscrete nbd system for S is the nbd system
+     of the antidiscrete pseudometric on S, and therefore is
+     pseudometrisable.
+ (c) The finite-closed nbd system for S is not pseudometris-
+     able unless S is finite (in which case it equals the dis-
+     crete nbd system for S).
+ (d) The countable-closed nbd system on S is not pseu-
+     dometrisable unless S is countable (in which case it
+     equals the discrete nbd system for S).
+
+
+
+
+                             9                                                                  10
+Definition. (N -N ′ continuity) Let N and N ′ be nbd sys-          Remark.
+tems for topologies on sets S and S ′ respectively, let f :        By Proposition (PsM continuity in terms of PsM nbds) of
+S → S ′, and let a ∈ S. Then f is N -N ′ continuous at a           Section 8, for a function f : E → E ′, where E and E ′ are
+if it satisfies the following                                      pseudometric spaces, and an element a of E, f is continuous
+                                                                   at a (in the familiar sense, in terms of balls) if and only if f
+                    ∀H ′∈N ′       f −1[H ′] ∈ Na,                              ′
+                                                                   is N E -N E continuous (in the above new sense).
+                           f (a)
+
+
+and f is N -N ′ continuous if it is N -N ′ continuous at x for     This shows that our new definition generalises the old one.
+all points x of S.                                                 It is the second example (of several examples) where a propo-
+                                                                   sition in (pseudo)metric space theory
+                                                                    (a) provides a definition in topology, and
+                                                                    (b) ensures that the new definition generalises the old one.
+                                                                   (The first example of this is Theorem (E-nbd systems) of
+                                                                   Section 8, which provided the definition of topological nbd
+                                                                   systems.)
+
+
+
+
+                                    11                                                           12
+
+
+
+
+Exercise.                                                          Basic facts about N -N ′ continuity. Let N , N ′ and
+Let S, S ′, N , N ′, f and a be as in the above definition. Show   N ′′ be nbd systems for topologies on sets S, S ′ and S ′′ re-
+that TFAE                                                          spectively, let f : S → S ′, g : S ′ → S ′′ and a ∈ S.
+  (i) f is N -N ′ continuous at a,                                  (1) If f is a constant function then it is N -N ′ continuous.
+ (ii) ∀H ′∈N ′ ∃H∈Na : f [H] ⊂ H ′.                                 (2) Suppose that S ′ = S and f is the identity map, thus
+            f (a)
+                                                                        f (s) = s for all s ∈ S. Then TFAE
+
+                                                                          (i) f is N -N ′ continuous at a,
+                                                                          (ii) Na′ ⊂ Na.
+
+                                                                    (3) If f is N -N ′ continuous at a and g is N ′-N ′′ continuous
+                                                                        at f (a) then g ◦ f is N -N ′′ continuous at a.
+                                                                    (4) If N ′ is the antidiscrete nbd system for S ′ then f is
+                                                                        N -N ′ continuous (no matter which nbd system N is).
+                                                                    (5) If N is the discrete nbd system on S then f is N -N ′
+                                                                        continuous (no matter which nbd system N ′ is).
+                                                                      Exercise. Verify these from the definitions.
+
+
+
+
+                                    13                                                           14
+Definition. (N -convergence) Let N be a nbd system for a            Basic facts about N -convergence. Let N be a nbd
+topology on the set S, let a ∈ S, and let (xn) be a sequence        system for a topology on the set S, let (xn) be a sequence in
+in S. Then (xn) N -converges to a if it satisfies the following     S and let a ∈ S.
+
+                ∀H∈Na ∃N ∈N ∀n≥N      xn ∈ H.                        (0) The constant sequence a, a, a, . . . N -converges to a.
+
+In words, for any N -nbd of a the sequence is “eventually in”        (1) More generally, if (xn) is “eventually constant”, i.e.
+that nbd.
+                                                                                        ∃x∈S ∃N ∈N ∀n≥N     xn = x,
+Remark.                                                                  then (xn) N -converges to the “eventual constant”.
+By Proposition (PsM convergence in terms of PsM nbds) of
+Section 8, topological nbd convergence generalises (pseudo)metric    (2) If N is the antidiscrete nbd system for S then (xn) N -
+convergence.                                                             converges to x for all x ∈ S. Thus, in this case, every
+                                                                         sequence in S N -converges to every point of S!
+                                                                     (3) If N is the discrete nbd system for S then TFAE
+
+                                                                           (i) (xn) N -converges to a
+                                                                          (ii) (xn) is eventually constant, with eventual constant
+                                                                               a.
+
+
+
+
+                              15                                                                  16
+
+
+
+
+                                                                    Definition. Let N and N ′ be nbd systems for topologies on
+                                                                    sets S and S ′ respectively, let f : S → S ′ and let a ∈ S.
+                                                                    Then f is sequentially N -N ′ continuous at a if
+                                                                      f (xn) N ′-converges to f (a) for every sequence (xn) in S
+                                                                            
+
+                                                                     which N -converges to a.
+                                                                    Also, f is sequentially N -N ′ continuous if it is sequentially
+                                                                    N -N ′ continuous at x for all x ∈ S.
+
+                                                                    Exercise. (N -N ′ cty implies sequential N -N ′ cty)
+                                                                    Show that if a function is N -N ′ continuous at a point then
+                                                                    it is sequentially N -N ′ continuous at that point.
+
+                                                                    Unlike for pseudometrisable nbd systems, the converse is
+                                                                    false. There is an example in the exercises with enough hints
+                                                                    for you to see this yourself.
+
+
+
+
+                              17                                                                  18
+Open-set systems and closed-set systems                        Definition. Let S be a set. An open-set system for a topol-
+                                                               ogy on S is a collection O of subsets of S which enjoys the
+We now switch from the local perspective on topology via
+                                                               following properties
+nbd systems to a ‘global’ perspective on topology.
+                                                               (O1i) ∅ ∈ O,      (O1ii) S ∈ O,
+                                                               (O2) If U, V ∈ O then U ∩ V ∈ O,
+                                                                                  S
+                                                               (O3) If U ⊂ O then U ∈ O.
+
+
+                                                               Definition. Let S be a set. A closed-set system for a topol-
+                                                               ogy on S is a collection C of subsets of S which enjoy the
+                                                               following properties
+                                                               (C1i) S ∈ C,      (C1ii) ∅ ∈ C,
+                                                               (C2) If C, D ∈ C then C ∪ D ∈ C,
+                                                                                  T
+                                                               (C3) If F ⊂ C then F ∈ C.
+
+
+
+
+                            19                                                               20
+
+
+
+
+We again see immediately (from our earlier deliberations on    Definition. (O-O′ continuity)
+Metric Space Topology) that the collection of open sets of a   Let O and O′ be open-set systems for topologies on sets S
+pseudometric space E = (S, d) form an open-set system for      and S ′ respectively, and let f : S → S ′. Then f is O-O′
+a topology on S, and the collection of closed sets of E form   continuous if it satisfies
+a closed-set system for a topology on S.
+                                                                                  ∀U ′∈O′ f −1[U ′] ∈ O.
+Recall that
+
+       O(E) := U ⊂ S | ∀a∈U ∃r>0 : BrE (a) ⊂ U ,
+                                                              Definition. (C-C ′ continuity)
+                                                               Let C and C ′ be open-set systems for topologies on sets S
+and                                                            and S ′ respectively, and let f : S → S ′. Then f is C-C ′
+                                                               continuous if it satisfies
+C(E) := F ⊂ S | x ∈ S & ∀r>0 BrE (x)∩F ̸= ∅ =⇒ x ∈ F .
+                                         
+                                                                                   ∀U ′∈C ′ f −1[U ′] ∈ C.
+
+
+
+
+                            21                                                               22
+Theorem 0. Let O, C ⊂ P(S) for a set S.                          This means that if we are given a closed-set system for a
+                                                                 topology on a set S then we also have an open-set system for
+ (a) O is an open-set system for a topology on S iff the         a topology, and vice versa. Notably that, the way that one de-
+     collection {U ∁ | U ∈ O} is a closed-set system for a       termines the other is fully symmetric. To be more precise, the
+     topology on S.                                              closed-set system determined by the open-set system deter-
+ (a)′ C is a closed-set system for a topology on S iff the       mined by a given closed-set system equals the given closed-set
+      collection {F ∁ | F ∈ C} is an open-set system for a       system — and the same goes if we exchange closed-set system
+      topology on S.                                             for open-set system. We may therefore refer to the open-set
+                                                                 system corresponding to a given closed-set system on a set
+Notation. For A ⊂ S, A∁ := S \ A.                                S, and vice versa.
+
+Proof. These are immediate consequences of the de Mor-                                     O        C
+gan relations
+                           \                  [ ∁
+A∁1 ∪ A∁2 = (A1 ∩ A2)∁ and   {A∁ | A ∈ A} =       A
+
+for A1, A2 ⊂ S and A ⊂ P(S), and the fact that
+
+                   (A∁)∁ = A for A ⊂ S.
+
+
+
+
+                               23                                                              24
+
+
+
+
+Proposition.
+Let S be a set with corresponding closed-set system C and
+open-set system O, let S ′ be a set with corresponding closed-
+set system C ′ and open-set system O′, and let f : S → S ′.
+Then TFAE:
+  (i) f is O-O′ continuous,
+ (ii) f is C-C ′ continuous.
+Verification of this is another nice exercise!
+
+
+
+
+                               25                                                              26
+Open-set system and nbd system correspondence                   Theorem 1. (The open-set system associated with a nbd sys-
+                                                                tem)
+We next establish a fully symmetric correspondence between
+                                                                Let N be a nbd system for a topology on a set S. Then the
+nbd systems for a topology on a set S and open-set systems
+                                                                prescription
+for a topology on S. This is less obvious than the closed-
+set systems open-set systems correspondence. We do it over                    ON := {U ⊂ S | ∀a∈U U ∈ Na}
+three theorems.
+                                                                defines an open-set system for a topology on S.
+
+                                                                Proof. We verify that ON satisfies (O1)–(O3).
+                                                                (O1i) Since ∅ has no elements, the proposition ∀a∈∅ ∅ ∈ Na
+                                                                is vacuously true. Thus ∅ ∈ ON .
+                                                                (O1ii) Since N satisfies (N0), S ∈ Nx for all x ∈ S. Thus
+                                                                S ∈ ON .
+                                                                (O2) Let U, V ∈ ON and let a ∈ U ∩V . Then U, V ∈ Na (by
+                                                                the definition of ON ) so, since N satisfies (N2), U ∩ V ∈ Na.
+                                                                Thus U ∩ V ∈ Na for all a ∈ U ∩ V , so U ∩ V ∈ ON .
+                                                                                                     S
+                                                                (O3) Let U ⊂ ON and let a ∈ U. Then S           a ∈ U for some
+                                                                U ∈ U. Since U  S ∈ O  N , U   ∈ N a .SNow U ⊂     U so, since
+                                                                                                                            SN
+                                                                satisfies (N3),
+                                                                           S      U ∈   N  a . Thus     U ∈ N a for all a ∈    U,
+                                                                therefore U ∈ ON .
+
+
+
+
+                             27                                                                28
+
+
+
+
+Theorem 2      (The nbd system associated with an open-set      The two procedures, passing from a topological nbd system
+system)                                                         to an open-set system, on a set S, and vice versa:
+Let O be an open-set system for a topology on a set S. Then
+the prescription                                                                N → ON        and O → N O ,
+
+    NxO := {H ⊂ S | ∃V ∈O : x ∈ V ⊂ H}          (x ∈ S)         are mutually inverse. This is the content of the next theorem.
+                                                                Its proof uses the as yet unused axioms of the respective
+defines a nbd system N O := (NxO )x∈S for a topology on S.      systems.
+Proof. Let x ∈ S, H, H ′ ∈ NxO and H ⊂ A ⊂ S. Thus
+there are V, V ′ ∈ O such that x ∈ V ⊂ H and x ∈ V ′ ⊂ H ′.
+It suffices to verify the following.
+(0) S ∈ NxO , (i) x ∈ H, (ii) H ∩ H ′ ∈ NxO , (iii) A ∈ NxO ,
+(iv) ∀a∈V V ∈ NaO .
+Since S ∈ O (by (O1ii)), and x ∈ S ⊂ S, (0) holds.
+Since x ∈ V and V ⊂ H, (i) holds.
+By (O2), V ∩ V ′ ∈ O. Thus, since x ∈ V ∩ V ′ ⊂ H ∩ H ′,
+(ii) holds.
+Since V ∈ O, A ⊂ S and x ∈ V ⊂ A, it follows that (iii)
+holds.
+Lastly, let a ∈ V . Then V ∈ O and a ∈ V ⊂ V so V ∈ NaO .
+Thus (iv) holds too.
+
+In words, “the nbds of a point in associated with an open-set
+system O for a topology on S are the subsets of S which
+contain an open set which contains the point”.
+
+                             29                                                                30
+Theorem 3. (Nbd system ≡ open-set system)                      (b) Set Oe := O O . By Theorems 2 and 1, O
+                                                                                N
+                                                                                                          e is an open-
+                                                               set system for a topology on S. We show that O ⊂ O e and
+ (a) Let N be a nbd system for a topology on S. Then
+                                                               Oe ⊂ O, so O = O. e
+                           N ON = N .                          First let U ∈ O. Then, for all a ∈ U , U ∈ O and a ∈ U ⊂ U
+                                                               so U ∈ NaO . Thus U ∈ ON O = O.   e Therefore O ⊂ O.e
+ (b) Let O be an open-set system for a topology on S. Then     Now let U ∈ O   e = O O . Then, for all a ∈ U , U ∈ NaO
+                                                                                       N
+
+                           ON O = O.                           (by definition) so, for all a ∈ U there is Va ∈ O such that
+                                                               a ∈ Va ⊂ U (by the definition of N O ). Thus
+                                                                        [            [                         [
+Proof. (a) Set N    e := N ON . By Theorems 1 and 2, N   e        U=         {a} ⊂           Va ⊂ U, so U =          Va .
+                                                                         a∈U           a∈U                         a∈U
+is a topological nbd system on S. We show that, for all
+                                                               Since Va ∈ O for each a, and O satisfies (O3), it follows that
+x ∈ S, Nx ⊂ N   ex and Nex ⊂ Nx so Nx = N ex, thus N = N e.
+Accordingly, let x ∈ S.                                        U ∈ O. Therefore O e ⊂ O.
+
+First let H ∈ Nx. Since N satisfies (N4), there is V ∈ Nx      This completes the proof of part (b).
+such that V ⊂ H and V ∈ Na for all a ∈ V . Thus V ∈ ON
+(by definition) and (since N satisfies (N1)), x ∈ V . Since
+                                                      O
+H ⊂ S, V ∈ ON and x ∈ V ⊂ H, we have H ∈ Nx N =
+Nex. Therefore Nx ⊂ N  ex.
+Now let H ∈ N    ex = NxON . Then, by definition, there is
+V ∈ ON such that x ∈ V ⊂ H. Since x ∈ V and V ∈ ON ,
+it follows that V ∈ Nx. Thus, since V ⊂ H ⊂ S and N
+satisfies (N3), H ∈ Nx. Therefore Nex ⊂ Nx.
+This completes the proof of part (a).
+
+
+                            31                                                               32
+
+
+
+
+Corollary.
+Let S be a set, and let N and O respectively be a nbd system
+for a topology on S and an open-set system for a topology
+on S. Then TFAE
+  (i) N = N O ,
+ (ii) O = ON .
+
+
+Proof. Here goes.
+
+ N = N O =⇒ ON = ON O = O =⇒ N O = N ON = N
+
+
+
+
+                            33                                                               34
+Theorem (N -N ′ continuity ≡ O-O′ continuity)                        Incorporating our earlier proposition we obtain the following.
+Let S and S ′ be sets and let f be a function S → S ′.               Theorem (Topological continuity)
+ (a) Suppose that f is N -N ′ continuous where N and N ′             Let N and N ′ be nbd systems for topologies on S and S ′,
+     are nbd systems for topologies on S and S ′ respectively.       let O and O′ be the corresponding open-set systems, and let
+     Then f is ON -ON ′ continuous.                                  C and C ′ be the corresponding closed-set systems. Then, for
+                                                                     any function f : S → S ′, TFAE:
+ (b) Conversely, suppose that f is O-O′ continuous where
+     O and O′ are open-set systems for topologies on S and             (i) f is N -N ′ continuous
+                                         ′
+     S ′ respectively. Then f is N O -N O continuous.                 (ii) f is O-O′ continuous
+
+Proof. (a) Let U ′ ∈ ON ′ . We must show that f −1[U ′] ∈             (iii) f is C-C ′ continuous.
+ON , in other words, letting x ∈ f −1[U ′] we must show that
+f −1[U ′] ∈ Nx (by the definition of ON ).
+This holds because f (x) ∈ U ′ (since x ∈ f −1[U ′]) and so
+U ′ ∈ Nf′ (x) (by the definition of ON ′ ), thus f −1[U ′] ∈ Nx
+(since f is assumed to be N -N ′ continuous).
+                              ′
+(b) Let x ∈ S and H ′ ∈ NfO(x). We must show that f −1[H ′] ∈
+NxO , in other words (by the definition of NxO ) we must show
+that there is U ∈ O such that x ∈ U ⊂ f −1[H ′]. This holds
+because there is U ′ ∈ O′ such that f (x) ∈ U ′ ⊂ H ′ (by the
+                  ′
+definition of NfO(x)) so x ∈ f −1[U ′] ⊂ f −1[H ′] and (since f is
+assumed to be O-O′ continuous) f −1[U ′] ∈ O.
+
+
+
+
+                               35                                                                    36
+
+
+
+
+The definition                                                       Finally, we may define what is meant by a topological space,
+                                                                     and what is meant by (topological) continuity.
+Further to the discussion following Theorem 0, we may now
+refer to the open-set system corresponding to a nbd system           Definition.
+for a topology on a given set S, and vice versa. We therefore        A topological space T is a set together with ‘topological
+have a three-way correspondence                                      structure’ specified equivalently either by its nbd system N T ,
+                                                                     or by its open-set system O(T ), or by its closed-set system
+                               N
+                                                                     C(T ), or by any other equivalent specification.
+                          O          C
+                                                                     We shall see some of the other equivalent specifications later.
+in which the specification of any one of these, on a given set       By comparison, one may say that a metric space E is a set
+S, determines the other two.                                         together with ‘metric structure’ specified by its metric dE .
+                                                                     Definition. A function between topological spaces f : T →
+                                                                                                        ′
+                                                                     T ′ is continuous if it is N T -N T continuous, equivalently
+                                                                     O(T )-O(T ′) continuous, equivalently C(T )-C(T ′) continuous.
+
+
+
+
+                               37                                                                    38
+                                                                   Exercise. 9.1 (General examples of topological nbd systems
+                                                                   for a topology on a set S)
+
+                                                                    (a) Prove that the discrete nbd system for S is a nbd sys-
+                                                                        tem for a topology on S by showing that it equals the
+                                                                        nbd system of E = (S, d) where d is the discrete metric
+                                                                        on S.
+                                                                    (b) Prove that the antidiscrete nbd system for S is a nbd
+                                                                        system for a topology on S by showing that it equals
+                                                                        the nbd system of E = (S, d) where d is the antidiscrete
+                                                                        pseudometric on S.
+Exercises for Section 9
+                                                                    (c) Verify that the finite-closed nbd system N on S is a
+                                                                        nbd system for a topology on S, and that it satisfies
+
+                                                                                         a ̸= a′ =⇒ S \ {a} ∈ Na′ ,
+
+                                                                        in particular,
+
+                                                                                          Na = Na′ ⇐⇒ a = a′,
+
+                                                                        for all a, a′ ∈ S.
+
+
+
+
+                              39                                                                  40
+
+
+
+
+Exercise. 9.2 (Class of nonpseudometrisable topological nbd        Exercise. 9.4 (N -N ′ continuity =⇒ sequential N -N ′ con-
+systems)                                                           tinuity)
+Let N be the finite-closed nbd system for an infinite set S.       Let N and N ′ be nbd systems for topologies on sets S and
+Show the following.                                                S ′ respectively, let a ∈ S and let f : S → S ′ be N -N ′ con-
+                                                                   tinuous at a. Show that f is sequentially N -N ′ continuous
+ (a) If H ∈ Na and H ′ ∈ Na′ for a, a′ ∈ S then                    at a.
+                            H ∩ H ′ ̸= ∅.
+                                                                   Exercise. 9.5 (Sequential N -N ′ continuity =⇒
+                                                                                                                ̸   N -N ′ con-
+                                                                   tinuity)
+ (b) There is no pseudometric d on S such that N = N E .
+     In other words, N is not pseudometrisable.                    Let S be an uncountable set (such as R); let N and N ′ be
+     [Hint: Use Exercise 8.4.]                                     respectively the countable-closed nbd system for S and the
+                                                                   discrete nbd system for S, and let f : S → S be the identity
+Exercise. 9.3 (Sequences N -converging to all points)              function x 7→ x.
+Let N be the finite-closed nbd system for an infinite set S,        (a) Show that any sequence (xn) in S which N -converges
+and let (xn) be a sequence in S for which                               to a is eventually constant with ‘eventual constant’ a,
+              ∀x∈S {n ∈ N | xn = x} ⊂⊂ N.                               i.e. ∃N ∈N ∀n≥N xn = a.                             
+                                                                        [Hint: Consider the set H := {a}∪ S\{x1, x2, . . .} .]
+(e.g. S = N and (xn) is a strictly increasing sequence, such as
+1, 2, 3, . . .). Show that (xn) N -converges to a, for all a ∈ S    (b) Deduce that f is sequentially N -N ′ continuous.
+(!)                                                                 (c) Show that f is not N -N ′ continuous.
+[Notation here: A ⊂⊂ S means A is a finite subset of S.]                [Hint: Consider the set H ′ = {a}.]
+
+
+
+
+                              41                                                                  42
+

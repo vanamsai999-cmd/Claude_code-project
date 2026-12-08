@@ -1,0 +1,462 @@
+                                                               Contents
+                                                                 0. Topological properties
+                                                                 1. Interior, closure & Kuratowski
+                                                                 2. Density and separability
+                             ·                                   3. Topological subspaces and heredity
+     Metric Spaces & Topology                                    4. Generating topologies, (sub)bases
+                        (MATH6310)
+                                                                 5. Initial topologies, product topology & multiplicativity
+                             ·
+                                                                 6. First and second countability
+                       Part II
+                                                                 7. Heredity again
+                             ·
+                 Section 10.                                     8. Urysohn’s pseudometrisation theorem.
+               Topology Basics
+
+
+                Lecture Notes & Exercises
+                  Last edited: 7.xii.2026
+
+
+
+
+                                                                                              1
+
+
+
+
+Recall that a map between topological spaces f : T → T ′ is    Definition. (Topological properties)
+continuous if it is any/all of the following:                  A property which applies to topological spaces is called topo-
+         ′
+N T -N T continuous / O(T )-O(T ′) continuous / C(T )-C(T ′)   logical if, whenever it applies to a topological space T it also
+continuous.                                                    applies to all topological spaces homeomorphic to T .
+We shall see another equivalent below.
+   We denote the collection of all continuous functions from
+T to T ′ by
+                          C(T ; T ′).
+Definition.
+A homeomorphism is a continuous bijection between topo-
+logical spaces whose inverse map is also continuous.
+
+Example.
+If T and T ′ are topological spaces with the same underlying
+set S and T ′ has the discrete topology, then the identity
+function f : T → T ′, x 7→ x, is continuous if and only
+if T has the discrete topology too (because, for all x ∈ S,
+{x} ∈ O(T ′) and f −1[{x}] = {x}, so {x} ∈ O(T ) and this
+implies that every subset of S is T -open).
+
+
+
+
+                             2                                                                3
+Interior, Closure and Kuratowski                                  Proposition. (Topological closure)
+                                                                  Let T be a topological space. Then the following hold.
+Definition.
+Let A be a subset of a topological space T . The associated        (1) ∅− = ∅
+sets
+                 [                                                 (2) ∀A⊂T     A ⊂ A−
+            A◦ := {U ∈ O(T ) | U ⊂ A}, and
+                 \                                                 (3) ∀A⊂T     (A−)− = A−
+            A− := {C ∈ C(T ) | C ⊃ A}
+                                                                   (4) ∀A,B⊂T    (A ∪ B)− = A− ∪ B −.
+are called the interior of A and the closure of A respectively.
+                                                                  Proof. Exercise.
+Remarks.
+ (0) For A ⊂ T , A◦ ∈ O(T ) and A− ∈ C(T ), by axioms (O          Proposition. (Continuity via closure)
+     3) and (C 3) respectively.                                   Let f : T → T ′ for topological spaces T and T ′. Then TFAE
+ (1) These definitions are consistent with their (pseudo)metric     (i) f is continuous
+     counterparts (defined in terms of interior points, closure
+     points, and balls) — as was proved in Section 4 (Metric       (ii) ∀A⊂T    f [A−] ⊂ f [A]−.
+     Topology) of Part I.
+                                                                  Proof. Exercise.
+ (2) Just as for (pseudo)metric spaces,
+                              −
+               (A◦)∁ = (A∁)           and (A−)∁ = (A∁)◦
+
+       for A ⊂ T .
+
+
+
+                                  4                                                                5
+
+
+
+
+Theorem. (Kuratowski)                                             Summary.
+Let S be a set, and let Cl : P(S) → P(S) be a ‘closure            For a set S, the prescriptions
+operation’, that is, a map satisfying the conditions
+                                                                         Cl 7−→ C Cl := {A ⊂ S | Cl(A) = A}, and
+(Cl 1) Cl(∅) = ∅
+                                                                                             \                  
+                                                                         C 7−→ ClC := A 7−→ {C ∈ C | C ⊃ A}
+(Cl 2) ∀A⊂S A ⊂ Cl(A)
+                                                                  define mutually inverse maps from the collection of Kura-
+(Cl 3) ∀A⊂S Cl(Cl(A)) = Cl(A)                                     towski closure operations on S to the collection of closed-set
+                                                                  systems on S, and back.
+(Cl 4) ∀A,B⊂S Cl(A ∪ B) = Cl(A) ∪ Cl(B).                              We therefore have a further equivalent means of endowing
+Then                                                              a set with topological structure.
+                C Cl := {A ⊂ S | Cl(A) = A}
+is the closed-set system of a topology on S for which
+
+                 A− = Cl(A) for all A ⊂ S.
+
+Proof. Exercise (a bit more challenging).
+
+
+
+
+                                  6                                                                7
+Definition. (Density)                                           Definition. (Separability)
+A subset A of a topological space T is dense in T if            A topological space T is separable if it has a countable dense
+                                                                subset.
+                            A− = T,
+                                                                Remark.
+equivalently, if it satisfies the following:
+                                                                In view of the above remark, this is also consistent with the
+                   ∀U ∈O(T )\{∅} U ∩ A ̸= ∅.                    definition for (pseudo)metric spaces.
+
+Remark.                                                         Definition. (Complete (pseudo)metrisability)
+This is consistent with the definition for metric spaces be-    A topological space T is completely (pseudo)metrisable if it
+cause if T is pseudometrisable with compatible pseudometric     is (pseudo)metrisable and has a compatible (pseudo)metric
+d then                                                          with respect to which T is complete.
+
+        Brd(x) ∈ O(T ) for all x ∈ T and r > 0, and
+                      [
+        ∀U ∈O(T ) U =    B, where
+             
+        B = B ⊂ U | B is an open d-ball .
+
+
+
+
+                                 8                                                            9
+
+
+
+
+Definition. (Topological subspaces)                             Definition. (Heredity)
+A topological subspace of a topological space T is a subset A   A topological property is hereditary if, for any topological
+of T endowed with the following corresponding nbd system,       space T having the property, all topological subspaces of T
+open-set system and closed-set system:                          have it too.
+                                     
+          Na := H ∩ A | H ∈ NaT                                 Example.
+                                         a∈A
+               
+          O := U ∩ A | U ∈ O(T ) , respectively                 (Pseudo)metrisability is hereditary, from the remark before
+                                                               last.
+          C := C ∩ A | C ∈ C(T ) .
+
+Exercise.
+Check that these are as they are declared to be!
+
+Remark. (Consistency with (pseudo)metric subspaces)
+Let A ⊂ T for a pseudometrisable space T , with compati-
+ble pseudometric d, and let A e be A viewed as a topological
+subspace of T . Then Ae is pseudometrisable with compatible
+pseudometric de := d|A×A.
+
+Exercise. Verify this.
+
+Remark.
+Taking topological subspaces is a significant means of gener-
+ating topological spaces.
+
+
+
+
+                                10                                                           11
+Generating topologies & bases for a topology.                      Given any subfamily S of P(S), there is a coarsest topology
+                                                                   on S which contains S. One way to define its open-set
+Definition.                                                        system O is as follows:
+Let T and T ′ be topological spaces with the same underlying            \
+set S. We say that the topology of T is finer than that of         O := {O′ ⊂ P(S) | O′ is an open-set system for S & O′ ⊃ S}.
+T ′ (or the topology of T ′ is coarser than that of T ) if
+                                                                   We call the resulting topology on S, the topology generated,
+                                  ′
+                   ∀x∈S NxT ⊃ NxT , equivalently                   as open-set system, by S.
+                   O(T ) ⊃ O(T ′), equivalently                       We can alsoTdefine this ‘constructively’ as follows: with
+                   C(T ) ⊃ C(T ′).                                 the convention ∅ := S, the family
+                                                                                      n[                   o
+                                                                              OS :=        B0 | B0 ⊂ B(S) , where
+Example.                                                                                n\                 o
+Every set S has a topology which is finer than all other topolo-              B(S) :=        S0 | S0 ⊂⊂ S .
+gies on S, namely the discrete topology on S, and a topol-
+ogy which is coarser than all others, namely the antidiscrete      is an open-set system for S, i.e. it satisfies axioms (O1–3).
+topology on S.
+                                                                   Proof.       OS is evidently stable under taking arbitrary
+                                                                   unions, and so satisfies (O3). B(S) is evidently stable
+                                                                                                                     S     un-
+                                                                   der taking finite intersections. Moreover, if U =   B 0 and
+                                                                   U ′ = B0′ for B0, B0′ ⊂ B(S) then
+                                                                         S
+                                                                            [                                  [
+                                                                   U ∩U ′ = {B∩B ′ | B ∈ B0, B ′ ∈ B0′ } = {B ′′ | B ′′ ∈ B0′′}
+
+                                                                   where B0′′ := {B ∩ B ′ | B ∈ B0, B ′ ∈ B0′ } ⊂ B(S), so OS
+                                                                   satisfies (O2). In view of the
+                                                                                               S above convention, and the fact
+                                                                   that OS ⊃ B(S) and ∅ = ∅, we see that OS satisfies (O1)
+                                                                   too.
+
+                                12                                                               13
+
+
+
+
+Definition.                                                        Proposition. (Regular spaces)
+Let T be a topological space and let x ∈ T .                       Let T be a topological space. Then TFAE
+   A subfamily B of O(T ) is an open base for T if
+                         [                                          (i) All points of T have a closed nbd base.
+               O(T ) =        B0 | B0 ⊂ B
+                                                                    (ii) For every closed subset C of T and point x outside C,
+equivalently if,                                                         there are U, U ′ ∈ O(T ) such that
+                   ∀U ∈O,x∈U ∃B∈B : x ∈ B ⊂ U.                                     C ⊂ U, x ∈ U ′, and U ∩ U ′ = ∅.
+   A subfamily S of O(T ) is an open subbase for T if the
+family                                                             Proof. Exercise.
+                     \
+               BS :=      S0 | S0 ⊂⊂ S
+                                                                   Definition. (Regular spaces)
+is an open base for T .                                            Topological spaces enjoying either/both of the above condi-
+    The subfamily B(x) of NxT is a nbd base at x for T if          tions are called regular spaces.
+                     ∀H∈NxT ∃B∈B(x) : B ⊂ H;                       Remark. We just saw that pseudometrisable spaces are reg-
+it is called an open nbd base, respectively a closed nbd base,     ular.
+if
+               B(x) ⊂ O(T ), resp. B(x) ⊂ C(T ).
+
+Example.
+If T is pseudometrisable then, for any compatible pseudo-
+metric d, the (countable) family
+                          d
+                        {B1/n [x] | n ∈ N}
+is a closed nbd base at x.
+
+                                14                                                               15
+Proposition. (From open base to open nbd base)                    Proposition. (From nbd bases to open bases)
+Let B be an open base for a topological space T . Then, for       For each point x of a topological space T , let B(x) be a nbd
+all x ∈ T , NxT ∩ B is an open nbd base at x.                     base at x. Then the following hold.
+
+Proof. Let x ∈ T and H ∈ NxT . We must show that                   (a) For all x ∈ T , OB(x) := {H ◦ | H ∈ B(x)} is an open
+                                                                       nbd base at x, and
+                      ∃B∈B : x ∈ B ⊂ H.                    (∗)              S
+                                                                   (b) B := x∈T OB(x) is an open base for T .
+By axiom (N4) there is V ∈ ONxT such that V ⊂ H. Since
+B is an open base for T and x ∈ V ∈ O(T ), there is B ∈ B         Proof. Exercise.
+such that x ∈ B ⊂ V , so x ∈ B ⊂ H, as required.
+
+
+
+
+                                16                                                              17
+
+
+
+
+The following result provides a very powerful method for es-      Proof. (i) is equivalent to
+tablishing continuity for functions between topological spaces.
+                                                                   (i)′ ∀U ′∈O(T ′) f −1[U ′] ∈ O(T ).
+Proposition. (Continuity via open subbases)
+Let f : T → T ′ for topological spaces T and T ′, and let S ′     In particular, since S ′ ⊂ O(T ′), (i) implies (ii).
+be an open subbase for T ′. Then TFAE                                 (ii) =⇒ (i). Suppose that (ii) holds, and let B ′ = BS ′ ,
+                                                                                                    ′               ′    ′
+                                                                  the open base generated by
+                                                                    ′       ′              ′
+                                                                                                T S ′. Then, for B ∈ B there is
+  (i) f is continuous.                                            S0 ⊂⊂ S such that B = S0 and we have
+ (ii) f −1[S ′] ∈ O(T ) for all S ′ ∈ S ′.
+                                                                                        \
+                                                                            f −1[B ′] =      f −1[S ′] S ′ ∈ S0′ ∈ O(T )
+
+                                                                  (since O(T ) satisfies (O2)). Thus f −1[B ′] ∈ O(T ) for all
+                                                                  B ′ ∈ B ′. Now letSU ′ ∈ O(T ′). Then, since B ′ is an open
+                                                                  base for T ′, U ′ = B0′ for some B0′ ⊂ B ′, and we have
+                                                                                       [
+                                                                           f −1[U ′] =     f −1[B ′] B ′ ∈ B0′ ∈ O(T )
+
+                                                                  (since O(T ) satisfies (O3)). Therefore (i)′ holds. This proves
+                                                                  that (ii) implies (i).
+
+
+
+
+                                18                                                              19
+Initial topologies on a set S                                      Proposition. (Continuity and initial topologies)
+The initial topology on S for a family of functions into topo-     Let T be a topological space whose topology is the initial
+logical spaces (f : S → Tf )f ∈F is the coarsest topology for      topology for a family of functions F. Then for a function g
+S with respect to which f is continuous for all f ∈ F.             from a topological space T ′ into T , TFAE:
+
+Remark.                                                              (i) g ∈ C(T ′; T ),
+The resulting topological space has open subbase                    (ii) f ◦ g ∈ C(T ′; Tf ) for all f ∈ F.
+               S := {f −1[U ] | f ∈ F, U ∈ O(Tf )},
+                                                                   Proof. Exercise.
+and open base                                                      Hint: Note that, for all f ∈ F and U ∈ O(Tf ),
+
+                                                                                     (f ◦ g)−1[U ] = g −1[f −1[U ]].
+      n \N
+ B :=         fi−1[Ui] N ∈ N and
+               i=1                                            o
+                                ∀i=1,...,N fi ∈ F&Ui ∈ O(Tfi ) .
+
+Example.
+Let A ⊂ T for a topological space T . Then the subspace
+topology for A equals the initial topology for the inclusion
+map ι : A → T .
+
+Exercise. (Not hard!)
+Prove this.
+
+
+
+
+                                  20                                                               21
+
+
+
+
+Definition. (Product topology)                                     Proposition.
+Let (Tλ)λ∈Λ be a family of topological spaces.Q The product        Let T be the product of a family of topological spaces (Tλ)λ∈Λ,
+topology on the Cartesian product set S = λ∈Λ Tλ is the            and let f : T ′ → T for a topological space T ′. Then TFAE
+initial topology for the family of coordinate maps
+                                                                   (i) f ∈ C(T ′; T ).
+             πµ : S → Tµ, x = (xλ)λ∈Λ 7→ xµ        .
+                                                  µ∈Λ               (ii) ∀λ∈Λ fλ := πλ ◦ f ∈ C(T ′; Tλ).
+We call the resulting topological space T the product of the
+family of topological spaces (Tλ)λ∈Λ.                              Proof. This is a special case (the most important one!) of
+                                                                   Proposition (Continuity and initial topologies).
+Remarks.
+1. The associated open subbase S for T is the family of sets       Proposition.
+of the form                                                        Let T be the product of a family of topological spaces (Tλ)λ∈Λ,
+                                                                   let a ∈ T , and let (x(n)) be a sequence in T . Then TFAE
+    Y
+           Uλ where Uλ ∈ O(Tλ) for all λ ∈ Λ,
+         λ∈Λ
+                     and Uλ = Tλ for λ ̸= µ, for some µ ∈ Λ.         (i) x(n) → a,
+   2. The associated open base B for T is the family of                           (n)
+                                                                    (ii) ∀λ∈Λ xλ → aλ.
+subsets of the form
+                                                                   Proof. Exercise.
+Y
+       Uλ where Uλ ∈ O(Tλ) for all λ ∈ Λ,
+   λ∈Λ
+               and Uλ = Tλ for λ ∈ Λ \ Λ0, for some Λ0 ⊂⊂ Λ.
+   3. In particular, in case Λ = {1, 2},
+   S = {U × T2 | U ∈ O(T1)} ∪ {T1 × V | V ∈ O(T2)}
+and the open base B is the family of ‘open boxes’
+               {U × V | U ∈ O(T1), V ∈ O(T2)}.
+
+                                  22                                                               23
+Definition. (Multiplicative topological properties)             The following topological properties are multiplicative:
+A topological property is multiplicative if any product of
+                                                                * compactness (to come)
+topological spaces having the property also has the property.
+                                                                * the Hausdorff property (distinct points have disjoint nbds)
+                                                                * the T1-property (singleton subsets are closed)
+                                                                * regularity (each point has a closed nbd base)
+                                                                * connectedness (the space cannot be partitioned into two
+                                                                nonempty open subsets)
+                                                                * complete regularity (for every point and nbd of that point
+                                                                there is a continuous function to I which equals 1 at the point
+                                                                and vanishes outside the nbd).
+                                                                   I stands for the closed unit interval when viewed as a
+                                                                topological subspace of R.
+
+
+
+
+                                24                                                            25
+
+
+
+
+Definition.                                                     Proposition.
+Let T be a topological space.                                   Second countable spaces are (a) first countable, and (b) sep-
+                                                                arable.
+    T is first countable if each point of T has a countable
+     nbd base.                                                  Proof. Let B be a countable open base for a topological
+    T is second countable if it has a countable open base.
+                                                                space T .
+                                                                   (a) For all x ∈ T , the family
+Example.                                                                              B(x) := NxT ∩ B
+Pseudometrisable spaces are first countable because, for any
+compatible pseudometric d and point x, the family               is a countable nbd base at x. Thus T is first countable.
+                         d
+                                                                   (b) For all B ∈ B \ {∅}, let xB ∈ B, and set
+                       B1/n (x) n∈N
+                                                                                    A := {xB | B ∈ B}.
+is a countable nbd base at x.
+                                                                Then the countable subset A of T is dense in T because if
+Example.                                                        U ∈ O(T ) then, for all z ∈ U , there is B(z) ∈ B(z) such
+R is second countable because, for any compatible pseudo-       that B(z) ⊂ U and, since xB(z) ∈ B(z),
+metric d and point x,
+       R                                                                       xB(z) ∈ A ∩ B(z) ⊂ A ∩ U,
+        B1/n(q) = ]q − 1/n, q + 1/n[ n ∈ N, q ∈ Q
+                                                                thus A ∩ U ̸= ∅.
+is a countable open base.
+
+
+
+
+                                26                                                            27
+For pseudometrisable spaces we have a converse.                 The following topological properties are hereditary:
+Proposition.                                                    * pseudometrisability
+Let T be pseudometrisable. Then T is separable if and only      * first countability (each point has a countable nbd base)
+if it is second countable.                                      * second countability (the space has a countable open base)
+Proof. Suppose that T is separable and let d be a com-          * regularity (each point has a closed nbd base)
+patible pseudometric. Let A be a countable dense subset of      * the Hausdorff property (distinct points have disjoint nbds)
+T , and set                                                     * the T1 property (singleton subsets are closed)
+                    d
+             B := {B1/n (a) | a ∈ A, n ∈ N}.                    * complete regularity (see above).
+
+Then B ⊂ O(T ) and B is countable (because A × N is
+                                                    d
+countable, and the map A × N → B, (a, n) 7→ B1/n      (a) is
+surjective). Thus, letting U ∈ O(T ) and x ∈ U , it remains
+only to show that there is a ∈ A and n ∈ N such that
+                        d
+                       B1/n (a) ⊂ U.                     (∗)
+         d
+Since {B2/n  (x) | n ∈ N} is a nbd base at x for T , there is
+                    d
+n ∈ N such that B2/n  (x) ⊂ U . By the density of A there is
+       d                          d
+a ∈ B1/n(x) ∩ A. Thus, for z ∈ B1/n  (a), d(a, z) < 1/n and,
+                                             d
+since d(a, x) < 1/n, d(x, z) < 2/n so z ∈ B2/n  (x). Hence
+                   d          d
+                  B1/n (a) ⊂ B2/n (x) ⊂ U
+
+showing that (∗) holds, as required.
+
+                             28                                                              29
+
+
+
+
+Theorem. (Urysohn’s pseudometrisation theorem)
+Let T be a topological space. Then TFAE
+  (i) T is separable and pseudometrisable.
+ (ii) T is second countable and regular.
+
+Remarks.
+  1. We already saw that pseudometrisable spaces are regu-
+     lar and first countable and that second countable spaces
+     are separable.
+  2. It is a nice exercise for you to verify that separable
+     pseudometrisable spaces are second countable.
+  3. The remaining part of the theorem (namely that, for a
+     second countable space, regularity implies pseudometris-
+     ability) has no easy proof.
+  4. There is a very interesting third equivalent
+
+      (iii) T is pseudometrisable by a pseudometric d with
+            respect to which T is totally bounded, i.e.
+                                           [N
+                ∀r>0 ∃N ∈N, a1,...,aN ∈T :    Brd(an) = T.
+                                        n=1
+
+
+
+
+                             30
+

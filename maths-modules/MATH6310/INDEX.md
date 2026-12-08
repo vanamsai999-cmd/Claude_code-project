@@ -10,6 +10,11 @@ Use the un-numbered copy; `(1)`, `(2)` … are duplicate downloads with the same
 - Section 5: `MS+T.Section5 (...).pdf`
 - Section 6: `MS+T.Section6 (...).pdf`
 (Grep `text/` for the exact topics of Sections 5 and 6.)
+- Section 7: `MS+T.Section7 (2026.11.22,LectureNotes+Exercises).pdf` (pseudometric spaces: non-unique limits, metric quotient; Exercises 7.1–7.5)
+- Section 8: `MS+T.Section8 (2026.11.24,LectureNotes+Exercises).pdf` (pseudometric nbds and nbd systems, continuity via nbds, nbds ⟺ open sets; Exercises 8.1–8.3 with model solutions)
+- Section 9: `MS+T.Section9 (2026.12.01,MasterVersion).pdf` (Part II: topological spaces via nbd systems (N0)–(N4), open/closed-set systems, Theorems 1–3, continuity and convergence; Exercises 9.1–9.5)
+- Section 10: `MS+T.Section10 (2026.12.07,LectureNotes+Exercises).pdf` (topology basics: closure/Kuratowski, density, subspaces, bases/subbases, initial and product topologies, first/second countability, Urysohn)
+- Section 11: `MS+T.Section11 (2026.12.08,LectureNotes+Exercises).pdf` (separation: discrete/antidiscrete/Sierpiński, Hausdorff, T1, pseudometrisable ⟹ Hausdorff ⟺ T1 ⟺ metrisable)
 
 ## Sai's coursework submissions
 - Coursework 1 (Exercises 0.x, e.g. 0.1 discrete metric): `MATH6310%20Coursework%201.pdf/.tex/.docx`, `MATH6310%20Metric%20Spaces%20and%20topology%20coursework%201.pdf`, `MATH6310_Metric_Spaces_and_Topology_Coursework_1.tex`

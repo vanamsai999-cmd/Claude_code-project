@@ -5,7 +5,7 @@ Three modules live here, one folder each:
 
 | Folder | Module | Lecturer / source |
 |---|---|---|
-| `MATH6310/` | Metric Spaces and Topology | Lecture notes "MS+T.Section0–6" (2026.09.07) |
+| `MATH6310/` | Metric Spaces and Topology | Lecture notes "MS+T.Section0–11" (Sections 0–6: 2026.09.07; Sections 7–11: Nov–Dec 2026) |
 | `MATH6321/` | Introduction to Mathematical Cryptography | "MATH6321 Mathematical Cryptography 2026/27" notes |
 | `MATH6342/` | Linear Systems | Gordon Blower, beamer deck + lecture notes 2026/7 |
 

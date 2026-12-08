@@ -102,6 +102,7 @@
 \makeatother\setlength{\parskip}{4pt}
 \mkbox{boxtpl}{teal}{Template}{}
 \mkbox{boxnut}{magenta}{This chapter in a nutshell}{}
+\mkbox{boxlink}{brown}{How this connects}{}
 \ifLuaTeX
   \usepackage{selnolig}  % disable illegal ligatures
 \fi
@@ -109,7 +110,7 @@
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
 \hypersetup{
-  pdftitle={Study Plan: Tuesday 8 -\/- Saturday 12 December 2026},
+  pdftitle={Study Plan: Tuesday 8 -\/- Sunday 13 December 2026},
   colorlinks=true,
   linkcolor={navy},
   filecolor={Maroon},
@@ -117,15 +118,15 @@
   urlcolor={Blue},
   pdfcreator={LaTeX via pandoc}}
 
-\title{Study Plan: Tuesday 8 -\/- Saturday 12 December 2026}
+\title{Study Plan: Tuesday 8 -\/- Sunday 13 December 2026}
 \usepackage{etoolbox}
 \makeatletter
 \providecommand{\subtitle}[1]{% add subtitle to \maketitle
   \apptocmd{\@title}{\par {\large #1 \par}}{}{}
 }
 \makeatother
-\subtitle{Tuesday 8 -- Saturday 12 December 2026 · MATH6310 · MATH6321 ·
-MATH6342 · modules only}
+\subtitle{Tuesday 8 -- Sunday 13 December 2026 · MATH6310 (Sections
+0--11) · MATH6321 · MATH6342 · modules only}
 \author{}
 \date{2026/27}
 
@@ -156,58 +157,63 @@ Focus (each module in chapter order)
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Tue 8 Dec & \textbf{11:00--22:15} & Linear Systems Ch 2 (second half) ·
-Metric Spaces §1 and §4 · Cryptography Ch 2 and Ch 3 \\
-Wed 9 Dec & 09:30--16:35 & Linear Systems Ch 3 · Metric Spaces §5 \\
-Thu 10 Dec & 09:30--20:35 & Cryptography Ch 4 · Linear Systems Ch 4 ·
-Metric Spaces §6 \\
-Fri 11 Dec & 09:30--21:45 & Linear Systems Ch 5 · Cryptography Ch 5 and
-Ch 6 · \textbf{Metric Spaces mock} \\
-Sat 12 Dec & \textbf{11:00--18:30} & Cryptography Ch 7 ·
-\textbf{Cryptography timed paper} · \textbf{Linear Systems mock} \\
+Tue 8 Dec & \textbf{14:00--21:45} & Linear Systems Ch 2 (second half) ·
+Metric Spaces §1 and §4 \\
+Wed 9 Dec & 09:30--20:00 & Cryptography Ch 2 and Ch 3 · Linear Systems
+Ch 3 · Metric Spaces §5 \\
+Thu 10 Dec & 09:30--21:45 & Cryptography Ch 4 · Linear Systems Ch 4 ·
+Metric Spaces §6 and §7 \\
+Fri 11 Dec & 09:30--21:30 & Linear Systems Ch 5 · Cryptography Ch 5 and
+Ch 6 · Metric Spaces §8 \\
+Sat 12 Dec & 11:00--21:05 & Cryptography Ch 7 · Metric Spaces §9 ·
+\textbf{Linear Systems mock} · \textbf{Cryptography timed paper} \\
+Sun 13 Dec & 09:30--19:00 & Metric Spaces §10 and §11 · \textbf{Metric
+Spaces mock} · marking · final self-test \\
 \end{longtable}
 
-\textbf{Order:} every module is studied in chapter order: Metric Spaces
-§1 → §4 → §5 → §6; Cryptography Ch 2 → Ch 7; Linear Systems Ch 2 → Ch 5.
-Each mock comes only after its module is finished.
+\textbf{Order:} every module goes in chapter order. Metric Spaces: §1 →
+§4 → §5 → §6 → §7 → §8 → §9 → §10 → §11. Cryptography: Ch 2 → Ch 7.
+Linear Systems: Ch 2 → Ch 5. Each mock comes only after its module is
+finished.
 
-\textbf{Breaks built in:} 45 minutes for lunch, 45 minutes for dinner,
-and 10 minutes between sessions. Take a 5-minute break every 50 minutes
-inside long sessions.
+\textbf{Already covered on Mon 30 Nov and Tue 1 Dec:} Metric Spaces §0,
+§2, §3; Cryptography Ch 1; Linear Systems Ch 1 and Ch 2 part 1 (frames
+31--43). If you missed any of these, read that part of the guide in the
+evening of the same day as the related topic.
 
-\textbf{Already covered on Mon 30 Nov and Tue 1 Dec} (so not repeated
-here): Metric Spaces §0, §2, §3; Cryptography Ch 1; Linear Systems Ch 1
-and Ch 2 part 1 (frames 31--43). If you missed any of these, read that
-part of the detailed guide in the evening of the same day as the related
-topic. Each one is under 2 hours.
+\textbf{Which guide:} every session points to a section of the new
+\textbf{examinable-content revision guides}
+(\texttt{MATH6310\_Revision\_Guide\_v2.pdf},
+\texttt{MATH6321\_Revision\_Guide\_v2.pdf},
+\texttt{MATH6342\_Revision\_Guide\_v2.pdf}). Each subchapter ends with a
+\textbf{``How this connects''} box saying what it builds on and what it
+leads to.
 
-\textbf{Which guide to use:} every session points to a section of the
-\textbf{detailed revision guides} (e.g.~``6321 §4.2'' means Section 4.2
-of \texttt{MATH6321\_Detailed\_Revision\_Guide.pdf}). Each section has a
-plain-English explanation, definitions, worked examples, exam tips and a
-practice question with a model answer.
+\textbf{Breaks built in:} lunch and dinner (40--45 minutes) and 10
+minutes between sessions. Take a 5-minute break every 50 minutes inside
+long sessions.
 
-\textbf{Time budget:} Metric Spaces ≈ 10 h · Cryptography ≈ 14 h ·
-Linear Systems ≈ 13 h · timed mocks ≈ 5.5 h.
+\textbf{Time budget:} Metric Spaces ≈ 19 h (including the new Sections
+7--11) · Cryptography ≈ 14 h · Linear Systems ≈ 13 h · mocks, marking
+and review ≈ 8 h.
 
 \begin{boxtip}
 
 \textbf{How to run each session.} (1) \textbf{10 min:} read the
-plain-English summary and the definitions in the guide. (2) \textbf{Main
-block:} work through every result and worked example \emph{with a pen},
-covering the answer first. For Metric Spaces proofs, close the guide and
-rewrite each proof from memory. (3) \textbf{Last 15--20 min:} do the
-practice question without looking, then mark it. Write anything you got
-wrong on a ``weak spots'' list; you will use it on Saturday afternoon.
+plain-English summary and the definitions. (2) \textbf{Main block:} work
+through every result and worked example with a pen, covering the
+solution first; for proofs, close the guide and rewrite them. (3)
+\textbf{Last 15--20 min:} do the exam-style question without looking,
+mark it, and add any errors to your weak-spots list (used on Sunday).
 
 \end{boxtip}
 
 \hypertarget{the-week}{%
 \section{The week}\label{the-week}}
 
-\hypertarget{tuesday-8-december-11002215}{%
+\hypertarget{tuesday-8-december-14002145}{%
 \subsection{Tuesday 8 December
-(11:00--22:15)}\label{tuesday-8-december-11002215}}
+(14:00--21:45)}\label{tuesday-8-december-14002145}}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1262}}
@@ -219,43 +225,36 @@ Time
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Module
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Session (detailed guide section)
+Session (revision guide section)
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-11:00--12:30 & \textbf{MATH6342} & Ch 2 part 2a (6342 §2.3--2.5, frames
+14:00--15:30 & \textbf{MATH6342} & Ch 2 part 2a (6342 §2.3--2.5, frames
 44--69): diagonalisation, Cayley--Hamilton, \(\exp(tA)\) by three
 methods (always check it), \((A,B,C,D)\) systems, solution formula and
 its proof \\
-12:40--13:40 & \textbf{MATH6342} & Ch 2 part 2b (6342 §2.6--2.7, frames
+15:40--16:40 & \textbf{MATH6342} & Ch 2 part 2b (6342 §2.6--2.7, frames
 70--85): rational functions, transfer function \(T=D+C(sI-A)^{-1}B\),
 realisation (strictly proper and proper) \\
-13:40--14:20 & \emph{Lunch} & \\
-14:20--15:20 & \textbf{MATH6310} & §1 (6310 §1.1--1.4): images and
+16:50--17:50 & \textbf{MATH6310} & §1 (6310 §1.1--1.4): images and
 preimages, equivalence relations, countability, Cantor's theorem, binary
 diagonal argument \\
-15:30--17:05 & \textbf{MATH6310} & §4 part 1 (6310 §4.1--4.2): open sets
+17:50--18:30 & \emph{Dinner} & \\
+18:30--20:05 & \textbf{MATH6310} & §4 part 1 (6310 §4.1--4.2): open sets
 and interior, \textbf{open balls are open} (proof), closed sets, three
 descriptions of closure, closed balls are closed, boundary, closure of
 unions and intersections \\
-17:05--17:45 & \emph{Dinner} & \\
-17:45--19:15 & \textbf{MATH6310} & §4 part 2 (6310 §4.3--4.7):
+20:15--21:45 & \textbf{MATH6310} & §4 part 2 (6310 §4.3--4.7):
 relative-open-set theorem, continuity equivalences (proof), density and
 separability, homeomorphisms, equivalent metrics (\(\min\{d,1\}\),
 \(\arctan\)), convergence in products \\
-19:25--20:35 & \textbf{MATH6321} & Ch 2 Enigma (6321 §2.1): components,
-encryption = decryption, no fixed points, \textbf{all the counting
-formulas} \\
-20:45--22:15 & \textbf{MATH6321} & Ch 3 LFSRs (6321 §3.1--3.2):
-recurrence, output, XOR encryption, period, companion matrix,
-\(c_b(x)\), irreducibility, main theorem \\
 \end{longtable}
 
-\hypertarget{wednesday-9-december-09301635}{%
+\hypertarget{wednesday-9-december-09302000}{%
 \subsection{Wednesday 9 December
-(09:30--16:35)}\label{wednesday-9-december-09301635}}
+(09:30--20:00)}\label{wednesday-9-december-09302000}}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1262}}
@@ -267,33 +266,40 @@ Time
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Module
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Session (detailed guide section)
+Session (revision guide section)
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-09:30--11:10 & \textbf{MATH6342} & Ch 3 part 1 (6342 §3.1--3.3): Laplace
+09:30--10:40 & \textbf{MATH6321} & Ch 2 Enigma (6321 §2.1): components,
+encryption = decryption, no fixed points, \textbf{all the counting
+formulas} \\
+10:50--12:20 & \textbf{MATH6321} & Ch 3 LFSRs (6321 §3.1--3.2):
+recurrence, output, XOR encryption, period, companion matrix,
+\(c_b(x)\), irreducibility, main theorem \\
+12:20--13:00 & \emph{Lunch} & \\
+13:00--14:40 & \textbf{MATH6342} & Ch 3 part 1 (6342 §3.1--3.3): Laplace
 table, transforms from the definition, properties, convolution and its
 proof, Lerch, integral equations \\
-11:20--13:00 & \textbf{MATH6342} & Ch 3 part 2 (6342 §3.4--3.6): IVPs by
+14:50--16:30 & \textbf{MATH6342} & Ch 3 part 2 (6342 §3.4--3.6): IVPs by
 Laplace, \(\hat Y=T\hat U\), Jordan form and \(\exp(tJ)\),
 \(\mathcal L(e^{tA})=(sI-A)^{-1}\), partial fractions \\
-13:00--13:45 & \emph{Lunch} & \\
-13:45--15:15 & \textbf{MATH6310} & §5 part 1 (6310 §5.1--5.2):
+16:40--18:10 & \textbf{MATH6310} & §5 part 1 (6310 §5.1--5.2):
 completeness, complete ⟺ closed in a complete space, Lipschitz and
 uniform continuity preserve Cauchy sequences,
 \textbf{\(\ell^\infty(S;E)\) complete} (3-step proof), \(C_b\) closed
 (\(\varepsilon/3\)) \\
-15:25--16:35 & \textbf{MATH6310} & §5 part 2 (6310 §5.3--5.7):
+18:10--18:50 & \emph{Dinner} & \\
+18:50--20:00 & \textbf{MATH6310} & §5 part 2 (6310 §5.3--5.7):
 embedding, extension, completion; \textbf{Banach CMT} (proof, recipe,
 counterexamples); iterate version; integral equations; Cantor
 intersection \\
 \end{longtable}
 
-\hypertarget{thursday-10-december-09302035}{%
+\hypertarget{thursday-10-december-09302145}{%
 \subsection{Thursday 10 December
-(09:30--20:35)}\label{thursday-10-december-09302035}}
+(09:30--21:45)}\label{thursday-10-december-09302145}}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1262}}
@@ -305,7 +311,7 @@ Time
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Module
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Session (detailed guide section)
+Session (revision guide section)
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
@@ -330,11 +336,14 @@ self-isometry \\
 19:15--20:35 & \textbf{MATH6310} & §6 part 2 (6310 §6.3--6.7): Tychonoff
 (diagonal proof), Heine--Borel and classifying sets, total boundedness,
 Cantor set and Cantor space \\
+20:45--21:45 & \textbf{MATH6310} & §7 Pseudometric spaces (6310
+§7.1--7.3): definition and examples, non-unique limits, what transfers
+from Part I, the metric quotient \(S/\sim\); Exercises 7.1--7.5 \\
 \end{longtable}
 
-\hypertarget{friday-11-december-09302145}{%
+\hypertarget{friday-11-december-09302130}{%
 \subsection{Friday 11 December
-(09:30--21:45)}\label{friday-11-december-09302145}}
+(09:30--21:30)}\label{friday-11-december-09302130}}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1262}}
@@ -346,7 +355,7 @@ Time
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Module
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Session (detailed guide section)
+Session (revision guide section)
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
@@ -366,18 +375,18 @@ factorisation algorithm \\
 Lyapunov (proof), Sylvester \\
 14:50--16:55 & \textbf{MATH6321} & Ch 5 (6321 §5.1--5.4): trial
 division, Fermat, \textbf{Pollard rho}, Dixon (two worked examples) \\
-17:05--19:20 & \textbf{MATH6321} & Ch 6 (6321 §6.1--6.4): brute force,
+17:05--18:35 & \textbf{MATH6310} & §8 Neighbourhoods (6310 §8.1--8.3):
+nbds and the five properties (proofs), continuity via nbds, topological
+equivalence ⟺ same nbds, nbds ⟺ open sets; Exercise 8.3 \\
+18:35--19:15 & \emph{Dinner} & \\
+19:15--21:30 & \textbf{MATH6321} & Ch 6 (6321 §6.1--6.4): brute force,
 \textbf{baby-step giant-step}, Pollard rho for dlogs, index calculus
 (including the non-invertible-coefficient trap) \\
-19:20--19:45 & \emph{Dinner} & \\
-19:45--21:45 & \textbf{MATH6310 timed} & \textbf{Mock exam} Q1--Q5 at
-the end of the 6310 guide, closed book (≈2 h). Mark it on Saturday
-afternoon. \\
 \end{longtable}
 
-\hypertarget{saturday-12-december-11001830}{%
+\hypertarget{saturday-12-december-11002105}{%
 \subsection{Saturday 12 December
-(11:00--18:30)}\label{saturday-12-december-11001830}}
+(11:00--21:05)}\label{saturday-12-december-11002105}}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1262}}
@@ -389,7 +398,7 @@ Time
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Module
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Session (detailed guide section)
+Session (revision guide section)
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
@@ -399,13 +408,55 @@ Session (detailed guide section)
 scheme and its lattice, \textbf{simple noisy scheme}, \textbf{Gauss
 reduction} and the attack (NTRU non-examinable) \\
 13:45--14:30 & \emph{Lunch} & \\
-14:30--16:30 & \textbf{MATH6321 timed} & One question per exam block (Ch
-1, Ch 2--3, Ch 4, Ch 5--6, Ch 7) from the guide's practice questions,
-calculator allowed, ≈2 h \\
-16:40--17:55 & \textbf{MATH6342 timed} & \textbf{Mock exam} Q1--Q5 at
+14:30--17:00 & \textbf{MATH6310} & §9 Topological spaces (6310
+§9.1--9.4): nbd axioms (N0)--(N4),
+discrete/antidiscrete/cofinite/countable-closed examples, continuity and
+convergence, open- and closed-set systems, Theorems 1--3 (nbds ⟺ open
+sets); Exercises 9.2, 9.5 \\
+17:10--18:25 & \textbf{MATH6342 timed} & \textbf{Mock exam} Q1--Q5 at
 the end of the 6342 guide (≈1 h 15) \\
-18:00--18:30 & \textbf{Marking} & Mark all three mocks; add every error
-to your weak-spots list for the next revision round \\
+18:25--19:05 & \emph{Dinner} & \\
+19:05--21:05 & \textbf{MATH6321 timed} & One question per exam block (Ch
+1, Ch 2--3, Ch 4, Ch 5--6, Ch 7) from the guide, calculator allowed, ≈2
+h \\
+\end{longtable}
+
+\hypertarget{sunday-13-december-09301900}{%
+\subsection{Sunday 13 December
+(09:30--19:00)}\label{sunday-13-december-09301900}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1262}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1456}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.7282}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Time
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Module
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Session (revision guide section)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+09:30--12:00 & \textbf{MATH6310} & §10 Topology basics (6310
+§10.1--10.6): homeomorphisms, interior/closure and Kuratowski,
+continuity via closure (proof), subspaces, bases and subbases, product
+topology, first/second countability, Urysohn (statement) \\
+12:10--13:25 & \textbf{MATH6310} & §11 Separation (6310 §11.1--11.3):
+small topologies and Sierpiński space, Hausdorff ⇒ T1 (proof), cofinite
+space is T1 not Hausdorff, pseudometrisable: Hausdorff ⟺ T1 ⟺
+metrisable \\
+13:25--14:10 & \emph{Lunch} & \\
+14:10--16:10 & \textbf{MATH6310 timed} & \textbf{Mock exam} Q1--Q6 at
+the end of the 6310 guide (Q6 covers Sections 7--11), closed book, ≈2
+h \\
+16:20--17:20 & \textbf{Marking} & Mark all three mocks against the model
+answers; add every error to your weak-spots list \\
+17:30--19:00 & \textbf{Final self-test} & Work through the weak-spots
+list, then tick off the final self-test at the end of each guide \\
 \end{longtable}
 
 \hypertarget{coverage-checklist}{%
@@ -416,22 +467,27 @@ to your weak-spots list for the next revision round \\
 \begin{itemize}
 \tightlist
 \item[$\square$]
-  §0 Metrics and examples (done Mon 30)
+  §0, §2, §3 (done Mon 30 / Tue 1)
 \item[$\square$]
   §1 Sets, functions, countability (Tue 8)
 \item[$\square$]
-  §2 Real analysis toolkit (done Tue 1)
-\item[$\square$]
-  §3 Fundamentals: balls, Lipschitz maps, sequences, products (done Tue
-  1)
-\item[$\square$]
-  §4 Topology (Tue 8)
+  §4 Topology of metric spaces (Tue 8)
 \item[$\square$]
   §5 Completeness and Banach's theorem (Wed 9)
 \item[$\square$]
   §6 Sequential compactness (Thu 10)
 \item[$\square$]
-  Mock exam (Fri 11)
+  §7 Pseudometric spaces (Thu 10)
+\item[$\square$]
+  §8 Neighbourhoods (Fri 11)
+\item[$\square$]
+  §9 Topological spaces (Sat 12)
+\item[$\square$]
+  §10 Topology basics (Sun 13)
+\item[$\square$]
+  §11 Topological separation (Sun 13)
+\item[$\square$]
+  Mock exam Q1--Q6 (Sun 13)
 \end{itemize}
 
 \textbf{MATH6321 Mathematical Cryptography}
@@ -439,17 +495,13 @@ to your weak-spots list for the next revision round \\
 \begin{itemize}
 \tightlist
 \item[$\square$]
-  Ch 1 Classical ciphers, IoC, MutIoC (done Mon 30)
+  Ch 1 (done Mon 30)
 \item[$\square$]
-  Ch 2 Enigma (Tue 8)
-\item[$\square$]
-  Ch 3 LFSRs (Tue 8)
+  Ch 2 Enigma · Ch 3 LFSRs (Wed 9)
 \item[$\square$]
   Ch 4 Public key (Thu 10)
 \item[$\square$]
-  Ch 5 Factorisation (Fri 11)
-\item[$\square$]
-  Ch 6 Discrete logs (Fri 11)
+  Ch 5 Factorisation · Ch 6 Discrete logs (Fri 11)
 \item[$\square$]
   Ch 7 Post-quantum (Sat 12)
 \item[$\square$]
@@ -461,9 +513,9 @@ to your weak-spots list for the next revision round \\
 \begin{itemize}
 \tightlist
 \item[$\square$]
-  Ch 1 Description and block diagrams (done Tue 1)
+  Ch 1 and Ch 2 frames 31--43 (done Tue 1)
 \item[$\square$]
-  Ch 2 Matrix theory: frames 31--43 (done Tue 1), frames 44--85 (Tue 8)
+  Ch 2 frames 44--85 (Tue 8)
 \item[$\square$]
   Ch 3 Laplace transforms (Wed 9)
 \item[$\square$]
