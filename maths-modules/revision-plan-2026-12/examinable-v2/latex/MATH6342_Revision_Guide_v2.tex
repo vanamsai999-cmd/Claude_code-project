@@ -319,6 +319,59 @@ standard parts: multipliers (amplifiers), integrators, differentiators,
 adders (summing junctions) and wire splitters (taps). Every diagram in
 the course is made from these parts.
 
+\textbf{What is a system?} Think of a box with a wire going in and a
+wire coming out. The signal going in, \(u(t)\), is the \emph{input} (a
+voltage, a force, a steering angle). The signal coming out, \(y(t)\), is
+the \emph{output} (a current, a position, a heading). The box is the
+\emph{system}: a rule that turns the whole input history into an output.
+
+\textbf{Linear.} A system is linear if it respects adding and scaling.
+Double the input and the output doubles; feed in the sum of two inputs
+and you get the sum of the two outputs. In symbols, input \(au_1+bu_2\)
+gives output \(ay_1+by_2\). This is the single most useful property in
+the course: it lets us break a complicated input into simple pieces
+(constants, exponentials, sinusoids), solve for each piece, and add the
+answers.
+
+\textbf{Time-invariant.} The rule doesn't change with the clock: if you
+delay the input by 3 seconds, the output is the same, just 3 seconds
+later. Systems with constant coefficients are time-invariant; \(y=t\,u\)
+is not, because the gain depends on when you feed the input in.
+
+\textbf{The four basic blocks.}
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Amplifier} \([k]\): output \(=k\times\) input. Linear,
+  time-invariant, memoryless.
+\item
+  \emph{Adder} \(\Sigma\): output = sum of its inputs (with signs marked
+  \(+\) or \(-\)).
+\item
+  \emph{Integrator} \([\int]\): output \(=\int_0^t\) input. It has
+  \emph{memory}: the output depends on the whole past, not just the
+  present.
+\item
+  \emph{Differentiator}: output = derivative of input. We avoid it in
+  practice because it magnifies noise: a tiny fast wobble
+  \(\varepsilon\sin(\omega t)\) has derivative
+  \(\varepsilon\omega\cos(\omega t)\), which is huge when \(\omega\) is
+  large.
+\end{itemize}
+
+\textbf{Why these are enough.} Every system in this module can be drawn
+using only amplifiers, adders and integrators. That's not just tidy: it
+is how analogue computers and many electronic circuits are actually
+built, and it is the bridge to the matrix description \((A,B,C,D)\) in
+Chapter 2, where each integrator becomes one state variable.
+
+\textbf{Testing linearity in practice.} Feed in \(au_1+bu_2\) and see
+whether you get \(ay_1+by_2\). Typical failures: a constant offset
+(\(y=u+1\): zero input doesn't give zero output), squares and products
+(\(y=u^2\), \(y=u\,u'\)), and saturation (\(y=\min(u,1)\)). One
+numerical counterexample is enough to show non-linearity.
+
 A system has input \(u(t)\), state \(x(t)\) and output \(y(t)\), for
 time \(t>0\). The components are linear operators:
 
@@ -463,6 +516,48 @@ feedback loops (§1.2).
 input. Negative feedback (subtracting the output) is self-correcting: it
 makes systems stable and makes the overall gain insensitive to the
 internal gain.
+
+\textbf{Reading a block diagram.} A block diagram is a picture of
+equations. Each arrow carries a signal; each block does something to it;
+each adder adds. To turn a diagram into an equation: name every signal
+you don't know, write one equation per block and per adder, then
+eliminate the unknown signals.
+
+\textbf{Series and parallel.} Two blocks one after the other (series)
+multiply: \(G_1\) then \(G_2\) gives \(G_2G_1\). Two blocks side by side
+whose outputs are added (parallel) add: \(G_1+G_2\). These two rules
+handle any diagram without loops.
+
+\textbf{Feedback: the loop that changes everything.} In a feedback loop,
+part of the output is sent back and compared with the input.
+\emph{Negative} feedback subtracts it, so the system corrects itself: if
+the output is too big, less gets through next time. Your body's
+temperature control, a thermostat and cruise control all work this way.
+
+\textbf{The feedback formula.} With forward block \(G\) and feedback
+block \(H\), the signal entering \(G\) is \(e=u-Hy\) (the \emph{error}).
+Then \(y=Ge=G(u-Hy)\), so \[y=\frac{G}{1+GH}\,u.\] Memorise the shape:
+``forward over one plus loop''.
+
+\textbf{Black's amplifier: why feedback is worth it.} Real amplifiers
+have a huge gain \(A\) that drifts with temperature and age. Wrap one in
+negative feedback with a small, accurate \(\theta\) (two resistors). The
+overall gain is \(\frac{A}{1+A\theta}\). When \(A\theta\) is large this
+is very close to \(\frac1\theta\), which doesn't depend on \(A\) at all.
+So we've \emph{traded} most of the raw gain for accuracy and
+reliability. For example, with \(\theta=0.1\), \(A=1000\) gives 9.90 and
+\(A=500\) gives 9.80: halving \(A\) only changes the result by 1\%.
+
+\textbf{Sensitivity.} The relative change of the closed-loop gain is
+\(\frac1{1+A\theta}\) times the relative change in \(A\). The bigger the
+loop gain \(A\theta\), the less the overall system cares about \(A\).
+This idea, \emph{feedback reduces sensitivity}, returns in Chapter 5
+when we design controllers.
+
+\textbf{Positive feedback} adds the output back instead. The denominator
+becomes \(1-GH\), which can be zero or negative: the system may run away
+(microphone squeal). That's the first hint of \emph{instability}, a
+theme of Chapters 4 and 5.
 
 \begin{itemize}
 \tightlist
@@ -611,6 +706,38 @@ ODEs as feedback loops (§1.3).
 drawn as a feedback loop: solve for the highest derivative, then
 integrate repeatedly so that only integrators are needed.
 
+\textbf{The key trick.} Take any linear ODE with constant coefficients,
+say \(y''+a_1y'+a_0y=b\,u\). Solve it for the \emph{highest} derivative:
+\[y''=b\,u-a_1y'-a_0y.\] Now read it as a recipe: ``if I knew \(y'\) and
+\(y\), I could build \(y''\) by an adder''. And if I knew \(y''\), two
+integrators would give me \(y'\) and then \(y\). That's a loop: the
+integrators' outputs are fed back into the adder that makes their input.
+Every linear ODE is a feedback system.
+
+\textbf{How to draw it.} Put an adder first, then a chain of as many
+integrators as the order of the ODE. The output of integrator \(k\) is
+the \((n-k)\)th derivative. Tap each of these, multiply by minus its
+coefficient, and feed it back to the adder. Add the input with its
+coefficient.
+
+\textbf{When the input is differentiated.} If the right side contains
+\(u'\) or \(u''\), don't use differentiators. Instead integrate the
+\emph{whole equation} enough times that no derivatives remain (with zero
+initial conditions, \(\int_0^t y'=y\)). Then solve for \(y\) and draw:
+everything is built from integrals of \(y\) and \(u\).
+
+\textbf{Why integrators?} Physical reasons: integrators smooth out
+noise, differentiators amplify it. Mathematical reasons: the integrator
+outputs are exactly the quantities you need to know at time 0 (initial
+conditions) to predict the future. They are the \emph{state} of the
+system.
+
+\textbf{Looking ahead.} In Chapter 2, the outputs of the integrators are
+called \emph{state variables} \(x_1,\dots,x_n\). The diagram turns into
+the first-order matrix system \(X'=AX+Bu\). So drawing an ODE as a loop
+of integrators is really the same thing as writing it in state-space
+form.
+
 \begin{boxthm}
 
 \textbf{Prop 0.1.} The constant-coefficient equation
@@ -734,35 +861,6 @@ integrators.
 
 \end{boxex}
 
-\begin{boxq}
-
-Give a differentiator-free block diagram for \(y'=-3y+u\).
-
-\end{boxq}
-
-\begin{boxsol}
-
-\textbf{Full working, step by step:}
-
-\begin{enumerate}
-\tightlist
-\item
-  \textbf{Integrate the ODE once} (the highest derivative is \(y'\);
-  take \(y(0)=0\)): \[y=\int_0^t\big(-3y+u\big).\]
-\item
-  \textbf{Read off the diagram.} The integrator's input must be
-  \(-3y+u\), so put a \(\Sigma\) in front of it that adds \(u\) and
-  \(-3y\).
-\item
-  \textbf{Answer:} \(u\to\Sigma\to[\int]\to y\), with \(y\) tapped back
-  through \([-3]\) into \(\Sigma\).
-\item
-  \textbf{Check:} the integrator input is \(u-3y\), which equals \(y'\)
-  ✓.
-\end{enumerate}
-
-\end{boxsol}
-
 \begin{boxdeep}
 
 \begin{itemize}
@@ -798,6 +896,52 @@ oscillator (§1.4) and matrix form (§1.5).
 \textbf{In plain English.} A mass on a spring with a damper is the model
 example for the whole course. Writing velocity as a second state turns
 one second-order equation into a 2×2 first-order system.
+
+\textbf{The model.} A mass \(m\) on a spring (stiffness \(k\)) with a
+damper (friction \(c\)), pushed by a force \(u\): \(my''+cy'+ky=u\). The
+same equation describes an RLC circuit, a car suspension, a building in
+the wind. It is the most important example in the course.
+
+\textbf{The characteristic equation.} Try \(y=e^{\lambda t}\) with
+\(u=0\): \(m\lambda^2+c\lambda+k=0\), so
+\(\lambda=\frac{-c\pm\sqrt{c^2-4mk}}{2m}\). The sign of the
+\emph{discriminant} \(c^2-4mk\) decides everything:
+
+\begin{itemize}
+\tightlist
+\item
+  \(c^2>4mk\) (\textbf{overdamped}): two different negative real roots.
+  The mass creeps back to rest without oscillating, slowly (think of a
+  door closer in thick oil).
+\item
+  \(c^2=4mk\) (\textbf{critically damped}): a repeated negative root;
+  the solution contains \(te^{\lambda t}\). This is the fastest return
+  to rest without overshoot, which is why car suspensions are tuned near
+  it.
+\item
+  \(c^2<4mk\) (\textbf{underdamped}): complex roots
+  \(-\alpha\pm i\omega_d\) with \(\alpha=\frac c{2m}>0\). The mass
+  oscillates at frequency \(\omega_d\) while the amplitude decays like
+  \(e^{-\alpha t}\).
+\item
+  \(c=0\) (\textbf{undamped}): roots \(\pm i\sqrt{k/m}\), pure
+  oscillation that never dies out.
+\end{itemize}
+
+\textbf{Natural frequency and damping ratio.} Engineers write
+\(\omega_0=\sqrt{k/m}\) (natural frequency) and
+\(\zeta=\frac{c}{2\sqrt{mk}}\) (damping ratio). Then \(\zeta>1\) is
+overdamped, \(\zeta=1\) critical, \(\zeta<1\) underdamped. The
+oscillation frequency is \(\omega_d=\omega_0\sqrt{1-\zeta^2}\), a little
+slower than \(\omega_0\).
+
+\textbf{Why everything dies out when \(c>0\).} For a quadratic
+\(m\lambda^2+c\lambda+k\) with all coefficients positive, the roots have
+sum \(-c/m<0\) and product \(k/m>0\). So either both are negative reals,
+or they are complex with negative real part. Either way every solution
+decays to 0. This is the first appearance of the rule ``\emph{all
+coefficients positive} ⇒ \emph{stable}'' for quadratics, used constantly
+in Chapters 4--5.
 
 \(y''+\beta y'+\gamma y=u\) (car suspension: spring \(-\gamma y\),
 damper \(-\beta y'\), road force \(u\)). With velocity \(v=y'\):
@@ -893,6 +1037,38 @@ reduction of order (§1.5); it returns for stability in §4.3.
 \textbf{In plain English.} Stack \(y,y',\dots,y^{(n-1)}\) into a vector.
 Then an \(n\)th-order equation becomes the single matrix equation
 \(X'=AX+Bu\), with a companion matrix \(A\).
+
+\textbf{The idea.} A single \(n\)th order equation is hard to handle
+with matrices; \(n\) first-order equations are easy. So we trade one for
+the other by giving names to \(y\) and its derivatives:
+\[x_1=y,\quad x_2=y',\quad\dots,\quad x_n=y^{(n-1)}.\] Then
+\(x_1'=x_2\), \(x_2'=x_3\), \ldots, and the last one, \(x_n'=y^{(n)}\),
+comes from the ODE itself.
+
+\textbf{Matrix form.} Collect the states into
+\(X=(x_1,\dots,x_n)^\top\). The equations become \(X'=AX+Bu\) with
+\[A=\begin{bmatrix}0&1&&\\&0&1&\\&&\ddots&1\\-a_0&-a_1&\cdots&-a_{n-1}\end{bmatrix},\qquad B=\begin{bmatrix}0\\\vdots\\0\\1\end{bmatrix}.\]
+This is the \textbf{companion matrix}: ones just above the diagonal
+(each state's derivative is the next state), and the negated ODE
+coefficients in the last row.
+
+\textbf{Why the companion matrix is special.} Its characteristic
+polynomial \(\det(\lambda I-A)\) is exactly
+\(\lambda^n+a_{n-1}\lambda^{n-1}+\dots+a_0\), the ODE's own polynomial.
+So the \emph{eigenvalues of \(A\) are the roots of the ODE}. Everything
+we later say about eigenvalues (stability, oscillation, decay rates) is
+really a statement about the original ODE.
+
+\textbf{Output and feed-through.} The output is usually \(y=x_1\), so
+\(C=[1\ 0\ \cdots\ 0]\) and \(D=0\). If you want the velocity as output,
+use \(C=[0\ 1\ 0\cdots]\). \(D\ne0\) only when the output depends
+\emph{directly} on the input with no integration in between.
+
+\textbf{Coupled systems.} Several interacting equations (two masses, a
+circuit with two loops) are handled the same way: one state per
+independent integrator, then read off \(A\) and \(B\) row by row. Always
+write each equation with every state present, even with coefficient 0,
+so you don't misplace entries.
 
 \begin{boxthm}
 
@@ -1038,36 +1214,6 @@ the derivatives → \textbf{(3)} last row \(=-(a_0,a_1,a_2)\).
 
 \end{boxex}
 
-\begin{boxq}
-
-Write \(2y''+6y'+4y=u\) in \((A,B,C,D)\) form.
-
-\end{boxq}
-
-\begin{boxsol}
-
-\textbf{Full working, step by step:}
-
-\begin{enumerate}
-\tightlist
-\item
-  \textbf{Divide by 2} so that \(y''\) stands alone:
-  \[y''+3y'+2y=\tfrac12u\ \Longrightarrow\ y''=-2y-3y'+\tfrac12u.\]
-\item
-  \textbf{States:} \(x_1=y\), \(x_2=y'\).
-\item
-  \textbf{Differentiate each state:}
-  \[{}\begin{aligned}x_1'&=x_2=0x_1+1x_2+0u\\ x_2'&=y''=-2x_1-3x_2+\tfrac12u\end{aligned}\]
-\item
-  \textbf{Copy the coefficients:}
-  \[A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix},\quad B=\begin{bmatrix}0\\1/2\end{bmatrix},\quad C=\begin{bmatrix}1&0\end{bmatrix},\quad D=0.\]
-\item
-  \textbf{Check:} row 2 gives \(y''=-2y-3y'+\frac12u\); multiply by 2 to
-  get \(2y''+6y'+4y=u\) ✓.
-\end{enumerate}
-
-\end{boxsol}
-
 \begin{boxdeep}
 
 \begin{itemize}
@@ -1129,6 +1275,45 @@ theory}\label{solving-linear-systems-by-matrix-theory}}
 \textbf{In plain English.} The determinant and its cofactors give a
 formula for the inverse of a matrix. For \(sI-A\) this formula shows
 that every entry of \((sI-A)^{-1}\) is a rational function of \(s\).
+
+\textbf{Why we need determinants.} Two jobs: (1) \(\det(\lambda I-A)=0\)
+picks out the eigenvalues; (2) the formula for the inverse,
+\((sI-A)^{-1}\), which is the heart of the transfer function.
+
+\textbf{Computing determinants.} For \(2\times2\): \(ad-bc\). For bigger
+matrices, \emph{expand along a row or column}: multiply each entry by
+its cofactor (the determinant of what's left after crossing out its row
+and column, with sign \((-1)^{i+j}\)) and add. Always pick the row or
+column with the most zeros. Triangular matrices are easiest: the
+determinant is the product of the diagonal.
+
+\textbf{Cofactor inverse.} \(A^{-1}=\frac1{\det A}\operatorname{adj}A\),
+where \(\operatorname{adj}A\) is the \emph{transpose} of the matrix of
+cofactors. For \(2\times2\) this is the familiar ``swap the diagonal,
+negate the off-diagonal, divide by the determinant''. The important
+consequence: every entry of \((sI-A)^{-1}\) is a polynomial divided by
+\(\det(sI-A)\). So transfer functions are \emph{rational functions}, and
+their denominators are the characteristic polynomial.
+
+\textbf{Characteristic polynomial.}
+\(\chi_A(\lambda)=\det(\lambda I-A)\) has degree \(n\) and leading
+coefficient 1. For \(2\times2\):
+\(\chi_A=\lambda^2-(\operatorname{tr}A)\lambda+\det A\). Its roots are
+the eigenvalues; their sum is the trace and their product is the
+determinant.
+
+\textbf{Cayley--Hamilton.} Every matrix satisfies its own characteristic
+polynomial: \(\chi_A(A)=0\). For \(2\times2\),
+\(A^2=(\operatorname{tr}A)A-(\det A)I\). So \(A^2\), and then every
+higher power, can be written using only \(I\) and \(A\). More generally
+any power \(A^k\) (\(k\ge n\)) is a combination of
+\(I,A,\dots,A^{n-1}\). This shows \(e^{tA}\) is a combination of
+\(I,\dots,A^{n-1}\) with coefficients that are functions of \(t\).
+
+\textbf{Rank and controllability matrices.} Products like
+\([B\ AB\ \cdots\ A^{n-1}B]\) and their transposes appear in exam
+questions; their rank tells you how many independent directions the
+input can push the state.
 
 \begin{itemize}
 \tightlist
@@ -1312,36 +1497,6 @@ convenient row or column.
 
 \end{boxex}
 
-\begin{boxq}
-
-Find \((sI-A)^{-1}\) for \(A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\).
-
-\end{boxq}
-
-\begin{boxsol}
-
-\textbf{Full working, step by step:}
-
-\begin{enumerate}
-\tightlist
-\item
-  \textbf{Write \(sI-A\) entry by entry:}
-  \[sI-A=\begin{bmatrix}s-0&0-1\\0-(-2)&s-(-3)\end{bmatrix}=\begin{bmatrix}s&-1\\2&s+3\end{bmatrix}.\]
-\item
-  \textbf{Determinant:} \[\det=s(s+3)-(-1)(2)=s^2+3s+2=(s+1)(s+2).\]
-\item
-  \textbf{\(2\times2\) inverse:} swap the diagonal
-  (\(s\leftrightarrow s+3\)), negate the off-diagonal (\(-1\to1\),
-  \(2\to-2\)), divide by the determinant:
-  \[(sI-A)^{-1}=\frac{1}{(s+1)(s+2)}\begin{bmatrix}s+3&1\\-2&s\end{bmatrix}.\]
-\item
-  \textbf{Check:}
-  \((sI-A)\cdot\begin{bmatrix}s+3&1\\-2&s\end{bmatrix}=\begin{bmatrix}s(s+3)+2&s-s\\2(s+3)-2(s+3)&2+s(s+3)\end{bmatrix}=(s^2+3s+2)I\)
-  ✓.
-\end{enumerate}
-
-\end{boxsol}
-
 \begin{boxdeep}
 
 \begin{itemize}
@@ -1383,6 +1538,53 @@ eigenvalues and diagonalisation (§2.3); the resolvent \((sI-A)^{-1}\) in
 \(\lVert A\rVert\) is the largest factor by which \(A\) can stretch a
 unit vector. It lets us bound solutions,
 e.g.~\(\lVert e^{tA}\rVert\le e^{t\lVert A\rVert}\).
+
+\textbf{What a norm is.} A norm \(\lVert v\rVert\) measures the size of
+a vector: it is zero only for \(v=0\), scales
+(\(\lVert\lambda v\rVert=|\lambda|\lVert v\rVert\)), and obeys the
+triangle inequality. Common examples on \(\mathbb R^n\):
+\(\lVert v\rVert_2=\sqrt{\sum v_i^2}\) (length),
+\(\lVert v\rVert_1=\sum|v_i|\), \(\lVert v\rVert_\infty=\max|v_i|\).
+
+\textbf{Matrix (operator) norm.} For a matrix,
+\(\lVert A\rVert=\sup_{\lVert v\rVert=1}\lVert Av\rVert\): \emph{the
+biggest stretch factor}. Imagine the unit circle; \(A\) turns it into an
+ellipse; the norm is the longest semi-axis.
+
+\textbf{Useful facts.}
+
+\begin{itemize}
+\tightlist
+\item
+  \(\lVert Av\rVert\le\lVert A\rVert\,\lVert v\rVert\) (definition).
+\item
+  \(\lVert AB\rVert\le\lVert A\rVert\,\lVert B\rVert\), so
+  \(\lVert A^k\rVert\le\lVert A\rVert^k\).
+\item
+  For a diagonal matrix, the norm is the largest \(|\)diagonal
+  entry\(|\).
+\item
+  Upper bound:
+  \(\lVert A\rVert_2\le\big(\sum_{i,j}|a_{ij}|^2\big)^{1/2}\). Lower
+  bound: \(\lVert A\rVert\ge\lVert Ae_i\rVert\) for any unit vector,
+  e.g.~the length of any column.
+\item
+  Exact 2-norm: \(\sqrt{\text{largest eigenvalue of }A^\top A}\); for
+  symmetric \(A\) it is the largest \(|\lambda|\).
+\end{itemize}
+
+\textbf{Why the course needs norms.} To define
+\(e^{tA}=\sum\frac{t^kA^k}{k!}\) we need the infinite sum to converge.
+Using \(\lVert A^k\rVert\le\lVert A\rVert^k\), the series is dominated
+by \(\sum\frac{(t\lVert A\rVert)^k}{k!}=e^{t\lVert A\rVert}\), which is
+finite. So norms turn questions about matrix series into questions about
+ordinary number series.
+
+\textbf{Equivalence of norms.} In finite dimensions all norms are
+comparable:
+\(c\lVert v\rVert_a\le\lVert v\rVert_b\le C\lVert v\rVert_a\). So
+``converges'' and ``bounded'' don't depend on which norm you use; pick
+the easiest.
 
 \begin{itemize}
 \tightlist
@@ -1601,6 +1803,39 @@ scales each coordinate. So any function of \(A\) (powers, exponential,
 resolvent) acts by applying the function to each eigenvalue:
 \(g(A)=S\,g(\Delta)\,S^{-1}\).
 
+\textbf{The goal.} Compute things like \(A^{100}\), \(\sqrt A\) or
+\(e^{tA}\) without multiplying forever.
+
+\textbf{Diagonalisation.} If \(A\) has \(n\) independent eigenvectors
+\(v_1,\dots,v_n\) with eigenvalues \(\lambda_1,\dots,\lambda_n\), put
+the eigenvectors as columns of \(S\). Then \(AS=SD\) with
+\(D=\operatorname{diag}(\lambda_1,\dots,\lambda_n)\),
+i.e.~\(A=SDS^{-1}\).
+
+\textbf{Why it helps.} Powers telescope:
+\(A^2=SDS^{-1}SDS^{-1}=SD^2S^{-1}\), and in general \(A^k=SD^kS^{-1}\).
+A diagonal matrix is trivial to raise to a power: just power each
+diagonal entry. So for any power series \(f\),
+\[f(A)=S\,\operatorname{diag}(f(\lambda_1),\dots,f(\lambda_n))\,S^{-1}.\]
+In particular
+\(e^{tA}=S\operatorname{diag}(e^{\lambda_1t},\dots,e^{\lambda_nt})S^{-1}\).
+
+\textbf{Geometric picture.} In the eigenvector coordinates, \(A\) just
+stretches each axis by its eigenvalue. So \(e^{tA}\) grows or decays
+along each eigen-direction at rate \(e^{\lambda t}\). The long-term
+behaviour of \(X'=AX\) is decided by the eigenvalues: all negative real
+parts ⇒ everything decays.
+
+\textbf{When it works.} Distinct eigenvalues always give independent
+eigenvectors. Symmetric matrices are always diagonalisable, and even
+better, with an \emph{orthogonal} \(U\) (\(U^{-1}=U^\top\)), so no
+inverse is needed. When eigenvalues repeat without enough eigenvectors,
+diagonalisation fails and we use the Jordan form (Chapter 3).
+
+\textbf{Recipe.} (1) \(\chi_A\) and its roots. (2) Eigenvector for each,
+from \((A-\lambda I)v=0\). (3) \(S\) and \(S^{-1}\). (4) Multiply
+\(S\,f(D)\,S^{-1}\). (5) Check with \(t=0\) or the trace.
+
 \begin{itemize}
 \tightlist
 \item
@@ -1734,6 +1969,60 @@ state forward by time \(t\): \(X(t)=e^{tA}X_0\) solves \(X'=AX\). You
 compute it by diagonalising, by using a Jordan block, or by Laplace
 transform.
 
+\textbf{Definition.}
+\(e^{tA}=I+tA+\frac{t^2}{2!}A^2+\frac{t^3}{3!}A^3+\cdots\), the same
+series as the ordinary exponential, with a matrix plugged in. Norms
+guarantee it converges for every \(A\) and \(t\).
+
+\textbf{Why it matters: it solves \(X'=AX\).} Differentiating the series
+term by term gives \(\frac d{dt}e^{tA}=Ae^{tA}\). So \(X(t)=e^{tA}X_0\)
+satisfies \(X'=AX\) and \(X(0)=X_0\). Just as \(x=e^{at}x_0\) solves
+\(x'=ax\), the matrix exponential \emph{moves the state forward in
+time}.
+
+\textbf{Rules (and one trap).}
+
+\begin{itemize}
+\tightlist
+\item
+  \(e^{0}=I\).
+\item
+  \(e^{(s+t)A}=e^{sA}e^{tA}\) (moving forward \(s\) then \(t\) is moving
+  \(s+t\)).
+\item
+  \((e^{tA})^{-1}=e^{-tA}\), so \(e^{tA}\) is always invertible.
+\item
+  \textbf{Trap:} \(e^{A+B}=e^Ae^B\) only if \(AB=BA\). Always check
+  commuting before splitting.
+\end{itemize}
+
+\textbf{Three ways to compute it.}
+
+\begin{enumerate}
+\tightlist
+\item
+  \emph{Diagonalise}: \(e^{tA}=Se^{tD}S^{-1}\).
+\item
+  \emph{Split off a nilpotent part}: if \(A=\lambda I+N\) with
+  \(N^k=0\), then
+  \(e^{tA}=e^{\lambda t}(I+tN+\dots+\frac{t^{k-1}}{(k-1)!}N^{k-1})\), a
+  finite sum.
+\item
+  \emph{Laplace transform}: \(e^{tA}=\mathcal L^{-1}[(sI-A)^{-1}]\),
+  entry by entry with partial fractions (Chapter 3).
+\end{enumerate}
+
+\textbf{What the entries look like.} Each entry of \(e^{tA}\) is a
+combination of \(e^{\lambda t}\) (real eigenvalues),
+\(e^{\alpha t}\cos\beta t\) and \(e^{\alpha t}\sin\beta t\) (complex
+eigenvalues \(\alpha\pm i\beta\)), times polynomials in \(t\) when there
+are Jordan blocks. So the eigenvalues predict the shape of every
+solution before you compute anything.
+
+\textbf{Sanity checks.} At \(t=0\) you must get \(I\); the derivative at
+\(t=0\) must be \(A\); for a rotation generator you should see cosines
+and sines.
+
 \begin{boxdefn}
 
 \(\exp(A)=I+A+\frac{A^2}{2!}+\frac{A^3}{3!}+\cdots\) (it always
@@ -1822,46 +2111,6 @@ eigenvalues, change basis back.
   gives
   \(\begin{bmatrix}-2+2&-1+2\\2-4&1-4\end{bmatrix}=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}=A\)
   ✓.
-\end{enumerate}
-
-\end{boxex}
-
-\begin{boxex}
-
-\textbf{Question.} Find \(\exp(tJ)\) for the Jordan block
-\(J=\begin{bmatrix}-1&1\\0&-1\end{bmatrix}\).
-
-\textbf{The method in plain words.} Split \(J=\lambda I+N\) with
-\(N^2=0\).
-
-\textbf{Recipe:} \textbf{(1)} \(e^{tJ}=e^{\lambda t}e^{tN}\) →
-\textbf{(2)} \(e^{tN}=I+tN\) → \textbf{(3)} multiply.
-
-\textbf{Full working, step by step:}
-
-\begin{enumerate}
-\tightlist
-\item
-  \textbf{Split \(J\) into a diagonal part plus a nilpotent part:}
-  \[J=\begin{bmatrix}-1&1\\0&-1\end{bmatrix}=\underbrace{\begin{bmatrix}-1&0\\0&-1\end{bmatrix}}_{-I}+\underbrace{\begin{bmatrix}0&1\\0&0\end{bmatrix}}_{N}.\]
-\item
-  \textbf{Check that \(N^2=0\):}
-  \[N^2=\begin{bmatrix}0&1\\0&0\end{bmatrix}\begin{bmatrix}0&1\\0&0\end{bmatrix}=\begin{bmatrix}0&0\\0&0\end{bmatrix}.\]
-\item
-  \textbf{Split the exponential.} \emph{Why it's allowed:} \(-I\)
-  commutes with every matrix, and \(e^{X+Y}=e^Xe^Y\) when \(XY=YX\).
-  \[e^{tJ}=e^{-tI}\,e^{tN}=e^{-t}\,e^{tN}.\]
-\item
-  \textbf{Sum the series for \(e^{tN}\).} It stops after two terms
-  because \(N^2=N^3=\dots=0\):
-  \[e^{tN}=I+tN+\tfrac{t^2}{2}N^2+\dots=I+tN=\begin{bmatrix}1&t\\0&1\end{bmatrix}.\]
-\item
-  \textbf{Answer:}
-  \[e^{tJ}=e^{-t}\begin{bmatrix}1&t\\0&1\end{bmatrix}=\begin{bmatrix}e^{-t}&te^{-t}\\0&e^{-t}\end{bmatrix}.\]
-\item
-  \textbf{Check:} \(t=0\) gives \(I\) ✓. The derivative at \(0\) is
-  \(\begin{bmatrix}-1&1\\0&-1\end{bmatrix}=J\) ✓ (using
-  \(\frac{d}{dt}(te^{-t})=e^{-t}-te^{-t}\), which is \(1\) at \(t=0\)).
 \end{enumerate}
 
 \end{boxex}
@@ -2069,6 +2318,35 @@ drives the internal state, \(B\) feeds the inputs into the state, \(C\)
 reads the outputs from the state, and \(D\) passes the input straight
 through to the output.
 
+\textbf{The standard model.} \[X'=AX+Bu,\qquad y=CX+Du.\] \(X\) (the
+state, \(n\) numbers) is the system's memory; \(u\) (inputs) is what we
+control; \(y\) (outputs) is what we measure. \(A\) says how the state
+evolves by itself, \(B\) how inputs push the state, \(C\) what we can
+see of the state, and \(D\) any instant input-to-output path.
+
+\textbf{Sizes.} With \(n\) states, \(m\) inputs and \(p\) outputs: \(A\)
+is \(n\times n\), \(B\) is \(n\times m\), \(C\) is \(p\times n\), \(D\)
+is \(p\times m\). Rule of thumb: rows = where it goes, columns = where
+it comes from.
+
+\textbf{The solution formula (variation of constants).}
+\[X(t)=\underbrace{e^{tA}X_0}_{\text{free response}}+\underbrace{\int_0^te^{(t-v)A}Bu(v)\,dv}_{\text{forced response}}.\]
+The free part is what the system does from its initial state with no
+input. The forced part adds up the effect of every past input \(u(v)\),
+each one propagated forward for the remaining time \(t-v\). It's derived
+exactly like the scalar integrating-factor method: multiply \(X'-AX=Bu\)
+by \(e^{-tA}\) to get \((e^{-tA}X)'=e^{-tA}Bu\), then integrate.
+
+\textbf{Superposition in action.} Because the system is linear, the
+response to ``initial state + input'' is the sum of the response to each
+separately. This is why we can study stability (free part) and frequency
+response (forced part) separately.
+
+\textbf{Practical tips.} Compute \(e^{tA}\) first. If \(B\) is a
+standard basis vector, \(e^{\tau A}B\) is just one column of
+\(e^{\tau A}\). If you only want one output, multiply by \(C\) before
+integrating to save work. Check: \(X(0)\) must equal \(X_0\).
+
 \begin{boxdefn}
 
 \textbf{\((A,B,C,D)\):} \(\dfrac{dX}{dt}=AX+BU\), \(Y=CX+DU\), with
@@ -2151,55 +2429,6 @@ plus the convolution integral.
 
 \end{boxex}
 
-\begin{boxex}
-
-\textbf{Question.} A system has 2 inputs, 3 states and 1 output. What
-are the shapes of \(A\), \(B\), \(C\), \(D\) and the transfer function?
-
-\textbf{The method in plain words.} Count: \(A\) is states×states, \(B\)
-states×inputs, \(C\) outputs×states, \(D\) outputs×inputs.
-
-\textbf{Recipe:} \textbf{(1)} states, inputs, outputs → \textbf{(2)}
-write the sizes → \textbf{(3)} \(G\) is outputs×inputs.
-
-\textbf{Full working, step by step:}
-
-\begin{enumerate}
-\tightlist
-\item
-  \textbf{Recall the shapes.} The equations are \(X'=AX+BU\) and
-  \(Y=CX+DU\), with \(X\in\mathbb R^3\) (states), \(U\in\mathbb R^2\)
-  (inputs) and \(Y\in\mathbb R^1\) (outputs).
-\item
-  \textbf{Rule:} a matrix has rows = the size of what comes \emph{out}
-  and columns = the size of what goes \emph{in}.
-
-  \begin{itemize}
-  \tightlist
-  \item
-    \(A\) takes states to states: \(3\times3\).
-  \item
-    \(B\) takes inputs to states: \(3\times2\).
-  \item
-    \(C\) takes states to outputs: \(1\times3\).
-  \item
-    \(D\) takes inputs to outputs: \(1\times2\).
-  \end{itemize}
-\item
-  \textbf{Check that the sizes multiply:} \(AX\) is
-  \((3\times3)(3\times1)=3\times1\) and \(BU\) is
-  \((3\times2)(2\times1)=3\times1\), so they can be added ✓. \(CX\) and
-  \(DU\) are both \(1\times1\) ✓.
-\item
-  \textbf{Transfer function} \(T=C(sI-A)^{-1}B+D\) has size
-  \((1\times3)(3\times3)(3\times2)=1\times2\), i.e.~outputs × inputs.
-\item
-  \textbf{Answer:} \(A\) is \(3\times3\), \(B\) is \(3\times2\), \(C\)
-  is \(1\times3\), \(D\) is \(1\times2\) and \(T(s)\) is \(1\times2\).
-\end{enumerate}
-
-\end{boxex}
-
 \begin{boxq}
 
 Solve \(x'=-2x+u\), \(x(0)=1\), with \(u\equiv3\), using the variation
@@ -2276,6 +2505,37 @@ function (§2.6).
 frequency by frequency, how the system turns input into output. It is a
 ratio of polynomials whose poles come from the eigenvalues of \(A\).
 
+\textbf{Definition.} The transfer function of \((A,B,C,D)\) is
+\[T(s)=D+C(sI-A)^{-1}B.\] It answers: ``if the system starts at rest,
+what does it do to the Laplace transform of the input?'' Answer:
+\(\hat y(s)=T(s)\hat u(s)\). A whole differential equation becomes
+multiplication by one function.
+
+\textbf{Why it's rational.} Each entry of \((sI-A)^{-1}\) is
+(cofactor)/\(\det(sI-A)\): a polynomial over a polynomial. Multiplying
+by constant matrices \(C\), \(B\) and adding \(D\) keeps it rational. So
+\(T(s)=\frac{p(s)}{q(s)}\).
+
+\textbf{Proper and strictly proper.} \(T\) is \emph{proper} if
+\(\deg p\le\deg q\) (it stays bounded as \(s\to\infty\)), and
+\emph{strictly proper} if \(\deg p<\deg q\) (it tends to 0). Transfer
+functions of \((A,B,C,D)\) systems are always proper, and strictly
+proper exactly when \(D=0\). Improper functions like \(T(s)=s\) (a
+differentiator) cannot come from such systems.
+
+\textbf{Poles and zeros.} Poles are where the denominator vanishes
+(after cancelling common factors); zeros are where the numerator
+vanishes. Every pole of \(T\) is an eigenvalue of \(A\), but some
+eigenvalues may cancel and disappear from \(T\). That's why ``stable
+transfer function'' and ``stable \(A\)'' can differ, and why internal
+stability (Chapter 5) matters.
+
+\textbf{From ODE to transfer function directly.} For
+\(a_ny^{(n)}+\dots+a_0y=b_mu^{(m)}+\dots+b_0u\) with zero initial
+conditions, transforming gives
+\(T(s)=\frac{b_ms^m+\dots+b_0}{a_ns^n+\dots+a_0}\). Read it straight off
+the coefficients.
+
 \begin{itemize}
 \tightlist
 \item
@@ -2347,41 +2607,6 @@ out → \textbf{(3)} factor the denominator.
 
 \end{boxex}
 
-\begin{boxex}
-
-\textbf{Question.} Find the transfer function of the MIMO system
-\(A=\operatorname{diag}(-1,-2)\), \(B=I_2\), \(C=[1\ 1]\), \(D=0\).
-
-\textbf{The method in plain words.} Diagonal \(A\) makes \((sI-A)^{-1}\)
-easy.
-
-\textbf{Recipe:} \textbf{(1)} invert the diagonal → \textbf{(2)}
-multiply by \(B\) and \(C\) → \textbf{(3)} simplify.
-
-\textbf{Full working, step by step:}
-
-\begin{enumerate}
-\tightlist
-\item
-  \textbf{Formula:} \(T(s)=C(sI-A)^{-1}B+D\).
-\item
-  \textbf{Invert the diagonal matrix.} \emph{Why it's easy:} the inverse
-  of a diagonal matrix is the diagonal matrix of reciprocals.
-  \[sI-A=\begin{bmatrix}s+1&0\\0&s+2\end{bmatrix},\qquad(sI-A)^{-1}=\begin{bmatrix}\frac1{s+1}&0\\0&\frac1{s+2}\end{bmatrix}.\]
-\item
-  \textbf{Multiply by \(B=I_2\):} nothing changes.
-\item
-  \textbf{Multiply by \(C=[1\ 1]\):} a row of ones adds the rows
-  together.
-  \[{}\begin{bmatrix}1&1\end{bmatrix}\begin{bmatrix}\frac1{s+1}&0\\0&\frac1{s+2}\end{bmatrix}=\begin{bmatrix}\frac1{s+1}&\frac1{s+2}\end{bmatrix}.\]
-\item
-  \textbf{Answer:} \(T(s)=\Big[\dfrac1{s+1}\quad\dfrac1{s+2}\Big]\), a
-  \(1\times2\) matrix (1 output, 2 inputs). Input 1 reaches the output
-  through the mode \(e^{-t}\), and input 2 through \(e^{-2t}\).
-\end{enumerate}
-
-\end{boxex}
-
 \begin{boxdeep}
 
 \begin{itemize}
@@ -2419,6 +2644,38 @@ multiply by \(B\) and \(C\) → \textbf{(3)} simplify.
 \(T(s)\), build a system that has it. The companion form always works:
 the denominator gives the last row of \(A\), and the numerator gives
 \(C\).
+
+\textbf{The reverse problem.} Given a transfer function \(T(s)\), find
+matrices \((A,B,C,D)\) that produce it. This is called a
+\emph{realisation}: it tells you how to build a circuit or program that
+behaves like \(T\).
+
+\textbf{Step 1: peel off \(D\).} \(D=\lim_{s\to\infty}T(s)\), which for
+a proper rational function is the ratio of the leading coefficients when
+the degrees are equal, and 0 otherwise. Then \(T-D\) is strictly proper.
+
+\textbf{Step 2: companion (controllable canonical) form.} Write the
+strictly proper part as
+\[\frac{\gamma_{n-1}s^{n-1}+\dots+\gamma_1s+\gamma_0}{s^n+\alpha_{n-1}s^{n-1}+\dots+\alpha_0}.\]
+Take \(A\) = companion matrix of the denominator (last row
+\(-\alpha_0,\dots,-\alpha_{n-1}\)), \(B=(0,\dots,0,1)^\top\),
+\(C=[\gamma_0\ \gamma_1\ \cdots\ \gamma_{n-1}]\). Make sure the
+denominator is \emph{monic} (leading coefficient 1) first.
+
+\textbf{Why it works.} With this \(A\) and \(B\), the vector
+\((sI-A)^{-1}B\) equals \(\frac1{q(s)}(1,s,\dots,s^{n-1})^\top\).
+Multiplying by \(C\) picks out \(\gamma_0+\gamma_1s+\dots\), the
+numerator. So \(C(sI-A)^{-1}B\) is exactly the strictly proper part.
+
+\textbf{Realisations are not unique.} Changing coordinates
+\(X=P\tilde X\) gives \((P^{-1}AP,P^{-1}B,CP,D)\) with the same transfer
+function. You can also add states that don't affect the output. The
+smallest possible \(n\) is the degree of the reduced denominator (a
+\emph{minimal} realisation).
+
+\textbf{Exam checklist.} Is it proper? Is the denominator monic? Did you
+subtract \(D\) correctly? Are the \(\gamma\)s in increasing power order?
+Verify one case by computing \(C(sI-A)^{-1}B+D\).
 
 \begin{boxthm}
 
@@ -2515,41 +2772,6 @@ system is the block diagram
 \(U\to[B]\to\Sigma\to[\int]\to X\to[C]\to\Sigma\to Y\), with \(X\to[A]\)
 fed back into the first \(\Sigma\) and \(U\to[D]\) into the second.
 
-\begin{boxex}
-
-\textbf{Question.} Find an \((A,B,C,D)\) realisation of
-\(T=\frac{2s^2+3}{s^2+2s+5}\).
-
-\textbf{The method in plain words.} Divide first, then use companion
-form.
-
-\textbf{Recipe:} \textbf{(1)} long-divide to get \(D\) → \textbf{(2)}
-companion form of the remainder → \textbf{(3)} check.
-
-\textbf{Full working, step by step:}
-
-\begin{enumerate}
-\tightlist
-\item
-  \textbf{Peel off \(D\).} Both degrees are 2, so
-  \[D=\lim_{s\to\infty}\frac{2s^2+3}{s^2+2s+5}=\frac21=2.\]
-\item
-  \textbf{Subtract \(D\), over a common denominator:}
-  \[T-2=\frac{2s^2+3-2(s^2+2s+5)}{s^2+2s+5}=\frac{2s^2+3-2s^2-4s-10}{s^2+2s+5}=\frac{-4s-7}{s^2+2s+5}.\]
-\item
-  \textbf{Read the coefficients of the remainder:} bottom
-  \(\alpha_0=5\), \(\alpha_1=2\); top \(\gamma_0=-7\), \(\gamma_1=-4\).
-\item
-  \textbf{Companion form:}
-  \[A=\begin{bmatrix}0&1\\-5&-2\end{bmatrix},\quad B=\begin{bmatrix}0\\1\end{bmatrix},\quad C=\begin{bmatrix}-7&-4\end{bmatrix},\quad D=2.\]
-\item
-  \textbf{Check:} \(C(sI-A)^{-1}B=\dfrac{-7-4s}{s^2+2s+5}\), and adding
-  2 gives \(\dfrac{2s^2+4s+10-4s-7}{s^2+2s+5}=\dfrac{2s^2+3}{s^2+2s+5}\)
-  ✓.
-\end{enumerate}
-
-\end{boxex}
-
 \begin{boxdeep}
 
 \begin{itemize}
@@ -2617,6 +2839,46 @@ algebra: derivatives become multiplication by \(s\), and convolutions
 become products. Know the table by heart, because every inversion relies
 on it.
 
+\textbf{What Laplace does.}
+\(\mathcal L f(s)=\hat f(s)=\int_0^\infty e^{-st}f(t)\,dt\). It turns a
+function of time into a function of a new variable \(s\). The pay-off:
+derivatives become multiplication by \(s\), so differential equations
+become algebra.
+
+\textbf{The core table (learn these).}
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\(f(t)\) & \(\hat f(s)\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(1\) & \(\frac1s\) \\
+\(t^n\) & \(\frac{n!}{s^{n+1}}\) \\
+\(e^{at}\) & \(\frac1{s-a}\) \\
+\(\cos bt\) & \(\frac{s}{s^2+b^2}\) \\
+\(\sin bt\) & \(\frac{b}{s^2+b^2}\) \\
+\(e^{at}f(t)\) & \(\hat f(s-a)\) \\
+\(t\,f(t)\) & \(-\hat f'(s)\) \\
+\end{longtable}
+
+\textbf{How to use it.} Almost every inversion in the exam is: partial
+fractions until each piece matches a row, then read across. The shift
+rule handles \(e^{at}\cos bt\) and \(e^{at}\sin bt\) (complete the
+square to spot \((s-a)^2+b^2\)).
+
+\textbf{Where it converges.} The integral exists for
+\(\operatorname{Re}s\) larger than the growth rate of \(f\). In this
+course we never need to worry: we work with exponentials and
+polynomials, and simply take \(s\) large enough.
+
+\textbf{Deriving entries.}
+\(\mathcal L(e^{at})=\int_0^\infty e^{-(s-a)t}dt=\frac1{s-a}\). Cosine
+and sine follow from \(e^{ibt}=\cos bt+i\sin bt\). Powers of \(t\)
+follow by integration by parts (or by the \(t\,f(t)\) rule). Being able
+to derive one entry from the definition is a standard exam part.
+
 \begin{longtable}[]{@{}ll@{}}
 \toprule\noalign{}
 \(f(x)\) & \(\mathcal L(f)(s)\) \\
@@ -2665,6 +2927,44 @@ on it.
 \hypertarget{properties-of-the-laplace-transform-frames-8899}{%
 \subsection{Properties of the Laplace transform (frames
 88--99)}\label{properties-of-the-laplace-transform-frames-8899}}
+
+\textbf{Linearity.} \(\mathcal L(af+bg)=a\hat f+b\hat g\). Transform
+term by term.
+
+\textbf{The derivative rule --- the engine of the method.}
+\[\mathcal L(f')=s\hat f-f(0),\qquad\mathcal L(f'')=s^2\hat f-sf(0)-f'(0),\]
+and in general each derivative brings another factor \(s\) and another
+initial value. \emph{This is how initial conditions enter}, so never
+drop them.
+
+\textbf{Integral rule.}
+\(\mathcal L\big(\int_0^tf\big)=\frac{\hat f}{s}\): integrating divides
+by \(s\). (Integrators in block diagrams are ``\(\frac1s\)'' blocks.)
+
+\textbf{Shift rules.}
+
+\begin{itemize}
+\tightlist
+\item
+  Multiply by \(e^{at}\) in time → shift \(s\to s-a\).
+\item
+  Delay by \(T\) in time (switch on at \(t=T\)) → multiply by
+  \(e^{-sT}\).
+\item
+  Multiply by \(t\) → differentiate in \(s\) and change sign.
+\end{itemize}
+
+\textbf{Initial and final value theorems.}
+\(f(0^+)=\lim_{s\to\infty}s\hat f(s)\) and
+\(\lim_{t\to\infty}f(t)=\lim_{s\to0}s\hat f(s)\). The final value
+theorem has a catch: it only applies if \(f(t)\) actually has a limit,
+which needs all poles of \(s\hat f\) in the left half-plane. For
+\(f=\sin t\), \(s\hat f\to0\) as \(s\to0\), but \(\sin t\) has no limit.
+Check the poles first.
+
+\textbf{Why these matter.} With these rules you rarely integrate from
+the definition. You build transforms from the table plus rules, which is
+faster and less error-prone.
 
 \begin{enumerate}
 \tightlist
@@ -2910,6 +3210,41 @@ Find \(\mathcal L(t^2e^{-3t})\) and
 past inputs. The Laplace transform turns it into a product, which is why
 integral equations with a convolution kernel become algebra.
 
+\textbf{Convolution.} \((f*g)(t)=\int_0^tf(t-u)\,g(u)\,du\). Think of it
+as a weighted running sum: the input \(g\) at each past time \(u\)
+contributes, weighted by \(f\) evaluated at how long ago that was,
+\(t-u\).
+
+\textbf{The convolution theorem.} \(\mathcal L(f*g)=\hat f\,\hat g\).
+Convolution in time becomes multiplication in \(s\). This is why the
+input--output relation \(\hat y=T\hat u\) is so simple: in time it reads
+\(y=h*u\), where \(h=\mathcal L^{-1}T\) is the \textbf{impulse response}
+(the output when the input is a sharp kick at time 0).
+
+\textbf{Using it both ways.}
+
+\begin{itemize}
+\tightlist
+\item
+  To invert a product \(\hat f\hat g\), either use partial fractions or
+  write the answer as the convolution integral.
+\item
+  To solve an integral equation containing \(\int_0^tk(t-u)y(u)\,du\),
+  transform: the integral becomes \(\hat k\hat y\), and you solve for
+  \(\hat y\) algebraically.
+\end{itemize}
+
+\textbf{Lerch's theorem: why inverting is legitimate.} If two continuous
+functions have the same Laplace transform, they are the same function.
+So when we find \(\hat y\) and recognise it from the table, the function
+we read off really is the solution, not just one possibility. Always
+cite Lerch when concluding ``\(y=\dots\)'' from ``\(\hat y=\dots\)''.
+
+\textbf{Properties.} Convolution is commutative (\(f*g=g*f\)),
+associative and distributive over addition, all of which follow
+instantly from the theorem because ordinary multiplication has these
+properties.
+
 \begin{boxthm}
 
 \(f*g(x)=\int_0^xf(x-y)g(y)\,dy\) is commutative, linear and
@@ -2987,47 +3322,6 @@ Laplace turns it into a product.
 
 \end{boxex}
 
-\begin{boxex}
-
-\textbf{Question.} Compute the convolutions \(e^t*e^{2t}\) and \(1*1\),
-and check them with Laplace transforms.
-
-\textbf{The method in plain words.} Compute the integral directly, then
-check \(\hat f\hat g\).
-
-\textbf{Recipe:} \textbf{(1)} integrate → \textbf{(2)} transform both
-sides → \textbf{(3)} compare.
-
-\textbf{Full working, step by step:}
-
-\begin{enumerate}
-\tightlist
-\item
-  \textbf{Definition:}
-  \((f*g)(t)=\displaystyle\int_0^tf(t-u)\,g(u)\,du\).
-\item
-  \textbf{\(e^t*e^{2t}\).} Put \(f(t-u)=e^{t-u}\) and \(g(u)=e^{2u}\):
-  \[\int_0^te^{t-u}e^{2u}\,du=\int_0^te^{t}e^{-u}e^{2u}\,du=e^t\int_0^te^{u}\,du.\]
-  (\(e^t\) doesn't depend on \(u\), so it comes out of the integral.)
-\item
-  \textbf{Integrate:} \[e^t\big[e^u\big]_0^t=e^t(e^t-1)=e^{2t}-e^t.\]
-\item
-  \textbf{Check with Laplace.} The transform of a convolution is the
-  product of the transforms:
-  \[\mathcal L(e^t)\,\mathcal L(e^{2t})=\frac1{s-1}\cdot\frac1{s-2}.\]
-  Cover-up: at \(s=1\), \(\frac1{1-2}=-1\); at \(s=2\),
-  \(\frac1{2-1}=1\). So
-  \[\frac1{(s-1)(s-2)}=\frac1{s-2}-\frac1{s-1}\ \longrightarrow\ e^{2t}-e^t.\]
-  ✓
-\item
-  \textbf{\(1*1\):} \(\displaystyle\int_0^t1\cdot1\,du=t\). Check:
-  \(\frac1s\cdot\frac1s=\frac1{s^2}\to t\) ✓.
-\item
-  \textbf{Answer:} \(e^t*e^{2t}=e^{2t}-e^t\) and \(1*1=t\).
-\end{enumerate}
-
-\end{boxex}
-
 \begin{boxdeep}
 
 \begin{itemize}
@@ -3063,6 +3357,51 @@ equations, and inverting with the table.
 \textbf{In plain English.} Transform the ODE (initial conditions appear
 automatically), solve the resulting algebra for \(\hat y\), split it
 into partial fractions, and read the answer off the table.
+
+\textbf{The four-step method.}
+
+\begin{enumerate}
+\tightlist
+\item
+  \emph{Transform} every term, using the derivative rule with the given
+  initial values.
+\item
+  \emph{Solve} the resulting algebraic equation for \(\hat y(s)\).
+\item
+  \emph{Split} \(\hat y\) into partial fractions.
+\item
+  \emph{Invert} each piece with the table (and cite Lerch).
+\end{enumerate}
+
+\textbf{Why this is efficient.} With the classical method you find a
+complementary function, guess a particular solution, then fit constants
+to initial values: three separate jobs. Laplace does all three at once,
+because initial conditions are built in from step 1.
+
+\textbf{Structure of the answer.} After step 2,
+\(\hat y=\frac{\text{(input transform)}\times(\cdots)+\text{(initial-value terms)}}{\text{characteristic polynomial}}\).
+The denominator's roots (the system's poles) produce the
+\emph{transient} terms; the input's poles produce the
+\emph{steady-state} terms. E.g. forcing with \(\cos t\) always produces
+\(\cos t\) and \(\sin t\) terms in the answer.
+
+\textbf{Partial fraction toolkit.}
+
+\begin{itemize}
+\tightlist
+\item
+  Distinct linear factors: cover-up rule.
+\item
+  Repeated factor \((s-a)^2\): terms
+  \(\frac{B}{s-a}+\frac{C}{(s-a)^2}\); cover-up gives \(C\), compare
+  coefficients for \(B\).
+\item
+  Irreducible quadratic: term \(\frac{Bs+C}{(s-\alpha)^2+\beta^2}\);
+  complete the square and invert with shifted \(\cos\) and \(\sin\).
+\end{itemize}
+
+\textbf{Always check.} Put \(t=0\) into your answer to recover the
+initial conditions. It takes ten seconds and catches most sign errors.
 
 \begin{boxthm}
 
@@ -3350,6 +3689,39 @@ partial fractions (§3.6).
 form is the next best thing, and each Jordan block of size \(k\)
 contributes terms \(t^je^{\lambda t}\) with \(j<k\) to \(\exp(tA)\).
 
+\textbf{When diagonalisation fails.} A matrix like
+\(\begin{bmatrix}2&1\\0&2\end{bmatrix}\) has eigenvalue 2 twice but only
+one independent eigenvector. It cannot be diagonalised. The best we can
+do is the \textbf{Jordan form}: block-diagonal, each block
+\(J_k(\lambda)\) with \(\lambda\) on the diagonal and 1s just above.
+
+\textbf{Multiplicities.} The \emph{algebraic} multiplicity is how often
+\(\lambda\) is a root of \(\chi_A\); the \emph{geometric} multiplicity
+is the number of independent eigenvectors (the number of Jordan blocks
+for \(\lambda\)). Diagonalisable ⟺ they're equal for every eigenvalue.
+
+\textbf{Exponential of a Jordan block.} Write
+\(J_k(\lambda)=\lambda I+N\), where \(N\) has 1s above the diagonal and
+\(N^k=0\). Since \(\lambda I\) commutes with \(N\),
+\[e^{tJ}=e^{\lambda t}\Big(I+tN+\frac{t^2}{2!}N^2+\cdots+\frac{t^{k-1}}{(k-1)!}N^{k-1}\Big).\]
+For \(k=2\): \(e^{\lambda t}\begin{bmatrix}1&t\\0&1\end{bmatrix}\). For
+\(k=3\), an extra \(\frac{t^2}2\) in the corner.
+
+\textbf{Where \(te^{\lambda t}\) comes from.} This is exactly why
+repeated roots of an ODE give solutions like \(te^{\lambda t}\): the
+Jordan block's \(N\) produces the polynomial factor.
+
+\textbf{Consequences for stability.} If \(\operatorname{Re}\lambda<0\),
+then \(t^je^{\lambda t}\to0\) anyway: still stable. But if
+\(\operatorname{Re}\lambda=0\) with a Jordan block of size \(\ge2\),
+terms like \(t\) grow without bound. So eigenvalues on the imaginary
+axis are only safe when their blocks are \(1\times1\).
+
+\textbf{Inverses of \((sI-J)\).} For a Jordan block, \((sI-J)^{-1}\) has
+\(\frac1{s-\lambda}\) on the diagonal, \(\frac1{(s-\lambda)^2}\) above
+it, and so on. That matches \(\mathcal L(e^{\lambda t})\),
+\(\mathcal L(te^{\lambda t})\), \ldots{}
+
 \begin{itemize}
 \tightlist
 \item
@@ -3490,6 +3862,44 @@ exponentiate each → \textbf{(3)} put them together.
 \subsection{Partial fractions and stable rationals (frames
 129--134)}\label{partial-fractions-and-stable-rationals-frames-129134}}
 
+\textbf{Partial fractions, the general rule.} A strictly proper rational
+function with denominator \(\prod(s-p_i)^{m_i}\) can be written as a sum
+of terms \(\frac{c_{i,j}}{(s-p_i)^j}\), \(j=1,\dots,m_i\). Each such
+term inverts to \(\frac{c_{i,j}}{(j-1)!}t^{j-1}e^{p_it}\). So the time
+function is a sum of polynomial-times-exponential pieces, one family for
+each pole.
+
+\textbf{Real-coefficient version.} Complex poles come in conjugate pairs
+\(\alpha\pm i\beta\); combine them into one quadratic factor
+\((s-\alpha)^2+\beta^2\) with numerator \(Bs+C\), which inverts to
+\(e^{\alpha t}(\text{combination of }\cos\beta t,\sin\beta t)\).
+
+\textbf{Reading behaviour from poles.} Each pole \(p\) produces a term
+like \(e^{pt}\). So:
+
+\begin{itemize}
+\tightlist
+\item
+  \(\operatorname{Re}p<0\): the term decays.
+\item
+  \(\operatorname{Re}p=0\): it neither grows nor decays (or grows like
+  \(t^k\) if repeated).
+\item
+  \(\operatorname{Re}p>0\): it blows up.
+\end{itemize}
+
+\textbf{Stable rational functions.} A rational function is \emph{stable}
+if it is proper and all its poles have negative real part. Their inverse
+transforms (impulse responses) decay exponentially and are integrable.
+The set of stable proper rational functions is called \(\mathcal S\); it
+is closed under adding and multiplying, so it behaves like a number
+system. Chapter 5 does ``arithmetic'' in \(\mathcal S\) (gcds, Bezout,
+factorisation) to design controllers.
+
+\textbf{Quick tests.} Is it proper (degree top ≤ degree bottom)? Are all
+poles in \(\operatorname{Re}s<0\)? For low-degree denominators use the
+coefficient tests of Chapter 5 instead of finding roots.
+
 Every rational function is a polynomial plus
 \(\sum_{j}\sum_{k\le m_j}\frac{c_{jk}}{(s-\lambda_j)^k}\). Since
 \(\mathcal L^{-1}\frac{1}{(s-\lambda)^k}=\frac{t^{k-1}}{(k-1)!}e^{\lambda t}\),
@@ -3599,6 +4009,30 @@ stability}\label{transfer-functions-realisation-and-stability}}
 transfer function × input transform. That is the whole of Chapter 4 in
 one line.
 
+\textbf{Connecting the two descriptions.} Take \(X'=AX+Bu\), \(y=CX+Du\)
+with \(X(0)=0\) and transform: \(s\hat X=A\hat X+B\hat u\), so
+\((sI-A)\hat X=B\hat u\) and \(\hat X=(sI-A)^{-1}B\hat u\). Then
+\(\hat y=\big(C(sI-A)^{-1}B+D\big)\hat u=T(s)\hat u\). So the transfer
+function from Chapter 2 is exactly what the Laplace transform produces.
+
+\textbf{For an ODE} \(q(D)y=p(D)u\) (with \(D=\frac{d}{dt}\)), zero
+initial conditions give \(q(s)\hat y=p(s)\hat u\), so \(T=\frac{p}{q}\).
+
+\textbf{Impulse response.} \(h(t)=\mathcal L^{-1}T(s)\) is the output
+when the input is a unit impulse. Then \(y=h*u\) for any input (with
+zero initial state). For state-space systems,
+\(h(t)=Ce^{tA}B+D\delta(t)\).
+
+\textbf{Why transfer functions are so convenient.} Series connection:
+multiply. Parallel: add. Feedback: \(\frac{G}{1+GH}\). All block-diagram
+algebra works with transfer functions as if they were numbers. This is
+the main reason engineers love the \(s\)-domain.
+
+\textbf{What a transfer function hides.} It only describes the response
+from rest. Initial states, and any internal modes that cancel between
+numerator and denominator, are invisible. Keep that in mind for internal
+stability.
+
 \begin{itemize}
 \tightlist
 \item
@@ -3639,6 +4073,42 @@ to:} frequency response \(T(i\omega)\) (§4.2).
 \hypertarget{frequency-response-gain-phase-frames-138148}{%
 \subsection{Frequency response, gain, phase (frames
 138--148)}\label{frequency-response-gain-phase-frames-138148}}
+
+\textbf{The big fact.} Feed a \emph{stable} linear system with
+\(u=\cos\omega t\). After the transients die out, the output is
+\[y_{ss}(t)=|T(i\omega)|\cos\big(\omega t+\arg T(i\omega)\big).\] Same
+frequency; amplitude multiplied by the \textbf{gain} \(|T(i\omega)|\);
+shifted by the \textbf{phase} \(\arg T(i\omega)\). Everything is read
+off by plugging \(s=i\omega\) into \(T\).
+
+\textbf{Why it works.} \(\cos\omega t=\operatorname{Re}e^{i\omega t}\),
+and the steady response to \(e^{i\omega t}\) is
+\(T(i\omega)e^{i\omega t}\) (that's the partial fraction term from the
+input's pole at \(i\omega\)). Taking real parts gives the formula.
+Stability is needed so that the other terms (from the system's own
+poles) decay.
+
+\textbf{Computing gain and phase.} Write \(T(i\omega)\) as a ratio of
+complex numbers. Gain = \textbar top\textbar{} /
+\textbar bottom\textbar. Phase = arg(top) − arg(bottom). Draw each
+complex number to get the quadrant right: \(\arctan\) alone can be off
+by \(180^\circ\).
+
+\textbf{Decibels.} Gain in dB is \(20\log_{10}|T|\). Halving the
+amplitude is about \(-6\) dB; \(\frac1{\sqrt2}\) is \(-3\) dB (the
+``cut-off'' level).
+
+\textbf{Typical shapes.} A low-pass filter \(\frac1{s+1}\) has gain 1 at
+low frequencies, \(\frac1{\sqrt2}\) at \(\omega=1\), and falls like
+\(\frac1\omega\) at high frequencies; its phase goes from \(0\) to
+\(-90^\circ\). Second-order systems can have a \emph{resonant peak} near
+\(\omega_0\) if lightly damped, and their phase goes from \(0\) to
+\(-180^\circ\).
+
+\textbf{Bode and Nyquist plots.} Bode: gain (dB) and phase against
+\(\log\omega\). Nyquist: the curve \(T(i\omega)\) in the complex plane
+as \(\omega\) varies. Same information, different pictures; Nyquist is
+used for the stability criterion.
 
 \begin{boxdefn}
 
@@ -3853,6 +4323,40 @@ to:} the Nyquist criterion (§5.2).
 \(\beta^2-4\gamma\) tell you everything: whether the oscillator decays,
 oscillates or blows up, and whether it wiggles while doing so.
 
+\textbf{Poles of the oscillator.} \(T(s)=\frac1{ms^2+cs+k}\) has poles
+at the roots of \(ms^2+cs+k\). Plot them in the complex plane:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Overdamped:} two poles on the negative real axis.
+\item
+  \textbf{Critically damped:} one double pole on the negative real axis.
+\item
+  \textbf{Underdamped:} a conjugate pair in the left half-plane,
+  \(-\alpha\pm i\omega_d\).
+\item
+  \textbf{Undamped:} a pair on the imaginary axis, \(\pm i\omega_0\).
+\end{itemize}
+
+\textbf{Reading the pole picture.} Distance to the left of the imaginary
+axis = decay rate. Height above the axis = oscillation frequency. Poles
+close to the axis mean slow decay and long ringing. Moving the poles
+left (more damping) makes things settle faster.
+
+\textbf{Stability classification.} Poles strictly in the left
+half-plane: \emph{asymptotically stable} (every free motion decays).
+Simple poles on the imaginary axis: \emph{marginally stable} (oscillates
+forever but stays bounded). Any pole in the right half-plane, or a
+repeated pole on the axis: \emph{unstable}.
+
+\textbf{Response to forcing.} For the damped oscillator, a sinusoidal
+input gives a sinusoidal steady state with gain
+\(\frac1{\sqrt{(k-m\omega^2)^2+c^2\omega^2}}\), largest near
+\(\omega_0\) when \(c\) is small. For the undamped oscillator, forcing
+at exactly \(\omega_0\) gives an output growing like \(t\) (resonance),
+as the next section explains.
+
 \(\chi_A(\lambda)=\lambda^2+\beta\lambda+\gamma\), with
 \(\lambda_\pm=\frac12(-\beta\pm\sqrt{\beta^2-4\gamma})\) and
 eigenvectors \((1,\lambda_\pm)^\top\).
@@ -3958,6 +4462,37 @@ Classify \(y''+2y'+5y=0\), \(y''+4y'+4y=0\) and \(y''-y'+y=0\).
 gives a bounded response. It holds when every eigenvalue lies strictly
 in the left half-plane. Eigenvalues on the imaginary axis allow
 resonance.
+
+\textbf{Definition.} A system is \textbf{BIBO stable} (bounded input,
+bounded output) if every bounded input produces a bounded output. It's
+the practical notion of ``safe'': no reasonable input makes the output
+blow up.
+
+\textbf{The test for rational transfer functions.} \(T\) is BIBO stable
+⟺ \(T\) is proper and every pole has negative real part. Equivalently,
+the impulse response \(h\) is absolutely integrable,
+\(\int_0^\infty|h|<\infty\); then
+\(|y(t)|\le\sup|u|\cdot\int_0^\infty|h|\).
+
+\textbf{Why poles on the imaginary axis fail.} Suppose \(T\) has a pole
+at \(i\omega_0\). Feed in the bounded input \(\cos\omega_0t\), which
+itself has poles at \(\pm i\omega_0\). Now \(\hat y=T\hat u\) has a
+\emph{double} pole there, which inverts to \(t\cos\) or \(t\sin\) terms
+that grow without limit. Bounded in, unbounded out. This is
+\textbf{resonance}: pushing a swing at exactly its natural frequency.
+
+\textbf{Why improper \(T\) fails.} \(T(s)=s\) is a differentiator; the
+bounded input \(\sin(t^2)\) has an unbounded derivative. Improper
+transfer functions amplify fast wiggles without limit.
+
+\textbf{Near resonance.} Even a stable but lightly damped system has a
+huge gain peak near \(\omega_0\) (gain \(\approx\frac1{c\omega_0}\)).
+Bridges, buildings and aircraft wings are designed to avoid exciting
+such frequencies.
+
+\textbf{Exam pattern.} Show BIBO instability by exhibiting one bounded
+input with an unbounded response (usually resonance), or prove BIBO
+stability by checking properness and pole positions.
 
 \begin{boxdefn}
 
@@ -4096,6 +4631,36 @@ stable polynomials and rationals (§5.1).
 \textbf{In plain English.} A stable polynomial has all its roots in the
 left half-plane. Positive coefficients are necessary but not sufficient;
 for cubics, Routh's extra condition \(a_2a_1>a_0\) closes the gap.
+
+\textbf{Stable polynomial.} A polynomial is \emph{stable} (Hurwitz) if
+all its roots have negative real part. Closed-loop stability always
+boils down to ``is this denominator polynomial stable?'', so we need
+tests that avoid finding the roots.
+
+\textbf{Test 1 --- necessary for any degree.} All coefficients must be
+non-zero and have the same sign (make the leading one positive). Reason:
+a stable polynomial factors into \((s+a)\) and \((s^2+bs+c)\) with
+\(a,b,c>0\), and multiplying such factors only produces positive
+coefficients. So one negative or missing coefficient ⇒ unstable.
+
+\textbf{Test 2 --- degree 2.} For \(s^2+a_1s+a_0\), positivity of the
+coefficients is also \emph{sufficient}. (Sum of roots \(-a_1<0\),
+product \(a_0>0\).)
+
+\textbf{Test 3 --- degree 3 (Routh--Hurwitz).} \(s^3+a_2s^2+a_1s+a_0\)
+is stable ⟺ all \(a_i>0\) \textbf{and} \(a_2a_1>a_0\). Positive
+coefficients alone are not enough: \(s^3+s^2+2s+8\) has positive
+coefficients but \(1\cdot2<8\), and indeed has roots in the right
+half-plane.
+
+\textbf{Using the tests with a parameter.} Typical exam question: the
+closed-loop denominator is \(s^3+3s^2+3s+(1+k)\); for which \(k\) is it
+stable? Positivity needs \(k>-1\); Routh needs \(3\cdot3>1+k\), so
+\(k<8\). Answer \(-1<k<8\).
+
+\textbf{Stable rational functions.} \(\frac pq\) is in \(\mathcal S\) if
+it is proper and \(q\) (after cancelling common factors) is a stable
+polynomial. Check properness first; it's a quick win.
 
 \begin{boxdefn}
 
@@ -4294,6 +4859,39 @@ Nyquist criterion (§5.2) and controller design (§5.3).
 from \(-1\) and does not loop around it, then closing the loop with unit
 negative feedback keeps the system stable.
 
+\textbf{The question.} We have a stable open-loop system \(G\) and close
+the loop with gain \(k\). The closed loop \(\frac{kG}{1+kG}\) is stable
+iff \(1+kG(s)\) has no zeros in the right half-plane. Can we tell
+without solving?
+
+\textbf{The argument principle (the engine).} As \(s\) travels once
+around a closed curve, the number of times \(f(s)\) winds around 0
+equals (zeros inside) − (poles inside). Take the curve to be the
+imaginary axis plus a huge semicircle enclosing the right half-plane.
+
+\textbf{Nyquist's criterion (stable \(G\) version).} Draw the Nyquist
+plot, the curve \(G(i\omega)\) for \(\omega\) from \(-\infty\) to
+\(\infty\). Then the closed loop is stable ⟺ the curve does \textbf{not}
+encircle the point \(-\frac1k\). (The zeros of \(1+kG\) are where
+\(kG=-1\), i.e.~\(G=-\frac1k\); winding of \(1+kG\) around 0 is winding
+of \(G\) around \(-\frac1k\).)
+
+\textbf{How to sketch the plot.} Compute \(G(0)\) (start point), the
+limit as \(\omega\to\infty\) (usually 0), and the frequencies where the
+imaginary part is zero (where the curve crosses the real axis) along
+with the values there. The part for \(\omega<0\) is the mirror image in
+the real axis.
+
+\textbf{Reading off gain margins.} If the curve crosses the negative
+real axis at \(-c\), then the loop is stable for \(-\frac1k\) to the
+left of \(-c\), i.e.~\(0<k<\frac1c\). The largest safe \(k\) is the
+\emph{gain margin}.
+
+\textbf{Why engineers like it.} It uses only \(G(i\omega)\), which can
+be \emph{measured} on a real system by sweeping sinusoids, even if you
+don't know the equations. And it shows how close you are to instability,
+not just yes/no.
+
 \begin{boxthm}
 
 \textbf{Nyquist's criterion.} Let \(R\) (the plant) be \textbf{stable}.
@@ -4387,6 +4985,42 @@ with the closed-loop polynomial.
 \hypertarget{the-simple-feedback-loop-and-pid-controllers-frames-179185}{%
 \subsection{The simple feedback loop and PID controllers (frames
 179--185)}\label{the-simple-feedback-loop-and-pid-controllers-frames-179185}}
+
+\textbf{The standard loop.} Reference \(r\) → compare with output →
+error \(e=r-y\) → controller \(K\) → plant \(G\) → output \(y\). Then
+\(\hat y=\frac{GK}{1+GK}\hat r\) and \(\hat e=\frac1{1+GK}\hat r\). The
+design problem: pick \(K\) so the closed loop is stable, fast and
+accurate.
+
+\textbf{Proportional control (\(K=k_P\)).} Push in proportion to the
+error. Simple, but often leaves a \emph{steady-state error}: for a step
+reference, \(e(\infty)=\frac1{1+G(0)k_P}\ne0\) unless \(G(0)=\infty\).
+
+\textbf{Integral action (\(\frac{k_I}{s}\)).} Push in proportion to the
+\emph{accumulated} error. As long as any error remains, the integral
+keeps growing and pushes harder, so in steady state the error must be
+zero. In the \(s\)-domain: \(K\) has a pole at 0, so \(1+GK=\infty\) at
+\(s=0\) and \(\hat e\)'s final value is 0. It can, however, make the
+loop oscillate.
+
+\textbf{Derivative action (\(k_Ds\)).} Push in proportion to how fast
+the error is changing. It anticipates and adds damping, reducing
+overshoot. In practice it's filtered because pure differentiation
+amplifies noise.
+
+\textbf{PID:} \(K(s)=k_P+\frac{k_I}{s}+k_Ds\). The workhorse of
+industry: most temperature, speed and pressure controllers are PID.
+
+\textbf{How to analyse a given controller.} (1) Write \(1+GK=0\) and
+clear fractions to get the closed-loop polynomial. (2) Apply the
+stable-polynomial tests to find the allowed gains. (3) Use the final
+value theorem for steady-state error. (4) Check the other closed-loop
+transfer functions if internal stability is asked.
+
+\textbf{Stabilising an unstable plant.} A plant like \(\frac1{s-2}\) is
+unstable by itself (pole at \(+2\)), but feedback can move the
+closed-loop poles to the left half-plane. Feedback can create stability
+as well as destroy it.
 
 \begin{boxdefn}
 
@@ -4482,36 +5116,6 @@ choose \(a,b\) to make it stable.
 
 \end{boxex}
 
-\begin{boxq}
-
-For \(G=\frac1{s(s+2)}\) and a proportional controller \(K=k\), for
-which \(k\) is the closed loop stable?
-
-\end{boxq}
-
-\begin{boxsol}
-
-\textbf{Full working, step by step:}
-
-\begin{enumerate}
-\tightlist
-\item
-  \textbf{Closed loop:} \(T=\dfrac{G}{1+kG}\) with
-  \(G=\dfrac1{s(s+2)}\).
-\item
-  \textbf{Clear the fractions} by multiplying the top and bottom by
-  \(s(s+2)\): \[T=\frac{1}{s(s+2)+k}=\frac1{s^2+2s+k}.\]
-\item
-  \textbf{Quadratic stability rule:} \(s^2+2s+k\) is stable iff all
-  coefficients are positive: \(1>0\) ✓, \(2>0\) ✓, so we need \(k>0\).
-\item
-  \textbf{Answer:} the closed loop is stable exactly when \(k>0\). (At
-  \(k=0\) there is a pole at \(s=0\); for \(k<0\) there is a positive
-  real root.)
-\end{enumerate}
-
-\end{boxsol}
-
 \begin{boxdeep}
 
 \begin{itemize}
@@ -4549,6 +5153,33 @@ highest common factor of two polynomials. Bezout's identity rewrites
 that hcf as a combination of them. Hcf 1 means no common zeros, which is
 the condition for controller design.
 
+\textbf{Polynomials behave like integers.} You can divide with
+remainder: \(P=QM+R\) with \(\deg R<\deg Q\). So Euclid's algorithm
+works: divide, replace the pair by (divisor, remainder), repeat until
+the remainder is 0. The last non-zero remainder is the \textbf{highest
+common factor} (hcf), defined up to a constant multiple.
+
+\textbf{Coprime.} \(P\) and \(Q\) are coprime if their hcf is a
+constant, i.e.~they have no common root. Quick check: find the roots of
+the simpler one and evaluate the other there.
+
+\textbf{Bezout's identity.} If \(P,Q\) are coprime, there are
+polynomials \(M,N\) with \(MP+NQ=1\). You find them by running Euclid
+backwards, substituting each remainder, exactly as for integers. If the
+last remainder is a constant \(c\), divide through by \(c\) at the end.
+
+\textbf{Why control theory needs this.} If \(G=\frac{N}{M}\) with
+\(N,M\) coprime, a Bezout identity \(XN+YM=1\) produces a controller
+\(K=\frac XY\) that stabilises \(G\). And every stabilising controller
+is a modification of that one (Youla). Bezout is the computational heart
+of Chapter 5.
+
+\textbf{Matrix completion.} Given a coprime row \((a\ b)\), Bezout
+(\(xa+yb=1\)) lets you complete it to the \(2\times2\) matrix
+\(\begin{bmatrix}a&b\\-y&x\end{bmatrix}\) with determinant 1, which is
+invertible with polynomial inverse. Same calculation, different
+language.
+
 \begin{itemize}
 \tightlist
 \item
@@ -4567,54 +5198,6 @@ the condition for controller design.
   \(\mathbb Z\): \(\begin{bmatrix}a&b\\c&d\end{bmatrix}\) completes ⟺
   \(\gcd(a,b)=1\), i.e.~\(ad-bc=\pm1\).)
 \end{itemize}
-
-\begin{boxex}
-
-\textbf{Question.} Use the Euclidean algorithm to find the hcf of
-\(P=s^2+3s+2\) and \(Q=s+3\), and write it as \(MP+NQ\).
-
-\textbf{The method in plain words.} Euclid for polynomials, then
-back-substitute.
-
-\textbf{Recipe:} \textbf{(1)} divide → \textbf{(2)} remainder →
-\textbf{(3)} back-substitute.
-
-\textbf{Full working, step by step:}
-
-\begin{enumerate}
-\tightlist
-\item
-  \textbf{Divide \(P\) by \(Q\), as with numbers.} \emph{Why:} Euclid's
-  algorithm repeatedly replaces the pair \((P,Q)\) by
-  \((Q,\text{remainder})\).
-
-  \begin{itemize}
-  \tightlist
-  \item
-    \(s^2\div s=s\); \(s(s+3)=s^2+3s\); \(P-s(s+3)=2\).
-    \[s^2+3s+2=s\,(s+3)+2.\]
-  \end{itemize}
-\item
-  \textbf{Divide \(Q\) by the remainder 2:}
-  \(s+3=\frac{s+3}{2}\cdot2+0\). The remainder is 0, so the algorithm
-  stops.
-\item
-  \textbf{Read off the hcf.} It is the last non-zero remainder, the
-  constant 2. A non-zero constant means there is no common factor, so
-  \textbf{hcf \(=1\)} (polynomial hcfs are taken up to a constant).
-\item
-  \textbf{Bezout: work backwards from step 1.}
-  \[2=P-s\,Q\ \Longrightarrow\ 1=\tfrac12P-\tfrac s2Q.\]
-\item
-  \textbf{Answer:} hcf \(=1\), with \(M=\tfrac12\) and \(N=-\tfrac s2\).
-\item
-  \textbf{Check:}
-  \(\tfrac12(s^2+3s+2)-\tfrac s2(s+3)=\tfrac12\big(s^2+3s+2-s^2-3s\big)=\tfrac12\cdot2=1\)
-  ✓. Also \(Q\)'s only root is \(-3\), and \(P(-3)=9-9+2=2\neq0\), so
-  there is no common root ✓.
-\end{enumerate}
-
-\end{boxex}
 
 \begin{boxex}
 
@@ -4698,6 +5281,34 @@ factorisation (§5.5).
 \subsection{\texorpdfstring{Coprime factorisation over \(\mathcal S\)
 (frames
 194--199)}{Coprime factorisation over \textbackslash mathcal S (frames 194--199)}}\label{coprime-factorisation-over-mathcal-s-frames-194199}}
+
+\textbf{Why we need a new number system.} Plain polynomials can't
+distinguish stable from unstable factors. So we use \(\mathcal S\), the
+stable proper rational functions, as our ``integers''. Units (invertible
+elements) in \(\mathcal S\) are those with no zeros in the closed right
+half-plane and degree 0 overall (like \(\frac{s+2}{s+1}\)).
+
+\textbf{Coprime factorisation.} Write the plant as \(G=\frac PQ\) with
+\(P,Q\in\mathcal S\) and \(X,Y\in\mathcal S\) satisfying \(PX+QY=1\).
+This ``Bezout identity in \(\mathcal S\)'' says \(P\) and \(Q\) have no
+common right-half-plane zeros, including at infinity.
+
+\textbf{The easy construction.} Take \(G=\frac{n(s)}{d(s)}\) with
+coprime polynomials, and let \(m=\max(\deg n,\deg d)\). Divide top and
+bottom by \((s+1)^m\): \(P=\frac{n}{(s+1)^m}\), \(Q=\frac{d}{(s+1)^m}\).
+Both are proper with all poles at \(-1\), so in \(\mathcal S\).
+
+\textbf{Finding \(X\), \(Y\).} Either (a) match coefficients in
+\(nX'+dY'=(s+1)^m\) with polynomials \(X',Y'\) of suitable degree, or
+(b) substitute \(\lambda=\frac1{s+1}\) (so
+\(s=\frac{1-\lambda}\lambda\)), which turns \(P,Q\) into polynomials in
+\(\lambda\), and use polynomial Bezout. Both give the same answer; (b)
+is the method in the notes.
+
+\textbf{What it gives you.} The controller \(K=\frac XY\) stabilises the
+loop. More generally the Youla formula \(K=\frac{X+QR}{Y-PR}\) (for any
+\(R\in\mathcal S\)) lists \emph{all} stabilising controllers, so design
+becomes ``choose a stable \(R\)''.
 
 \begin{boxdefn}
 
@@ -4855,6 +5466,34 @@ the loop stays bounded, not just the output. You must check all four
 closed-loop transfer functions, because a cancellation can hide an
 unstable pole.
 
+\textbf{Well-posed.} The loop equations must have a unique proper
+solution. This fails if \(1+G(\infty)K(\infty)=0\), for instance \(G=1\)
+and \(K=-1\): the loop ``short-circuits''. Check \(1+GK\) isn't
+identically zero at infinity.
+
+\textbf{Why the output alone isn't enough.} The output transfer function
+\(\frac{GK}{1+GK}\) can be stable even when something inside the loop
+blows up, because an unstable pole of \(G\) is cancelled by a zero of
+\(K\) (or vice versa). The cancellation hides it from that one function,
+but a small disturbance entering at a different point will excite it.
+
+\textbf{Internal stability.} Inject disturbances at both points of the
+loop and look at all resulting signals. Four transfer functions appear:
+\[\frac1{1+GK},\quad\frac{G}{1+GK},\quad\frac{K}{1+GK},\quad\frac{GK}{1+GK}.\]
+The loop is \textbf{internally stable} iff all four are in
+\(\mathcal S\).
+
+\textbf{How to check quickly.} Compute \(\frac1{1+GK}\) first, then
+multiply by \(G\), \(K\) and \(GK\). Watch for factors like \((s-1)\)
+cancelling: that is exactly where hidden instability lives.
+
+\textbf{Youla parametrisation.} With a coprime factorisation
+\(G=\frac PQ\), \(PX+QY=1\), the internally stabilising controllers are
+exactly \(K=\frac{X+QR}{Y-PR}\) with \(R\in\mathcal S\) (and
+\(Y-PR\ne0\)). Plugging in, the four closed-loop functions become
+\emph{affine} in \(R\), e.g.~\(\frac{GK}{1+GK}=P(X+QR)\). Optimising a
+design then becomes choosing a stable \(R\), a much easier problem.
+
 The SFL with external inputs \(r,d,n\) and internal signals \(x=r-z\),
 \(y=d+Kx\), \(z=n+Gy\):
 
@@ -5005,6 +5644,39 @@ stability.
 version of a positive number: \(\langle Kz,z\rangle>0\). For small
 matrices, check that the leading principal minors are positive.
 
+\textbf{Self-adjoint (symmetric).} \(K^\top=K\) (or \(K^*=K\) for
+complex). Key facts: all eigenvalues are real, and eigenvectors for
+different eigenvalues are orthogonal, so \(K=U\Lambda U^\top\) with
+\(U\) orthogonal.
+
+\textbf{Positive definite.} \(K\) is positive definite if
+\(\langle Kz,z\rangle=z^\top Kz>0\) for every \(z\ne0\). Geometrically,
+the ``energy'' \(z^\top Kz\) is a bowl with its bottom at 0. Example:
+\(z^\top Iz=\lVert z\rVert^2\).
+
+\textbf{Equivalent tests.}
+
+\begin{itemize}
+\tightlist
+\item
+  All eigenvalues positive.
+\item
+  All leading principal minors positive (Sylvester's criterion): for
+  \(2\times2\), \(k_{11}>0\) and \(\det K>0\); for \(3\times3\), also
+  \(\det K>0\) for the whole matrix.
+\item
+  \(K=R^\top R\) for some invertible \(R\).
+\end{itemize}
+
+\textbf{Useful consequences.} Positive definite ⇒ \(\det K>0\) and
+\(\operatorname{tr}K>0\) and invertible. Sums of positive definite
+matrices are positive definite. \(S^\top KS\) is positive definite for
+invertible \(S\) (a change of coordinates doesn't destroy positivity).
+
+\textbf{Why we care.} Lyapunov's method (next) needs an energy function
+\(V(X)=X^\top KX\) that is positive away from 0. Positive definite
+matrices are exactly the right ingredient.
+
 \begin{boxthm}
 
 \textbf{Self-adjoint} (\(A=A'\)): real eigenvalues, and \(A=U\Delta U'\)
@@ -5076,40 +5748,6 @@ minors → \textbf{(2)} all positive? → \textbf{(3)} conclude.
 
 \end{boxex}
 
-\begin{boxex}
-
-\textbf{Question.} Decide whether
-\(\begin{bmatrix}1&2\\2&1\end{bmatrix}\) and
-\(\begin{bmatrix}2&-1\\-1&2\end{bmatrix}\) are positive definite.
-
-\textbf{The method in plain words.} Same test for \(2\times2\): positive
-top-left entry and positive determinant.
-
-\textbf{Recipe:} \textbf{(1)} \(p_{11}\) → \textbf{(2)} \(\det\) →
-\textbf{(3)} conclude.
-
-\textbf{Full working, step by step:}
-
-\begin{enumerate}
-\tightlist
-\item
-  \textbf{\(2\times2\) test:} a symmetric
-  \(\begin{bmatrix}a&b\\b&d\end{bmatrix}\) is positive definite iff
-  \(a>0\) and \(ad-b^2>0\).
-\item
-  \textbf{First matrix \(\begin{bmatrix}1&2\\2&1\end{bmatrix}\):}
-  \[a=1>0\ ✓,\qquad\det=1\cdot1-2\cdot2=-3<0\ ✗.\] \textbf{Not positive
-  definite.} Witness: \(z=(1,-1)\) gives
-  \(\langle Kz,z\rangle=1-2-2+1=-2<0\). (Its eigenvalues are \(3\) and
-  \(-1\).)
-\item
-  \textbf{Second matrix \(\begin{bmatrix}2&-1\\-1&2\end{bmatrix}\):}
-  \[a=2>0\ ✓,\qquad\det=2\cdot2-(-1)(-1)=3>0.\] ✓ \textbf{Positive
-  definite.} (Its eigenvalues are \(1\) and \(3\).)
-\end{enumerate}
-
-\end{boxex}
-
 \begin{boxdeep}
 
 \begin{itemize}
@@ -5141,6 +5779,42 @@ to:} Lyapunov's criterion (§5.8).
 \textbf{In plain English.} Find an ``energy'' \(V=\langle KX,X\rangle\)
 that never increases along solutions. Then the solutions cannot run
 away.
+
+\textbf{The energy idea.} Imagine a ball rolling in a bowl with
+friction. Its energy is positive except at the bottom and keeps
+decreasing, so it must end up at the bottom. Lyapunov turned this into a
+test for stability that needs no eigenvalues.
+
+\textbf{For linear systems.} Try \(V(X)=X^\top KX\) with \(K\) positive
+definite. Along solutions of \(X'=AX\):
+\[\frac{d}{dt}V=X'^\top KX+X^\top KX'=X^\top(A^\top K+KA)X.\] If
+\(A^\top K+KA=-Q\) with \(Q\) positive definite, then \(V\) strictly
+decreases whenever \(X\ne0\). So \(V\to0\) and therefore \(X\to0\): the
+system is stable.
+
+\textbf{The theorem.} \(A\) is stable (all eigenvalues in
+\(\operatorname{Re}<0\)) ⟺ for some (equivalently every) positive
+definite \(Q\), the \textbf{Lyapunov equation} \(A^\top K+KA=-Q\) has a
+positive definite solution \(K\).
+
+\textbf{How to use it.}
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Guess-and-check:} try \(K=I\); then you need \(-(A^\top+A)\)
+  positive definite. Works when \(A\) is ``nearly symmetric with
+  negative diagonal''.
+\item
+  \emph{Solve:} choose \(Q=I\), write \(K\) symmetric with unknown
+  entries (\(3\) unknowns for \(2\times2\)), match entries of
+  \(A^\top K+KA=-I\), solve the linear equations, then test \(K\) with
+  leading minors.
+\end{itemize}
+
+\textbf{Boundedness version.} If \(A^\top K+KA\) is only negative
+\emph{semi}-definite, \(V\) never increases, so solutions stay bounded
+(they can't climb out of the bowl), though they might not tend to 0.
 
 \begin{boxthm}
 
@@ -5214,46 +5888,6 @@ entries of \(K\), then test it.
 
 \end{boxex}
 
-\begin{boxex}
-
-\textbf{Question.} Use Lyapunov's criterion with \(K=I\) to show that
-every solution of \(X'=AX\) is bounded, where
-\(A=\begin{bmatrix}-1&1\\0&-1\end{bmatrix}\).
-
-\textbf{The method in plain words.} With \(K=I\), check \(A^\top+A\) is
-negative definite.
-
-\textbf{Recipe:} \textbf{(1)} compute \(A^\top+A\) → \textbf{(2)} check
-negative definite → \textbf{(3)} conclude bounded solutions.
-
-\textbf{Full working, step by step:}
-
-\begin{enumerate}
-\tightlist
-\item
-  \textbf{Lyapunov with \(K=I\).} We need
-  \(Q=-(A^\top K+KA)=-(A^\top+A)\) to be positive (semi-)definite.
-  \emph{Why \(K=I\) is a good first try:} \(I\) is automatically
-  positive definite, so only \(Q\) needs checking.
-\item
-  \textbf{Write down \(A^\top\) and add:}
-  \[A^\top+A=\begin{bmatrix}-1&0\\1&-1\end{bmatrix}+\begin{bmatrix}-1&1\\0&-1\end{bmatrix}=\begin{bmatrix}-2&1\\1&-2\end{bmatrix}.\]
-\item
-  \textbf{Negate:} \[Q=\begin{bmatrix}2&-1\\-1&2\end{bmatrix}.\]
-\item
-  \textbf{\(2\times2\) test:} top-left \(2>0\) ✓, and
-  \(\det Q=2\cdot2-(-1)(-1)=3>0\) ✓. So \(Q\) is positive definite.
-\item
-  \textbf{Conclude.} With \(V=\lVert X\rVert^2\) we get
-  \(V'=-\langle QX,X\rangle\le0\), so
-  \(\lVert X(t)\rVert\le\lVert X(0)\rVert\).
-\item
-  \textbf{Answer:} every solution of \(X'=AX\) is bounded; in fact its
-  length never increases.
-\end{enumerate}
-
-\end{boxex}
-
 \begin{boxdeep}
 
 \begin{itemize}
@@ -5285,6 +5919,30 @@ to:} Sylvester's equation (§5.9).
 \hypertarget{sylvesters-equation-frames-212218}{%
 \subsection{Sylvester's equation (frames
 212--218)}\label{sylvesters-equation-frames-212218}}
+
+\textbf{The equation.} \(AY+YB=C\) (or \(=-C\)), with \(Y\) the unknown
+matrix. It is \emph{linear} in \(Y\): think of the \(n\times m\) entries
+of \(Y\) as unknowns, and you get \(nm\) linear equations. The Lyapunov
+equation is the special case \(A\to A^\top\), \(B\to A\).
+
+\textbf{When is there a unique solution?} The linear map
+\(Y\mapsto AY+YB\) has eigenvalues \(\lambda_i+\mu_j\) (eigenvalue of
+\(A\) plus eigenvalue of \(B\)). It is invertible ⟺ none of these is
+zero ⟺ \textbf{\(A\) and \(-B\) have no common eigenvalue}.
+
+\textbf{Diagonal case --- the model calculation.} If
+\(A=\operatorname{diag}(a_i)\) and \(B=\operatorname{diag}(b_j)\), the
+equation separates entry by entry: \((a_i+b_j)y_{ij}=c_{ij}\). So
+\(y_{ij}=\frac{c_{ij}}{a_i+b_j}\), and you can see directly that trouble
+happens exactly when some \(a_i+b_j=0\).
+
+\textbf{Integral formula for stable matrices.} If \(A\) and \(B\) are
+both stable, the unique solution of \(AY+YB=-C\) is
+\[Y=\int_0^\infty e^{tA}Ce^{tB}\,dt.\] Check:
+\(AY+YB=\int_0^\infty\frac{d}{dt}\big(e^{tA}Ce^{tB}\big)dt=\big[e^{tA}Ce^{tB}\big]_0^\infty=0-C\).
+The integral converges because both exponentials decay. With \(B=A\),
+\(A\to A^\top\) and \(C=Q\) this gives the Lyapunov solution
+\(K=\int_0^\infty e^{tA^\top}Qe^{tA}dt\), clearly positive definite.
 
 \textbf{Sylvester's equation} \(AY+YB=-C\) (MATLAB:
 \texttt{lyap(A,B,C)}): it is a linear system of \(n^2\) equations in
@@ -5707,9 +6365,6 @@ and covered every examinable topic.
   \textbf{§1.3} (worked example): (AE1.1(ii) type.) Draw a block diagram
   with no differentiators for \(y+4y''=2u'+7\int u\).
 \item[$\square$]
-  \textbf{§1.3} (exam-style question): Give a differentiator-free block
-  diagram for \(y'=-3y+u\).
-\item[$\square$]
   \textbf{§1.4} (worked example): Write \(y''+3y'+2y=u\) in
   \((A,B,C,D)\) form, with output \(y\) (and say what changes if the
   output is the velocity).
@@ -5723,9 +6378,6 @@ and covered every examinable topic.
 \item[$\square$]
   \textbf{§1.5} (worked example): Write \(y'''+2y''-y'+y=u\) as
   \(X'=AX+Bu\) in companion form.
-\item[$\square$]
-  \textbf{§1.5} (exam-style question): Write \(2y''+6y'+4y=u\) in
-  \((A,B,C,D)\) form.
 \item[$\square$]
   \textbf{§2.1} (proof to reproduce): \textbf{Prop 0.5 (companion
   matrix).}
@@ -5742,9 +6394,6 @@ and covered every examinable topic.
   \(\det(sI-A)\) of
   \(A=\begin{bmatrix}1&1&0\\0&2&0\\1&0&3\end{bmatrix}\), and recall the
   \(2\times2\) inverse formula.
-\item[$\square$]
-  \textbf{§2.1} (exam-style question): Find \((sI-A)^{-1}\) for
-  \(A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\).
 \item[$\square$]
   \textbf{§2.2} (worked example): (AE2.3.) For
   \(Q=[C;CA;\dots;CA^{n-1}]\) and \(R=[C^\top\ A^\top C^\top\ \cdots]\),
@@ -5769,9 +6418,6 @@ and covered every examinable topic.
   \(A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\) by diagonalisation, and
   check your answer.
 \item[$\square$]
-  \textbf{§2.4} (worked example): Find \(\exp(tJ)\) for the Jordan block
-  \(J=\begin{bmatrix}-1&1\\0&-1\end{bmatrix}\).
-\item[$\square$]
   \textbf{§2.4} (worked example): (AE3.3 style.) For
   \(A=\begin{bmatrix}1&2\\2&1\end{bmatrix}\), find an orthogonal \(U\)
   with \(U^\top AU\) diagonal, and hence \(\exp(tA)\).
@@ -5795,10 +6441,6 @@ and covered every examinable topic.
   \(A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\), \(B=(0,1)^\top\),
   \(X_0=0\) and \(u\equiv1\), and find \(y=X_1\).
 \item[$\square$]
-  \textbf{§2.5} (worked example): A system has 2 inputs, 3 states and 1
-  output. What are the shapes of \(A\), \(B\), \(C\), \(D\) and the
-  transfer function?
-\item[$\square$]
   \textbf{§2.5} (exam-style question): Solve \(x'=-2x+u\), \(x(0)=1\),
   with \(u\equiv3\), using the variation of constants formula.
 \item[$\square$]
@@ -5806,10 +6448,6 @@ and covered every examinable topic.
   \(A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\),
   \(B=\begin{bmatrix}0\\1\end{bmatrix}\), \(C=[1\ 0]\), \(D=0\), and its
   poles.
-\item[$\square$]
-  \textbf{§2.6} (worked example): Find the transfer function of the MIMO
-  system \(A=\operatorname{diag}(-1,-2)\), \(B=I_2\), \(C=[1\ 1]\),
-  \(D=0\).
 \item[$\square$]
   \textbf{§2.7} (proof to reproduce): \textbf{Prop 0.22 (realisation).}
   The strictly proper
@@ -5820,9 +6458,6 @@ and covered every examinable topic.
   \textbf{§2.7} (worked example): Find an \((A,B,C,D)\) realisation of
   (a) \(T(s)=\frac{2s^2+s+4}{s^3+2s^2+3s+1}\) and (b) the proper
   function \(T=\frac{s^2+1}{s^2+3s+2}\).
-\item[$\square$]
-  \textbf{§2.7} (worked example): Find an \((A,B,C,D)\) realisation of
-  \(T=\frac{2s^2+3}{s^2+2s+5}\).
 \item[$\square$]
   \textbf{§3.2} (worked example): (AE3.1 style.) Compute
   \(\mathcal L(\cos2\omega t)\) from the definition, and deduce
@@ -5848,9 +6483,6 @@ and covered every examinable topic.
   \textbf{§3.3} (worked example): Solve the integral equation
   \(y(t)=t+\int_0^t\sin(t-u)\,y(u)\,du\) (and recall the notes' frame
   105 example).
-\item[$\square$]
-  \textbf{§3.3} (worked example): Compute the convolutions
-  \(e^t*e^{2t}\) and \(1*1\), and check them with Laplace transforms.
 \item[$\square$]
   \textbf{§3.4} (worked example): Solve \(y''+3y'+2y=e^{-3t}\) with
   \(y(0)=1\), \(y'(0)=0\), using Laplace transforms.
@@ -5932,13 +6564,6 @@ and covered every examinable topic.
   \textbf{§5.3} (worked example): Find a PI controller \(K=a+\frac bs\)
   that stabilises \(G=\frac1{s-2}\).
 \item[$\square$]
-  \textbf{§5.3} (exam-style question): For \(G=\frac1{s(s+2)}\) and a
-  proportional controller \(K=k\), for which \(k\) is the closed loop
-  stable?
-\item[$\square$]
-  \textbf{§5.4} (worked example): Use the Euclidean algorithm to find
-  the hcf of \(P=s^2+3s+2\) and \(Q=s+3\), and write it as \(MP+NQ\).
-\item[$\square$]
   \textbf{§5.4} (worked example): Find the hcf of (a) \(P=s^2+3s+2\) and
   \(Q=s^2+s\), and (b) \(P=s^2+1\) and \(Q=s+1\), giving a Bezout
   identity where it is 1.
@@ -5967,10 +6592,6 @@ and covered every examinable topic.
   definite? (And prove the AE3.4 facts about positive definite
   matrices.)
 \item[$\square$]
-  \textbf{§5.7} (worked example): Decide whether
-  \(\begin{bmatrix}1&2\\2&1\end{bmatrix}\) and
-  \(\begin{bmatrix}2&-1\\-1&2\end{bmatrix}\) are positive definite.
-\item[$\square$]
   \textbf{§5.8} (proof to reproduce): \textbf{Lyapunov's criterion (Thm
   0.55).} If there is a positive definite \(K\) with \(Q=-(A'K+KA)\)
   positive definite, then every solution of \(X'=AX\) is
@@ -5980,10 +6601,6 @@ and covered every examinable topic.
   \(A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\), solve the Lyapunov
   equation \(A^\top K+KA=-I\), and use the result to show that all
   solutions of \(X'=AX\) are bounded.
-\item[$\square$]
-  \textbf{§5.8} (worked example): Use Lyapunov's criterion with \(K=I\)
-  to show that every solution of \(X'=AX\) is bounded, where
-  \(A=\begin{bmatrix}-1&1\\0&-1\end{bmatrix}\).
 \item[$\square$]
   \textbf{§5.9} (worked example): Solve Sylvester's equation
   \(AY+YB=-C\) for \(A=\operatorname{diag}(1,2)\) and
