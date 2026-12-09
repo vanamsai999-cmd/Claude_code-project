@@ -89,6 +89,9 @@
 \newunicodechar{∩}{\ensuremath{\cap}}
 \newunicodechar{☐}{\ensuremath{\square}}
 \newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+
+\newunicodechar{⊂}{\ensuremath{\subset}}
+\newunicodechar{⟷}{\ensuremath{\longleftrightarrow}}
 \newunicodechar{′}{\ensuremath{'}}
 \newunicodechar{✗}{\ensuremath{\times}}
 \newunicodechar{⊆}{\ensuremath{\subseteq}}
@@ -103,6 +106,8 @@
 \mkbox{boxtpl}{teal}{Template}{}
 \mkbox{boxnut}{magenta}{This chapter in a nutshell}{}
 \mkbox{boxlink}{brown}{How this connects}{}
+\mkbox{boxdeep}{violet}{Understanding it more deeply}{}
+\mkbox{boxlesson}{teal}{Lesson: the ideas explained}{}
 \ifLuaTeX
   \usepackage{selnolig}  % disable illegal ligatures
 \fi
@@ -167,14 +172,13 @@ Fri 11 Dec & 09:30--\textbf{17:00} & Linear Systems Ch 5 · Cryptography
 Ch 5 (finish at 5pm) \\
 Sat 12 Dec & 11:00--21:30 & Cryptography Ch 6 and Ch 7 · Metric Spaces
 §8 and §9 \\
-Sun 13 Dec & 09:30--21:30 & Metric Spaces §10 and §11 · \textbf{all
-three mocks} · marking · final self-test \\
+Sun 13 Dec & 09:30--\textbf{13:25} & Metric Spaces §10 and §11 (all
+content finished) \\
 \end{longtable}
 
 \textbf{Order:} every module goes in chapter order. Metric Spaces: §1 →
 §4 → §5 → §6 → §7 → §8 → §9 → §10 → §11. Cryptography: Ch 2 → Ch 7.
-Linear Systems: Ch 2 → Ch 5. Each mock comes only after its module is
-finished.
+Linear Systems: Ch 2 → Ch 5.
 
 \textbf{Already covered on Mon 30 Nov and Tue 1 Dec:} Metric Spaces §0,
 §2, §3; Cryptography Ch 1; Linear Systems Ch 1 and Ch 2 part 1 (frames
@@ -194,8 +198,8 @@ minutes between sessions. Take a 5-minute break every 50 minutes inside
 long sessions.
 
 \textbf{Time budget:} Metric Spaces ≈ 19 h (including the new Sections
-7--11) · Cryptography ≈ 14 h · Linear Systems ≈ 13 h · mocks, marking
-and review ≈ 8 h.
+7--11) · Cryptography ≈ 14 h · Linear Systems ≈ 13 h. \textbf{No mocks:}
+the plan covers content only.
 
 \begin{boxtip}
 
@@ -204,7 +208,7 @@ plain-English summary and the definitions. (2) \textbf{Main block:} work
 through every result and worked example with a pen, covering the
 solution first; for proofs, close the guide and rewrite them. (3)
 \textbf{Last 15--20 min:} do the exam-style question without looking,
-mark it, and add any errors to your weak-spots list (used on Sunday).
+mark it, and add any errors to your weak-spots list.
 
 \end{boxtip}
 
@@ -416,9 +420,9 @@ convergence, open- and closed-set systems, Theorems 1--3 (nbds ⟺ open
 sets); Exercises 9.2, 9.5 \\
 \end{longtable}
 
-\hypertarget{sunday-13-december-09302130}{%
+\hypertarget{sunday-13-december-09301325}{%
 \subsection{Sunday 13 December
-(09:30--21:30)}\label{sunday-13-december-09302130}}
+(09:30--13:25)}\label{sunday-13-december-09301325}}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1262}}
@@ -444,20 +448,9 @@ topology, first/second countability, Urysohn (statement) \\
 small topologies and Sierpiński space, Hausdorff ⇒ T1 (proof), cofinite
 space is T1 not Hausdorff, pseudometrisable: Hausdorff ⟺ T1 ⟺
 metrisable \\
-13:25--14:05 & \emph{Lunch} & \\
-14:05--16:05 & \textbf{MATH6310 timed} & \textbf{Mock exam} Q1--Q6 at
-the end of the 6310 guide (Q6 covers Sections 7--11), closed book, ≈2
-h \\
-16:15--18:15 & \textbf{MATH6321 timed} & One question per exam block (Ch
-1, Ch 2--3, Ch 4, Ch 5--6, Ch 7) from the guide, calculator allowed, ≈2
-h \\
-18:15--18:55 & \emph{Dinner} & \\
-18:55--20:10 & \textbf{MATH6342 timed} & \textbf{Mock exam} Q1--Q5 at
-the end of the 6342 guide (≈1 h 15) \\
-20:20--21:30 & \textbf{Marking + final self-test} & Mark all three mocks
-against the model answers, add errors to your weak-spots list, then work
-through the weak spots and the final self-test in each guide \\
 \end{longtable}
+
+That completes every section of all three guides.
 
 \hypertarget{coverage-checklist}{%
 \section{Coverage checklist}\label{coverage-checklist}}
@@ -486,8 +479,6 @@ through the weak spots and the final self-test in each guide \\
   §10 Topology basics (Sun 13)
 \item[$\square$]
   §11 Topological separation (Sun 13)
-\item[$\square$]
-  Mock exam Q1--Q6 (Sun 13)
 \end{itemize}
 
 \textbf{MATH6321 Mathematical Cryptography}
@@ -504,8 +495,6 @@ through the weak spots and the final self-test in each guide \\
   Ch 5 Factorisation (Fri 11) · Ch 6 Discrete logs (Sat 12)
 \item[$\square$]
   Ch 7 Post-quantum (Sat 12)
-\item[$\square$]
-  Timed five-question paper (Sun 13)
 \end{itemize}
 
 \textbf{MATH6342 Linear Systems}
@@ -522,8 +511,6 @@ through the weak spots and the final self-test in each guide \\
   Ch 4 Frequency response and stability (Thu 10)
 \item[$\square$]
   Ch 5 Feedback control (Fri 11)
-\item[$\square$]
-  Mock exam (Sun 13)
 \end{itemize}
 
 \end{document}
