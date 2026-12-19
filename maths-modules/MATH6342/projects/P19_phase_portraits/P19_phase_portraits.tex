@@ -1,0 +1,175 @@
+% =====================================================================
+%  MATH6342 Linear Systems 2026/27 -- Project P19: Phase portraits
+%  SKELETON ONLY: headings, layout and prompts. All maths and prose
+%  are to be written by the student. Delete every \todo{} before submitting.
+%  Limit: 8 sides of A4 including figures, code and bibliography.
+%  Deadline: 14:00 Wednesday 20 January 2027 (single PDF on Moodle).
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+% ---- prompts (remove before submission) -----------------------------
+\DeclareRobustCommand{\todo}[1]{\textcolor{red!70!black}{\textbf{[TODO]} #1}}
+
+% ---- figure placeholder: works before the image file exists ----------
+% Usage: \portrait{figures/saddle.pdf}{caption}{label}
+\newcommand{\portrait}[3]{%
+  \begin{subfigure}[t]{0.48\textwidth}\centering
+    \IfFileExists{#1}{\includegraphics[width=\linewidth]{#1}}%
+      {\fbox{\parbox[c][0.6\linewidth][c]{0.9\linewidth}{\centering\small missing: \texttt{\detokenize{#1}}}}}%
+    \caption{#2}\label{#3}
+  \end{subfigure}}
+
+% ---- notation ---------------------------------------------------------
+\newcommand{\tr}{\operatorname{trace}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}[section]
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+\newtheorem{example}[proposition]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,frame=single,breaklines=true}
+
+\title{Phase Portraits of Planar Linear Systems \texorpdfstring{$\dfrac{dX}{dt}=AX$}{dX/dt = AX}}
+\author{Sai Vanam\\ MATH6342 Linear Systems, Project P19}
+\date{January 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\todo{4--6 sentences, written last: what system is studied, how $\det A$ and
+$\tr A$ (equivalently the eigenvalues) determine the portrait, what methods
+(eigenvectors, $\exp(tA)$, MATLAB plots) are used, and the main conclusion.}
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}
+% Marking criterion 1: description of problem and context
+\todo{State the system $\dfrac{dX}{dt}=AX$ with $X=\begin{bmatrix}x\\y\end{bmatrix}$,
+$A=\begin{bmatrix}a&b\\c&d\end{bmatrix}$ real. Define a phase portrait.
+Say why it matters in linear systems (stability of the unforced state equation
+$\dot x = Ax + Bu$ with $u=0$; link to lecture Chapter~2).}
+\todo{Say what the report does, section by section. Mention that the source's notation
+(``characteristic values'') differs from the lectures (eigenvalues).}
+
+% =====================================================================
+\section{Preliminaries}
+\subsection{Eigenvalues, trace and determinant}
+\todo{Derive the characteristic polynomial of $A$ in terms of $\tr A$ and $\det A$.
+Express the sum and product of the eigenvalues; introduce the discriminant.}
+
+\subsection{Solution by eigenvectors and the matrix exponential}
+\todo{Recall $X(t)=\exp(tA)X(0)$ (cite the lecture notes). Treat the cases:
+distinct real eigenvalues; a complex conjugate pair; a repeated eigenvalue
+(diagonalisable or not). Give the general solution in each case.}
+
+% =====================================================================
+\section{Classification of the phase portraits}
+% Marking criterion 2: mathematical solution -- parts (i) and (ii)
+\subsection{The traditional cases (a)--(d)}
+\todo{Part (i): for each of (a)--(d) say what it means for the eigenvalues.
+Check carefully whether the stated stability labels in (c) and (d) are correct;
+if not, say so and justify the correction.}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Case & Condition on $\det A$, $\tr A$ & Eigenvalues & Portrait & Figure \\
+\midrule
+(a) & & & & \\
+(b) & & & & \\
+(c) & & & & \\
+(d) & & & & \\
+\multicolumn{5}{@{}l}{\todo{rows for the cases (a)--(d) do not cover}}\\
+\bottomrule
+\end{tabular}
+\caption{Classification of $\dfrac{dX}{dt}=AX$. \todo{fill in}}
+\label{tab:classification}
+\end{table}
+
+\subsection{Behaviour for large $t$}
+\todo{Part (ii): using eigenvectors, describe $X(t)$ as $t\to\infty$ (and $t\to-\infty$)
+in each case: which direction trajectories approach, tangency to the slow eigenvector, etc.
+State results precisely; prove the key ones.}
+
+\subsection{Cases not covered by (a)--(d)}
+\todo{Going beyond the outline: what extra cases appear, and what distinguishes them?}
+
+% =====================================================================
+\section{Examples and phase portraits}
+% Part (iii): compare matrices with portraits
+\todo{For each case choose a specific matrix $A$, state it, compute its eigenvalues and
+eigenvectors by hand, then show the MATLAB portrait. Give every parameter value so the
+marker can reproduce the plot (axis range, grid, initial conditions, time span).
+Compare with the portraits in Conrad, Section~8.1.}
+
+\begin{figure}[htbp]
+\centering
+\portrait{figures/case_a.pdf}{Case (a): $A=\cdots$}{fig:a}\hfill
+\portrait{figures/case_b.pdf}{Case (b): $A=\cdots$}{fig:b}\\[2mm]
+\portrait{figures/case_c.pdf}{Case (c): $A=\cdots$}{fig:c}\hfill
+\portrait{figures/case_d.pdf}{Case (d): $A=\cdots$}{fig:d}
+\caption{Phase portraits. \todo{say what each panel shows and what conclusion you draw}}
+\label{fig:portraits}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\portrait{figures/extra_1.pdf}{\todo{extra case}}{fig:e1}\hfill
+\portrait{figures/extra_2.pdf}{\todo{extra case}}{fig:e2}
+\caption{\todo{further cases}}
+\label{fig:extra}
+\end{figure}
+
+\todo{Discuss each figure in the text: point to the features (eigenvector lines,
+direction of flow, spiralling) and tie them to Section~3.}
+
+% =====================================================================
+\section{Discussion}
+% Marking criterion 3: presentation and conclusions
+\todo{Summarise the classification, e.g.\ as a picture of the $(\tr A,\det A)$ plane
+showing the regions. Relate to stability in the lecture notes' sense. Comment on what
+happens on the boundaries between regions.}
+
+% =====================================================================
+\section{Overall summary}
+% Marking criterion 4
+\todo{Does the work solve the stated problem? What goes beyond the outline?
+Any limitations?}
+
+% =====================================================================
+\begin{thebibliography}{9}
+\bibitem{conrad}
+B.P.~Conrad, \emph{Differential Equations: A Systems Approach},
+Prentice-Hall, 2003, Section~8.1.
+\bibitem{blower}
+G.~Blower, \emph{MATH6342 Linear Systems}, lecture notes and slides,
+Lancaster University, 2026/27.
+\bibitem{blowerbook}
+G.~Blower, \emph{Linear Systems}, Springer Mathematical Engineering, 2022.
+\todo{add any other sources you use, e.g.\ MATLAB documentation}
+\end{thebibliography}
+
+% =====================================================================
+\appendix
+\section{MATLAB code}
+\todo{Paste your script (or a screenshot of the live script). Keep it short and commented.}
+\begin{lstlisting}[language=Matlab]
+% your code here
+\end{lstlisting}
+
+\end{document}
