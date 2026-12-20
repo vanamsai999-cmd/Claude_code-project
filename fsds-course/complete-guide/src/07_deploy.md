@@ -1,19 +1,59 @@
-# Part 7: From notebook to product: saving, APIs, apps, Docker, Git
+# Part 7: From notebook to product: saving, APIs, apps, Docker and Git
 
-The course goes from model to pickle, then to a Flask or FastAPI endpoint, then a Streamlit UI, then a Docker image, then the cloud, using the California housing model.
+The course's path: train a model → **pickle** it → serve it through a **Flask** or **FastAPI** endpoint → give it a **Streamlit** UI → package it with **Docker** → deploy to the cloud, using the California housing model.
+
+::: terms
+**Key terms for Part 7**
+
+| Term | Meaning |
+|---|---|
+| **Deployment** | Making a trained model available for others or other systems to use (through an app or an API). |
+| **Serialisation (pickling)** | Saving a Python object (such as a fitted model) to a file so it can be loaded again later. `pickle` and `joblib` do this. |
+| **API** | Application Programming Interface: a defined way for programs to talk to each other. A web API receives HTTP requests and returns responses (usually JSON). |
+| **Endpoint / route** | One URL path of an API that does one job, e.g. `/predict`. |
+| **HTTP methods** | `GET` (fetch something), `POST` (send data to be processed: used for predictions), `PUT`, `DELETE`. |
+| **JSON** | JavaScript Object Notation: the standard text format for API data, e.g. `{"MedInc": 8.3}`. Equivalent to Python dicts and lists. |
+| **Request / response** | What the client sends / what the server sends back (with a status code: 200 OK, 404 Not Found, 422 Invalid Input, 500 Server Error). |
+| **Server / client** | The program that listens and answers / the program that asks (a browser, Postman, another app). |
+| **Port** | A numbered "door" on a machine that a server listens on (Flask 5000, FastAPI 8000, Streamlit 8501). |
+| **localhost** | Your own machine (127.0.0.1). |
+| **Flask / FastAPI** | Python web frameworks for building APIs and web pages. FastAPI adds automatic validation and docs. |
+| **Pydantic** | A library that defines data schemas with types and validates incoming data against them. |
+| **Uvicorn** | The fast server that runs FastAPI apps (an ASGI server). |
+| **Streamlit** | A library that turns a Python script into an interactive web app, with no HTML or JavaScript. |
+| **Docker image / container** | A packaged, read-only template containing the code, Python, the libraries and the settings / a running instance of an image. |
+| **Dockerfile** | The recipe (a text file of instructions) for building an image. |
+| **Registry** | Where images are stored and shared (Docker Hub, Azure Container Registry). |
+| **Git / GitHub** | Version control: tracks every change to your files / the website that hosts Git repositories for collaboration. |
+| **Repository (repo)** | A project folder tracked by Git, including its full history. |
+| **Commit / branch / merge / pull request** | A saved snapshot / an independent line of work / combining branches / a request to review and merge a branch. |
+| **MLOps** | DevOps practices for ML: tracking, versioning, automated deployment, monitoring and retraining. |
+| **Environment variable / `.env`** | Settings stored outside the code (API keys); `.env` is a file of them, loaded with `python-dotenv`. Never commit it. |
+:::
 
 ## 7.1 Saving the model *and* its preprocessing
 
 ```python
 import joblib
 from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LinearRegression
 pipe = Pipeline([("scaler", StandardScaler()), ("model", LinearRegression())]).fit(X_train, y_train)
-joblib.dump(pipe, "california.joblib")      # saves scaler + model together
+joblib.dump(pipe, "california.joblib")
 pipe = joblib.load("california.joblib")
-pipe.predict(new_df[X_train.columns])       # same column order as in training
+pipe.predict(new_df[X_train.columns])
 ```
 
-> If you pickle only the model and forget the scaler, the API receives raw inputs and returns nonsense. (The course's real-time example predicted −1113 for that reason.) Saving the **whole pipeline** avoids this.
+**Line by line**
+
+- `Pipeline([...]).fit(X_train, y_train)` bundles the scaler and the model, and fits both on the training data.
+- `joblib.dump(obj, "file.joblib")` serialises the whole fitted pipeline to disk. joblib is preferred to pickle for objects holding big NumPy arrays (it is faster and the files are smaller). `pickle.dump(obj, open("f.pkl", "wb"))` also works (`"wb"` means write binary).
+- `joblib.load(...)` brings it back, ready to predict, in any later script or server. **Load with the same library versions** (record them in `requirements.txt`); a model pickled with one scikit-learn version may not load in another.
+- `new_df[X_train.columns]` selects the columns **in exactly the training order**. The model only sees a matrix, so a swapped column silently gives garbage.
+
+> **Why save the pipeline, not just the model.** If you pickle only the model, the API receives raw inputs but the model expects scaled ones, and you get nonsense predictions. (The course's real-time example predicted −1113 for this reason.) Saving the **whole pipeline** keeps preprocessing and model together.
+
+> **Security:** never `pickle.load` or `joblib.load` a file from an untrusted source. Unpickling can run arbitrary code.
 
 ## 7.2 Flask (from the course's `Flask/ex1–5.py`)
 
@@ -25,11 +65,11 @@ pipe = joblib.load("california.joblib")
 
 @app.route("/")
 def home():
-    return render_template("index.html")            # a form in templates/index.html
+    return render_template("index.html")
 
 @app.route("/predict", methods=["POST"])
 def predict():
-    data = request.get_json()                       # {"MedInc": 8.3, "HouseAge": 41, ...}
+    data = request.get_json()
     X = pd.DataFrame([data])
     return jsonify({"prediction": float(pipe.predict(X)[0])})
 
@@ -37,11 +77,31 @@ if __name__ == "__main__":
     app.run(debug=True, port=5000)
 ```
 
-Test it with Postman, or with `curl -X POST localhost:5000/predict -H "Content-Type: application/json" -d '{...}'`.
+**Line by line**
+
+- `app = Flask(__name__)` creates the web application. `__name__` tells Flask where to find the `templates/` and `static/` folders.
+- `pipe = joblib.load(...)` loads the model **once, at start-up**, not on every request (which would be slow).
+- `@app.route("/")` is a **decorator**: it registers the function below it as the handler for the URL path `/` (the home page).
+- `render_template("index.html")` returns an HTML page from the `templates/` folder (e.g. a form with input boxes).
+- `@app.route("/predict", methods=["POST"])`: this endpoint only accepts **POST** requests (the client sends data in the request body).
+- `request.get_json()` parses the JSON body into a Python dict, e.g. `{"MedInc": 8.3, "HouseAge": 41, ...}`.
+- `pd.DataFrame([data])` turns one dict into a one-row DataFrame (the list brackets make it a row). The column names come from the keys.
+- `pipe.predict(X)[0]` gives the first (only) prediction. `float(...)` converts it from a NumPy float, which JSON can't serialise, to a Python float.
+- `jsonify({...})` returns a JSON response with the correct content type.
+- `if __name__ == "__main__":` runs only when the file is executed directly (`python app.py`), not when imported. `debug=True` gives auto-reload and helpful error pages, **for development only**.
+
+**Testing it:**
+
+```bash
+curl -X POST http://localhost:5000/predict -H "Content-Type: application/json" \
+     -d '{"MedInc": 8.3, "HouseAge": 41, "AveRooms": 6.98, "AveBedrms": 1.02, "Population": 322, "AveOccup": 2.55, "Latitude": 37.88, "Longitude": -122.23}'
+```
+
+`curl` sends an HTTP request from the terminal. `-X POST` sets the method, `-H` adds a header saying the body is JSON, and `-d` is the data (body). Postman does the same with a GUI.
 
 ## 7.3 FastAPI (the course's Docker app uses this)
 
-FastAPI is faster than Flask, validates the request body automatically with **Pydantic**, and generates interactive docs at `/docs`.
+FastAPI is faster than Flask, **validates the input automatically** (wrong types get a clear 422 error), and generates **interactive documentation** at `/docs` where you can try the API in a browser.
 
 ```python
 from fastapi import FastAPI
@@ -59,9 +119,16 @@ class House(BaseModel):
 def predict(h: House):
     X = pd.DataFrame([h.model_dump()])
     return {"median_value_usd": round(float(pipe.predict(X)[0]) * 100_000, 0)}
-
-# Run with: uvicorn california_app:app --reload --port 8000   -> open http://localhost:8000/docs
 ```
+
+**Line by line**
+
+- `class House(BaseModel):` defines a **Pydantic schema**: the exact fields and types the API expects. If a client sends `"MedInc": "abc"` or forgets a field, FastAPI automatically rejects the request with a 422 error explaining what's wrong.
+- `@app.post("/predict")` registers a POST endpoint (shorthand for a route with `methods=["POST"]`).
+- `def predict(h: House):`: the **type hint** `House` tells FastAPI to parse and validate the JSON body into a `House` object.
+- `h.model_dump()` turns the validated object back into a dict (called `.dict()` in Pydantic v1).
+- The returned dict is converted to JSON automatically. The target is in units of \$100,000, hence `* 100_000`.
+- **Run it** with `uvicorn california_app:app --reload --port 8000`: `california_app` is the file name (without `.py`), `app` is the variable name, and `--reload` restarts on code changes. Then open `http://localhost:8000/docs`.
 
 ## 7.4 Streamlit (a UI with no HTML)
 
@@ -71,264 +138,113 @@ pipe = joblib.load("california.joblib")
 st.title("California House Price Predictor")
 inc = st.slider("Median income (×$10k)", 0.5, 15.0, 3.5)
 age = st.number_input("House age", 1, 52, 20)
-# ... the other inputs ...
 if st.button("Predict"):
     X = pd.DataFrame([{"MedInc": inc, "HouseAge": age, ...}])
     st.metric("Predicted value", f"${pipe.predict(X)[0]*100_000:,.0f}")
-uploaded = st.file_uploader("Or upload a CSV")      # batch predictions
-# Run with: streamlit run streamlit_app.py
+uploaded = st.file_uploader("Or upload a CSV")
+if uploaded is not None:
+    batch = pd.read_csv(uploaded); batch["prediction"] = pipe.predict(batch)
+    st.dataframe(batch); st.download_button("Download", batch.to_csv(index=False), "preds.csv")
 ```
+
+**Line by line**
+
+- Streamlit **reruns the whole script from top to bottom** every time the user changes a widget. That keeps the code simple: it reads like a normal script.
+- `st.title(...)` shows a page title.
+- `st.slider(label, min, max, default)` shows a slider and **returns its current value** into `inc`.
+- `st.number_input(label, min, max, default)` is a numeric box.
+- `if st.button("Predict"):` is True only on the run triggered by the click.
+- `st.metric(label, value)` shows a big KPI-style number. `f"${x:,.0f}"` formats with thousands separators and 0 decimals, e.g. `$412,345`.
+- `st.file_uploader` lets the user upload a CSV. It returns a file object, or `None` before any upload.
+- `st.dataframe(...)` shows an interactive table. `st.download_button` lets the user download the predictions.
+- **Run it** with `streamlit run streamlit_app.py`; it opens at `localhost:8501`. To share it for free, deploy on Streamlit Community Cloud from a GitHub repo.
+- Tip: wrap the model loading in a function decorated with `@st.cache_resource`, so it isn't reloaded on every rerun.
 
 ## 7.5 Docker (the course's `DOCKER Setup`)
 
-A **container** packages the code, Python and its libraries so the app runs identically everywhere. An **image** is the recipe; a **container** is a running instance of it.
+**Why Docker?** "It works on my machine" isn't good enough. A container packages your code **together with** the exact Python version, libraries and settings, so it runs identically on a laptop, a server or the cloud.
 
 ```dockerfile
-FROM python:3.11-slim            # base image
+FROM python:3.11-slim
 WORKDIR /app
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt   # copy requirements first -> layer caching
+RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 EXPOSE 8000
 CMD ["uvicorn", "california_app:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
 
+**Line by line**
+
+- `FROM python:3.11-slim` starts from an official base image that already has Python 3.11 on a minimal Linux. ("slim" means smaller.)
+- `WORKDIR /app` sets the working folder inside the container. Later commands run there.
+- `COPY requirements.txt .` copies the dependency list into the container first. **Why first?** Docker caches each step as a *layer*. If only your code changes, the slow `pip install` layer is reused, so rebuilds take seconds.
+- `RUN pip install --no-cache-dir -r requirements.txt` installs the libraries at **build** time. `--no-cache-dir` keeps the image smaller.
+- `COPY . .` copies the rest of the project (the code and the `.joblib`/`.pkl` model). A `.dockerignore` file excludes data, `.env` and `.git`.
+- `EXPOSE 8000` documents that the app listens on port 8000.
+- `CMD [...]` is the command run when a container **starts**. `--host 0.0.0.0` is essential: it accepts connections from outside the container. (`127.0.0.1` would only be reachable from inside it.)
+
 ```bash
 docker build -t california-api .
-docker run -p 8000:8000 california-api          # host port : container port
-docker ps; docker logs <id>; docker stop <id>
-docker tag california-api <user>/california-api:1.0 && docker push <user>/california-api:1.0
+docker run -p 8000:8000 california-api
+docker ps; docker logs <container_id>; docker stop <container_id>
+docker tag california-api <dockerhub_user>/california-api:1.0
+docker push <dockerhub_user>/california-api:1.0
 ```
 
-From there, deploy to Azure App Service or Container Apps, AWS ECS or App Runner, or Google Cloud Run. The course's RAG project uses an Azure pipeline.
+**Line by line**
+
+- `docker build -t california-api .` builds an image from the Dockerfile in the current folder (`.`) and **tags** (names) it.
+- `docker run -p 8000:8000 california-api` starts a container. `-p host:container` maps your machine's port 8000 to the container's port 8000, so `localhost:8000/docs` works. Add `-d` to run it in the background.
+- `docker ps` lists running containers; `docker logs` shows their output (for debugging); `docker stop` stops one.
+- `docker tag` / `docker push` give the image a registry name with a version, then upload it, so a cloud service can pull and run it: Azure App Service or Container Apps, AWS App Runner or ECS, Google Cloud Run. The course's RAG project uses an **Azure** pipeline.
 
 ## 7.6 Git and GitHub (from the course's `Git actions.txt`)
 
 ```bash
-git clone <repo-url>              # copy a repository
-git branch -a                     # list local + remote branches
-git checkout -b dev               # create and switch to the dev branch
-git add . && git commit -m "Add EDA notebook"
-git push -u origin dev            # publish the branch
-git pull origin main              # fetch + merge the latest main
-git merge dev                     # (on main) bring dev's work in
+git clone https://github.com/<user>/<repo>.git
+git branch -a
+git checkout -b dev
+git add .
+git commit -m "Add EDA notebook"
+git push -u origin dev
+git pull origin main
+git checkout main && git merge dev
 git log --oneline; git status; git diff
 ```
 
-Typical workflow: work on a feature branch, push it, open a pull request, have it reviewed, merge into main. Use **`.gitignore`** for data files, `.env` secrets and `__pycache__`. **Never commit API keys**: put them in `.env` and load them with `python-dotenv`, as the Gen AI notebooks do.
-
-## 7.7 MLOps in one paragraph
-
-Production ML is more than a model. It also needs:
-
-- **Experiment tracking** (MLflow: parameters, metrics, artifacts).
-- **Reproducibility** (pinned `requirements.txt`, random seeds, data versioning with DVC).
-- **CI/CD** (GitHub Actions running tests and building the image).
-- **Monitoring** (data drift, prediction drift, latency).
-- **Retraining** when performance decays.
-
-
-
-# Part 8: Deep learning
-
-## 8.1 The artificial neuron and the ANN
-
-A neuron computes a weighted sum plus a bias, then applies an **activation**: $a = g(z)$, where $z = w^Tx + b$. Without a non-linear $g$, any stack of layers collapses to a single linear model.
-
-A network has an **input layer** (the features; no parameters), one or more **hidden layers**, and an **output layer** (1 sigmoid neuron for binary classification, $K$ softmax neurons for multiclass, 1 linear neuron for regression).
-
-### Counting parameters (the class's 3–2–1 network)
-
-A dense layer has $(\text{inputs} \times \text{neurons}) + \text{neurons}$ parameters (weights + biases).
-
-- Hidden layer: $3 \times 2 + 2 = 8$.
-- Output layer: $2 \times 1 + 1 = 3$.
-- **Total: 11**.
-
-*A larger example:* Fashion-MNIST with input 784, then Dense(128), Dense(64), Dense(10):
-
-- $784 \times 128 + 128 = 100{,}480$
-- $128 \times 64 + 64 = 8{,}256$
-- $64 \times 10 + 10 = 650$
-- **Total: 109,386**.
-
-### Forward propagation and backpropagation (a fully worked example)
-
-The network is 2–2–1 with sigmoid activations everywhere. The input is $x = (1, 2)$ and the target is $y = 1$. The weights are
-
-$$W_1 = \begin{pmatrix} 0.1 & 0.3 \\ 0.2 & 0.4 \end{pmatrix}, \qquad W_2 = (0.5, 0.6),$$
-
-with all biases 0 and learning rate $\eta = 0.5$.
-
-**Forward pass.**
-
-1. Hidden pre-activations:
-   - $z_{1} = 1(0.1) + 2(0.2) = 0.5$
-   - $z_{2} = 1(0.3) + 2(0.4) = 1.1$
-2. Hidden activations: $h = \sigma(z) = (0.6225,\ 0.7503)$.
-3. Output: $z_o = 0.5(0.6225) + 0.6(0.7503) = 0.7614$, so $\hat y = \sigma(0.7614) = 0.6817$.
-4. Loss (BCE): $L = -\ln 0.6817 = 0.383$.
-
-**Backward pass (the chain rule).**
-
-1. For sigmoid with BCE, $\dfrac{\partial L}{\partial z_o} = \hat y - y = -0.3183$. (The sigmoid derivative cancels neatly.)
-2. Output weights: $\dfrac{\partial L}{\partial W_2} = (\hat y - y)\,h = (-0.1982,\ -0.2388)$.
-3. Back into the hidden layer:
-$$\frac{\partial L}{\partial z_h} = (\hat y - y)\,W_2 \odot h(1-h) = -0.3183 \times (0.5, 0.6) \odot (0.2350, 0.1874) = (-0.0374,\ -0.0358).$$
-4. Hidden weights: $\dfrac{\partial L}{\partial W_1} = x\,(\partial L/\partial z_h)^T = \begin{pmatrix} -0.0374 & -0.0358 \\ -0.0748 & -0.0716 \end{pmatrix}$.
-
-**Update** ($w \leftarrow w - \eta\,\nabla$):
-
-- $W_2 = (0.5 + 0.0991,\ 0.6 + 0.1194) = (0.599,\ 0.719)$.
-- $W_1 = \begin{pmatrix} 0.119 & 0.318 \\ 0.237 & 0.436 \end{pmatrix}$.
-
-Every weight moved in the direction that pushes $\hat y$ towards 1. One forward plus one backward pass over the whole dataset is an **epoch**.
-
-## 8.2 Activation functions and the vanishing-gradient problem
-
-| Activation | Formula | Range | Derivative | Use |
-|---|---|---|---|---|
-| Sigmoid | $\frac{1}{1+e^{-z}}$ | (0, 1) | $\sigma(1-\sigma) \le 0.25$ | binary output |
-| Tanh | $\frac{e^z - e^{-z}}{e^z + e^{-z}}$ | (−1, 1) | $1 - \tanh^2 \le 1$ | RNNs, zero-centred |
-| **ReLU** | $\max(0, z)$ | [0, ∞) | 0 or 1 | **default for hidden layers** |
-| Leaky ReLU | $\max(0.01z, z)$ | ℝ | 0.01 or 1 | fixes "dead ReLU" |
-| Softmax | $\frac{e^{z_k}}{\sum_j e^{z_j}}$ | probabilities summing to 1 | – | multiclass output |
-
-**Vanishing gradients.** Backprop multiplies one derivative per layer. With sigmoid, each factor is at most 0.25, so after 10 layers the gradient is at most $0.25^{10} \approx 10^{-6}$ and the early layers stop learning. **Exploding gradients** are the opposite: factors above 1 blow up. Fixes:
-
-- ReLU-family activations.
-- Good weight initialisation: **He** for ReLU ($\text{Var} = 2/n_{in}$), **Xavier/Glorot** for tanh/sigmoid.
-- Batch normalisation.
-- Residual (skip) connections.
-- Gradient clipping (for exploding gradients).
-- LSTM/GRU for sequences.
-
-## 8.3 Gradient descent variants and optimisers
-
-| Variant | Gradient computed on | Pros / cons |
-|---|---|---|
-| Batch GD | all $n$ rows | stable but slow; heavy on memory |
-| Stochastic GD | 1 row | fast, noisy (the noise can escape local minima) |
-| **Mini-batch GD** | a batch of 32–256 rows | the standard compromise; uses the GPU well |
-
-*Example:* with 60,000 images and batch size 32, there are $\lceil 60000/32\rceil = 1875$ weight updates (iterations) per epoch.
-
-**Optimisers** (which find good minima faster):
-
-- **Momentum:** $v \leftarrow \beta v + \nabla$, then $w \leftarrow w - \eta v$ (with $\beta \approx 0.9$). It accelerates along consistent directions and damps zig-zags.
-- **AdaGrad:** a per-parameter learning rate $\eta/\sqrt{\sum g^2}$. Good for sparse features, but the learning rate decays to zero.
-- **RMSProp:** like AdaGrad, but uses an *exponential moving average* $s \leftarrow \beta s + (1-\beta)g^2$, so the rate doesn't die.
-- **Adam** = momentum + RMSProp with bias correction:
-$$m \leftarrow \beta_1 m + (1-\beta_1)g, \quad s \leftarrow \beta_2 s + (1-\beta_2)g^2, \quad \hat m = \frac{m}{1-\beta_1^t}, \quad \hat s = \frac{s}{1-\beta_2^t}, \quad w \leftarrow w - \eta\,\frac{\hat m}{\sqrt{\hat s} + \epsilon}.$$
-The defaults ($\eta = 0.001$, $\beta_1 = 0.9$, $\beta_2 = 0.999$) work almost everywhere.
-
-*Adam's first step:* with $g = 2$, $m = 0.2$ and $\hat m = 0.2/0.1 = 2$; $s = 0.004$ and $\hat s = 0.004/0.001 = 4$. The step is $\eta \times 2/\sqrt 4 = \eta$. Adam's early steps have size about $\eta$ whatever the gradient's scale.
-
-**Regularisation in deep learning:** dropout (randomly zero a fraction $p$ of neurons during training), L2 weight decay, early stopping (stop when the validation loss rises), data augmentation, and **batch normalisation**: normalise each layer's inputs per mini-batch, $\hat z = \frac{z - \mu_B}{\sqrt{\sigma_B^2 + \epsilon}}$, then rescale with $\gamma\hat z + \beta$. This stabilises and speeds up training.
-
-## 8.4 Softmax and cross-entropy
-
-**Softmax worked example.** The logits for (dog, cat, rabbit) are $z = (2.0, 1.0, 0.1)$.
-
-1. Exponentiate: $e^{2} = 7.389$, $e^{1} = 2.718$, $e^{0.1} = 1.105$. The sum is 11.212.
-2. Divide by the sum: $p = (0.659,\ 0.242,\ 0.099)$.
-
-**Categorical cross-entropy.** $L = -\sum_k y_k\ln p_k$. If the image really is a dog, $L = -\ln 0.659 = 0.417$. If the model had said $p_\text{dog} = 0.05$, the loss would be $-\ln 0.05 = 3.0$: confident wrong answers are punished hard.
-
-- Binary problems: **binary cross-entropy** $-[y\ln p + (1-y)\ln(1-p)]$.
-- Keras: `categorical_crossentropy` for one-hot labels, `sparse_categorical_crossentropy` for integer labels.
-
-```python
-import tensorflow as tf
-from tensorflow import keras
-(X_tr, y_tr), (X_te, y_te) = keras.datasets.fashion_mnist.load_data()
-X_tr, X_te = X_tr / 255.0, X_te / 255.0                     # normalise pixels to [0, 1]
-model = keras.Sequential([
-    keras.layers.Input(shape=(28, 28)),
-    keras.layers.Flatten(),
-    keras.layers.Dense(128, activation="relu"),
-    keras.layers.Dropout(0.2),
-    keras.layers.Dense(64, activation="relu"),
-    keras.layers.Dense(10, activation="softmax"),
-])
-model.compile(optimizer="adam", loss="sparse_categorical_crossentropy", metrics=["accuracy"])
-model.summary()                                             # Total params: 109,386
-hist = model.fit(X_tr, y_tr, epochs=10, batch_size=32, validation_split=0.1,
-                 callbacks=[keras.callbacks.EarlyStopping(patience=3, restore_best_weights=True)])
-model.evaluate(X_te, y_te)                                  # about 88% test accuracy
-```
-
-## 8.5 Convolutional neural networks (CNN)
-
-**Why CNNs?** A 1000×1000 RGB image has 3 million inputs. A dense layer of 1000 neurons would need about 3 billion weights. Convolutions instead slide a small **filter** (kernel) across the image, **sharing weights**. This extracts local features (edges, then textures, then parts, then objects) with very few parameters.
-
-**Convolution worked example** (a vertical-edge detector). The 5×5 image has bright columns on the left and dark columns on the right:
-
-$$I = \begin{pmatrix}10&10&10&0&0\\10&10&10&0&0\\10&10&10&0&0\\10&10&10&0&0\\10&10&10&0&0\end{pmatrix}, \qquad K = \begin{pmatrix}1&0&-1\\1&0&-1\\1&0&-1\end{pmatrix}.$$
-
-Slide $K$ over $I$ and multiply element-wise, then sum.
-
-- Top-left window: $(10 + 10 + 10) \times 1 + (10 + 10 + 10) \times 0 + (10 + 10 + 10) \times (-1) = 0$.
-- The window shifted right by one: left column 10s, middle column 10s, right column 0s, giving $30 + 0 - 0 = 30$.
-
-The output is
-$$\begin{pmatrix}0&30&30\\0&30&30\\0&30&30\end{pmatrix}.$$
-The large values mark exactly where the bright-to-dark edge is.
-
-**Output size:**
-$$O = \left\lfloor\frac{N - F + 2P}{S}\right\rfloor + 1.$$
-Here $N = 5$, $F = 3$, $P = 0$, $S = 1$, so $O = 3$. With "same" padding $P = 1$: $O = 5$. A 32×32 input with a 5×5 filter and stride 1 gives $O = 28$.
-
-**Pooling** downsamples: 2×2 max-pooling with stride 2 halves each side and keeps the strongest activation. It has no parameters.
-
-**Conv parameters:** $(F \times F \times C_{in} + 1) \times C_{out}$. For example, 32 filters of 3×3 on an RGB input: $(3 \times 3 \times 3 + 1) \times 32 = 896$.
-
-A typical architecture is `[Conv → ReLU → (BatchNorm) → Pool] × n → Flatten → Dense → Softmax`.
-
-```python
-model = keras.Sequential([
-    keras.layers.Input(shape=(32, 32, 3)),                       # CIFAR-10
-    keras.layers.Conv2D(32, (3, 3), activation="relu", padding="same"),   # 896 params
-    keras.layers.MaxPooling2D((2, 2)),
-    keras.layers.Conv2D(64, (3, 3), activation="relu", padding="same"),
-    keras.layers.MaxPooling2D((2, 2)),
-    keras.layers.Flatten(),
-    keras.layers.Dense(128, activation="relu"), keras.layers.Dropout(0.5),
-    keras.layers.Dense(10, activation="softmax"),
-])
-```
-
-**Transfer learning.** Reuse a network pretrained on ImageNet (VGG16, ResNet50, MobileNet, EfficientNet). Freeze its convolutional base, add a new head, and train only the head. Then optionally unfreeze the top layers and fine-tune with a small learning rate. This works well with small datasets.
-
-```python
-base = keras.applications.MobileNetV2(input_shape=(224, 224, 3), include_top=False, weights="imagenet")
-base.trainable = False
-model = keras.Sequential([base, keras.layers.GlobalAveragePooling2D(), keras.layers.Dense(5, activation="softmax")])
-```
-
-**Computer vision in the course:** OpenCV (reading/writing images, colour conversion, resize, blur, edges, contours, video frames), Haar-cascade face and eye detection, **YOLO** (single-pass object detection: it predicts boxes and classes on a grid, filtered by IoU and non-max suppression), and number-plate extraction with a vision LLM (Groq).
-
-## 8.6 Recurrent networks: RNN and LSTM
-
-**RNN.** For sequences (text, time series), a hidden state carries memory:
-$$h_t = \tanh(W_x x_t + W_h h_{t-1} + b), \qquad \hat y_t = g(W_y h_t).$$
-The *same* weights are used at every time step. Training is backpropagation through time, and it multiplies by $W_h$ repeatedly, which causes **vanishing or exploding gradients**. Plain RNNs therefore have only short-term memory.
-
-**LSTM.** An LSTM adds a **cell state** $c_t$ (a "conveyor belt") controlled by three sigmoid **gates**:
-
-- **Forget gate:** $f_t = \sigma(W_f[h_{t-1}, x_t] + b_f)$ decides what to erase from $c_{t-1}$.
-- **Input gate:** $i_t = \sigma(\cdots)$, with candidate $\tilde c_t = \tanh(\cdots)$, decides what to write.
-- **Cell update:** $c_t = f_t \odot c_{t-1} + i_t \odot \tilde c_t$. *Additive*, so gradients flow across long spans.
-- **Output gate:** $o_t = \sigma(\cdots)$ and $h_t = o_t \odot \tanh(c_t)$.
-
-**Parameter count:** $4 \times [\,\text{units} \times (\text{units} + \text{input}) + \text{units}\,]$. For 64 units with 10 input features: $4 \times (64 \times 74 + 64) = 19{,}200$. A simple RNN of the same size has 4,800, one quarter as many. **GRU** merges the gates into two (update and reset), so it is lighter.
-
-```python
-model = keras.Sequential([
-    keras.layers.Input(shape=(timesteps, n_features)),
-    keras.layers.LSTM(64, return_sequences=False),      # 19,200 params when n_features = 10
-    keras.layers.Dense(1),                              # next-value forecast
-])
-```
-
-
+**Line by line**
+
+- `git clone <url>` downloads a copy of a repository, with its full history.
+- `git branch -a` lists the local and remote branches (`remotes/origin/...` are the ones on GitHub).
+- `git checkout -b dev` creates a new branch called `dev` and switches to it. A branch is an independent line of work, so `main` stays stable while you experiment. (Newer Git also has `git switch -c dev`.)
+- `git add .` **stages** all the changed files: it marks them to go into the next snapshot. You can add individual files instead.
+- `git commit -m "message"` saves a **snapshot** of the staged changes with a description. Write messages that say *what and why*.
+- `git push -u origin dev` uploads your commits to GitHub (`origin` is the default remote name). `-u` remembers the link, so next time `git push` is enough.
+- `git pull origin main` fetches others' changes and merges them into your branch. Do this before starting work to avoid conflicts.
+- `git checkout main && git merge dev` brings dev's work into main. On teams this is usually done through a **pull request (PR)** on GitHub, with code review.
+- `git log --oneline` shows the history; `git status` shows what's changed or staged; `git diff` shows the exact line changes.
+
+Use a **`.gitignore`** file to exclude data files, `.env` (secrets), `__pycache__/` and large model files. **Never commit API keys**: if one is pushed, assume it is stolen and revoke it.
+
+## 7.7 MLOps in brief
+
+Production ML is more than a model file. It also needs:
+
+- **Experiment tracking:** MLflow logs each run's parameters, metrics and model, so you can compare runs and reproduce the best one.
+- **Reproducibility:** pinned versions in `requirements.txt`, random seeds, and data versioning (DVC).
+- **CI/CD:** GitHub Actions automatically runs tests and builds and deploys the Docker image on every push.
+- **Monitoring:** watch for **data drift** (the inputs change; e.g. incomes inflate), **concept drift** (the relationship changes), and latency and errors.
+- **Retraining:** a schedule or a trigger when performance decays.
+
+::: watch
+**▶ Watch for Part 7 (deployment)**
+
+1. **Corey Schafer: "Python Flask Tutorial: Full-Featured Web App"** series (Part 1: Getting Started; Part 2: Templates). §7.2.
+2. **freeCodeCamp: "FastAPI Course for Beginners"** (or search *"FastAPI tutorial"* by Patrick Loeber or ArjanCodes). §7.3.
+3. **freeCodeCamp: "Build 12 Data Science Apps with Python and Streamlit – Full Course"** (Data Professor). §7.4.
+4. **TechWorld with Nana: "Docker Tutorial for Beginners [FULL COURSE in 3 Hours]"**, or her shorter *"Docker Crash Course for Absolute Beginners"*. §7.5.
+5. **freeCodeCamp: "Git and GitHub for Beginners – Crash Course"**. §7.6.
+6. **Krish Naik**: his *end-to-end ML project with deployment* videos (the same Flask → Docker → cloud flow as your course).
+7. **DataTalksClub: "MLOps Zoomcamp"** (free on YouTube and GitHub). §7.7.
+:::
