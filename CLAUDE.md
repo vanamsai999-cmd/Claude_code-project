@@ -27,3 +27,6 @@ into a collection of independent project folders rather than a single codebase.
 - `maths-modules/`: Sai's university maths modules (MATH6310, MATH6321, MATH6342): lecture
   notes, coursework and revision guides. **For any maths/module question, read
   `maths-modules/CLAUDE.md` first**, then the module's `INDEX.md`, and search its `text/` folder.
+- `fsds-course/`: Sai's study guides for the FSDS + Gen AI course (Mr Omkar). `README.md` has
+  the multi-day plan; one `dayNN-*.md` guide per study day. Raw course files (from
+  `FSDS_Complete_Course_Materials.zip`) are not committed.
