@@ -1,36 +1,74 @@
-# FSDS (Full Stack Data Science) – Mr Omkar: study plan
+# FSDS + Gen AI: 5-day plan to handle any data science / AI project
 
-Sai's notes for working through the FSDS + Gen AI course materials
-(`FSDS_Complete_Course_Materials.zip`, 250 files). The raw course files are **not**
-committed here; these are study guides built from them.
+Sai's study guides for the FSDS + Gen AI course (Mr Omkar), built from
+`FSDS_Complete_Course_Materials.zip` (250 files; raw files not committed), **plus the extra
+skills the course doesn't cover but real projects need** (marked ➕).
 
-## The one idea that ties the course together
+Each day also includes **one mock paper per maths module** (MATH6310, MATH6321, MATH6342):
+see `maths-modules/mock-papers/`.
 
-Every module in the course is one stage of the same pipeline:
+## The pipeline every project follows
 
 ```
- Problem → Data → Clean → EDA → Features → Model → Tune → Evaluate → Save → Deploy
-           Python  Pandas  Stats  Encoding  ML/DL   CV     Metrics   pickle  Flask/FastAPI
-           Numpy           EDA    Scaling                            joblib  Streamlit, Docker
+Frame → Get data → Clean → EDA → Features → Model → Validate/tune → Evaluate → Ship → Monitor
 ```
 
-The course's own seven steps (from *ML Overview.docx*): 1 read data, 2 clean,
-3 EDA (analysis, feature engineering: scaling, transformations, encoding; feature selection),
-4 model development, 5 tuning, 6 evaluation, 7 deployment.
+If you can say what you'd do at each arrow for a new dataset, you can handle the project.
+That's what the five days build.
 
-## Multi-day plan
+## Daily routine (about 8–9 hours)
 
-| Day | Focus | Course files used | Guide |
-|---|---|---|---|
-| **1** | **Anatomy of a project**: the whole pipeline once, end to end, on California housing, through to a Docker-deployed API | `ML Python/Linear Regression California hosuing dataset End to End.ipynb`, `ML model development Process.docx`, `ML Overview.docx`, `DOCKER Setup/*`, `ML Python/streamlit_app.py` | [day01-project-anatomy.md](day01-project-anatomy.md) |
-| 2 | Data + EDA in depth: categorical/numerical analysis, missing values, encoding, scaling, transformations | `EDA/EDA_Session_1–8`, `Pandas_Df_Analysis.ipynb`, `EDA Assignments/` (telecom churn, loan data) | – |
-| 3 | Statistics the project relies on: dispersion, correlation, standardisation, CLT, intervals, hypothesis tests | `STATISTICS/Session 1–12` | – |
-| 4 | Regression properly: OLS by hand, cost function, assumptions, R²/adj-R²/AIC/BIC, L1/L2 | `Machine Learning Class Notes/Session_1–9`, `L1 L2 Regularization_dataset.ipynb` | – |
-| 5 | Classification project: logistic regression, trees, Gini/entropy, Naive Bayes, SVM, ensembles; classification metrics; hyperparameter tuning | ML notes + `Hyperparameter tuning…`, `Decision Tree`, `Random forest` notebooks, `Churn_data_cleaned_Classification.csv` | – |
-| 6 | Unsupervised: K-means, WCSS/silhouette, hierarchical clustering, PCA | `Cluster analysis.ipynb`, `PCA.ipynb`, `Mall_Customers.csv` | – |
-| 7 | Deep learning: ANN, activations, vanishing gradients, optimisers, CNN, RNN/LSTM, transfer learning, OpenCV/YOLO | `Deep Learning Class Notes/`, `Deep Learning Python Notes/` | – |
-| 8 | Gen AI: LLM access (Groq/Gemini), LangChain prompts, memory, loaders, chunking, embeddings, vector DBs (FAISS/Pinecone/Redis), RAG end to end | `GenAI-LangChain-RAG/`, `Gen AI Assignments/` | – |
-| 9 | Ship it: Flask, FastAPI, Streamlit, Docker, Git; then a capstone of your own | `Flask/`, `Streamlit/`, `DOCKER Setup/`, `GitHub/`, `RAG_Docker_Azure_Pipeline.zip` | – |
+| Block | Time | What |
+|---|---|---|
+| Morning | 2 h | Maths mock paper 1 of the day (exam conditions) + 30 min marking with the solutions |
+| Late morning | 2.5 h | Data science guide for the day: read, then run the course notebooks it points to |
+| Afternoon | 2 h | Maths mock paper 2 + marking |
+| Late afternoon | 1.5 h | Data science: the day's mini-project / self-check questions |
+| Evening | 2 h | Maths mock paper 3 + marking (or split across the day if three papers is too much) |
 
-Python fundamentals (basics, core, OOP, Numpy; 140 practice programs) are reference material:
-dip into them when a day needs them rather than studying them on their own.
+Rotate the order of the modules each day so no module is always done tired.
+
+## The five days
+
+### Day 1: The project skeleton, data and EDA
+- [day01-project-anatomy.md](day01-project-anatomy.md): one full project, California housing, data → Docker
+- [day01b-data-eda-statistics.md](day01b-data-eda-statistics.md): pandas, cleaning, EDA, encoding,
+  scaling, transformations, missing values, the statistics behind them; ➕ SQL, leakage, pipelines
+- Course files: `EDA/`, `STATISTICS/`, `Numpy/`, `EDA Assignments/`, Python notes as reference
+
+### Day 2: Supervised machine learning
+- Regression: OLS by hand, cost function, assumptions, R²/adj-R²/AIC/BIC, Lasso/Ridge
+- Classification: logistic regression, Naive Bayes, decision trees (Gini/entropy), SVM, random
+  forest, AdaBoost/gradient boosting; confusion matrix, precision/recall/F1, ROC-AUC
+- Bias–variance, hyperparameter tuning; ➕ cross-validation done right, imbalanced classes,
+  feature engineering, XGBoost/LightGBM, SHAP/feature importance, a baseline-first habit
+- Course files: `Machine Learning Class Notes/`, `ML Python/` notebooks, churn and visa datasets
+
+### Day 3: Unsupervised learning and deep learning
+- K-means, WCSS/elbow, silhouette, hierarchical clustering, PCA (eigenvalues)
+- ANN, activations, vanishing gradients, loss functions (cross-entropy, softmax), gradient
+  descent variants, optimisers, batch norm, parameter counting
+- CNN, transfer learning, RNN/LSTM, OpenCV, YOLO; ➕ regularisation (dropout, early stopping),
+  ➕ time-series basics
+- Course files: `Deep Learning Class Notes/`, `Deep Learning Python Notes/`, cluster/PCA notebooks
+
+### Day 4: Generative AI and LLM applications
+- Transformers ("Attention is all you need"), tokens, embeddings
+- Calling LLMs (Groq, Gemini), prompt templates, output parsers, memory, document loaders,
+  chunking, vector stores (FAISS flat vs HNSW, Pinecone, Redis), RAG end to end, Text-to-SQL app
+- ➕ RAG evaluation, hallucination control, agents and tool use, cost/latency, guardrails
+- Course files: `GenAI-LangChain-RAG/`, `Gen AI Assignments/`
+
+### Day 5: Shipping and the full-project playbook
+- Flask, FastAPI, Streamlit, Docker, Git/GitHub Actions
+- ➕ SQL for analysts, experiment tracking, model monitoring/drift, A/B testing, ethics/fairness
+- **The playbook:** a one-page checklist for any new DS/AI project + a capstone walk-through
+- Course files: `Flask/`, `Streamlit/`, `DOCKER Setup/`, `GitHub/`, `RAG_Docker_Azure_Pipeline.zip`,
+  `Mock Interview/`
+
+## Status
+
+| Day | DS guides | Mock papers |
+|---|---|---|
+| 1 | written | MATH6310, MATH6321, MATH6342 paper 1 |
+| 2–5 | to write each day | papers 2–5 |
