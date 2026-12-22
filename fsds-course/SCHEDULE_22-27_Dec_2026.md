@@ -1,6 +1,6 @@
 # Study schedule: Tuesday 22 to Sunday 27 December 2026
 
-**Tuesday: 11:45–18:00 (a short day).** Wednesday to Sunday: **9:30–22:00**.
+**Tuesday: 12:30–18:00 (a short day).** Wednesday to Sunday: **9:30–22:00**.
 
 Every day has two parts:
 
@@ -22,16 +22,15 @@ Every day has two parts:
 
 ## The daily timetable
 
-### Tuesday 22 December (11:45–18:00)
+### Tuesday 22 December (12:30–18:00)
 
 | Time | Activity |
 |---|---|
-| 11:45–13:45 | **DS block 1:** Part 4, §4.1–4.7 |
-| 13:45–14:15 | Lunch |
-| 14:15–15:45 | **Paper:** MATH6310 Mock 1 |
-| 15:45–16:15 | Mark it |
-| 16:15–16:30 | Break |
-| 16:30–18:00 | **DS block 2:** Part 4, §4.8–4.10 |
+| 12:30–14:30 | **DS block 1:** Part 4, §4.1–4.7 |
+| 14:30–15:00 | Lunch |
+| 15:00–16:30 | **Paper:** MATH6310 Mock 1 |
+| 16:30–17:00 | Mark it |
+| 17:00–18:00 | **DS block 2:** Part 4, §4.8–4.10 (whatever isn't finished goes into Wednesday's first block, before Part 5) |
 
 MATH6321 Mock 1 and MATH6342 Mock 1 move to the backlog (below).
 
