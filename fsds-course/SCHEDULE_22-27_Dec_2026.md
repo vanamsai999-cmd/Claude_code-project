@@ -8,7 +8,7 @@ Every day has two parts:
 - **Maths:** one mock paper per module per day (MATH6310, MATH6321, MATH6342), so three papers a day.
   Each paper is in `maths-modules/mock-papers/`.
 
-Tuesday starts at **10:00**. Wednesday to Sunday start at **9:30**.
+Tuesday starts at **11:45** (compressed timetable below). Wednesday to Sunday start at **9:30**.
 
 ## How each block works
 
@@ -21,29 +21,47 @@ Tuesday starts at **10:00**. Wednesday to Sunday start at **9:30**.
 
 ## The daily timetable
 
-The slots are the same every day. Only the start time on Tuesday is shifted 30 minutes later.
+### Wednesday to Sunday (start 9:30)
 
-| Wed–Sun | Tue 22 | Activity |
-|---|---|---|
-| 09:30–11:30 | 10:00–12:00 | **DS block 1** |
-| 11:30–11:45 | 12:00–12:15 | Break |
-| 11:45–13:15 | 12:15–13:45 | **Mock paper A** (90 min) |
-| 13:15–14:00 | 13:45–14:30 | Lunch |
-| 14:00–14:30 | 14:30–15:00 | Mark paper A |
-| 14:30–16:30 | 15:00–17:00 | **DS block 2** |
-| 16:30–16:45 | 17:00–17:15 | Break |
-| 16:45–18:15 | 17:15–18:45 | **Mock paper B** (90 min) |
-| 18:15–18:45 | 18:45–19:15 | Mark paper B |
-| 18:45–19:30 | 19:15–20:00 | Dinner |
-| 19:30–21:00 | 20:00–21:30 | **Mock paper C** (90 min) |
-| 21:00–21:30 | 21:30–22:00 | Mark paper C |
-| 21:30–22:00 | 22:00–22:30 | Recap: redo wrong Practice tasks, flashcards, ▶ one video |
+| Time | Activity |
+|---|---|
+| 09:30–11:30 | **DS block 1** |
+| 11:30–11:45 | Break |
+| 11:45–13:15 | **Mock paper A** (90 min) |
+| 13:15–14:00 | Lunch |
+| 14:00–14:30 | Mark paper A |
+| 14:30–16:30 | **DS block 2** |
+| 16:30–16:45 | Break |
+| 16:45–18:15 | **Mock paper B** (90 min) |
+| 18:15–18:45 | Mark paper B |
+| 18:45–19:30 | Dinner |
+| 19:30–21:00 | **Mock paper C** (90 min) |
+| 21:00–21:30 | Mark paper C |
+| 21:30–22:00 | Recap: redo wrong Practice tasks, flashcards, ▶ one video |
+
+### Tuesday 22 December (start 11:45, compressed)
+
+Lunch and dinner are shorter, and the recap moves to the start of Wednesday's first block.
+
+| Time | Activity |
+|---|---|
+| 11:45–13:45 | **DS block 1:** Part 4, §4.1–4.7 |
+| 13:45–14:15 | Lunch |
+| 14:15–15:45 | **Paper A:** MATH6310 Mock 1 |
+| 15:45–16:15 | Mark paper A |
+| 16:15–18:15 | **DS block 2:** §4.8–4.10, then Part 5 |
+| 18:15–18:30 | Break |
+| 18:30–20:00 | **Paper B:** MATH6321 Mock 1 |
+| 20:00–20:30 | Mark paper B |
+| 20:30–21:00 | Dinner |
+| 21:00–22:30 | **Paper C:** MATH6342 Mock 1 |
+| 22:30–23:00 | Mark paper C |
 
 The papers rotate order each day, so no module is always last when you're tired.
 
 ## Day by day
 
-### Tuesday 22 December (start 10:00): Part 4 (EDA) and Part 5 (visualisation)
+### Tuesday 22 December (start 11:45): Part 4 (EDA) and Part 5 (visualisation)
 
 You chose to do Parts 4 and 5 first. Use **`complete-guide/Parts_4-5_with_Practice.pdf`**, and mark yourself with
 **`complete-guide/Parts_4-5_Practice_Answers.pdf`**.
