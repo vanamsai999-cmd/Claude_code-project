@@ -5,7 +5,7 @@ No real past papers were available (none in the repo, the uploads or Google Driv
 proofs follow the notes' own arguments. If you get real past papers from Moodle, add them to the module's
 `originals/` folder and use them in place of these.
 
-Plan: two papers a day (one on Tue 22), each day ending at 18:00, with leftovers in a backlog. See `fsds-course/SCHEDULE_22-27_Dec_2026.md` for which paper is sat on which day.
+Plan: one paper per module per day, Wed 23–Sun 27 (Mocks 2–6). Tue 22 is a short day: only MATH6310 Mock 1; the MATH6321 and MATH6342 Mock 1s are in the backlog. See `fsds-course/SCHEDULE_22-27_Dec_2026.md`.
 Sit each paper in 2 hours under exam conditions, then mark it against the solutions.
 
 | Day | MATH6310 Metric Spaces & Topology | MATH6321 Cryptography | MATH6342 Linear Systems |
