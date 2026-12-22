@@ -5,16 +5,17 @@ No real past papers were available (none in the repo, the uploads or Google Driv
 proofs follow the notes' own arguments. If you get real past papers from Moodle, add them to the module's
 `originals/` folder and use them in place of these.
 
-Plan: one paper per module per day for 5 days (with the FSDS study days, see `fsds-course/README.md`).
+Plan: one paper per module per day, 22–27 Dec 2026 (Mock 1 on Tue 22 … Mock 6 on Sun 27). See `fsds-course/SCHEDULE_22-27_Dec_2026.md`.
 Sit each paper in 2 hours under exam conditions, then mark it against the solutions.
 
 | Day | MATH6310 Metric Spaces & Topology | MATH6321 Cryptography | MATH6342 Linear Systems |
 |---|---|---|---|
 | 1 | [paper](MATH6310-mock-1.md) · [solutions](MATH6310-mock-1-solutions.md) | [paper](MATH6321-mock-1.md) · [solutions](MATH6321-mock-1-solutions.md) | [paper](MATH6342-mock-1.md) · [solutions](MATH6342-mock-1-solutions.md) |
-| 2 | to write | to write | to write |
+| 2 | [paper](MATH6310-mock-2.md) · [solutions](MATH6310-mock-2-solutions.md) | [paper](MATH6321-mock-2.md) · [solutions](MATH6321-mock-2-solutions.md) | [paper](MATH6342-mock-2.md) · [solutions](MATH6342-mock-2-solutions.md) |
 | 3 | to write | to write | to write |
 | 4 | to write | to write | to write |
 | 5 | to write | to write | to write |
+| 6 | to write | to write | to write |
 
 ## Format used
 - **MATH6321:** the official format from *MATH6321 Exam Information.pdf*: 2 hours, 5 questions
