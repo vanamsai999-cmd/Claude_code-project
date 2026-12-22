@@ -40,3 +40,6 @@ div.watch p:first-child { color:#b35a12; margin-top:0; }
 div.terms table { page-break-inside: auto; width:100%; }
 div.terms tr { page-break-inside: avoid; }
 table tr { page-break-inside: avoid; }
+div.practice { background:#f3f0fb; border:1px solid #b9a9e3; border-left:5px solid #6b4fbb; border-radius:6px; padding:8px 12px; margin:14px 0; }
+div.practice > p:first-child { color:#4b3591; margin-top:0; }
+div.practice pre { page-break-inside:auto; }

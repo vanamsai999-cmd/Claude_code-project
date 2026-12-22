@@ -52,6 +52,21 @@
 5. **Start bar axes at zero**; truncated bars exaggerate differences.
 6. **Label directly** on the lines or bars instead of using a legend where possible.
 
+::: practice
+**✎ Practice 5.1: choosing charts** (answers: A5.1)
+
+1. Name the best chart for:
+   - **(a)** monthly revenue over 3 years;
+   - **(b)** the share of 3 payment methods;
+   - **(c)** the distribution of house prices;
+   - **(d)** the relationship between engine size and fuel efficiency, by fuel type;
+   - **(e)** sales by 25 product categories;
+   - **(f)** one KPI for the board.
+2. Rewrite these topic titles as insight titles: "Revenue by month", "Certification rate by education".
+3. A bar chart of profits starts its y-axis at £900k, so that £950k looks twice as big as £925k. What is wrong, and how do you fix it?
+4. List four things you would remove or change in a 3-D exploded pie chart with 9 slices and a legend.
+:::
+
 ## 5.2 matplotlib and seaborn
 
 ```python
@@ -82,6 +97,18 @@ ax.set(xlabel="Quarter", ylabel="£m", title="Sales peaked in Q2"); ax.legend()
 - In the **object-oriented API**, `fig, ax = plt.subplots()` gives one panel. `ax.plot(x, y, marker="o", label="sales")` draws a line with dot markers. `ax.set(...)` sets several properties at once. `ax.legend()` shows the labels.
 
 Interactive charts: `import plotly.express as px; px.scatter(df, x="total_bill", y="tip", color="time")` gives hover, zoom and pan for free, and works inside Streamlit dashboards (Part 7).
+
+::: practice
+**✎ Practice 5.2: matplotlib and seaborn** (answers: A5.2)
+
+Use `tips = sns.load_dataset("tips")`.
+
+1. Add `tip_pct = tip / total_bill * 100`. What are its mean and median? Plot its histogram with a KDE, plus a vertical line at the median (`ax.axvline`).
+2. Compute the mean tip by day, and plot it as a bar chart with the values written on the bars (`ax.bar_label`). Which day has the highest mean tip?
+3. Draw a scatter plot of `total_bill` against `tip`, coloured by `time`, with a regression line (`sns.regplot` or `sns.lmplot`). What is the correlation?
+4. Make a 1×2 figure: on the left, the count of meals by `time`; on the right, a box plot of `tip_pct` by `smoker`. Give each panel an insight title. Save it at 150 dpi.
+5. Using the shop data, draw a line chart of monthly revenue with markers, and label the peak month directly with `ax.annotate`.
+:::
 
 ## 5.3 Power BI
 
@@ -168,6 +195,35 @@ If UK laptops are £80k of UK 2026 sales, `% of All` on the Laptop row is $80/20
 
 **Step 6: Publish.** Publish to the Power BI Service. Pin visuals to a **dashboard**, schedule refresh (on-premises SQL needs a **gateway**), and share via workspaces or apps.
 
+::: practice
+**✎ Practice 5.3: Power BI and DAX** (answers: A5.3)
+
+A `Sales` table (amounts in £k), with `Product[Category]`: Laptop and Phone = Tech; Desk and Chair = Home.
+
+| Year | Country | Product | Amount |
+|---|---|---|---|
+| 2025 | UK | Laptop | 50 |
+| 2025 | UK | Desk | 30 |
+| 2025 | India | Phone | 60 |
+| 2025 | India | Chair | 20 |
+| 2026 | UK | Laptop | 70 |
+| 2026 | UK | Phone | 40 |
+| 2026 | UK | Chair | 10 |
+| 2026 | India | Desk | 25 |
+| 2026 | India | Laptop | 55 |
+
+Measures: `Total Sales = SUM(Sales[Amount])`; `Sales LY`, `YoY %` and `% of All` as in §5.3.
+
+1. In a table with Year on the rows and **no slicer**, what do Total Sales and YoY % show for 2026?
+2. With the Country slicer set to **India**, what is YoY % for 2026? And with **UK**?
+3. In the UK 2026 context, what is `% of All` for the Laptop row?
+4. Write a measure `Tech Share` for the share of Tech in total sales, ignoring any Product filter. What is it for 2026 (all countries)?
+5. What does `Big Sales = SUMX(FILTER(Sales, Sales[Amount] > 40), Sales[Amount])` return for 2026?
+6. `Sales UK = CALCULATE([Total Sales], Sales[Country] = "UK")` is placed in a visual whose row is **India, 2026**. What value appears, and why?
+7. Identify the fact table and the dimension tables you would build for this model, and draw the star schema in words.
+8. Calculated column or measure? (a) Profit band per order (Low/Med/High); (b) average order value; (c) customer age group.
+:::
+
 ## 5.4 Tableau
 
 **Core concepts:**
@@ -224,6 +280,64 @@ YoY Growth    = (ZN(SUM([Sales])) - LOOKUP(ZN(SUM([Sales])), -1)) / ABS(LOOKUP(Z
 7. Publish to Tableau Public or Tableau Server/Cloud.
 
 **Power BI vs Tableau:** Power BI is cheaper and integrates with Excel, Teams and Azure, with DAX giving powerful modelling. Tableau is more flexible for visual exploration and design, with very strong LOD expressions. The ideas transfer directly: star schema, measures vs dimensions, filter context vs LODs.
+
+::: practice
+**✎ Practice 5.4: Tableau** (answers: A5.4)
+
+1. Two orders: (Sales £100, Profit £10) and (Sales £10, Profit £5). Compute:
+   - **(a)** `SUM([Profit])/SUM([Sales])`;
+   - **(b)** the average of the row-level ratios;
+   - **(c)** the sum of the row-level ratios.
+
+   Which is the correct "profit ratio", and why?
+2. Write a calculated field labelling orders as "Next-day", "Standard" (2–5 days) or "Slow" (over 5 days) from `[Order Date]` and `[Ship Date]`.
+3. Using the cleaned shop data, apply `{FIXED [Customer] : MIN([Date])}` by hand: give each customer's first-order month, and the cohort sizes by month.
+4. Write an LOD expression for each sub-category's **difference from its category's average sales**.
+5. Explain the difference between a **filter action** and a **quick filter** on a dashboard.
+:::
+
+## 5.5 From EDA to a dashboard people actually use
+
+A dashboard is a **decision tool**, not a collection of charts. Before building anything, agree three things with the stakeholder:
+
+1. **The decision** it supports.
+2. **The KPIs and their definitions** (what exactly counts as "revenue" or an "active customer").
+3. **The refresh frequency**.
+
+**Layout rules:**
+
+- **Z-pattern:** people read top-left first. Put the KPI cards along the top, the main trend chart next, and the breakdowns and detail tables at the bottom.
+- **5–7 visuals at most** per page. If you need more, make a second page or a drill-through.
+- **Every KPI needs context:** vs target, vs last period, or vs average ("£2.3k, ▲ 13% vs Feb").
+- **Consistent colour meaning:** one highlight colour; red only for bad; the same colour for the same category on every chart.
+- **Filters** go in one place (the top or the left). Say clearly which visuals they affect.
+- **Titles state insights.** A subtitle gives the definition and the data period.
+- **Accessibility:** colour-blind-safe palettes (avoid red/green as the only difference), readable font sizes, and alt text for visuals.
+
+**The EDA report structure** (what to hand in after Parts 4–5):
+
+1. **Executive summary:** 3–5 findings in plain English, each with a number.
+2. **Data:** source, period, rows/columns, and the cleaning done (duplicates removed, types fixed, missing values handled and how).
+3. **Univariate findings:** key distributions, skew, outliers and what you did about them.
+4. **Bivariate findings:** the drivers of the target (crosstabs, group comparisons, correlations, tests).
+5. **Data-quality risks and next steps:** leakage suspects, bias, features to engineer, and the modelling plan.
+
+**Common dashboard mistakes:**
+
+- Too many visuals.
+- Pie charts with many slices.
+- Inconsistent date ranges between visuals.
+- Totals that don't match each other because one visual filters out blanks (like the missing city in Practice 4.8).
+- Measures defined differently on different pages.
+- No "last refreshed" date.
+
+::: practice
+**✎ Practice 5.5: dashboard design** (answers: A5.5)
+
+1. Design (on paper) a one-page dashboard for the visa dataset aimed at an immigration-policy manager. Give its KPIs, 4 visuals, its filters, and the insight title of each visual.
+2. Write the 5-sentence "EDA findings" summary you would put at the top of a report on the shop data.
+3. Give three questions to ask the stakeholder before building any dashboard.
+:::
 
 ::: watch
 **▶ Watch for Part 5 (visualisation)**
