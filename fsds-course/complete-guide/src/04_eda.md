@@ -2,44 +2,18 @@
 
 This part follows the course's EDA sessions 1–8: *loading → numerical analysis → categorical analysis → bivariate/multivariate → encoding → scaling → missing values → transformations.*
 
+
+## 4.1 The five-minute audit (EDA Session 1)
+
 ::: terms
-**Key terms for Part 4**
+**Key terms for §4.1**
 
 | Term | Meaning |
 |---|---|
 | **EDA (Exploratory Data Analysis)** | Investigating a dataset with summaries and plots *before* modelling: finding its structure, problems and patterns. |
-| **DataFrame** | pandas' 2-D table: rows with an index, and named columns that can each have a different type. |
-| **Series** | One column of a DataFrame (a 1-D labelled array). |
-| **dtype** | A column's data type in pandas: `int64`, `float64`, `object` (text), `bool`, `datetime64`, `category`. |
-| **Univariate / bivariate / multivariate** | Analysing one variable / a pair / many at once. |
-| **Cardinality** | The number of distinct values in a column. High cardinality means many categories (e.g. city). |
-| **Target (label, y, dependent variable)** | The column you want to predict. |
-| **Feature (X, predictor, independent variable, input)** | A column used to make the prediction. |
-| **Class imbalance** | When one target class is much rarer than the others (fraud is 1%). |
 | **Missing value (NaN)** | An empty cell. NaN = "Not a Number", pandas' missing-value marker. |
-| **Imputation** | Filling in missing values with estimates (mean, median, mode, model-based). |
-| **Encoding** | Converting categories to numbers so that models can use them. |
-| **One-hot encoding / dummy variables** | One 0/1 column per category. |
-| **Ordinal encoding** | Ordered integers that respect a natural order. |
-| **Dummy-variable trap** | Perfect multicollinearity caused by keeping all $k$ one-hot columns alongside an intercept. |
-| **Data leakage** | When information unavailable at prediction time (test data, or the future) sneaks into training, making scores unrealistically good. |
-| **Pipeline** | A chain of preprocessing steps plus a model, fitted and applied as one object (this prevents leakage). |
-| **ColumnTransformer** | Applies different preprocessing to different columns (scale the numbers, one-hot the categories). |
-| **fit / transform / fit_transform** | *Learn* parameters from data / *apply* them / do both. |
-| **Stratified split** | A train/test split that keeps the class proportions the same in both parts. |
-| **Robust scaling** | Scaling with the median and IQR, so outliers don't distort the result. |
-| **Box–Cox / Yeo–Johnson** | Power transforms that make skewed data more normal (Box–Cox needs positive data; Yeo–Johnson doesn't). |
-| **groupby / transform / agg** | Split rows into groups and compute per group; `agg` returns one row per group, `transform` returns a value for every original row. |
-| **merge / join** | Combine two tables on a key column (like SQL JOIN). |
-| **pivot_table / melt** | Reshape long → wide (a summary grid) / wide → long ("tidy" data). |
-| **resample** | Group a time-indexed series into regular periods (daily, monthly). |
-| **MAD** | Median absolute deviation, a robust measure of spread: median of the absolute deviations from the median. |
-| **Winsorising (capping)** | Replacing extreme values with a chosen limit (e.g. the IQR fence or the 99th percentile). |
-| **Masking** | When an outlier inflates the mean/SD so much that a z-score test fails to flag it. |
-| **Feature engineering** | Creating new, more informative input columns (ratios, date parts, group statistics, lags). |
 :::
 
-## 4.1 The five-minute audit (EDA Session 1)
 
 ```python
 import pandas as pd, numpy as np
@@ -123,6 +97,15 @@ shop = pd.DataFrame({
 
 ## 4.2 Univariate analysis (Sessions 2 and 3)
 
+::: terms
+**Key terms for §4.2**
+
+| Term | Meaning |
+|---|---|
+| **Class imbalance** | When one target class is much rarer than the others (fraud is 1%). |
+:::
+
+
 **Numerical columns.** Look at the centre (mean, median), the spread (SD, IQR), the shape (skew, kurtosis), outliers (box plot, IQR rule) and the distribution (histogram + KDE).
 
 ```python
@@ -176,6 +159,15 @@ df["region"] = df["region"].where(~df["region"].map(rare), "Other")
 
 ## 4.3 Bivariate and multivariate analysis (Session 4)
 
+::: terms
+**Key terms for §4.3**
+
+| Term | Meaning |
+|---|---|
+| **Univariate / bivariate / multivariate** | Analysing one variable / a pair / many at once. |
+:::
+
+
 | Pair | Numbers | Plot |
 |---|---|---|
 | Numeric–numeric | Pearson / Spearman correlation | scatter, heatmap, pairplot |
@@ -221,6 +213,15 @@ sns.pairplot(df[list(num_cols) + ["case_status"]], hue="case_status")
 :::
 
 ## 4.4 Missing values (Session 7)
+
+::: terms
+**Key terms for §4.4**
+
+| Term | Meaning |
+|---|---|
+| **Imputation** | Filling in missing values with estimates (mean, median, mode, model-based). |
+:::
+
 
 **Why the values are missing matters:**
 
@@ -270,6 +271,21 @@ knn_imp = KNNImputer(n_neighbors=5)
 
 ## 4.5 Encoding categorical variables (Session 5)
 
+::: terms
+**Key terms for §4.5**
+
+| Term | Meaning |
+|---|---|
+| **dtype** | A column's data type in pandas: `int64`, `float64`, `object` (text), `bool`, `datetime64`, `category`. |
+| **Cardinality** | The number of distinct values in a column. High cardinality means many categories (e.g. city). |
+| **Target (label, y, dependent variable)** | The column you want to predict. |
+| **Encoding** | Converting categories to numbers so that models can use them. |
+| **One-hot encoding / dummy variables** | One 0/1 column per category. |
+| **Ordinal encoding** | Ordered integers that respect a natural order. |
+| **Dummy-variable trap** | Perfect multicollinearity caused by keeping all $k$ one-hot columns alongside an intercept. |
+:::
+
+
 Models do maths, so they need numbers. The right encoding depends on the level of measurement (§2.1).
 
 | Encoder | Output | Use for |
@@ -313,6 +329,17 @@ $$\text{enc} = \frac{n\bar y_{cat} + m\,\bar y_{global}}{n + m}.$$
 :::
 
 ## 4.6 Scaling (Session 6) and transformations (Session 8)
+
+::: terms
+**Key terms for §4.6**
+
+| Term | Meaning |
+|---|---|
+| **fit / transform / fit_transform** | *Learn* parameters from data / *apply* them / do both. |
+| **Robust scaling** | Scaling with the median and IQR, so outliers don't distort the result. |
+| **Box–Cox / Yeo–Johnson** | Power transforms that make skewed data more normal (Box–Cox needs positive data; Yeo–Johnson doesn't). |
+:::
+
 
 **Why scale?** Features come in very different units: age 18–70, salary 15,000–200,000, rating 1–5. Any model that measures **distance** or uses **gradients** is dominated by the feature with the biggest numbers.
 
@@ -400,6 +427,18 @@ X_pt = pt.fit_transform(X_tr); print(pt.lambdas_)
 
 ## 4.7 Putting it together: a leak-free preprocessing pipeline
 
+::: terms
+**Key terms for §4.7**
+
+| Term | Meaning |
+|---|---|
+| **Data leakage** | When information unavailable at prediction time (test data, or the future) sneaks into training, making scores unrealistically good. |
+| **Pipeline** | A chain of preprocessing steps plus a model, fitted and applied as one object (this prevents leakage). |
+| **ColumnTransformer** | Applies different preprocessing to different columns (scale the numbers, one-hot the categories). |
+| **Stratified split** | A train/test split that keeps the class proportions the same in both parts. |
+:::
+
+
 ```python
 from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
@@ -468,6 +507,20 @@ print(model.score(X_te, y_te))        # about 0.73 accuracy
 :::
 
 ## 4.8 pandas power tools: select, group, reshape, join, dates
+
+::: terms
+**Key terms for §4.8**
+
+| Term | Meaning |
+|---|---|
+| **DataFrame** | pandas' 2-D table: rows with an index, and named columns that can each have a different type. |
+| **Series** | One column of a DataFrame (a 1-D labelled array). |
+| **groupby / transform / agg** | Split rows into groups and compute per group; `agg` returns one row per group, `transform` returns a value for every original row. |
+| **merge / join** | Combine two tables on a key column (like SQL JOIN). |
+| **pivot_table / melt** | Reshape long → wide (a summary grid) / wide → long ("tidy" data). |
+| **resample** | Group a time-indexed series into regular periods (daily, monthly). |
+:::
+
 
 Most EDA questions are answered with a handful of pandas operations. This section uses the small **`shop`** dataset introduced in Practice 4.1 (12 orders after cleaning), so you can check every output by hand.
 
@@ -605,6 +658,17 @@ Use the cleaned shop `df` from Practice 4.1.
 
 ## 4.9 Outliers: detect, then decide
 
+::: terms
+**Key terms for §4.9**
+
+| Term | Meaning |
+|---|---|
+| **MAD** | Median absolute deviation, a robust measure of spread: median of the absolute deviations from the median. |
+| **Winsorising (capping)** | Replacing extreme values with a chosen limit (e.g. the IQR fence or the 99th percentile). |
+| **Masking** | When an outlier inflates the mean/SD so much that a z-score test fails to flag it. |
+:::
+
+
 An **outlier** is a value far from the rest. It may be an **error** (a typo such as an age of 420, negative employees), a **genuine extreme** (a billionaire's income), or **the very thing you're looking for** (fraud). Never delete one automatically. Investigate first.
 
 **Detection methods:**
@@ -674,6 +738,16 @@ df["price_w"] = df["price"].clip(lo, hi)
 :::
 
 ## 4.10 Feature engineering: making the data more informative
+
+::: terms
+**Key terms for §4.10**
+
+| Term | Meaning |
+|---|---|
+| **Feature (X, predictor, independent variable, input)** | A column used to make the prediction. |
+| **Feature engineering** | Creating new, more informative input columns (ratios, date parts, group statistics, lags). |
+:::
+
 
 **Feature engineering** creates new input columns that expose patterns more directly. It is often worth more than switching algorithm, especially for linear models, which can't invent ratios or interactions themselves.
 

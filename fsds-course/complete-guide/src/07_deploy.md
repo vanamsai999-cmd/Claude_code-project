@@ -2,36 +2,19 @@
 
 The course's path: train a model → **pickle** it → serve it through a **Flask** or **FastAPI** endpoint → give it a **Streamlit** UI → package it with **Docker** → deploy to the cloud, using the California housing model.
 
+
+## 7.1 Saving the model *and* its preprocessing
+
 ::: terms
-**Key terms for Part 7**
+**Key terms for §7.1**
 
 | Term | Meaning |
 |---|---|
 | **Deployment** | Making a trained model available for others or other systems to use (through an app or an API). |
 | **Serialisation (pickling)** | Saving a Python object (such as a fitted model) to a file so it can be loaded again later. `pickle` and `joblib` do this. |
-| **API** | Application Programming Interface: a defined way for programs to talk to each other. A web API receives HTTP requests and returns responses (usually JSON). |
-| **Endpoint / route** | One URL path of an API that does one job, e.g. `/predict`. |
-| **HTTP methods** | `GET` (fetch something), `POST` (send data to be processed: used for predictions), `PUT`, `DELETE`. |
-| **JSON** | JavaScript Object Notation: the standard text format for API data, e.g. `{"MedInc": 8.3}`. Equivalent to Python dicts and lists. |
-| **Request / response** | What the client sends / what the server sends back (with a status code: 200 OK, 404 Not Found, 422 Invalid Input, 500 Server Error). |
 | **Server / client** | The program that listens and answers / the program that asks (a browser, Postman, another app). |
-| **Port** | A numbered "door" on a machine that a server listens on (Flask 5000, FastAPI 8000, Streamlit 8501). |
-| **localhost** | Your own machine (127.0.0.1). |
-| **Flask / FastAPI** | Python web frameworks for building APIs and web pages. FastAPI adds automatic validation and docs. |
-| **Pydantic** | A library that defines data schemas with types and validates incoming data against them. |
-| **Uvicorn** | The fast server that runs FastAPI apps (an ASGI server). |
-| **Streamlit** | A library that turns a Python script into an interactive web app, with no HTML or JavaScript. |
-| **Docker image / container** | A packaged, read-only template containing the code, Python, the libraries and the settings / a running instance of an image. |
-| **Dockerfile** | The recipe (a text file of instructions) for building an image. |
-| **Registry** | Where images are stored and shared (Docker Hub, Azure Container Registry). |
-| **Git / GitHub** | Version control: tracks every change to your files / the website that hosts Git repositories for collaboration. |
-| **Repository (repo)** | A project folder tracked by Git, including its full history. |
-| **Commit / branch / merge / pull request** | A saved snapshot / an independent line of work / combining branches / a request to review and merge a branch. |
-| **MLOps** | DevOps practices for ML: tracking, versioning, automated deployment, monitoring and retraining. |
-| **Environment variable / `.env`** | Settings stored outside the code (API keys); `.env` is a file of them, loaded with `python-dotenv`. Never commit it. |
 :::
 
-## 7.1 Saving the model *and* its preprocessing
 
 ```python
 import joblib
@@ -56,6 +39,20 @@ pipe.predict(new_df[X_train.columns])
 > **Security:** never `pickle.load` or `joblib.load` a file from an untrusted source. Unpickling can run arbitrary code.
 
 ## 7.2 Flask (from the course's `Flask/ex1–5.py`)
+
+::: terms
+**Key terms for §7.2**
+
+| Term | Meaning |
+|---|---|
+| **Endpoint / route** | One URL path of an API that does one job, e.g. `/predict`. |
+| **HTTP methods** | `GET` (fetch something), `POST` (send data to be processed: used for predictions), `PUT`, `DELETE`. |
+| **JSON** | JavaScript Object Notation: the standard text format for API data, e.g. `{"MedInc": 8.3}`. Equivalent to Python dicts and lists. |
+| **Request / response** | What the client sends / what the server sends back (with a status code: 200 OK, 404 Not Found, 422 Invalid Input, 500 Server Error). |
+| **localhost** | Your own machine (127.0.0.1). |
+| **Flask / FastAPI** | Python web frameworks for building APIs and web pages. FastAPI adds automatic validation and docs. |
+:::
+
 
 ```python
 from flask import Flask, request, jsonify, render_template
@@ -101,6 +98,16 @@ curl -X POST http://localhost:5000/predict -H "Content-Type: application/json" \
 
 ## 7.3 FastAPI (the course's Docker app uses this)
 
+::: terms
+**Key terms for §7.3**
+
+| Term | Meaning |
+|---|---|
+| **Pydantic** | A library that defines data schemas with types and validates incoming data against them. |
+| **Uvicorn** | The fast server that runs FastAPI apps (an ASGI server). |
+:::
+
+
 FastAPI is faster than Flask, **validates the input automatically** (wrong types get a clear 422 error), and generates **interactive documentation** at `/docs` where you can try the API in a browser.
 
 ```python
@@ -132,6 +139,15 @@ def predict(h: House):
 
 ## 7.4 Streamlit (a UI with no HTML)
 
+::: terms
+**Key terms for §7.4**
+
+| Term | Meaning |
+|---|---|
+| **Streamlit** | A library that turns a Python script into an interactive web app, with no HTML or JavaScript. |
+:::
+
+
 ```python
 import streamlit as st, joblib, pandas as pd
 pipe = joblib.load("california.joblib")
@@ -161,6 +177,20 @@ if uploaded is not None:
 - Tip: wrap the model loading in a function decorated with `@st.cache_resource`, so it isn't reloaded on every rerun.
 
 ## 7.5 Docker (the course's `DOCKER Setup`)
+
+::: terms
+**Key terms for §7.5**
+
+| Term | Meaning |
+|---|---|
+| **API** | Application Programming Interface: a defined way for programs to talk to each other. A web API receives HTTP requests and returns responses (usually JSON). |
+| **Port** | A numbered "door" on a machine that a server listens on (Flask 5000, FastAPI 8000, Streamlit 8501). |
+| **Docker image / container** | A packaged, read-only template containing the code, Python, the libraries and the settings / a running instance of an image. |
+| **Dockerfile** | The recipe (a text file of instructions) for building an image. |
+| **Registry** | Where images are stored and shared (Docker Hub, Azure Container Registry). |
+| **Environment variable / `.env`** | Settings stored outside the code (API keys); `.env` is a file of them, loaded with `python-dotenv`. Never commit it. |
+:::
+
 
 **Why Docker?** "It works on my machine" isn't good enough. A container packages your code **together with** the exact Python version, libraries and settings, so it runs identically on a laptop, a server or the cloud.
 
@@ -201,6 +231,17 @@ docker push <dockerhub_user>/california-api:1.0
 
 ## 7.6 Git and GitHub (from the course's `Git actions.txt`)
 
+::: terms
+**Key terms for §7.6**
+
+| Term | Meaning |
+|---|---|
+| **Git / GitHub** | Version control: tracks every change to your files / the website that hosts Git repositories for collaboration. |
+| **Repository (repo)** | A project folder tracked by Git, including its full history. |
+| **Commit / branch / merge / pull request** | A saved snapshot / an independent line of work / combining branches / a request to review and merge a branch. |
+:::
+
+
 ```bash
 git clone https://github.com/<user>/<repo>.git
 git branch -a
@@ -228,6 +269,15 @@ git log --oneline; git status; git diff
 Use a **`.gitignore`** file to exclude data files, `.env` (secrets), `__pycache__/` and large model files. **Never commit API keys**: if one is pushed, assume it is stolen and revoke it.
 
 ## 7.7 MLOps in brief
+
+::: terms
+**Key terms for §7.7**
+
+| Term | Meaning |
+|---|---|
+| **MLOps** | DevOps practices for ML: tracking, versioning, automated deployment, monitoring and retraining. |
+:::
+
 
 Production ML is more than a model file. It also needs:
 

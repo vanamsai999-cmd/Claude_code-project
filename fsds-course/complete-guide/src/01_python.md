@@ -2,45 +2,24 @@
 
 The course spends about 16 sessions on core Python (variables → dictionaries), then OOP and NumPy. Every later part of the guide is written in Python, so the goal here is that you can **read any line of code in this guide and say what it does.**
 
+
+## 1.1 Variables, data types and type casting
+
 ::: terms
-**Key terms for Part 1**
+**Key terms for §1.1**
 
 | Term | Meaning |
 |---|---|
 | **Program / script** | A text file of instructions (`.py`) that Python runs from top to bottom. |
 | **Notebook (Jupyter / Colab)** | A document made of *cells*; each cell runs separately and remembers variables from cells already run. "`pd` is not defined" means the import cell hasn't been run yet. |
 | **Variable** | A *name* that refers to a value stored in memory, e.g. `age = 21`. |
-| **Object** | Any value in Python (a number, a string, a list, a model). Every object has a **type**. |
 | **Type / data type** | The kind of value: `int` (whole number), `float` (decimal), `str` (text), `bool` (True/False), `list`, `dict`, and so on. |
 | **Dynamic typing** | You never declare types; Python works them out when the code runs. |
 | **Type casting** | Converting a value from one type to another, e.g. `int("25")`. |
 | **Mutable / immutable** | Mutable objects can be changed in place (list, dict, set); immutable ones cannot (int, float, str, tuple). |
-| **Operator** | A symbol that does an operation: `+ - * / // % **`, comparison `== != < >`, logical `and or not`. |
-| **Expression / statement** | An expression *produces a value* (`2 + 3`); a statement *does something* (`x = 5`, `if …:`). |
-| **Indentation** | The spaces at the start of a line. In Python they *define* blocks (what is inside an `if`, a loop or a function). Use 4 spaces. |
-| **Loop** | Repeats a block: `for` (over items) or `while` (while a condition is True). |
 | **Iterable** | Anything you can loop over: a list, string, range, dict, file. |
-| **Function** | A named, reusable block of code: `def name(parameters): … return value`. |
-| **Parameter vs argument** | The *parameter* is the variable in the definition (`def f(x)`); the *argument* is the value you pass in (`f(5)`). |
-| **Return value** | What a function sends back to the caller (`None` if there is no `return`). |
-| **Scope** | Where a variable exists. Variables created inside a function are *local* to it. |
-| **Lambda** | A one-line anonymous function: `lambda x: x**2`. |
-| **Comprehension** | A compact way to build a list or dict from a loop: `[x**2 for x in range(5)]`. |
-| **Method** | A function that belongs to an object, called with a dot: `"abc".upper()`. |
-| **Exception** | An error raised while the program runs (`ValueError`, `ZeroDivisionError`); it can be *handled* with `try/except`. |
-| **Module / package / library** | A module is a `.py` file of reusable code; a package is a folder of modules; a library is a published package (NumPy, pandas). Loaded with `import`. |
-| **Class / instance (object)** | A class is a blueprint (`class Car:`); an instance is one object built from it (`my_car = Car()`). |
-| **Attribute** | A variable stored on an object (`self.name`). |
-| **`self`** | The first parameter of every method; it refers to *this particular* object. |
-| **Constructor (`__init__`)** | The method that runs automatically when an object is created, to set its starting attributes. |
-| **Inheritance** | A child class reuses (and can change) the code of a parent class. |
-| **Array (NumPy `ndarray`)** | A grid of values, all the same type, stored compactly for fast maths. |
-| **Vectorisation** | Applying an operation to a whole array at once (in fast C code) instead of looping in Python. |
-| **Broadcasting** | NumPy's rule for combining arrays of different shapes by stretching size-1 dimensions. |
-| **Axis** | A dimension of an array: `axis=0` runs down the rows (column-wise results), `axis=1` runs across the columns (row-wise results). |
 :::
 
-## 1.1 Variables, data types and type casting
 
 ```python
 a = 10          # int
@@ -75,6 +54,17 @@ list("abc")     # ['a', 'b', 'c']
 **Mutable vs immutable in action.** `s = "abc"; s[0] = "z"` raises `TypeError: 'str' object does not support item assignment`, because strings are immutable. You make a *new* string instead: `s = "z" + s[1:]`. Lists are mutable: `L = ["a", "b"]; L[0] = "z"` changes the list in place.
 
 ## 1.2 Operators, conditionals and loops
+
+::: terms
+**Key terms for §1.2**
+
+| Term | Meaning |
+|---|---|
+| **Operator** | A symbol that does an operation: `+ - * / // % **`, comparison `== != < >`, logical `and or not`. |
+| **Indentation** | The spaces at the start of a line. In Python they *define* blocks (what is inside an `if`, a loop or a function). Use 4 spaces. |
+| **Loop** | Repeats a block: `for` (over items) or `while` (while a condition is True). |
+:::
+
 
 ```python
 7 / 2, 7 // 2, 7 % 2, 2 ** 10      # (3.5, 3, 1, 1024)
@@ -112,6 +102,20 @@ print(fact)                        # 120
 
 ## 1.3 Functions, `*args`, `**kwargs` and lambda
 
+::: terms
+**Key terms for §1.3**
+
+| Term | Meaning |
+|---|---|
+| **Expression / statement** | An expression *produces a value* (`2 + 3`); a statement *does something* (`x = 5`, `if …:`). |
+| **Function** | A named, reusable block of code: `def name(parameters): … return value`. |
+| **Parameter vs argument** | The *parameter* is the variable in the definition (`def f(x)`); the *argument* is the value you pass in (`f(5)`). |
+| **Return value** | What a function sends back to the caller (`None` if there is no `return`). |
+| **Scope** | Where a variable exists. Variables created inside a function are *local* to it. |
+| **Lambda** | A one-line anonymous function: `lambda x: x**2`. |
+:::
+
+
 ```python
 def area(length, width=1):
     """Return the area of a rectangle."""
@@ -147,6 +151,15 @@ sorted([("a", 3), ("b", 1)], key=lambda t: t[1])   # [('b', 1), ('a', 3)]
 - `sorted(…, key=lambda t: t[1])` sorts the tuples by their **second** element (`t[1]`). The `key` function tells `sorted` *what to compare*. You'll use this pattern for sorting dictionaries by value and models by score.
 
 ## 1.4 Strings, lists, list comprehension, dictionaries
+
+::: terms
+**Key terms for §1.4**
+
+| Term | Meaning |
+|---|---|
+| **Comprehension** | A compact way to build a list or dict from a loop: `[x**2 for x in range(5)]`. |
+:::
+
 
 ```python
 s = "Data Science"
@@ -188,6 +201,15 @@ for k, v in d.items(): print(k, v)
 
 ## 1.5 Error handling
 
+::: terms
+**Key terms for §1.5**
+
+| Term | Meaning |
+|---|---|
+| **Exception** | An error raised while the program runs (`ValueError`, `ZeroDivisionError`); it can be *handled* with `try/except`. |
+:::
+
+
 ```python
 try:
     x = int(input("Number: "))
@@ -213,6 +235,21 @@ finally:
 - Good practice: catch *specific* exceptions. A bare `except:` hides real bugs.
 
 ## 1.6 Object-oriented programming (OOP)
+
+::: terms
+**Key terms for §1.6**
+
+| Term | Meaning |
+|---|---|
+| **Object** | Any value in Python (a number, a string, a list, a model). Every object has a **type**. |
+| **Method** | A function that belongs to an object, called with a dot: `"abc".upper()`. |
+| **Class / instance (object)** | A class is a blueprint (`class Car:`); an instance is one object built from it (`my_car = Car()`). |
+| **Attribute** | A variable stored on an object (`self.name`). |
+| **`self`** | The first parameter of every method; it refers to *this particular* object. |
+| **Constructor (`__init__`)** | The method that runs automatically when an object is created, to set its starting attributes. |
+| **Inheritance** | A child class reuses (and can change) the code of a parent class. |
+:::
+
 
 The four pillars are **encapsulation** (bundle data and the methods that use it), **inheritance** (reuse a parent class), **polymorphism** (the same method name behaves differently in different classes) and **abstraction** (users call simple methods; the details stay hidden). scikit-learn is built entirely on OOP: every model is a class with `.fit()` and `.predict()` methods.
 
@@ -253,6 +290,19 @@ print(m.describe())                    # Linear: OLS (trained=True)
 The course also shows **multilevel** inheritance (A → B → C) and **multiple** inheritance (`class C(A, B)`). With multiple parents, Python follows the **MRO** (method resolution order, shown by `C.__mro__`): it searches C, then A, then B, then `object`, and uses the first match.
 
 ## 1.7 NumPy
+
+::: terms
+**Key terms for §1.7**
+
+| Term | Meaning |
+|---|---|
+| **Module / package / library** | A module is a `.py` file of reusable code; a package is a folder of modules; a library is a published package (NumPy, pandas). Loaded with `import`. |
+| **Array (NumPy `ndarray`)** | A grid of values, all the same type, stored compactly for fast maths. |
+| **Vectorisation** | Applying an operation to a whole array at once (in fast C code) instead of looping in Python. |
+| **Broadcasting** | NumPy's rule for combining arrays of different shapes by stretching size-1 dimensions. |
+| **Axis** | A dimension of an array: `axis=0` runs down the rows (column-wise results), `axis=1` runs across the columns (row-wise results). |
+:::
+
 
 NumPy arrays are fixed-type, contiguous blocks of memory, and their operations are **vectorised** (run in C). That makes them 10–100× faster than Python loops. pandas, scikit-learn, TensorFlow and PyTorch are all built on top of NumPy.
 

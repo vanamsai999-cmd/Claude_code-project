@@ -1,43 +1,22 @@
 # Part 9: Generative AI, LLMs, LangChain and RAG
 
+
+## 9.1 From RNNs to Transformers ("Attention Is All You Need", 2017)
+
 ::: terms
-**Key terms for Part 9**
+**Key terms for §9.1**
 
 | Term | Meaning |
 |---|---|
 | **Generative AI** | Models that *create* new content (text, images, code, audio) rather than only classifying or predicting a number. |
-| **LLM (Large Language Model)** | A very large Transformer trained on huge amounts of text to predict the next token. Examples: GPT, Llama, Gemini, Claude, Mixtral. |
 | **Token / tokenizer** | A chunk of text (a word, part of a word or a punctuation mark): the unit an LLM reads and writes / the program that splits text into tokens and maps each to an ID. |
-| **Transformer** | The neural architecture (2017) built on self-attention; the basis of all modern LLMs. |
 | **Self-attention** | The mechanism by which each token computes how much to "look at" every other token, and mixes in their information. |
-| **Query / Key / Value (Q, K, V)** | Three vectors computed from each token: what it is looking for / what it offers to be matched on / the content it passes on. |
 | **Positional encoding** | Information added to the embeddings so the model knows word order. Attention itself is order-blind. |
-| **Context window** | The maximum number of tokens (prompt + answer) the model can handle at once. |
 | **Pre-training / fine-tuning** | Learning general language from massive text / further training on a smaller, task-specific dataset. |
 | **RLHF / DPO** | Reinforcement Learning from Human Feedback / Direct Preference Optimisation: aligning a model with human preferences. |
 | **Inference** | Using a trained model to generate output (as opposed to training it). |
-| **Temperature / top-p** | Sampling controls: how random the token choices are / sample only from the most likely tokens whose probabilities sum to *p*. |
-| **Hallucination** | Fluent, confident output that is factually wrong or made up. |
-| **Prompt / system prompt** | The input text given to the model / a special first message that sets the model's role and rules. |
-| **Prompt engineering** | Designing prompts (role, instructions, examples, format) to get reliable outputs. |
-| **Few-shot / zero-shot** | Including a few worked examples in the prompt / giving none. |
-| **Embedding** | A dense vector of numbers representing the meaning of a piece of text; similar meanings give nearby vectors. |
-| **Cosine similarity** | A similarity measure between two vectors based on the angle between them (1 = same direction). |
-| **Vector database** | A database that stores embeddings and quickly finds the ones nearest to a query vector (FAISS, Chroma, Pinecone, Redis). |
-| **ANN search** | Approximate Nearest Neighbour: fast search that finds *almost* the closest vectors, trading tiny accuracy for huge speed. |
-| **RAG** | Retrieval-Augmented Generation: retrieve the relevant document chunks and give them to the LLM as context, so its answers are grounded. |
-| **Chunking** | Splitting long documents into smaller overlapping pieces for embedding and retrieval. |
-| **Retriever** | The component that, given a question, returns the top-*k* most relevant chunks. |
-| **LangChain / LCEL** | A Python framework for building LLM applications / LangChain Expression Language: joining components with `|`. |
-| **Chain** | A sequence of steps (prompt → model → parser) run as one unit. |
-| **Output parser** | Converts the model's raw message into a usable form (a string, JSON, a Pydantic object). |
-| **Memory** | Storing the conversation history so a stateless LLM can follow a dialogue. |
-| **API key** | A secret string that identifies you to a paid service (Groq, OpenAI, Pinecone). It is kept in `.env`, never in code. |
-| **Agent / tool** | An LLM that decides which actions to take in a loop / a function the agent can call (search, SQL, calculator). |
-| **Multimodal** | A model that handles more than one type of input, e.g. text and images. |
 :::
 
-## 9.1 From RNNs to Transformers ("Attention Is All You Need", 2017)
 
 **The problem with RNNs** (Part 8):
 
@@ -163,6 +142,16 @@ print(util.cos_sim(emb, emb))
 
 ## 9.3 Vector databases and similarity search
 
+::: terms
+**Key terms for §9.3**
+
+| Term | Meaning |
+|---|---|
+| **Hallucination** | Fluent, confident output that is factually wrong or made up. |
+| **ANN search** | Approximate Nearest Neighbour: fast search that finds *almost* the closest vectors, trading tiny accuracy for huge speed. |
+:::
+
+
 Comparing a query with **every** stored vector (brute force) costs $O(n \cdot d)$ per query: fine for 10,000 chunks, too slow for 100 million. Vector databases **index** the vectors for fast **approximate nearest-neighbour (ANN)** search, and store metadata (source, page) alongside them.
 
 | Index / database | How it works | In the course |
@@ -205,6 +194,25 @@ col.query(query_texts=["vector search"], n_results=1)
 - `col.query(query_texts=[...], n_results=1)` embeds the query and returns the nearest document, with its ID and distance.
 
 ## 9.4 Calling LLMs: Groq, Gemini, and LangChain
+
+::: terms
+**Key terms for §9.4**
+
+| Term | Meaning |
+|---|---|
+| **Context window** | The maximum number of tokens (prompt + answer) the model can handle at once. |
+| **Temperature / top-p** | Sampling controls: how random the token choices are / sample only from the most likely tokens whose probabilities sum to *p*. |
+| **Prompt / system prompt** | The input text given to the model / a special first message that sets the model's role and rules. |
+| **Prompt engineering** | Designing prompts (role, instructions, examples, format) to get reliable outputs. |
+| **Few-shot / zero-shot** | Including a few worked examples in the prompt / giving none. |
+| **LangChain / LCEL** | A Python framework for building LLM applications / LangChain Expression Language: joining components with `|`. |
+| **Chain** | A sequence of steps (prompt → model → parser) run as one unit. |
+| **Output parser** | Converts the model's raw message into a usable form (a string, JSON, a Pydantic object). |
+| **Memory** | Storing the conversation history so a stateless LLM can follow a dialogue. |
+| **API key** | A secret string that identifies you to a paid service (Groq, OpenAI, Pinecone). It is kept in `.env`, never in code. |
+| **Multimodal** | A model that handles more than one type of input, e.g. text and images. |
+:::
+
 
 ```python
 import os
@@ -280,6 +288,18 @@ print(chain.invoke({"topic": "gradient boosting", "level": "third-year maths"}))
 **Multimodal** (`Access_groq_Vision`, `Medi_Assist`, number-plate extraction): read the image file, **base64-encode** it (turn its bytes into text), and send it in the message content alongside the text instruction, as `[{"type": "text", "text": "Read this prescription"}, {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}}]`, to a vision-capable model.
 
 ## 9.5 Retrieval-Augmented Generation (RAG): end to end
+
+::: terms
+**Key terms for §9.5**
+
+| Term | Meaning |
+|---|---|
+| **Embedding** | A dense vector of numbers representing the meaning of a piece of text; similar meanings give nearby vectors. |
+| **RAG** | Retrieval-Augmented Generation: retrieve the relevant document chunks and give them to the LLM as context, so its answers are grounded. |
+| **Chunking** | Splitting long documents into smaller overlapping pieces for embedding and retrieval. |
+| **Retriever** | The component that, given a question, returns the top-*k* most relevant chunks. |
+:::
+
 
 **The problem:**
 
@@ -368,6 +388,15 @@ print(rag.invoke("Why do Transformers scale dot products by sqrt(d_k)?"))
 
 ## 9.6 Text-to-SQL with an LLM (the course's "SQL app creation")
 
+::: terms
+**Key terms for §9.6**
+
+| Term | Meaning |
+|---|---|
+| **LLM (Large Language Model)** | A very large Transformer trained on huge amounts of text to predict the next token. Examples: GPT, Llama, Gemini, Claude, Mixtral. |
+:::
+
+
 This app connects Part 3 to Part 9: the user asks a question in English, the LLM **writes the SQL**, Python runs it on SQLite, and the app shows the table.
 
 ```python
@@ -397,6 +426,19 @@ rows = sqlite3.connect("Naresh_it_employee.db").execute(sql).fetchall()
 > - Never run it on production data with write access.
 
 ## 9.7 Agents (where the field is going)
+
+::: terms
+**Key terms for §9.7**
+
+| Term | Meaning |
+|---|---|
+| **Transformer** | The neural architecture (2017) built on self-attention; the basis of all modern LLMs. |
+| **Query / Key / Value (Q, K, V)** | Three vectors computed from each token: what it is looking for / what it offers to be matched on / the content it passes on. |
+| **Cosine similarity** | A similarity measure between two vectors based on the angle between them (1 = same direction). |
+| **Vector database** | A database that stores embeddings and quickly finds the ones nearest to a query vector (FAISS, Chroma, Pinecone, Redis). |
+| **Agent / tool** | An LLM that decides which actions to take in a loop / a function the agent can call (search, SQL, calculator). |
+:::
+
 
 An **agent** is an LLM that runs in a **loop**:
 

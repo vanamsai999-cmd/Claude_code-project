@@ -2,35 +2,17 @@
 
 *Your course covers matplotlib/seaborn inside the EDA notebooks. Power BI and Tableau are not in the files, so they are covered in full here.*
 
+
+## 5.1 Choosing the right chart
+
 ::: terms
-**Key terms for Part 5**
+**Key terms for §5.1**
 
 | Term | Meaning |
 |---|---|
-| **Figure / axes (matplotlib)** | The figure is the whole canvas; an axes is one plot panel inside it (with its own x and y axis). |
-| **KPI** | Key Performance Indicator: a headline number tracked against a target (revenue, churn rate). |
-| **Dashboard** | A single screen of related visuals and filters that monitors a topic. |
-| **BI (Business Intelligence)** | The tools and practice of turning data into reports and dashboards for decisions (Power BI, Tableau, Looker). |
-| **Power Query / M** | Power BI's data-cleaning tool and the language it records each step in. |
-| **Data model** | The tables in a BI file and the relationships between them. |
-| **Fact table** | A table of events or transactions, with numeric measures (sales lines). Many rows. |
-| **Dimension table** | A table of descriptive attributes used to slice the facts (date, product, customer). Fewer rows. |
-| **Star schema** | One fact table in the centre, linked to dimension tables around it by keys. |
 | **Relationship / cardinality** | A link between two tables on a key; "one-to-many" (1:\*) means one dimension row matches many fact rows. |
-| **DAX** | Data Analysis Expressions: Power BI's formula language for columns and measures. |
-| **Calculated column** | A DAX column computed row by row and stored in the table. |
-| **Measure** | A DAX formula evaluated on the fly, for whatever filters are active in the visual. |
-| **Filter context** | The set of filters (slicers, the rows and columns of a visual, page filters) active when a measure is computed. |
-| **Row context** | "The current row", which exists in calculated columns and iterator functions (SUMX). |
-| **Slicer** | An on-canvas filter control. |
-| **Dimension / measure (Tableau)** | Categorical fields that slice the data (blue) / numeric fields that are aggregated (green). |
-| **Discrete / continuous (Tableau)** | Creates headers (blue pills) / creates axes (green pills). |
-| **LOD expression** | Tableau's Level of Detail calculation (`FIXED`, `INCLUDE`, `EXCLUDE`) at a different granularity from the view. |
-| **Table calculation** | A Tableau calculation computed on the results in the view (running total, rank, % of total). |
-| **Granularity** | The level of detail of a row (one row per order, or per day, or per customer). |
 :::
 
-## 5.1 Choosing the right chart
 
 | Question you're answering | Chart |
 |---|---|
@@ -68,6 +50,15 @@
 :::
 
 ## 5.2 matplotlib and seaborn
+
+::: terms
+**Key terms for §5.2**
+
+| Term | Meaning |
+|---|---|
+| **Figure / axes (matplotlib)** | The figure is the whole canvas; an axes is one plot panel inside it (with its own x and y axis). |
+:::
+
 
 ```python
 import matplotlib.pyplot as plt, seaborn as sns
@@ -111,6 +102,26 @@ Use `tips = sns.load_dataset("tips")`.
 :::
 
 ## 5.3 Power BI
+
+::: terms
+**Key terms for §5.3**
+
+| Term | Meaning |
+|---|---|
+| **BI (Business Intelligence)** | The tools and practice of turning data into reports and dashboards for decisions (Power BI, Tableau, Looker). |
+| **Power Query / M** | Power BI's data-cleaning tool and the language it records each step in. |
+| **Data model** | The tables in a BI file and the relationships between them. |
+| **Fact table** | A table of events or transactions, with numeric measures (sales lines). Many rows. |
+| **Dimension table** | A table of descriptive attributes used to slice the facts (date, product, customer). Fewer rows. |
+| **Star schema** | One fact table in the centre, linked to dimension tables around it by keys. |
+| **DAX** | Data Analysis Expressions: Power BI's formula language for columns and measures. |
+| **Calculated column** | A DAX column computed row by row and stored in the table. |
+| **Measure** | A DAX formula evaluated on the fly, for whatever filters are active in the visual. |
+| **Filter context** | The set of filters (slicers, the rows and columns of a visual, page filters) active when a measure is computed. |
+| **Row context** | "The current row", which exists in calculated columns and iterator functions (SUMX). |
+| **Slicer** | An on-canvas filter control. |
+:::
+
 
 Power BI Desktop (free, Windows) has three views: **Report** (the canvas), **Data** (the tables) and **Model** (the relationships). The workflow is:
 
@@ -226,6 +237,19 @@ Measures: `Total Sales = SUM(Sales[Amount])`; `Sales LY`, `YoY %` and `% of All`
 
 ## 5.4 Tableau
 
+::: terms
+**Key terms for §5.4**
+
+| Term | Meaning |
+|---|---|
+| **Dimension / measure (Tableau)** | Categorical fields that slice the data (blue) / numeric fields that are aggregated (green). |
+| **Discrete / continuous (Tableau)** | Creates headers (blue pills) / creates axes (green pills). |
+| **LOD expression** | Tableau's Level of Detail calculation (`FIXED`, `INCLUDE`, `EXCLUDE`) at a different granularity from the view. |
+| **Table calculation** | A Tableau calculation computed on the results in the view (running total, rank, % of total). |
+| **Granularity** | The level of detail of a row (one row per order, or per day, or per customer). |
+:::
+
+
 **Core concepts:**
 
 - **Dimensions** (blue, discrete) categorise and create headers. **Measures** (green, continuous) are aggregated (SUM, AVG) and create axes.
@@ -297,6 +321,16 @@ YoY Growth    = (ZN(SUM([Sales])) - LOOKUP(ZN(SUM([Sales])), -1)) / ABS(LOOKUP(Z
 :::
 
 ## 5.5 From EDA to a dashboard people actually use
+
+::: terms
+**Key terms for §5.5**
+
+| Term | Meaning |
+|---|---|
+| **KPI** | Key Performance Indicator: a headline number tracked against a target (revenue, churn rate). |
+| **Dashboard** | A single screen of related visuals and filters that monitors a topic. |
+:::
+
 
 A dashboard is a **decision tool**, not a collection of charts. Before building anything, agree three things with the stakeholder:
 

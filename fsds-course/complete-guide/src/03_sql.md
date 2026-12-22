@@ -2,38 +2,21 @@
 
 *Your course files contain only SQL Server installation notes, a SQLite session and the LLM text-to-SQL app, so this part is a complete SQL course.* Every query below was run, and its real output is shown.
 
+
+## 3.1 Concepts
+
 ::: terms
-**Key terms for Part 3**
+**Key terms for §3.1**
 
 | Term | Meaning |
 |---|---|
-| **Database** | An organised, persistent store of data, managed by software. |
 | **DBMS / RDBMS** | (Relational) Database Management System: the software, e.g. SQL Server, PostgreSQL, MySQL, SQLite. |
-| **SQL** | Structured Query Language: the standard language for asking a relational database questions and changing its data. |
-| **Table (relation)** | A grid of rows and columns describing one kind of thing (employees). |
-| **Row (record, tuple)** | One item (one employee). |
 | **Column (field, attribute)** | One property, with a fixed data type (salary REAL). |
-| **Schema** | The structure: the tables, their columns, types and relationships. |
-| **Primary key (PK)** | A column whose value uniquely identifies each row (`emp_id`). Never NULL, never repeated. |
-| **Foreign key (FK)** | A column that refers to a primary key in another table (`employees.dept_id → departments.dept_id`). It links the tables. |
-| **NULL** | "Unknown / missing". Not zero, not an empty string. Comparisons with NULL give *unknown*, so use `IS NULL`. |
-| **Query** | A request for data (a `SELECT` statement). |
-| **Clause** | One part of a statement: `SELECT`, `FROM`, `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`. |
-| **Aggregate function** | A function that turns many rows into one value: `COUNT`, `SUM`, `AVG`, `MIN`, `MAX`. |
-| **JOIN** | Combining rows from two tables using a matching condition. |
-| **Subquery** | A query nested inside another query. |
-| **CTE (Common Table Expression)** | A named temporary result defined with `WITH name AS (…)`, to make complex queries readable. |
-| **Window function** | A calculation across a set of related rows that keeps every row (rank, running total). |
-| **Index** | An extra data structure (a B-tree) that speeds up searching a column, like the index at the back of a book. |
-| **View** | A saved query you can select from like a table. |
-| **Transaction** | A group of statements that succeed or fail together. |
 | **ACID** | The guarantees of a transaction: Atomicity, Consistency, Isolation, Durability. |
 | **Normalisation** | Designing tables to avoid storing the same fact twice (1NF, 2NF, 3NF). |
 | **DDL / DML / DQL / DCL / TCL** | The SQL command families: Definition / Manipulation / Query / Control / Transaction Control. |
-| **SQL injection** | An attack where user input is pasted into SQL and executed. Prevented by parameterised queries. |
 :::
 
-## 3.1 Concepts
 
 | Family | Purpose | Commands |
 |---|---|---|
@@ -59,6 +42,18 @@
 Analytics warehouses deliberately *de*-normalise into **star schemas** (Part 5) for speed.
 
 ## 3.2 The example database
+
+::: terms
+**Key terms for §3.2**
+
+| Term | Meaning |
+|---|---|
+| **Database** | An organised, persistent store of data, managed by software. |
+| **Schema** | The structure: the tables, their columns, types and relationships. |
+| **Primary key (PK)** | A column whose value uniquely identifies each row (`emp_id`). Never NULL, never repeated. |
+| **Foreign key (FK)** | A column that refers to a primary key in another table (`employees.dept_id → departments.dept_id`). It links the tables. |
+:::
+
 
 ```sql
 CREATE TABLE departments (
@@ -133,6 +128,15 @@ ORDER BY salary DESC;
 
 ## 3.4 Aggregation: GROUP BY and HAVING
 
+::: terms
+**Key terms for §3.4**
+
+| Term | Meaning |
+|---|---|
+| **Aggregate function** | A function that turns many rows into one value: `COUNT`, `SUM`, `AVG`, `MIN`, `MAX`. |
+:::
+
+
 ```sql
 SELECT dept_id, COUNT(*) AS n, AVG(salary) AS avg_sal
 FROM employees
@@ -160,6 +164,17 @@ ORDER BY avg_sal DESC;
 **Aggregates and NULLs:** `COUNT(*)` counts rows; `COUNT(column)` counts non-NULL values; `SUM`, `AVG`, `MIN` and `MAX` ignore NULLs.
 
 ## 3.5 JOINs
+
+::: terms
+**Key terms for §3.5**
+
+| Term | Meaning |
+|---|---|
+| **Table (relation)** | A grid of rows and columns describing one kind of thing (employees). |
+| **Clause** | One part of a statement: `SELECT`, `FROM`, `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`. |
+| **JOIN** | Combining rows from two tables using a matching condition. |
+:::
+
 
 | JOIN | Keeps | With our data |
 |---|---|---|
@@ -201,6 +216,15 @@ GROUP BY d.dept_name ORDER BY n DESC;
 
 ## 3.6 Subqueries and CTEs
 
+::: terms
+**Key terms for §3.6**
+
+| Term | Meaning |
+|---|---|
+| **Subquery** | A query nested inside another query. |
+:::
+
+
 ```sql
 SELECT name, salary FROM employees
 WHERE salary > (SELECT AVG(salary) FROM employees);
@@ -229,6 +253,17 @@ WHERE e.salary > d.a;
 - CTEs make multi-step logic readable from top to bottom, and you can chain several: `WITH a AS (…), b AS (… FROM a …) SELECT …`. A **correlated subquery** (one that references the outer row) could do the same job, but it is usually slower and harder to read.
 
 ## 3.7 Window functions
+
+::: terms
+**Key terms for §3.7**
+
+| Term | Meaning |
+|---|---|
+| **Row (record, tuple)** | One item (one employee). |
+| **CTE (Common Table Expression)** | A named temporary result defined with `WITH name AS (…)`, to make complex queries readable. |
+| **Window function** | A calculation across a set of related rows that keeps every row (rank, running total). |
+:::
+
 
 A window function computes over a set of rows **without collapsing them**, unlike GROUP BY. Each row keeps its identity *and* gets the group-level result.
 
@@ -276,6 +311,18 @@ SELECT * FROM ranked WHERE rn <= 2;     -- top 2 earners in each department
 
 ## 3.8 CASE, NULL handling, modifying data, indexes
 
+::: terms
+**Key terms for §3.8**
+
+| Term | Meaning |
+|---|---|
+| **NULL** | "Unknown / missing". Not zero, not an empty string. Comparisons with NULL give *unknown*, so use `IS NULL`. |
+| **Index** | An extra data structure (a B-tree) that speeds up searching a column, like the index at the back of a book. |
+| **View** | A saved query you can select from like a table. |
+| **Transaction** | A group of statements that succeed or fail together. |
+:::
+
+
 ```sql
 SELECT name,
        CASE WHEN salary >= 80000 THEN 'High'
@@ -301,6 +348,17 @@ CREATE INDEX idx_emp_dept ON employees(dept_id);
 - A **view** (`CREATE VIEW high_earners AS SELECT …`) saves a query under a name.
 
 ## 3.9 SQL from Python (as in the course's `Sqlite_Session` notebook)
+
+::: terms
+**Key terms for §3.9**
+
+| Term | Meaning |
+|---|---|
+| **SQL** | Structured Query Language: the standard language for asking a relational database questions and changing its data. |
+| **Query** | A request for data (a `SELECT` statement). |
+| **SQL injection** | An attack where user input is pasted into SQL and executed. Prevented by parameterised queries. |
+:::
+
 
 ```python
 import sqlite3, pandas as pd

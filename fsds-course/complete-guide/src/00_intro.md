@@ -9,7 +9,7 @@ date: "December 2026"
 
 This is the **expanded edition**. Every section now has five parts:
 
-1. **Key terms**: a box at the start that defines every new word *before* you meet it.
+1. **Key terms**: a box at the start of each subsection that defines its new words *before* you meet them.
 2. **Idea**: what the method is, why it exists, and when to use it.
 3. **Maths**: every formula with a small example worked **by hand, step by step**. Every number was checked by running it in Python.
 4. **Code + "Line by line"**: the Python (or SQL / DAX) you would write, followed by an explanation of **what every line does and why**.

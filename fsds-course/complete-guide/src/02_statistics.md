@@ -2,49 +2,22 @@
 
 Statistics is the language of the whole course. **Descriptive statistics** (Statistics Part 1 in the course) summarises a dataset: it is the basis of EDA. **Inferential statistics** (Part 2 in the course) uses a sample to draw conclusions about a population: it is the basis of hypothesis tests, the p-values in regression output, and confidence intervals.
 
+
+## 2.1 Population, sample, and types of data
+
 ::: terms
-**Key terms for Part 2**
+**Key terms for §2.1**
 
 | Term | Meaning |
 |---|---|
 | **Population** | Every item you want to draw conclusions about (all NareshIT students). |
 | **Sample** | A subset of the population that you actually measure. |
 | **Parameter** | A number describing the *population*: $\mu$ (mean), $\sigma$ (SD), $p$ (proportion). Usually unknown. |
-| **Statistic** | A number computed from a *sample*: $\bar x$, $s$, $\hat p$. Used to *estimate* parameters. |
 | **Descriptive / inferential statistics** | Summarising the data you have / using a sample to make claims about the population. |
-| **Variable (feature, column)** | One measured characteristic (age, salary, city). |
 | **Categorical / numerical** | Labels (qualitative) / numbers (quantitative). |
 | **Discrete / continuous** | Countable whole numbers (number of backlogs) / any value in a range (height 152.5 cm). |
-| **Nominal / ordinal / interval / ratio** | Levels of measurement: names / ordered names / numbers with no true zero / numbers with a true zero. |
-| **Frequency / relative frequency** | How many times a value occurs / that count divided by the total. |
-| **Distribution** | How the values of a variable are spread out: which values occur and how often. |
-| **Histogram** | A bar chart of counts in numeric intervals (bins); it shows the shape of a distribution. |
-| **Mean, median, mode** | Average / middle value when sorted / most frequent value. |
-| **Outlier** | A value far from the rest (e.g. beyond $Q_3 + 1.5\,\text{IQR}$). |
-| **Skewness** | Asymmetry of a distribution. Right (positive) skew has a long tail to the right. |
-| **Kurtosis** | Heaviness of a distribution's tails (how prone it is to outliers). Normal = 3. |
-| **Variance / standard deviation (SD)** | Average squared distance from the mean / its square root, in the original units. |
-| **Percentile / quartile / IQR** | Value below which p% of the data falls / the 25th, 50th, 75th percentiles / $Q_3 - Q_1$. |
-| **Covariance / correlation** | Whether two variables move together (direction) / the same, scaled to $[-1, 1]$ (direction and strength). |
-| **z-score** | How many SDs a value lies from the mean: $(x - \mu)/\sigma$. |
-| **Normal distribution** | The symmetric bell curve, defined by $\mu$ and $\sigma$. Mean = median = mode. |
-| **Standard normal** | The normal distribution with $\mu = 0$, $\sigma = 1$; the z-table gives its areas. |
-| **Sampling distribution** | The distribution of a statistic (e.g. $\bar x$) across many repeated samples. |
-| **Standard error (SE)** | The SD of a sampling distribution. For the mean, $SE = \sigma/\sqrt n$. |
-| **Central Limit Theorem (CLT)** | Sample means are approximately normal for large $n$, whatever the population's shape. |
-| **Point / interval estimate** | A single best guess ($\bar x$) / a range ($\bar x \pm$ margin). |
-| **Confidence interval (CI)** | An interval built by a method that captures the true parameter in (say) 95% of repeated samples. |
-| **Hypothesis ($H_0$, $H_a$)** | Null: the status quo, which contains "=". Alternative: what you suspect instead. |
-| **Significance level ($\alpha$)** | The Type I error rate you accept (usually 0.05). |
-| **Critical value** | The test-statistic boundary of the rejection region (±1.96 for $\alpha = 0.05$, two-sided). |
-| **Test statistic** | The number computed from the data that is compared with the critical value (z, t, $\chi^2$, F). |
-| **p-value** | Assuming $H_0$ is true, the probability of a result at least as extreme as the one observed. |
-| **Type I / Type II error** | Rejecting a true $H_0$ (false alarm) / failing to reject a false $H_0$ (a miss). |
-| **Power** | $1 - \beta$: the probability of detecting an effect that really exists. |
-| **Degrees of freedom (df)** | The number of independent pieces of information left after estimating parameters (e.g. $n - 1$). |
 :::
 
-## 2.1 Population, sample, and types of data
 
 - **Population vs sample.** To find the average package of NareshIT students, you don't survey everyone (it costs money, time and infrastructure). You take 10 students from each batch (a **sample**), compute their mean (a **statistic**), and **infer** the population mean (a **parameter**). *Compute the statistic, estimate the parameter* is the goal of inferential statistics.
 - **Sampling methods:**
@@ -74,6 +47,16 @@ Now compare the ratios: $\frac{50}{25} = 2$ but $\frac{122}{77} = 1.58$. The rat
 :::
 
 ## 2.2 Representing data
+
+::: terms
+**Key terms for §2.2**
+
+| Term | Meaning |
+|---|---|
+| **Frequency / relative frequency** | How many times a value occurs / that count divided by the total. |
+| **Histogram** | A bar chart of counts in numeric intervals (bins); it shows the shape of a distribution. |
+:::
+
 
 | Data type | Table | Chart |
 |---|---|---|
@@ -126,6 +109,18 @@ sns.histplot(marks, bins=5, kde=True); plt.show()
 
 ## 2.3 Central tendency: mean, median and mode
 
+::: terms
+**Key terms for §2.3**
+
+| Term | Meaning |
+|---|---|
+| **Mean, median, mode** | Average / middle value when sorted / most frequent value. |
+| **Skewness** | Asymmetry of a distribution. Right (positive) skew has a long tail to the right. |
+| **Kurtosis** | Heaviness of a distribution's tails (how prone it is to outliers). Normal = 3. |
+| **Normal distribution** | The symmetric bell curve, defined by $\mu$ and $\sigma$. Mean = median = mode. |
+:::
+
+
 $$\mu = \frac{1}{N}\sum_{i=1}^{N} x_i \ (\text{population}), \qquad \bar x = \frac{1}{n}\sum_{i=1}^{n} x_i \ (\text{sample}).$$
 
 **Reading the notation:** $\sum_{i=1}^{N} x_i$ means "add $x_1 + x_2 + \cdots + x_N$". **Class example (SSC marks):**
@@ -174,6 +169,16 @@ print(x.mean(), x.median(), x.mode()[0], x.skew(), x.kurt())
 :::
 
 ## 2.4 Dispersion: range, mean deviation, variance, standard deviation
+
+::: terms
+**Key terms for §2.4**
+
+| Term | Meaning |
+|---|---|
+| **Outlier** | A value far from the rest (e.g. beyond $Q_3 + 1.5\,\text{IQR}$). |
+| **Variance / standard deviation (SD)** | Average squared distance from the mean / its square root, in the original units. |
+:::
+
 
 Two datasets can have the same mean but very different spreads (for example 49, 50, 51 versus 0, 50, 100). **Dispersion** measures that spread.
 
@@ -239,6 +244,15 @@ $$P(\lvert X - \mu\rvert < k\sigma) \ge 1 - \frac{1}{k^2}.$$
 
 ## 2.6 Percentiles, quartiles, IQR and outliers
 
+::: terms
+**Key terms for §2.6**
+
+| Term | Meaning |
+|---|---|
+| **Percentile / quartile / IQR** | Value below which p% of the data falls / the 25th, 50th, 75th percentiles / $Q_3 - Q_1$. |
+:::
+
+
 - **Percentile** $p$: the value below which $p\%$ of the data falls. The 90th percentile of salaries is the salary that 90% of people earn less than.
 - **Quartiles**: $Q_1$ (25th), $Q_2$ (50th = the median), $Q_3$ (75th). The **IQR** $= Q_3 - Q_1$ is the spread of the middle 50%, and it is robust to outliers.
 
@@ -284,6 +298,16 @@ print(s.describe())
 
 ## 2.7 Covariance and correlation
 
+::: terms
+**Key terms for §2.7**
+
+| Term | Meaning |
+|---|---|
+| **Covariance / correlation** | Whether two variables move together (direction) / the same, scaled to $[-1, 1]$ (direction and strength). |
+| **Degrees of freedom (df)** | The number of independent pieces of information left after estimating parameters (e.g. $n - 1$). |
+:::
+
+
 $$\operatorname{cov}(x, y) = \frac{1}{n-1}\sum (x_i - \bar x)(y_i - \bar y), \qquad r = \frac{\operatorname{cov}(x, y)}{s_x s_y} \in [-1, 1].$$
 
 **Meaning of each piece:** $(x_i - \bar x)(y_i - \bar y)$ is positive when $x$ and $y$ are *both* above or *both* below their means (they move together), and negative when one is above and the other below. Averaging gives the covariance. Its **sign** shows the direction, but its **size** depends on the units (cm versus m changes it by 100×). Dividing by both SDs removes the units, giving Pearson's **correlation** $r$.
@@ -326,6 +350,18 @@ print(df.corr(method="pearson"), df.corr(method="spearman"))
 :::
 
 ## 2.8 Standardisation, normalisation and transformations
+
+::: terms
+**Key terms for §2.8**
+
+| Term | Meaning |
+|---|---|
+| **Variable (feature, column)** | One measured characteristic (age, salary, city). |
+| **z-score** | How many SDs a value lies from the mean: $(x - \mu)/\sigma$. |
+| **Standard normal** | The normal distribution with $\mu = 0$, $\sigma = 1$; the z-table gives its areas. |
+| **Power** | $1 - \beta$: the probability of detecting an effect that really exists. |
+:::
+
 
 **Why scale at all?** Features measured in different units (age 20–60, salary 20,000–200,000) give distance- and gradient-based models a biased view: salary dominates just because its numbers are bigger. Scaling puts every feature on a comparable footing.
 
@@ -379,6 +415,18 @@ print(np.log1p(X).ravel())
 
 ## 2.9 Sampling distribution and the Central Limit Theorem
 
+::: terms
+**Key terms for §2.9**
+
+| Term | Meaning |
+|---|---|
+| **Distribution** | How the values of a variable are spread out: which values occur and how often. |
+| **Sampling distribution** | The distribution of a statistic (e.g. $\bar x$) across many repeated samples. |
+| **Standard error (SE)** | The SD of a sampling distribution. For the mean, $SE = \sigma/\sqrt n$. |
+| **Central Limit Theorem (CLT)** | Sample means are approximately normal for large $n$, whatever the population's shape. |
+:::
+
+
 **Setting the scene (the class version).** Take 1,500 observations that are **not** normal. Split them into 50 samples of 30 observations each. Compute each sample's mean, giving 50 numbers $\bar S_1, \dots, \bar S_{50}$. Draw a histogram of these 50 means. It looks **normal**, even though the raw data wasn't. This is the **Central Limit Theorem (CLT)**.
 
 **Formal statement.** If samples of size $n$ (rule of thumb: $n \ge 30$) are drawn from *any* population with mean $\mu$ and SD $\sigma$, then
@@ -431,6 +479,17 @@ print(pop.std() / np.sqrt(30), np.std(means))
 
 ## 2.10 Point and interval estimates (confidence intervals)
 
+::: terms
+**Key terms for §2.10**
+
+| Term | Meaning |
+|---|---|
+| **Nominal / ordinal / interval / ratio** | Levels of measurement: names / ordered names / numbers with no true zero / numbers with a true zero. |
+| **Point / interval estimate** | A single best guess ($\bar x$) / a range ($\bar x \pm$ margin). |
+| **Confidence interval (CI)** | An interval built by a method that captures the true parameter in (say) 95% of repeated samples. |
+:::
+
+
 - **Point estimate (PE):** a single number, such as $\bar x = 4.156$. It is almost never *exactly* $\mu$.
 - **Interval estimate (IE):** $\text{PE} \pm z^* \times SE$, a range that is likely to contain $\mu$. Increasing $z^*$ widens the interval, which captures $\mu$ more often (more **confidence**) but says less precisely where it is.
 
@@ -473,6 +532,21 @@ print(stats.t.ppf(0.975, df=n-1))
 :::
 
 ## 2.11 Hypothesis testing: the seven steps
+
+::: terms
+**Key terms for §2.11**
+
+| Term | Meaning |
+|---|---|
+| **Statistic** | A number computed from a *sample*: $\bar x$, $s$, $\hat p$. Used to *estimate* parameters. |
+| **Hypothesis ($H_0$, $H_a$)** | Null: the status quo, which contains "=". Alternative: what you suspect instead. |
+| **Significance level ($\alpha$)** | The Type I error rate you accept (usually 0.05). |
+| **Critical value** | The test-statistic boundary of the rejection region (±1.96 for $\alpha = 0.05$, two-sided). |
+| **Test statistic** | The number computed from the data that is compared with the critical value (z, t, $\chi^2$, F). |
+| **p-value** | Assuming $H_0$ is true, the probability of a result at least as extreme as the one observed. |
+| **Type I / Type II error** | Rejecting a true $H_0$ (false alarm) / failing to reject a false $H_0$ (a miss). |
+:::
+
 
 **The idea.** Assume the boring explanation ($H_0$) is true. If the data would be **very unlikely** under that assumption, reject it. It works like a court case: the defendant is presumed innocent ($H_0$), and is convicted only if the evidence is overwhelming.
 
