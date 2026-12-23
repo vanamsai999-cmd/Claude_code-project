@@ -14,6 +14,13 @@
   whole module step by step, worked examples, graded practice with model answers, 2025 paper answers, full mock exam,
   14:30–15:30 one-hour study plan and skills checklist. Corrects two slips in the notes (Example 3.17(3) periods; Gauss angle range).
 
+## 2025 past paper (MATH320, the module's previous code)
+- `originals/MATH320_Mathematical_Cryptography_Main_Exam_24-25.pdf`: the actual 2025 main exam (3 hours, 100 marks) with its Useful Information sheet.
+- `MATH6321_2025_Paper_Solutions_and_Template_Guide.pdf` (source `.tex` + `MATH6321_template_part_B.tex`, compile with pdflatex):
+  Part A = every 2025 question answered step by step (all numbers checked); Part B = study guide using the paper as a
+  template: paper anatomy, answer skeletons, a new template practice paper with full solutions, coverage drills for
+  topics 2025 did not test, and an unseen-weakness checklist. Not a prediction of future questions.
+
 ## Sai's coursework answers (verify before trusting)
 - CW1: `MATH6321_Coursework_1_Detailed_Solutions.pdf`
 - CW2: `MATH6321_Coursework_2_Worked_Solutions.pdf`

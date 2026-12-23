@@ -1,0 +1,393 @@
+% MATH6321 Mathematical Cryptography
+% 2025 past paper (MATH320 Main Exam 24-25): full step-by-step solutions,
+% followed by a study guide that uses the paper as a template for exam questions.
+% Compile with pdflatex (twice for the contents page).
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools,array,booktabs,tabularx}
+\usepackage[margin=19mm,headheight=15pt]{geometry}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{enumitem,fancyhdr,hyperref,multicol}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,
+  pdftitle={MATH6321 2025 Paper Solutions and Template Guide},pdfauthor={Sai Vanam}}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=*}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\definecolor{navy}{HTML}{14344B}\definecolor{teal}{HTML}{087E8B}
+\tcbset{enhanced,breakable,boxrule=.6pt,arc=2mm,left=3mm,right=3mm,top=2mm,bottom=2mm,before skip=8pt,after skip=8pt,colback=blue!2,colframe=navy,fonttitle=\bfseries}
+\newtcolorbox{concept}[1]{title={#1}}
+\newtcolorbox{method}[1]{title={Method: #1},colframe=teal,colback=teal!3}
+\newtcolorbox{example}[1]{title={Worked example: #1},colframe=blue!60!black,colback=blue!2}
+\newtcolorbox{tip}[1]{title={Exam tip: #1},colframe=orange!80!black,colback=orange!5}
+\newtcolorbox{trap}[1]{title={Common mistake: #1},colframe=red!65!black,colback=red!3}
+\newtcolorbox{question}[1]{title={#1},colframe=purple!65!black,colback=purple!3}
+\newtcolorbox{answer}[1]{title={#1},colframe=green!40!black,colback=green!3}
+\newtcolorbox{final}{colframe=green!40!black,colback=green!8,boxrule=1pt,title={Final answer}}
+\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
+\newcommand{\dlog}{\operatorname{dlog}}\newcommand{\Per}{\operatorname{Per}}
+\newcommand{\mk}[1]{\hfill\textnormal{[#1]}}
+\newcommand{\ct}[1]{\texttt{#1}}
+\newenvironment{steps}{\begin{enumerate}[label=\textbf{Step \arabic*.},leftmargin=4.2em,itemsep=5pt]}{\end{enumerate}}
+% 4x5 black/white picture: rows given as {{1,0,...},{...}}
+\newcommand{\bitpic}[1]{\begin{tikzpicture}[scale=0.42]
+  \foreach \row [count=\r] in {#1}{\foreach \b [count=\c] in \row{
+    \ifnum\b=1 \fill[black] (\c,-\r) rectangle ++(1,1);\fi
+    \draw[black!35] (\c,-\r) rectangle ++(1,1);}}\end{tikzpicture}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small MATH6321 \textbar{} 2025 paper solutions and template guide}\rhead{\small Sai Vanam}\cfoot{\thepage}
+\setcounter{tocdepth}{2}\setcounter{secnumdepth}{0}
+\begin{document}
+
+\begin{concept}{MATH6321 Mathematical Cryptography \textbar{} 2025 paper: solutions and template guide}
+{\LARGE\bfseries Part A: every question of the 2025 paper, answered step by step.\par
+\vspace{4pt}Part B: a new study guide that uses the paper as a template.\par}
+\vspace{6pt}
+\textbf{Prepared for Sai Vanam \textbar{} 2026/27}
+
+\textbf{Source paper:} MATH320 Mathematical Cryptography, Main Exam 2024--25 (3 hours, 100 marks, 5 questions; MATH320 is the module's previous code). All answers below were worked out independently and checked by computer. Methods and notation follow the MATH6321 lecture notes.
+\end{concept}
+
+\begin{tip}{read this before Part B}
+Part B uses the 2025 paper only as a \textbf{template}: it copies the \emph{shape} of the questions (how many parts, what kind of part, how marks are split), not the questions themselves. \textbf{Do not expect the 2025 questions, or Part B's questions, to come up again.} Every practice question in Part B uses new numbers, and Part B deliberately also drills the examinable topics that the 2025 paper did \emph{not} test (IoC, Enigma counting, Diffie--Hellman, El-Gamal, Fermat, Pollard rho, index calculus, the Knapsack scheme, \dots). Your 2026/27 exam is \textbf{2 hours with 5 questions} (Exam Information sheet), so the timing differs from the 3-hour 2025 paper.
+\end{tip}
+
+\tableofcontents
+\clearpage
+
+%======================================================================
+\section{Part A: the 2025 paper, fully worked}
+%======================================================================
+
+\subsection*{Overview of the paper}
+\begin{center}
+\begin{tabularx}{\linewidth}{lllX}
+\toprule
+\textbf{Q} & \textbf{Chapters} & \textbf{Marks} & \textbf{What it tested}\\\midrule
+1 & 1 & 20 & Caesar, substitution with cycles, describe Vigen\`ere, keyword from a MutIoC table\\
+2 & 1, 3 & 23 & Describe an LFSR, decrypt a picture, irreducibility and the period theorem, OTP reuse\\
+3 & 4 & 21 & Describe RSA, RSA numbers, RSA signature, an unseen weakness (shared primes)\\
+4 & 5, 6 & 15 & Baby-Step Giant-Step, Dixon's method\\
+5 & 7 & 21 & Simple noisy scheme, lattice attack with Gauss reduction\\\bottomrule
+\end{tabularx}
+\end{center}
+Each answer below has the same layout: \emph{What is being tested}, a numbered step-by-step solution in plain language, the final answer in a green box, and the mistakes that lose marks.
+
+%----------------------------------------------------------------------
+\subsection{Question 1: classical ciphers}
+
+\begin{question}{1(a) Encrypt CRYPTOGRAPHY using the Caesar cipher with key $k=7$.\mk{2}}\end{question}
+\textbf{What is being tested:} the Caesar rule $c \equiv m + k \pmod{26}$ with $A=0,\dots,Z=25$.
+\begin{steps}
+\item Turn letters into numbers: C R Y P T O G R A P H Y $\to$ 2, 17, 24, 15, 19, 14, 6, 17, 0, 15, 7, 24.
+\item Add 7 to each: 9, 24, 31, 22, 26, 21, 13, 24, 7, 22, 14, 31.
+\item Reduce mod 26 (subtract 26 from anything $\ge 26$): $31 \to 5$ and $26 \to 0$, giving 9, 24, 5, 22, 0, 21, 13, 24, 7, 22, 14, 5.
+\item Turn back into letters: J Y F W A V N Y H W O F.
+\end{steps}
+\begin{final}\ct{JYFWAVNYHWOF}\end{final}
+\begin{trap}{wrap-around}Y $= 24$ becomes $24+7=31\equiv 5=$ F, and T $=19$ becomes $26 \equiv 0 =$ A. Forgetting to wrap round is the only way to lose marks here.\end{trap}
+
+\begin{question}{1(b) Decrypt AJQIDN using the substitution cipher with key\\
+$\sigma=(1\,2\,3)(4\,5)(6\,7\,8\,9\,10)(11\,12\,13)(14\,15\,16\,17\,18)(19\,20\,21\,22\,23\,24\,25\,26)\in S_{26}$.\mk{3}}\end{question}
+\textbf{What is being tested:} reading cycle notation and applying the \textbf{inverse} permutation $\sigma^{-1}$.
+\begin{steps}
+\item \textbf{Notice the numbering.} The cycles use the numbers 1 to 26, so here $A=1, B=2, \dots, Z=26$ (not $A=0$).
+\item \textbf{Encryption} moves each number one place \emph{forward} in its cycle, so \textbf{decryption} moves it one place \emph{backward}.
+\item Apply this to each letter:
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+Ciphertext & Number & Cycle containing it & Step back gives\\\midrule
+A & 1 & $(1\,2\,3)$ & $3=$ C\\
+J & 10 & $(6\,7\,8\,9\,10)$ & $9=$ I\\
+Q & 17 & $(14\,15\,16\,17\,18)$ & $16=$ P\\
+I & 9 & $(6\,7\,8\,9\,10)$ & $8=$ H\\
+D & 4 & $(4\,5)$ & $5=$ E\\
+N & 14 & $(14\,15\,16\,17\,18)$ & $18=$ R (wraps to the end)\\\bottomrule
+\end{tabular}
+\end{center}
+\item \textbf{Check} by encrypting forward: C$=3\to1=$A, I$=9\to10=$J, P$=16\to17=$Q, H$=8\to9=$I, E$=5\to4=$D, R$=18\to14=$N. \checkmark
+\end{steps}
+\begin{final}\ct{CIPHER}\end{final}
+\begin{trap}{direction}Moving \emph{forward} instead of backward gives a wrong word. Ask: ``which letter would encrypt \emph{to} this one?''\end{trap}
+
+\begin{question}{1(c) Explain precisely how a plaintext is encrypted with the Vigen\`ere cipher, including the key. Give two significant advantages over the monoalphabetic substitution cipher.\mk{5}}\end{question}
+\textbf{What is being tested:} a precise description (about 3 marks) and two well-argued advantages (about 2 marks).
+\begin{answer}{Model answer}
+\textbf{The key.} The key is a sequence of shifts $k=(k_1,k_2,\dots,k_n)\in\{0,\dots,25\}^n$, usually given as a keyword (e.g.\ BOB $\to (1,14,1)$). Here $n$ is the \emph{key length}.
+
+\textbf{Encryption.} Write the plaintext as numbers $m_1m_2\dots m_t$ ($A=0,\dots,Z=25$). Encrypt the $i$-th letter with the $i$-th shift, cycling through the key:
+\[ c_i \equiv m_i + k_{i \bmod n} \pmod{26} \]
+(so letters $1, n+1, 2n+1, \dots$ use $k_1$, letters $2, n+2,\dots$ use $k_2$, and so on). It is a sequence of Caesar ciphers used in turn. Decryption subtracts the same shifts.
+
+\textbf{Advantage 1 (frequencies are hidden).} The same plaintext letter can encrypt to different ciphertext letters (and different letters to the same one), depending on its position. So the ciphertext's letter frequencies are flattened and simple frequency analysis, which breaks substitution, no longer works.
+
+\textbf{Advantage 2 (patterns are hidden).} Repeated words are encrypted differently unless they line up with the same part of the key, so word-pattern guessing (e.g.\ spotting THE) mostly fails. The key is also easy to remember and share as a keyword.
+\end{answer}
+\begin{tip}{a claim to avoid}Don't claim ``Vigen\`ere has more keys''. A length-4 key gives only $26^4\approx 4.6\times10^5$ keys, far fewer than substitution's $26!\approx 4\times10^{26}$. The real advantage is that frequencies are flattened.\end{tip}
+
+\begin{question}{1(d) A Vigen\`ere ciphertext uses an English keyword of length 4. The table gives $\mathrm{MutIoC}(s_i, e_\beta(s_j))$ for each pair of partial ciphertexts and each shift $0\le\beta\le 25$. What is the keyword most likely to be?\mk{10}}\end{question}
+\textbf{What is being tested:} knowing that a high MutIoC means ``same Caesar shift'', turning the table into equations $k_i - k_j \equiv \beta$, solving them, and choosing the English word. \textbf{The idea in one sentence:} $s_j$ was shifted by $k_j$; shifting it forward by $\beta$ more gives total shift $k_j+\beta$, which matches $s_i$'s shift $k_i$ exactly when $\beta \equiv k_i - k_j$, and two strings with the same shift have MutIoC $\approx 0.0656$ (different shifts: $\approx 0.0385$).
+\begin{steps}
+\item \textbf{Find the largest entry in each row} (the one closest to 0.0656). The runners-up are much smaller, so each choice is clear:
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$i$ & $j$ & best $\beta$ & MutIoC & next best\\\midrule
+1&2&7&0.067&0.057 ($\beta=8$)\\
+1&3&4&0.071&0.053\\
+1&4&18&0.072&0.053\\
+2&3&23&0.069&0.053\\
+2&4&11&0.074&0.052\\
+3&4&14&0.070&0.053\\\bottomrule
+\end{tabular}
+\end{center}
+\item \textbf{Write each as a congruence} $k_i - k_j \equiv \beta \pmod{26}$:
+\[ k_1-k_2\equiv7,\quad k_1-k_3\equiv4,\quad k_1-k_4\equiv18,\quad k_2-k_3\equiv23,\quad k_2-k_4\equiv11,\quad k_3-k_4\equiv14. \]
+\item \textbf{Solve in terms of $k_1=\lambda$} using the first three:
+\[ k_2\equiv\lambda-7,\qquad k_3\equiv\lambda-4,\qquad k_4\equiv\lambda-18 \pmod{26}. \]
+\item \textbf{Check with the other three} (this shows the table readings are consistent):
+$k_2-k_3 = -3\equiv 23$ \checkmark,\quad $k_2-k_4 = 11$ \checkmark,\quad $k_3-k_4 = 14$ \checkmark.
+\item \textbf{Try values of $\lambda$.} The key is $(\lambda,\lambda-7,\lambda-4,\lambda-18) \equiv (\lambda, \lambda+19, \lambda+22, \lambda+8)$:
+\begin{center}\begin{tabular}{cccccc}
+$\lambda$ & 0 & 1 & 2 & 3 & 4\\
+keyword & ATWI & BUXJ & CVYK & DWZL & \textbf{EXAM}
+\end{tabular}\end{center}
+\item $\lambda=4$ gives $(4,23,0,12)=$ E X A M, an English word. (You could also confirm by decrypting the start of the ciphertext.)
+\end{steps}
+\begin{final}The keyword is most likely \textbf{EXAM} $=(4,23,0,12)$.\end{final}
+\begin{trap}{reading $\beta$ as a letter}$\beta$ is a \emph{difference} $k_i-k_j$, never a key letter. And keep the sign convention: with $e_\beta$ shifting \emph{forward}, $\beta\equiv k_i-k_j$, not $k_j-k_i$.\end{trap}
+
+%----------------------------------------------------------------------
+\subsection{Question 2: LFSRs and the One Time Pad}
+
+\begin{question}{2(a) Briefly explain what an LFSR is, including the initial fill, taps and update rule.\mk{4}}\end{question}
+\begin{answer}{Model answer}
+A Linear Feedback Shift Register of length $n$ is a device that stores a state of $n$ bits, $\mathbf a_i=(a_i,a_{i+1},\dots,a_{i+n-1})\in\F_2^n$, at each time step $i\ge0$.
+\begin{itemize}
+\item \textbf{Initial fill:} the starting state $\mathbf a_0=(a_0,\dots,a_{n-1})$. It is the secret key.
+\item \textbf{Taps:} a fixed vector $\mathbf b=(b_0,\dots,b_{n-1})\in\F_2^n$ saying which positions feed back.
+\item \textbf{Update rule:} at each step the state shifts left (the leftmost bit leaves) and a new bit enters on the right:
+\[ a_{i+n}=b_0a_i\oplus b_1a_{i+1}\oplus\dots\oplus b_{n-1}a_{i+n-1}. \]
+\end{itemize}
+The bits that leave form the output string $\mathbf s=a_0a_1a_2\dots$ (starting with the fill). It is used as a pseudorandom One Time Pad key, $c_i=m_i\oplus s_i$.
+\end{answer}
+
+\begin{question}{2(b) A $4\times5$ picture was encrypted with the first 20 bits of an LFSR output (left to right, top to bottom; white $=0$, black $=1$). The LFSR has length 5, update rule $a_{n+5}=a_n\oplus a_{n+2}$ and initial fill $(1,1,0,1,0)$. Decrypt the picture.\mk{6}}\end{question}
+\textbf{What is being tested:} generating the stream correctly, and XORing it with the picture in the right order.
+\begin{steps}
+\item \textbf{Read the encrypted picture as bits}, row by row (black $=1$):
+\begin{center}\bitpic{{1,1,0,1,1},{1,0,0,1,0},{0,0,1,1,0},{1,0,0,0,1}}\qquad
+\raisebox{1.2em}{\begin{tabular}{l}row 1: 11011\\row 2: 10010\\row 3: 00110\\row 4: 10001\end{tabular}}\end{center}
+\item \textbf{Generate 20 output bits.} The first 5 are the fill itself: 1 1 0 1 0. Each new bit is $a_{n+5}=a_n\oplus a_{n+2}$, i.e.\ XOR the bits 5 places back and 3 places back:
+\[\begin{array}{lll}
+a_5=a_0\oplus a_2=1\oplus0=1 & a_6=a_1\oplus a_3=1\oplus1=0 & a_7=a_2\oplus a_4=0\oplus0=0\\
+a_8=a_3\oplus a_5=1\oplus1=0 & a_9=a_4\oplus a_6=0\oplus0=0 & a_{10}=a_5\oplus a_7=1\oplus0=1\\
+a_{11}=a_6\oplus a_8=0 & a_{12}=a_7\oplus a_9=0 & a_{13}=a_8\oplus a_{10}=1\\
+a_{14}=a_9\oplus a_{11}=0 & a_{15}=a_{10}\oplus a_{12}=1 & a_{16}=a_{11}\oplus a_{13}=1\\
+a_{17}=a_{12}\oplus a_{14}=0 & a_{18}=a_{13}\oplus a_{15}=0 & a_{19}=a_{14}\oplus a_{16}=1
+\end{array}\]
+So $\mathbf s = 11010\;10000\;10010\;11001$.
+\item \textbf{XOR row by row} (the stream carries on across rows; it does not restart):
+\begin{center}\begin{tabular}{cccc}
+\toprule
+Row & Ciphertext & Stream & Plaintext $= c\oplus s$\\\midrule
+1 & 11011 & 11010 & 00001\\
+2 & 10010 & 10000 & 00010\\
+3 & 00110 & 10010 & 10100\\
+4 & 10001 & 11001 & 01000\\\bottomrule
+\end{tabular}\end{center}
+\item \textbf{Draw the plaintext:}\quad \raisebox{-0.9em}{\bitpic{{0,0,0,0,1},{0,0,0,1,0},{1,0,1,0,0},{0,1,0,0,0}}}\quad a tick mark.
+\end{steps}
+\begin{final}The decrypted picture is a \textbf{tick} (\checkmark): rows 00001 / 00010 / 10100 / 01000.\end{final}
+\begin{trap}{three classic slips}(1) Forgetting that the output starts with the fill. (2) Restarting the stream at each row. (3) Mixing up the taps: $a_{n+5}=a_n\oplus a_{n+2}$ uses the bits 5 and 3 places back.\end{trap}
+
+\begin{question}{2(c)(i) Write down $c_{\mathbf b}(x)$ for the length-4 LFSR with $a_{n+4}=a_n+a_{n+1}$ and show it is irreducible over $\F_2$. (Hint: the only irreducible quadratic over $\F_2$ is $x^2+x+1$.)\mk{5}}\end{question}
+\begin{steps}
+\item \textbf{Taps:} $a_n$ and $a_{n+1}$ appear, so $\mathbf b=(b_0,b_1,b_2,b_3)=(1,1,0,0)$.
+\item \textbf{Characteristic polynomial:} $c_{\mathbf b}(x)=x^4+b_3x^3+b_2x^2+b_1x+b_0 = x^4+x+1$. (Shortcut: replace $a_{n+k}$ by $x^k$.)
+\item \textbf{No linear factors.} $c(0)=1\ne0$ and $c(1)=1+1+1=1\ne0$, so neither $x$ nor $x+1$ divides it.
+\item \textbf{No quadratic factors.} A quartic with no linear factor can only factor as (irreducible quadratic)$\times$(irreducible quadratic). The only one is $x^2+x+1$, so the only possibility is $(x^2+x+1)^2=x^4+2x^3+3x^2+2x+1=x^4+x^2+1$ (mod 2). This is not $x^4+x+1$.
+\item Hence $c_{\mathbf b}(x)=x^4+x+1$ has no non-trivial factorisation: it is \textbf{irreducible}.
+\end{steps}
+\begin{trap}{no roots is not enough}``No roots'' only rules out linear factors. For degree 4 you \emph{must} also rule out $(x^2+x+1)^2$. That is where marks 4--5 come from.\end{trap}
+
+\begin{question}{2(c)(ii) State and use a theorem from the course to find the period for any non-zero initial fill. (Hint: $x^5+1=(x+1)(x^4+x^3+x^2+x+1)$ into irreducibles.)\mk{6}}\end{question}
+\textbf{Theorem (Main Theorem, 3.16).} If an LFSR of length $n$ has irreducible characteristic polynomial $c_{\mathbf b}(x)$, then every non-zero initial fill has the same period $j$, where $j$ is the smallest divisor of $2^n-1$ such that $c_{\mathbf b}(x)\mid x^j+1$.
+\begin{steps}
+\item \textbf{Hypotheses hold:} $c_{\mathbf b}(x)=x^4+x+1$ is irreducible by (i), and the fill is non-zero.
+\item \textbf{Candidates:} $2^4-1=15$ has divisors $1,3,5,15$.
+\item \textbf{$j=1$ and $j=3$ are impossible:} a degree-4 polynomial cannot divide $x+1$ or $x^3+1$, which have smaller degree.
+\item \textbf{$j=5$:} by the hint, $x^5+1=(x+1)(x^4+x^3+x^2+x+1)$ is a factorisation into irreducibles. By unique factorisation, the irreducible $x^4+x+1$ would have to be one of these factors, and it isn't. So $c_{\mathbf b}\nmid x^5+1$.\\
+(Alternatively, divide: $x^5+1 = x\,(x^4+x+1) + (x^2+x+1)$, remainder $\ne 0$.)
+\item \textbf{So $j=15$} (and indeed $c_{\mathbf b}\mid x^{15}+1$, since the theorem guarantees $j\mid 15$).
+\end{steps}
+\begin{final}$\Per(\mathbf a_0)=15$ for every non-zero fill $\mathbf a_0\in\F_2^4$, the maximum possible ($2^4-1$). The zero fill has period 1.\end{final}
+
+\begin{question}{2(d) Why is it insecure to encrypt two messages with the same One Time Pad?\mk{2}}\end{question}
+\begin{answer}{Model answer}
+If $c_i\equiv m_i+k_i$ and $c'_i\equiv m'_i+k_i \pmod{26}$ use the same key, then subtracting gives $c_i-c'_i\equiv m_i-m'_i$: \textbf{the key cancels}. (For bits: $c\oplus c'=m\oplus m'$.) So Eve learns a relation between the two plaintexts without knowing the key. If she knows or guesses one message, she gets the other immediately, and overlaid pictures become visible.
+\end{answer}
+
+%----------------------------------------------------------------------
+\subsection{Question 3: RSA}
+
+\begin{question}{3(a) Explain precisely how RSA is used to encrypt and decrypt, stating clearly what the public and private keys are.\mk{6}}\end{question}
+\begin{answer}{Model answer}
+\textbf{Key generation (Alice).} Choose two distinct (large) primes $p,q$ and set $N=pq$, so $\varphi(N)=(p-1)(q-1)$. Choose $e$ with $\gcd\big(e,(p-1)(q-1)\big)=1$. Compute $d$ with $ed\equiv1\pmod{(p-1)(q-1)}$ using Euclid's algorithm.
+\begin{itemize}
+\item \textbf{Public key:} $(N,e)$, published.
+\item \textbf{Private key:} $(p,q,d)$, kept secret.
+\end{itemize}
+\textbf{Encryption (Bob).} For a message $m\in(\Z/N\Z)^\times$ send $c\equiv m^e\pmod N$.
+
+\textbf{Decryption (Alice).} Compute $c^d\equiv m^{ed}\equiv m\pmod N$. This works because $ed=1+k\varphi(N)$ and, by the Fermat--Euler theorem, $m^{\varphi(N)}\equiv1$, so $m^{ed}=m\cdot(m^{\varphi(N)})^k\equiv m$.
+
+\textbf{Security.} Eve knows only $(N,e)$ and $c$. Finding $d$ needs $\varphi(N)$, which needs the factorisation $N=pq$: the Semiprime Factorisation Problem, infeasible for large primes.
+\end{answer}
+
+\begin{question}{3(b) Alice chooses $p=5$, $q=17$, $e=11$. (i) Find her public and private keys.\mk{3} (ii) Bob sends $m=4$. What does he send?\mk{3} (iii) Show Alice can decrypt it.\mk{3}}\end{question}
+\textbf{(i) Keys.}
+\begin{steps}
+\item $N=5\cdot17=85$ and $\varphi(N)=4\cdot16=64$. Check $\gcd(11,64)=1$ (64 is a power of 2 and 11 is odd).
+\item \textbf{Find $d=11^{-1}\bmod 64$ by Extended Euclid:}
+\[ 64 = 5\cdot 11 + 9,\qquad 11 = 1\cdot 9 + 2,\qquad 9 = 4\cdot 2 + 1. \]
+Back-substitute:
+\[ 1 = 9-4\cdot2 = 9-4(11-9) = 5\cdot9-4\cdot11 = 5(64-5\cdot11)-4\cdot11 = 5\cdot64-29\cdot11. \]
+So $11\cdot(-29)\equiv1$, giving $d\equiv-29\equiv35\pmod{64}$. Check: $11\cdot35=385=6\cdot64+1$ \checkmark.
+\end{steps}
+\begin{final}Public key $(N,e)=(85,11)$; private key $(p,q,d)=(5,17,35)$.\end{final}
+\textbf{(ii) Encryption.} Compute $4^{11}\bmod 85$ by repeated squaring:
+\[ 4^2=16,\qquad 4^4=16^2=256=3\cdot85+1\equiv 1. \]
+That's lucky: $4^4\equiv1$, so $4^{11}=(4^4)^2\cdot4^3\equiv 1\cdot64=64$.
+\begin{final}Bob sends $c=64$.\end{final}
+\textbf{(iii) Decryption.} Compute $64^{35}\bmod85$:
+\[ 64^2=4096=48\cdot85+16\equiv16,\qquad 64^4\equiv16^2=256\equiv1. \]
+So $64^{35}=(64^4)^8\cdot64^3\equiv 64^3 = 64^2\cdot 64\equiv16\cdot64=1024=12\cdot85+4\equiv4$.
+\begin{final}Alice recovers $m=4$ \checkmark.\end{final}
+\begin{trap}{the two moduli}$d$ is an inverse mod $\varphi(N)=64$, but all the powers are computed mod $N=85$. Writing $d=11^{-1}\bmod85$ is a very common error.\end{trap}
+
+\begin{question}{3(c) Alice's RSA key is $(N,e)=(33,3)$, $d=7$. Bob challenges her with $m_0=14$. Find the signature and show Bob can verify it.\mk{3}}\end{question}
+\begin{steps}
+\item \textbf{Sign with Alice's private key:} $m_1\equiv m_0^d=14^7\pmod{33}$.
+\begin{align*} 14^2&=196=5\cdot33+31\equiv31\equiv-2, \qquad 14^4\equiv(-2)^2=4,\\ 14^7&=14^4\cdot14^2\cdot14\equiv4\cdot(-2)\cdot14=-112\equiv-112+132=20. \end{align*}
+Alice sends the signature $(m_0,m_1)=(14,20)$.
+\item \textbf{Verify with Alice's public key:} Bob checks $m_1^e\equiv m_0$:
+\[ 20^3=8000=242\cdot33+14\equiv14=m_0\ \checkmark \]
+\end{steps}
+\begin{final}Signature $(14,20)$; verified because $20^3\equiv14\pmod{33}$.\end{final}
+\begin{tip}{who uses which key}Signing uses the \textbf{signer's private} key; verifying uses the \textbf{signer's public} key. Only Alice could have produced $m_1$, but anyone can check it.\end{tip}
+
+\begin{question}{3(d) A company has $\binom n2$ employees. Crappy Crypt Ltd.\ generate $n$ distinct large primes $p_1,\dots,p_n$ and give each employee a different modulus $N_{i,j}=p_ip_j$. Seconds later all keys were deemed insecure. Why?\mk{3}}\end{question}
+\textbf{What is being tested:} an unseen weakness. Name the attack and say exactly what Eve computes.
+\begin{answer}{Model answer}
+There are exactly $\binom n2$ pairs $\{i,j\}$, so \textbf{every} pair of primes is used, and each prime $p_i$ appears in $n-1$ different moduli. Any two moduli that share a prime reveal it with one gcd: e.g.\ $\gcd(N_{i,j},N_{i,k})=p_i$. Euclid's algorithm computes this in microseconds even for huge numbers, using only public information. Then $p_j=N_{i,j}/p_i$, so the modulus is factored, $\varphi(N_{i,j})=(p_i-1)(p_j-1)$ is known, and the private exponent $d\equiv e^{-1}\pmod{\varphi(N_{i,j})}$ follows. Since every modulus shares a prime with others (for $n\ge3$), \textbf{every} key is broken almost instantly, without ever solving the hard factoring problem.
+\end{answer}
+
+%----------------------------------------------------------------------
+\subsection{Question 4: discrete logs and factoring}
+
+\begin{question}{4(a) Use Baby-Step Giant-Step to compute $\dlog_2(7)$ in $G=(\Z/53\Z)^\times$.\mk{5}}\end{question}
+\textbf{The idea:} write the unknown exponent as $k=i+jm$ (a ``small step'' $i$ and a number $j$ of ``giant jumps'' of size $m$). Then $2^k=7$ becomes $7\cdot(2^{-m})^j=2^i$, so we look for a match between two short lists.
+\begin{steps}
+\item $|G|=52$, so $m=\lceil\sqrt{52}\,\rceil=8$ (since $7^2=49<52\le64=8^2$).
+\item \textbf{Baby steps} $2^i$ for $0\le i\le7$:
+\begin{center}\begin{tabular}{c|cccccccc}
+$i$&0&1&2&3&4&5&6&7\\\hline
+$2^i \bmod 53$&1&2&4&8&16&32&11&22
+\end{tabular}\end{center}
+($2^6=64\equiv11$, $2^7\equiv22$.)
+\item \textbf{Compute $x=2^{-8}$.} $2^8=2\cdot2^7\equiv44$. Invert 44 mod 53 by Euclid:
+$53=1\cdot44+9$, $44=4\cdot9+8$, $9=1\cdot8+1$, so $1=9-8=9-(44-4\cdot9)=5\cdot9-44=5(53-44)-44=5\cdot53-6\cdot44$.
+Hence $44^{-1}\equiv-6\equiv47$, so $x=47$. (Check: $44\cdot47=2068=39\cdot53+1$ \checkmark.)
+\item \textbf{Giant steps} $7\cdot x^j$: $j=0$: $7$ (not in the baby list). $j=1$: $7\cdot47=329=6\cdot53+11\equiv11$, which \textbf{is} $2^6$ in the baby list.
+\item \textbf{Collision:} $7\cdot2^{-8}=2^6$, so $7=2^{6+8}=2^{14}$.
+\item \textbf{Check:} $2^{14}=2^8\cdot2^6\equiv44\cdot11=484=9\cdot53+7\equiv7$ \checkmark.
+\end{steps}
+\begin{final}$\dlog_2(7)=14+52\Z$ (i.e.\ $k\equiv 14 \pmod{52}$).\end{final}
+
+\begin{question}{4(b) Use Dixon's method to factor $N=1219$ with smoothness bound $B=11$ and seeds $\{36,41,43,67,74\}$.\mk{10}}\end{question}
+\textbf{The idea:} find $a^2\equiv b^2\pmod N$ with $a\not\equiv\pm b$; then $\gcd(a-b,N)$ is a factor. Dixon builds such a pair by multiplying together squares whose residues factor into small primes, choosing them so every prime appears an even number of times (making a perfect square).
+\begin{steps}
+\item \textbf{Factor base:} the primes $\le11$: $2,3,5,7,11$.
+\item \textbf{Square each seed mod 1219 and factor:}
+\begin{center}\begin{tabular}{cccc}
+\toprule
+$a$ & $a^2 \bmod 1219$ & factorisation & exponents of $(2,3,5,7,11)$\\\midrule
+36 & $1296-1219=77$ & $7\cdot11$ & $(0,0,0,1,1)$\\
+41 & $1681-1219=462$ & $2\cdot3\cdot7\cdot11$ & $(1,1,0,1,1)$\\
+43 & $1849-1219=630$ & $2\cdot3^2\cdot5\cdot7$ & $(1,2,1,1,0)$\\
+67 & $4489-3\cdot1219=832$ & $2^6\cdot13$ & \textbf{discard:} $13>11$\\
+74 & $5476-4\cdot1219=600$ & $2^3\cdot3\cdot5^2$ & $(3,1,2,0,0)$\\\bottomrule
+\end{tabular}\end{center}
+\item \textbf{Reduce the exponents mod 2} and put them as columns of $E$ (columns: 36, 41, 43, 74; rows: $2,3,5,7,11$):
+\[ E=\begin{pmatrix}0&1&1&1\\0&1&0&1\\0&0&1&0\\1&1&1&0\\1&1&0&0\end{pmatrix}\pmod 2. \]
+\item \textbf{Solve $E\mathbf v=\mathbf 0$ over $\F_2$}, with $\mathbf v=(v_1,v_2,v_3,v_4)$:
+\begin{itemize}
+\item row 3 (prime 5): $v_3=0$;
+\item row 2 (prime 3): $v_2+v_4=0\Rightarrow v_4=v_2$;
+\item row 5 (prime 11): $v_1+v_2=0\Rightarrow v_1=v_2$;
+\item rows 1 and 4 then hold: $v_2+0+v_2=0$ and $v_2+v_2+0=0$ \checkmark.
+\end{itemize}
+Non-zero solution: $\mathbf v=(1,1,0,1)$, i.e.\ use seeds \textbf{36, 41 and 74}.
+\item \textbf{Build the square.} Multiply the residues: $77\cdot462\cdot600=2^4\cdot3^2\cdot5^2\cdot7^2\cdot11^2$, where every exponent is even \checkmark. Its square root is
+\[ b=2^2\cdot3\cdot5\cdot7\cdot11=4620\equiv4620-3\cdot1219=963\pmod{1219}. \]
+Multiply the seeds: $a=36\cdot41\cdot74=109224\equiv109224-89\cdot1219=733\pmod{1219}$.
+So $733^2\equiv963^2\pmod{1219}$, and $733\not\equiv\pm963$.
+\item \textbf{Take gcds:}
+$\gcd(963-733,1219)=\gcd(230,1219)$: $1219=5\cdot230+69$, $230=3\cdot69+23$, $69=3\cdot23$, so the gcd is $23$.\\
+$\gcd(963+733,1219)=\gcd(1696,1219)=53$ (since $1696=32\cdot53$ and $1219=23\cdot53$).
+\end{steps}
+\begin{final}$1219=23\times53$.\end{final}
+\begin{trap}{Dixon errors}(1) The linear algebra is \textbf{mod 2}, not mod $N$. (2) $b$ is the square root of the product of the \emph{residues} (halve the true exponents), and $a$ is the product of the \emph{seeds}. (3) Show the discard of 67 and say why: it earns a mark.\end{trap}
+
+%----------------------------------------------------------------------
+\subsection{Question 5: the simple noisy scheme}
+\textbf{Setting:} $p=199$, Alice's private key $(s,t)=(8,3)$. Recall the scheme: $\sqrt{p/4}<s<\sqrt{p/2}$, $1<t<\sqrt{p/2}$, $\gcd(s,t)=1$; public $v\equiv st^{-1}\pmod p$; encrypt $e\equiv av+r\pmod p$ with small $r<\sqrt{p/4}$ and $1<a<\sqrt{p/2}$; decrypt $b\equiv te\pmod p$, then $r\equiv t^{-1}b\pmod s$.
+
+\begin{question}{5(a) What is Alice's public key $v$?\mk{3}}\end{question}
+\begin{steps}
+\item Check the key is valid: $\sqrt{199/4}\approx7.05<8<\sqrt{199/2}\approx9.97$, $1<3<9.97$, $\gcd(8,3)=1$ \checkmark.
+\item Find $3^{-1}\bmod199$: $199=66\cdot3+1$, so $1=199-66\cdot3$ and $3^{-1}\equiv-66\equiv133$. (Check: $3\cdot133=399=2\cdot199+1$ \checkmark.)
+\item $v\equiv s\,t^{-1}=8\cdot133=1064=5\cdot199+69\equiv69$.
+\end{steps}
+\begin{final}$v=69$ (public key $(p,v)=(199,69)$).\end{final}
+
+\begin{question}{5(b) Bob encodes his message as $r=2$ and picks $a=6$. What ciphertext $e$ does he send?\mk{3}}\end{question}
+\[ e\equiv av+r=6\cdot69+2=416=2\cdot199+18\equiv18\pmod{199}. \]
+\begin{final}$e=18$.\end{final}
+
+\begin{question}{5(c) Demonstrate that Alice can decrypt the ciphertext.\mk{4}}\end{question}
+\begin{steps}
+\item \textbf{Multiply by $t$ mod $p$:} $b\equiv te=3\cdot18=54\pmod{199}$, with $0<b<199$.
+\item \textbf{Why this is $as+tr$ exactly:} $te\equiv t(a\,st^{-1}+r)=as+tr\pmod p$, and the size bounds force $0<as+tr<p$. Indeed $as+tr=6\cdot8+3\cdot2=54$ \checkmark.
+\item \textbf{Reduce mod $s$ and remove $t$:} we need $t^{-1}\bmod s=3^{-1}\bmod8=3$ (since $9\equiv1$). Then $r\equiv3\cdot54=162=20\cdot8+2\equiv2\pmod8$.
+\end{steps}
+\begin{final}Alice recovers $r=2$ \checkmark. (Note there are two different inverses of $t$: mod $p$ for the key, mod $s$ for decryption.)\end{final}
+
+\begin{question}{5(d) Construct an explicit 2-dimensional lattice, depending only on $v$ and $p$, which contains $(s,t)$ as a short vector.\mk{5}}\end{question}
+\begin{answer}{Model answer}
+Since $v\equiv st^{-1}$, we have $tv\equiv s\pmod p$, so $tv=s+Rp$ for some integer $R$ (here $3\cdot69=207=8+1\cdot199$, so $R=1$). Then
+\[ (s,t)=(tv-Rp,\;t)=t\,(v,1)-R\,(p,0). \]
+So $(s,t)$ lies in the lattice
+\[ L=\{\alpha_1(v,1)+\alpha_2(p,0):\alpha_1,\alpha_2\in\Z\}=\{\alpha_1(69,1)+\alpha_2(199,0)\}, \]
+which uses only public information. Here $(8,3)=3(69,1)-1(199,0)$. It is \textbf{short}: $\|(s,t)\|=\sqrt{s^2+t^2}\le\sqrt{p/2+p/2}=\sqrt p\approx14.1$ (here $\sqrt{73}\approx8.5$), whereas the basis vectors have length about $p$ ($\approx69$ and $199$).
+\end{answer}
+
+\begin{question}{5(e) Show how Eve can use Gauss reduction on this lattice to learn Alice's private key.\mk{6}}\end{question}
+\textbf{Gauss reduction:} order the basis so $\|v_1\|\le\|v_2\|$; replace $v_2$ by $v_2-\alpha v_1$ with $\alpha=\big\lfloor \frac{v_1\cdot v_2}{\|v_1\|^2}\big\rceil$ (nearest integer); repeat until $\alpha=0$. Then $v_1$ is a shortest vector.
+\begin{steps}
+\item $v_1=(69,1)$, $v_2=(199,0)$. $\|v_1\|^2=4762$, $v_1\cdot v_2=13731$, ratio $\approx2.883$, so $\alpha=3$:
+\[ v_2-3v_1=(199-207,\;0-3)=(-8,-3),\qquad\|(-8,-3)\|^2=73. \]
+This is now the shorter vector, so swap.
+\item $v_1=(-8,-3)$, $v_2=(69,1)$. $v_1\cdot v_2=-552-3=-555$, ratio $-555/73\approx-7.60$, so $\alpha=-8$ (nearest integer, not $-7$):
+\[ v_2+8v_1=(69-64,\;1-24)=(5,-23),\qquad\|(5,-23)\|^2=554. \]
+No swap needed ($73<554$).
+\item $v_1\cdot v_2=-40+69=29$, ratio $29/73\approx0.40$, so $\alpha=0$. \textbf{Stop.}
+\item The shortest vector is $(-8,-3)$, so up to sign $(S,T)=(8,3)$. Eve checks $Tv=3\cdot69=207\equiv8=S\pmod{199}$ \checkmark, and the bounds hold, so $(8,3)$ works as a private key. She can now decrypt exactly as Alice does (e.g.\ $e=18\to b=54\to r=2$).
+\end{steps}
+\begin{final}Gauss reduction gives the reduced basis $(-8,-3),(5,-23)$; the short vector $\pm(8,3)$ is exactly Alice's private key $(s,t)$. The scheme is broken.\end{final}
+\begin{trap}{rounding negatives}$-7.60$ rounds to $-8$. Using $-7$ gives $(13,-20)$ and a longer, messier path.\end{trap}
+
+\input{MATH6321_template_part_B.tex}
+
+\end{document}

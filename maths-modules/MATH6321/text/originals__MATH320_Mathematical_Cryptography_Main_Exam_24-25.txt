@@ -1,0 +1,329 @@
+                                    2025 EXAMINATIONS
+
+PART II - Year 3
+MATHEMATICS & STATISTICS
+MATH320: Mathematical Cryptography                                                          3 hours
+
+
+
+You should answer ALL questions. There is a total of 100 marks. You may only use the calculator that
+has been provided. Some useful information can be found attached to the end of this exam paper.
+
+
+
+
+                                  Questions start over the page
+
+
+
+
+                                                                                please turn over
+
+                                                 1
+1. (a) Encrypt the word CRYPTOGRAPHY using the Caesar cipher with key k = 7.                                      [2]
+
+
+   (b) Decrypt the word AJQIDN using the monoalphabetic substitution cipher with key
+
+            σ = (1 2 3)(4 5)(6 7 8 9 10)(11 12 13)(14 15 16 17 18)(19 20 21 22 23 24 25 26) ∈ S26
+
+                                                                                                                  [3]
+
+
+   (c) Give a precise explanation of how a plaintext is encrypted using the Vigenère cipher, including
+        a description of the key. Give two significant advantages of using the Vigenère cipher instead
+        of the monoalphabetic substitution cipher.                                                                [5]
+
+
+   (d) A Vigenère ciphertext is known to be encrypted using an (English) keyword of length 4. The
+        table below gives the Mutual Index of Coincidence values between si and eβ (sj ) for each
+        pair of partial ciphertexts s1 , s2 , s3 , s4 and each shift value 0 ≤ β ≤ 25.
+
+
+        What is the keyword most likely to be?                                                                    [10]
+
+
+
+
+    i   j       0      1       2       3       4           5       6       7       8       9       10      11       12
+    1   2     0.044   0.047   0.021   0.054   0.046       0.038   0.047   0.067   0.057   0.035   0.040   0.023    0.038
+    1   3     0.038   0.031   0.027   0.043   0.071       0.036   0.034   0.032   0.039   0.039   0.047   0.038    0.050
+    1   4     0.025   0.039   0.053   0.043   0.023       0.035   0.032   0.043   0.029   0.040   0.041   0.050    0.027
+    2   3     0.035   0.037   0.039   0.031   0.031       0.035   0.047   0.048   0.034   0.031   0.031   0.037    0.053
+    2   4     0.040   0.033   0.046   0.031   0.033       0.023   0.052   0.027   0.031   0.039   0.038   0.074    0.029
+    3   4     0.032   0.033   0.035   0.049   0.053       0.027   0.030   0.022   0.047   0.036   0.040   0.036    0.052
+
+    i   j      13      14      15      16      17          18      19      20      21      22      23      24       25
+    1   2     0.040   0.043   0.033   0.025   0.032       0.055   0.038   0.030   0.032   0.045   0.035   0.030    0.044
+    1   3     0.026   0.046   0.042   0.053   0.027       0.024   0.040   0.047   0.048   0.018   0.037   0.034    0.036
+    1   4     0.042   0.050   0.042   0.031   0.024       0.072   0.027   0.051   0.020   0.037   0.042   0.049    0.031
+    2   3     0.039   0.015   0.030   0.045   0.049       0.037   0.023   0.036   0.030   0.049   0.069   0.050    0.037
+    2   4     0.027   0.048   0.050   0.037   0.032       0.021   0.035   0.043   0.047   0.041   0.047   0.042    0.035
+    3   4     0.040   0.070   0.041   0.044   0.033       0.028   0.039   0.027   0.036   0.017   0.038   0.051    0.045
+
+
+
+
+                                                      2
+2. (a) Give a brief explanation of what a Linear Feedback Shift Register (LFSR) is. This should
+       include definitions of the initial fill, taps and update rule.                                    [4]
+
+
+   (b) The following 4 × 5 picture has been encrypted using the first 20 bits of the output string s
+       of an LFSR (from left to right, top to bottom and with 0 being white and 1 being black):
+
+
+
+
+       The LFSR used is of length 5 and has update rule:
+
+                                              an+5 = an ⊕ an+2 .
+
+       Decrypt the picture, given that initial fill a0 = (1, 1, 0, 1, 0) ∈ F52 was used to generate s.   [6]
+
+
+    (c) (i) Write down the characteristic polynomial cb (x) of the LFSR of length 4 with update
+            rule:
+                                                 an+4 = an + an+1
+
+            and show that it is irreducible over F2 .
+            (Hint: You may use without proof the fact that the only irreducible quadratic polynomial
+            over F2 is x2 + x + 1).                                                                      [5]
+
+
+        (ii) State and use a theorem from the course to find the period of this LSFR for any non-zero
+            initial fill a0 ∈ F42 .
+            (Hint: In F2 [x] we have the factorisation x5 + 1 = (x + 1)(x4 + x3 + x2 + x + 1) into
+            irreducibles).                                                                               [6]
+
+
+   (d) Why is it insecure to encrypt two messages using the same One Time Pad?                           [2]
+
+
+
+
+                                                 3
+3. (a) Give a precise explanation of how the RSA scheme is used to encrypt/decrypt. Your expla-
+        nation should contain a clear statement of what the public and private keys are.                    [6]
+
+
+   (b) Alice and Bob wish to use RSA to communicate. Alice chooses secret primes p = 5 and
+        q = 17 and chooses exponent e = 11.
+        (i) What are Alice’s public and private keys?                                                       [3]
+        (ii) Bob wishes to send the message m = 4 ∈ (Z/N Z)× to Alice. What encrypted message
+            does he send?                                                                                   [3]
+       (iii) Demonstrate that Alice can decrypt Bob’s message.                                              [3]
+
+
+    (c) Alice wishes to sign a document using the RSA signature scheme. Her public key is (N, e) =
+        (33, 3) and her private key is d = 7. Bob challenges her to decrypt the auxiliary message
+        m0 = 14 ∈ (Z/33Z)× . Calculate the signature that Alice sends to Bob and demonstrate
+        that he can verify it.                                                                              [3]
+
+                                                                                                      n
+                                                                                                       
+   (d) Crappy Crypt Ltd. have been hired to provide (in)security for a company that has               2
+        employees. They decide to generate RSA keys for each of the employees, but cut corners in
+        doing this. They generate n distinct large primes {p1 , p2 , ..., pn } and allocate each employee
+        a different public modulus of the form Ni,j = pi pj .
+        Seconds after using these keys the company suffered a serious security breach and all em-
+        ployees public keys were deemed insecure. Why?                                                      [3]
+
+
+
+
+4. (a) Use the Baby-Step Giant-Step method to compute dlog2 (7) for the cyclic group G =
+        (Z/53Z)× .                                                                                          [5]
+
+
+   (b) Use Dixon’s method to factor the number N = 1219, using smoothness bound B = 11 and
+        seeds {36, 41, 43, 67, 74}.                                                                         [10]
+
+
+
+
+                                                 4
+5. Alice and Bob wish to use the simple noisy scheme to communicate. Alice chooses to use modulus
+  p = 199 and private key (s, t) = (8, 3).
+
+    (a) What is Alice’s public key v?                                                               [3]
+
+
+   (b) Bob wishes to send a message m which he translates into a small noise value r = 2. He also
+        chooses secret value a = 6. What is the ciphertext e that he sends to Alice?                [3]
+
+
+    (c) Demonstrate that Alice is able to decrypt the ciphertext.                                   [4]
+
+
+   (d) Construct an explicit two-dimensional lattice depending only on the public key v and the
+        prime p, which contains Alice’s private key (s, t) as a short vector.                       [5]
+
+
+    (e) Show how Eve can use Gauss reduction on this lattice to learn Alice’s private key.          [6]
+
+
+
+
+                                        End of Questions
+
+
+                                                5
+                                  Useful Information
+
+
+
+El-Gamal Encryption
+
+  1. Alice chooses a finite cyclic group G of size q and fixes a generator g ∈ G. She chooses a
+     secret value 1 ≤ k ≤ q and computes h = g k . Alice’s public key is (G, q, g, h) and her private
+     key is k.
+
+  2. Bob encrypts a message m ∈ G by choosing a secret value 1 ≤ s ≤ q and computing c1 = g s
+     and c2 = mhs . He sends c = (c1 , c2 ) to Alice.
+
+  3. Alice decrypts by computing m = c2 c−k
+                                         1 .
+
+
+
+
+El-Gamal signature scheme
+
+  1. Alice chooses an El-Gamal public and private key.
+
+       • Public key: (G, q, g, h) where G = (Z/pZ)× for some prime p and q = |G| = p − 1,
+         g ∈ G a primitive root and h = g k .
+       • Private key: 1 ≤ k ≤ p − 1.
+
+  2. Alice chooses an auxiliary message m0 ∈ G and secret value 1 ≤ s ≤ q that is coprime to q.
+     She computes
+                             m1 = g s and m2 ≡ (m0 − km1 )s−1 mod q.
+     and signs a document by sending (m0 , m1 , m2 ).
+
+  3. Bob verifies Alice’s signature by computing hm1 mm
+                                                      1 and checking that it equals g
+                                                        2                             m0
+                                                                                         .
+Dixon’s method:
+
+  1. Choose a smoothness bound B ≥ 2 and list the primes p1 , p2 , ..., pπ(B) ≤ B.
+                                                 √
+  2. Search for integers a1 , a2 , a3 , ..., ak > N such that:
+                                                      Y      e
+                                          a2m ≡ bm ≡       pi i,m mod N,
+                                                             1≤i≤π(B)
+
+     i.e. with bm being B-smooth.
+
+  3. Form the matrix E whose columns are the first π(B) entries of the vectors em , i.e. the mod
+     2 matrix:                                                   
+                                e1,1   e1,2     e1,3   ...   e1,k
+                                                                 
+                              e2,1    e2,2     e2,3   ...   e2,k 
+                              .         ..       ..          .. 
+                              .                      ...         
+                              .          .        .           . 
+                                            eπ(B),1 eπ(B),2 eπ(B),3          ... eπ(B),k
+  4. Compute NullSpace(E) = {v ∈ Fk2 | Ev = 0} using your favourite technique, e.g. Gaussian
+     Elimination (remembering to work mod 2).
+
+  5. Pick a non-zero element v ∈ NullSpace(E) (if this is not possible then continue the search
+     for more integers ai until this is possible).
+
+  6. Compute the product:                        Y                Y
+                                                         a2m ≡             bm mod N.
+                                               m,vm =1           m,vm =1
+     By construction the RHS is an integer square and so we find an integer solution
+                                                                  
+                                          Y            s Y
+                             (a, b) =        am ,              bm  ,
+                                                      m,vm =1                 m,vm =1
+
+     to the congruence a2 ≡ b2 mod N .
+
+  7. Check whether gcd(a ± b, N ) ∈ {p, q}. If not then pick another non-zero null vector v to try,
+     or start again with another selection of integers ai .
+
+Pollard Rho for discrete logs:
+
+  1. Choose a starting pair (a0 , b0 ) of integers 1 ≤ a0 , b0 ≤ p − 1 and compute the starting input
+     x0 = g a0 hb0 .
+
+  2. Iterate the function f (x) given by:
+                                                    
+                                                    
+                                                                 if 1 ≤ x < p3
+                                                    gx
+                                                    
+                                             f (x) = x2           if p3 < x < 2p
+                                                    
+                                                    
+                                                                               3
+                                                    
+                                                    hx           if 2p
+                                                                      3
+                                                                        <x≤p−1
+     to get two lists, x0 , x1 , x2 , ... and (a0 , b0 ), (a1 , b1 ), (a2 , b2 ), ....
+
+  3. Check for a collision xi = xj as you go. If you find one then try to solve the congruence
+     (bi − bj )k ≡ (aj − ai ) mod p − 1. If a unique solution exists then dlogg (h) = k + (p − 1)Z.
+     Otherwise, solve to find k mod p−1t
+                                          where t = gcd(bi − bj , p − 1) and brute force k mod p − 1.
+Index Calculus:
+
+Step 1 (Find dlogs of small primes):
+
+  1. Choose a smoothness bound B ≥ 2 and list the primes p1 , p2 , ..., pπ(B) ≤ B.
+
+  2. Search for integers 1 ≤ a1 , a2 , ..., ak ≤ p − 1 such that:
+                                                    Y      e
+                                            g am ≡        pi m,i mod p,
+                                                 1≤i≤π(B)
+
+     i.e. with RHS being B-smooth.
+
+  3. Form the matrix E whose rows are the first π(B) entries of the vectors em , i.e. the mod p − 1
+     matrix:                                                       
+                                e1,1    e1,2     e1,3   ...   e1,k
+                                                                   
+                              e2,1     e2,2     e2,3   ...   e2,k 
+                              .                                .. 
+                              .          ..      ..    ..
+                                                           .        .
+                              .           .       .             . 
+                                    eπ(B),1 eπ(B),2 eπ(B),3        ... eπ(B),k
+
+  4. Solve the matrix equation Ev ≡ a mod p − 1, where a = (a1 , a2 , ..., ak ) ∈ Zk . If there’s no
+     solution then generate more values ai .
+
+  5. Then v ≡ (dlogg (2), dlogg (3), ..., dlogg (pπ(B) )) mod p − 1.
+
+Step 2 (Relate dlog of h to dlogs of small primes):
+
+  1. Find s ∈ Z such that:                           Y
+                                          hg s ≡              pei i mod p,
+                                                   1≤i≤π(B)
+
+     i.e. RHS is B-smooth.
+                                         P                            
+  2. Then compute that dlogg (h) ≡            1≤i≤π(B) ei · dlogg (pi ) − s mod p − 1, using the known
+     dlogs from Step 1.
+
+The Knapsack scheme:
+
+                                                                                     P
+  1. Bob chooses a superincreasing sequence a1 < a2 < ... < an , a modulus M > 1≤t≤n at and a
+     number w coprime with M . His public key is the sequence b1 , b2 , ..., bn , formed by reducing
+     the sequence wa1 < wa2 < ... < wan mod M . His private key is the pair (M, w).
+
+  2. To send a message m to Bob, Alice converts it to an n long bit string x = (x1 , x2 , ..., xn ), in
+                                     P
+     her favourite way, and sends c = 1≤t≤n xt bt .
+
+  3. Bob decrypts by computing c0 ≡ w−1 c mod M and solving the Knapsack Problem for the
+     superincreasing sequence a1 < a2 < ... < an and s = c0 .
+
+
+                                            End of Exam
+

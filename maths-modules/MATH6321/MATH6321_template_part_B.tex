@@ -1,0 +1,410 @@
+%======================================================================
+\section{Part B: a study guide that uses the 2025 paper as a template}
+%======================================================================
+\begin{tip}{how to use Part B}
+Part B copies the \textbf{shape} of the 2025 paper, not its content. Treat it as practice in \emph{answering this kind of question}, not as a forecast. Work through it in this order: (1) read the anatomy of the paper (B.1); (2) learn the answer skeletons for ``explain'' parts (B.2); (3) sit the template practice paper under timed conditions (B.3), then mark it with B.4; (4) work through the coverage drills (B.5), which test the examinable skills the 2025 paper left out.
+\end{tip}
+
+%----------------------------------------------------------------------
+\subsection{B.1 Anatomy of the paper}
+\textbf{Each question follows the same three-stage pattern:}
+\begin{enumerate}
+\item \textbf{An ``explain'' opener} (4--6 marks): describe a scheme precisely: keys, encryption rule, decryption rule.
+\item \textbf{Computations with given numbers} (3--10 marks each): encrypt, decrypt, sign, verify, factor, find a period, find a discrete log. Always ``show full working''.
+\item \textbf{A short ``why'' or unseen ending} (2--3 marks): a weakness, a bad key choice, or why something is insecure.
+\end{enumerate}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+\textbf{Command words} & \textbf{What the examiner wants}\\\midrule
+Encrypt / decrypt / compute & Every step of arithmetic, with the modulus written. The final answer clearly stated.\\
+Use [named method] & That method specifically (another method may get little credit). Show its intermediate tables.\\
+Give a precise explanation & Definitions of the keys (public and private), the encryption formula, the decryption formula, and (for full marks) why decryption works or what keeps it secure.\\
+Demonstrate that \dots & Actually carry it out and show you get back the original value.\\
+State and use a theorem & Quote the theorem in full, \emph{check its hypotheses} for this case, then apply it.\\
+Show that \dots\ is irreducible & Rule out every possible factor: roots \emph{and} (for degree 4--5) $x^2+x+1$.\\
+Construct & Write the object down explicitly, and verify the property asked for.\\
+Why is it insecure? & Name the attack, say exactly what Eve computes from public data, and why it is fast.\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Timing.} The 2025 paper was 3 hours for 100 marks (1.8 minutes per mark). Your 2026/27 exam is 2 hours for 5 questions. If it is out of 100 marks, that is \textbf{1.2 minutes per mark}: a 10-mark part gets about 12 minutes.
+
+\textbf{What can fill each question slot.} Each slot covers a fixed block of chapters (Exam Information sheet). The 2025 paper used only some of the skills in each block, and any of the others could appear instead:
+\begin{center}
+\begin{tabularx}{\linewidth}{lXX}
+\toprule
+\textbf{Slot} & \textbf{Tested in 2025} & \textbf{Other examinable skills (practise these too)}\\\midrule
+Q1 (Ch 1) & Caesar; substitution with cycles; describe Vigen\`ere; keyword from a MutIoC table & Explain/compare all four ciphers (incl.\ OTP); compute IoC and MutIoC of short strings; Kasiski reasoning\\
+Q2 (Ch 2--3) & Describe an LFSR; picture decryption; irreducibility and period; OTP reuse & Enigma components; counting Enigma settings; companion matrix; periods for other polynomials; the $b_0=0$ case\\
+Q3 (Ch 4) & Describe RSA; RSA numbers; RSA signature; shared primes & Diffie--Hellman; El-Gamal encryption and signatures (sheet); DLP vs factoring; other weaknesses\\
+Q4 (Ch 5--6) & BSGS; Dixon & Fermat's method; Pollard rho factoring; Pollard rho for logs (sheet); index calculus (sheet)\\
+Q5 (Ch 7) & Noisy scheme; lattice; Gauss reduction & Knapsack scheme (sheet); superincreasing sequences; knapsack as a short vector problem\\\bottomrule
+\end{tabularx}
+\end{center}
+
+%----------------------------------------------------------------------
+\subsection{B.2 Answer skeletons for ``explain'' parts}
+Each skeleton lists what a full-marks description must contain. Practise writing each one from memory in under five minutes.
+
+\begin{method}{Classical ciphers (Q1 slot)}
+\begin{itemize}
+\item \textbf{Caesar:} key $k\in\{0,\dots,25\}$; $c\equiv m+k$, $m\equiv c-k \pmod{26}$; only 26 keys, so brute force.
+\item \textbf{Substitution:} key $\sigma\in S_{26}$; $c_i=\sigma(m_i)$, $m_i=\sigma^{-1}(c_i)$; $26!$ keys but frequencies preserved, so frequency analysis.
+\item \textbf{Vigen\`ere:} key $(k_1,\dots,k_n)$ (keyword); $c_i\equiv m_i+k_{i\bmod n}$; flattens frequencies; broken by finding $n$ (Kasiski/IoC) then treating each partial ciphertext as a Caesar cipher (MutIoC).
+\item \textbf{One Time Pad:} key as long as the message, uniformly random, used once; $c_i\equiv m_i+k_i$ (or $\oplus$ for bits); perfectly secure; impractical key distribution, randomness hard, reuse gives $c-c'=m-m'$.
+\item \textbf{IoC / MutIoC:} give the formula, the probability meaning, and the benchmarks 0.0656 (English/same key) vs 0.0385 (random/different keys).
+\end{itemize}
+\end{method}
+
+\begin{method}{Enigma and LFSRs (Q2 slot)}
+\begin{itemize}
+\item \textbf{Enigma:} keyboard $\to$ plugboard (swaps pairs) $\to$ 3 rotors (wired permutations that step like an odometer, so the substitution changes every key press) $\to$ reflector (pairs all letters) $\to$ back through rotors and plugboard $\to$ lamp. $\sigma_i=P^{-1}R^{-1}SRP$ is a conjugate of $S$, so the same settings decrypt. Key = daily machine settings.
+\item \textbf{LFSR:} length $n$, state in $\F_2^n$, initial fill (secret), taps $\mathbf b$, update $a_{i+n}=\bigoplus b_ja_{i+j}$, output $s=a_0a_1\dots$ used as a pad, $c_i=m_i\oplus s_i$.
+\item \textbf{Main Theorem:} $c_{\mathbf b}$ irreducible $\Rightarrow$ all non-zero fills have period $j$ = smallest divisor of $2^n-1$ with $c_{\mathbf b}\mid x^j+1$.
+\end{itemize}
+\end{method}
+
+\begin{method}{Public key (Q3 slot)}
+\begin{itemize}
+\item \textbf{Diffie--Hellman:} public prime $p$ and primitive root $g$; Alice sends $g^{k_A}$, Bob sends $g^{k_B}$ (private $k_A,k_B$); shared key $g^{k_Ak_B}$ computed as $(g^{k_B})^{k_A}=(g^{k_A})^{k_B}$; Eve faces the Diffie--Hellman Problem / DLP.
+\item \textbf{RSA:} as in the 2025 model answer: $N=pq$, $\gcd(e,\varphi(N))=1$, $d\equiv e^{-1}\pmod{\varphi(N)}$; public $(N,e)$, private $(p,q,d)$; $c\equiv m^e$, $m\equiv c^d\pmod N$; security from factoring.
+\item \textbf{RSA signature:} $m_1\equiv m_0^d$ (signer's private key); verify $m_1^e\equiv m_0$ (signer's public key).
+\item \textbf{El-Gamal (sheet):} public $(G,q,g,h=g^k)$, private $k$; $c_1=g^s$, $c_2=mh^s$; $m=c_2c_1^{-k}$; security from the DLP in $G$.
+\item \textbf{El-Gamal signature (sheet):} $m_1=g^s$, $m_2\equiv(m_0-km_1)s^{-1}\pmod q$; verify $h^{m_1}m_1^{m_2}\equiv g^{m_0}\pmod p$.
+\end{itemize}
+\end{method}
+
+\begin{method}{Algorithms (Q4 and Q5 slots)}
+\begin{itemize}
+\item \textbf{Fermat:} test $N+b^2$ for $b=1,2,\dots$ until it is a square $a^2$; then $N=(a-b)(a+b)$. Fast when $p,q$ are close.
+\item \textbf{Pollard rho:} $f(x)=x^2+1 \bmod N$; $x_i=f(x_{i-1})$, $y_i=f(f(y_{i-1}))$; check $\gcd(x_i\pm y_i,N)$.
+\item \textbf{BSGS:} $m=\lceil\sqrt q\,\rceil$; baby steps $g^i$; giant steps $hx^j$ with $x=g^{-m}$; match $\Rightarrow k=i+jm$.
+\item \textbf{Noisy scheme:} bounds on $s,t$; $v\equiv st^{-1}$; $e\equiv av+r$; $b\equiv te\pmod p$ (equals $as+tr$), then $r\equiv t^{-1}b\pmod s$. Attack: lattice $\Z(v,1)+\Z(p,0)$ contains the short vector $(s,t)$; Gauss reduction finds it.
+\item \textbf{Knapsack (sheet):} superincreasing $a_i$, $M>\sum a_i$, $\gcd(w,M)=1$, public $b_i\equiv wa_i$; $c=\sum x_ib_i$; decrypt with $c'\equiv w^{-1}c$ and the greedy algorithm.
+\end{itemize}
+\end{method}
+
+%----------------------------------------------------------------------
+\subsection{B.3 Template practice paper (questions only)}
+\begin{tip}{sit this under exam conditions}This paper has exactly the same shape and mark split as the 2025 paper but entirely new numbers and some different topics. Allow \textbf{2 hours}, use a calculator, and only look at B.4 when you have finished. It is practice, \textbf{not} a prediction of your exam.\end{tip}
+
+\begin{question}{Question 1 (20 marks)}
+\textbf{(a)} Encrypt HELLO WORLD using the Caesar cipher with key $k=10$.\mk{2}
+
+\textbf{(b)} Decrypt \ct{TIDSIU} using the monoalphabetic substitution cipher with key (letters numbered $A=1,\dots,Z=26$)
+\[\sigma=(1\,5\,9)(2\,3\,4)(6\,7)(18\,19\,20\,21)(23\,26)\in S_{26}.\]\mk{3}
+
+\textbf{(c)} Give a precise explanation of how the One Time Pad encrypts a plaintext, including a description of the key. Give two significant disadvantages of the One Time Pad compared with the Vigen\`ere cipher.\mk{5}
+
+\textbf{(d)} A Vigen\`ere ciphertext is known to be encrypted using an English keyword of length 4. The table gives $\mathrm{MutIoC}(s_i,e_\beta(s_j))$ for each pair of partial ciphertexts and each shift $0\le\beta\le25$. What is the keyword most likely to be?\mk{10}
+
+{\scriptsize\setlength{\tabcolsep}{2.6pt}
+\begin{center}
+\begin{tabular}{cc|ccccccccccccc}
+$i$&$j$&0&1&2&3&4&5&6&7&8&9&10&11&12\\\hline
+1 & 2 & 0.040 & 0.053 & 0.040 & 0.047 & 0.049 & 0.030 & 0.027 & 0.049 & 0.020 & 0.044 & 0.043 & 0.027 & 0.051 \\
+1 & 3 & 0.027 & 0.048 & 0.029 & 0.040 & 0.054 & 0.020 & 0.025 & 0.069 & 0.045 & 0.019 & 0.040 & 0.035 & 0.027 \\
+1 & 4 & 0.049 & 0.027 & 0.025 & 0.016 & 0.017 & 0.040 & 0.041 & 0.054 & 0.058 & 0.023 & 0.036 & 0.030 & 0.021 \\
+2 & 3 & 0.059 & 0.038 & 0.048 & 0.041 & 0.019 & 0.017 & 0.048 & 0.025 & 0.046 & 0.045 & 0.023 & 0.041 & 0.030 \\
+2 & 4 & 0.016 & 0.016 & 0.019 & 0.032 & 0.021 & 0.045 & 0.037 & 0.069 & 0.032 & 0.040 & 0.059 & 0.044 & 0.019 \\
+3 & 4 & 0.050 & 0.030 & 0.022 & 0.016 & 0.019 & 0.050 & 0.029 & 0.050 & 0.056 & 0.017 & 0.052 & 0.023 & 0.036 \\
+\end{tabular}
+
+\vspace{4pt}
+\begin{tabular}{cc|ccccccccccccc}
+$i$&$j$&13&14&15&16&17&18&19&20&21&22&23&24&25\\\hline
+1 & 2 & 0.044 & 0.037 & 0.038 & 0.068 & 0.048 & 0.045 & 0.027 & 0.058 & 0.041 & 0.045 & 0.039 & 0.023 & 0.028 \\
+1 & 3 & 0.038 & 0.023 & 0.035 & 0.036 & 0.054 & 0.056 & 0.037 & 0.049 & 0.017 & 0.047 & 0.019 & 0.051 & 0.018 \\
+1 & 4 & 0.035 & 0.034 & 0.028 & 0.033 & 0.050 & 0.036 & 0.044 & 0.031 & 0.017 & 0.026 & 0.071 & 0.038 & 0.018 \\
+2 & 3 & 0.019 & 0.051 & 0.042 & 0.049 & 0.067 & 0.031 & 0.019 & 0.048 & 0.036 & 0.045 & 0.046 & 0.023 & 0.031 \\
+2 & 4 & 0.029 & 0.051 & 0.029 & 0.041 & 0.031 & 0.049 & 0.031 & 0.019 & 0.049 & 0.041 & 0.032 & 0.021 & 0.044 \\
+3 & 4 & 0.036 & 0.051 & 0.022 & 0.067 & 0.040 & 0.026 & 0.035 & 0.026 & 0.043 & 0.028 & 0.021 & 0.044 & 0.045 \\
+\end{tabular}
+\end{center}}
+\end{question}
+
+\begin{question}{Question 2 (23 marks)}
+\textbf{(a)} Give a brief explanation of the components of the Enigma machine (plugboard, rotors, reflector) and how they fit together. Explain why the same machine settings can be used to decrypt.\mk{4}
+
+\textbf{(b)} The following $4\times5$ picture was encrypted with the first 20 bits of the output of an LFSR (left to right, top to bottom; white $=0$, black $=1$):
+\begin{center}\bitpic{{0,1,1,1,1},{1,0,0,0,1},{1,1,1,1,1},{0,0,1,1,1}}\end{center}
+The LFSR has length 5, update rule $a_{n+5}=a_n\oplus a_{n+3}$ and initial fill $\mathbf a_0=(1,0,0,0,0)$. Decrypt the picture.\mk{6}
+
+\textbf{(c)(i)} Write down the characteristic polynomial $c_{\mathbf b}(x)$ of the LFSR of length 4 with update rule $a_{n+4}=a_n+a_{n+3}$, and show that it is irreducible over $\F_2$. (You may use that the only irreducible quadratic over $\F_2$ is $x^2+x+1$.)\mk{5}
+
+\textbf{(c)(ii)} State and use a theorem from the course to find the period of this LFSR for any non-zero initial fill. (Hint: $x^5+1=(x+1)(x^4+x^3+x^2+x+1)$ into irreducibles.)\mk{6}
+
+\textbf{(d)} Why is the all-zero initial fill useless as a key, whatever the taps?\mk{2}
+\end{question}
+
+\begin{question}{Question 3 (21 marks)}
+\textbf{(a)} Give a precise explanation of Diffie--Hellman key exchange, stating what is public, what is private, and which problem an eavesdropper must solve.\mk{6}
+
+\textbf{(b)} Alice chooses RSA primes $p=7$, $q=17$ and exponent $e=5$. (i) What are her public and private keys?\mk{3} (ii) Bob sends $m=10\in(\Z/N\Z)^\times$. What does he send?\mk{3} (iii) Demonstrate that Alice can decrypt it.\mk{3}
+
+\textbf{(c)} Alice signs with the RSA signature scheme using the key from (b) (so $(N,e)=(119,5)$, $d=77$). Bob challenges her with $m_0=9$. Calculate the signature and show that Bob can verify it.\mk{3}
+
+\textbf{(d)} Crappy Crypt Ltd.\ save money by giving every employee the \emph{same} RSA modulus $N=55$ but different public exponents. Bob sends the same message $m$ to Alice (public key $(55,3)$) and to Carol (public key $(55,7)$). Eve intercepts $c_A=17$ and $c_C=2$. Show that Eve can recover $m$ without factoring $N$.\mk{3}
+\end{question}
+
+\begin{question}{Question 4 (15 marks)}
+\textbf{(a)} Use the Baby-Step Giant-Step method to compute $\dlog_2(10)$ in $G=(\Z/37\Z)^\times$.\mk{5}
+
+\textbf{(b)} Use Dixon's method to factor $N=2059$, using smoothness bound $B=7$ and seeds $\{46,47,48,53\}$.\mk{10}
+\end{question}
+
+\begin{question}{Question 5 (21 marks)}
+Alice uses the simple noisy scheme with modulus $p=167$ and private key $(s,t)=(9,4)$.
+
+\textbf{(a)} What is Alice's public key $v$?\mk{3}\quad
+\textbf{(b)} Bob translates his message into the noise value $r=3$ and chooses $a=7$. What ciphertext $e$ does he send?\mk{3}
+
+\textbf{(c)} Demonstrate that Alice can decrypt the ciphertext.\mk{4}
+
+\textbf{(d)} Construct an explicit two-dimensional lattice, depending only on $v$ and $p$, which contains $(s,t)$ as a short vector.\mk{5}
+
+\textbf{(e)} Show how Eve can use Gauss reduction on this lattice to learn a private key.\mk{6}
+\end{question}
+
+%----------------------------------------------------------------------
+\subsection{B.4 Full solutions to the template practice paper}
+
+\subsubsection*{Question 1}
+\begin{answer}{1(a)}
+H E L L O\ W O R L D $=7,4,11,11,14,\ 22,14,17,11,3$. Add 10: $17,14,21,21,24,\ 32,24,27,21,13$. Reduce mod 26: $32\to6$, $27\to1$. Letters: \textbf{ROVVY GYBVN}.
+\end{answer}
+\begin{answer}{1(b)}
+Numbering $A=1$. Decrypt by stepping \emph{backward} in each cycle:
+T$=20\to19=$S (cycle $(18\,19\,20\,21)$); I$=9\to5=$E (cycle $(1\,5\,9)$); D$=4\to3=$C (cycle $(2\,3\,4)$); S$=19\to18=$R; I$\to$E; U$=21\to20=$T.
+Plaintext \textbf{SECRET}. Check forward: S$=19\to20=$T, E$=5\to9=$I, C$=3\to4=$D, R$=18\to19=$S, T$=20\to21=$U \checkmark.
+\end{answer}
+\begin{answer}{1(c)}
+\textbf{Key:} a sequence $k=(k_1,\dots,k_t)$ of shifts, \emph{as long as the message}, chosen \emph{uniformly at random} and \emph{used only once}. \textbf{Encryption:} $c_i\equiv m_i+k_i\pmod{26}$ for each $i$ (or $c_i=m_i\oplus k_i$ for bits); decryption subtracts. It is a Vigen\`ere cipher whose key never repeats; every plaintext of length $t$ is equally likely given the ciphertext, so it is perfectly secure.
+
+\textbf{Disadvantages vs Vigen\`ere:} (1) the key is as long as the message, so sharing it securely is hard, whereas a Vigen\`ere keyword is short and easy to remember; (2) the key must be truly random and can never be reused (reuse gives $c-c'\equiv m-m'$), so a fresh huge key is needed for every message.
+\end{answer}
+\begin{answer}{1(d)}
+\textbf{Step 1: largest entry in each row} (each clearly above the runner-up):
+\begin{center}\begin{tabular}{ccccc}
+\toprule $i$&$j$&best $\beta$&MutIoC&next best\\\midrule
+1&2&16&0.068&0.058\\1&3&7&0.069&0.056\\1&4&23&0.071&0.058\\2&3&17&0.067&0.059\\2&4&7&0.069&0.059\\3&4&16&0.067&0.056\\\bottomrule
+\end{tabular}\end{center}
+\textbf{Step 2: equations} $k_i-k_j\equiv\beta$: $k_1-k_2\equiv16$, $k_1-k_3\equiv7$, $k_1-k_4\equiv23$, $k_2-k_3\equiv17$, $k_2-k_4\equiv7$, $k_3-k_4\equiv16$.
+
+\textbf{Step 3: solve with $k_1=\lambda$:} $k_2\equiv\lambda-16\equiv\lambda+10$, $k_3\equiv\lambda-7\equiv\lambda+19$, $k_4\equiv\lambda-23\equiv\lambda+3$.
+
+\textbf{Step 4: check:} $k_2-k_3=10-19=-9\equiv17$ \checkmark; $k_2-k_4=7$ \checkmark; $k_3-k_4=16$ \checkmark.
+
+\textbf{Step 5: try $\lambda$:} $\lambda=0$: $(0,10,19,3)=$ AKTD; $\lambda=1$: $(1,11,20,4)=$ \textbf{BLUE}. The keyword is \textbf{BLUE}.
+\end{answer}
+
+\subsubsection*{Question 2}
+\begin{answer}{2(a)}
+Pressing a key sends a signal through: the \textbf{plugboard} (cables swap fixed pairs of letters); three \textbf{rotors} (each a wired permutation of the alphabet; the right rotor steps after every key press, the middle one after 26 steps of the right, the left after 26 steps of the middle, so the overall substitution changes with every letter); the \textbf{reflector} (pairs all letters and sends the signal back); then back through the rotors and plugboard in reverse, lighting the ciphertext letter. Overall $\sigma_i=P^{-1}R_i^{-1}SR_iP$ is a conjugate of the reflector's permutation $S$, which swaps letters in pairs. So $\sigma_i$ also swaps letters in pairs, $\sigma_i^{-1}=\sigma_i$, and typing the ciphertext with the same settings returns the plaintext.
+\end{answer}
+\begin{answer}{2(b)}
+\textbf{Ciphertext rows:} 01111, 10001, 11111, 00111.
+
+\textbf{Stream} ($a_{n+5}=a_n\oplus a_{n+3}$: XOR the bits 5 and 2 places back): fill 10000, then $a_5=a_0\oplus a_3=1$, $a_6=a_1\oplus a_4=0$, $a_7=a_2\oplus a_5=1$, $a_8=a_3\oplus a_6=0$, $a_9=a_4\oplus a_7=1$, $a_{10}=a_5\oplus a_8=1$, $a_{11}=a_6\oplus a_9=1$, $a_{12}=a_7\oplus a_{10}=0$, $a_{13}=a_8\oplus a_{11}=1$, $a_{14}=a_9\oplus a_{12}=1$, $a_{15}=a_{10}\oplus a_{13}=0$, $a_{16}=a_{11}\oplus a_{14}=0$, $a_{17}=a_{12}\oplus a_{15}=0$, $a_{18}=a_{13}\oplus a_{16}=1$, $a_{19}=a_{14}\oplus a_{17}=1$.
+So $\mathbf s=10000\;10101\;11011\;00011$.
+
+\textbf{XOR:} $01111\oplus10000=11111$, $10001\oplus10101=00100$, $11111\oplus11011=00100$, $00111\oplus00011=00100$.
+
+\textbf{Picture:}\quad\raisebox{-0.9em}{\bitpic{{1,1,1,1,1},{0,0,1,0,0},{0,0,1,0,0},{0,0,1,0,0}}}\quad the letter \textbf{T}.
+\end{answer}
+\begin{answer}{2(c)(i)}
+Taps $(b_0,b_1,b_2,b_3)=(1,0,0,1)$, so $c_{\mathbf b}(x)=x^4+x^3+1$. $c(0)=1$, $c(1)=1+1+1=1$: no roots, so no linear factors. Without linear factors a quartic could only be a product of two irreducible quadratics, i.e.\ $(x^2+x+1)^2=x^4+x^2+1\ne x^4+x^3+1$. Hence $c_{\mathbf b}$ is irreducible.
+\end{answer}
+\begin{answer}{2(c)(ii)}
+\textbf{Main Theorem:} if $c_{\mathbf b}$ is irreducible, every non-zero fill has period $j$ = the smallest divisor of $2^n-1$ with $c_{\mathbf b}\mid x^j+1$. Here $c_{\mathbf b}$ is irreducible (part (i)) and $2^4-1=15$ has divisors $1,3,5,15$. Degree rules out $j=1,3$. For $j=5$: by the hint and unique factorisation, $x^5+1$'s only irreducible quartic factor is $x^4+x^3+x^2+x+1\ne c_{\mathbf b}$, so $c_{\mathbf b}\nmid x^5+1$. (Or divide: $x^5+1-x(x^4+x^3+1)=x^4+x+1$, then $-(x^4+x^3+1)$ leaves $x^3+x\ne0$.) So $\Per(\mathbf a_0)=\mathbf{15}$ for every non-zero fill.
+\end{answer}
+\begin{answer}{2(d)}
+Every new bit is an XOR of zeros, so the output is $000\dots$ for ever (period 1). Then $c_i=m_i\oplus0=m_i$: the ``ciphertext'' is the plaintext and nothing is hidden.
+\end{answer}
+
+\subsubsection*{Question 3}
+\begin{answer}{3(a)}
+\textbf{Public:} a prime $p$ and a primitive root $g\in(\Z/p\Z)^\times$, agreed openly. \textbf{Private:} Alice picks $k_A$, Bob picks $k_B$. Alice sends $c_A=g^{k_A}$, Bob sends $c_B=g^{k_B}$ (mod $p$). Alice computes $c_B^{k_A}$ and Bob computes $c_A^{k_B}$; both equal $g^{k_Ak_B}$, the shared key, since $(g^{k_B})^{k_A}=g^{k_Ak_B}=(g^{k_A})^{k_B}$. No key is ever sent. \textbf{Eve} sees $p,g,g^{k_A},g^{k_B}$ and must solve the \emph{Diffie--Hellman Problem} (find $g^{xy}$ from $g^x,g^y$), e.g.\ by solving the \emph{Discrete Log Problem} for $k_A$. For large $p$ this is infeasible.
+\end{answer}
+\begin{answer}{3(b)}
+(i) $N=119$, $\varphi(N)=6\cdot16=96$, $\gcd(5,96)=1$. $96=19\cdot5+1\Rightarrow1=96-19\cdot5\Rightarrow d\equiv-19\equiv77$ (check $5\cdot77=385=4\cdot96+1$). Public $(119,5)$; private $(7,17,77)$.
+
+(ii) $10^2=100$, $10^4\equiv100^2=10000=84\cdot119+4\equiv4$, so $c=10^5\equiv4\cdot10=40$.
+
+(iii) $40^{77}$ with $77=64+8+4+1$: $40^2\equiv53$, $40^4\equiv72$, $40^8\equiv67$, $40^{16}\equiv86$, $40^{32}\equiv18$, $40^{64}\equiv86$. Then $40^{77}\equiv86\cdot67\cdot72\cdot40$: $86\cdot67=5762\equiv50$; $50\cdot72=3600\equiv30$; $30\cdot40=1200\equiv10$. Alice recovers $m=10$ \checkmark.
+\end{answer}
+\begin{answer}{3(c)}
+$m_1=9^{77}\bmod119$: $9^2=81$, $9^4\equiv16$, $9^8\equiv18$, $9^{16}\equiv86$, $9^{32}\equiv18$, $9^{64}\equiv86$; $9^{77}=9^{64}9^89^49\equiv86\cdot18\cdot16\cdot9$; $86\cdot18=1548=13\cdot119+1\equiv1$, and $16\cdot9=144\equiv25$. Signature $(9,25)$. Verify with Alice's public key: $25^2=625\equiv30$, $25^4\equiv900\equiv67$, $25^5\equiv67\cdot25=1675\equiv9=m_0$ \checkmark.
+\end{answer}
+\begin{answer}{3(d)}
+$c_A=m^3$, $c_C=m^7$ with the same $N$. Since $\gcd(3,7)=1$, Euclid gives $3\cdot5+7\cdot(-2)=1$. So $m=m^{3\cdot5-7\cdot2}=c_A^5\cdot(c_C^{-1})^2$. Compute: $c_C^{-1}=2^{-1}\equiv28$ (as $2\cdot28=56\equiv1$), $28^2=784\equiv14$; $17^2=289\equiv14$, $17^4\equiv196\equiv31$, $17^5\equiv31\cdot17=527\equiv32$. So $m\equiv32\cdot14=448\equiv8$. Check: $8^3=512\equiv17$ \checkmark. Eve never needed $\varphi(N)$ or $d$; sharing one modulus between users is insecure.
+\end{answer}
+
+\subsubsection*{Question 4}
+\begin{answer}{4(a)}
+$|G|=36$, $m=\lceil\sqrt{36}\,\rceil=6$. Baby steps $2^0,\dots,2^5$: $1,2,4,8,16,32$. $2^6=64\equiv27$; invert by Euclid ($37=27+10$, $27=2\cdot10+7$, $10=7+3$, $7=2\cdot3+1$, back-substituting $1=11\cdot27-8\cdot37$): $x=27^{-1}\equiv11$. Giant steps $10\cdot11^j$: $j=0$: 10; $j=1$: $110\equiv36$; $j=2$: $396\equiv26$; $j=3$: $286\equiv27$; $j=4$: $297\equiv1=2^0$. Match with $i=0$, $j=4$: $k=0+4\cdot6=24$. Check $2^{24}=(2^6)^4\equiv27^4\equiv(-10)^4=10000\equiv10$ \checkmark. So $\dlog_2(10)=24+36\Z$.
+\end{answer}
+\begin{answer}{4(b)}
+Factor base $2,3,5,7$. Squares mod 2059:
+\begin{center}\begin{tabular}{cccc}
+\toprule $a$&$a^2\bmod2059$&factorisation&parity $(2,3,5,7)$\\\midrule
+46&$2116-2059=57$&$3\cdot19$&discard ($19>7$)\\
+47&$2209-2059=150$&$2\cdot3\cdot5^2$&$(1,1,0,0)$\\
+48&$2304-2059=245$&$5\cdot7^2$&$(0,0,1,0)$\\
+53&$2809-2059=750$&$2\cdot3\cdot5^3$&$(1,1,1,0)$\\\bottomrule
+\end{tabular}\end{center}
+$E$ (columns 47, 48, 53) has rows $(1,0,1),(1,0,1),(0,1,1),(0,0,0)$. $E\mathbf v=0$ gives $v_1=v_3$ and $v_2=v_3$, so $\mathbf v=(1,1,1)$: use all three.
+Product of residues $150\cdot245\cdot750=2^2\cdot3^2\cdot5^6\cdot7^2$, so $b=2\cdot3\cdot5^3\cdot7=5250\equiv5250-2\cdot2059=1132$. $a=47\cdot48\cdot53=119568\equiv119568-58\cdot2059=146$.
+$\gcd(1132-146,2059)=\gcd(986,2059)$: $2059=2\cdot986+87$, $986=11\cdot87+29$, $87=3\cdot29$, so the gcd is $29$. Hence $2059=29\times71$.
+\end{answer}
+
+\subsubsection*{Question 5}
+\begin{answer}{5(a)--(c)}
+(a) Bounds: $\sqrt{167/4}\approx6.46<9<\sqrt{167/2}\approx9.14$, $1<4<9.14$, $\gcd(9,4)=1$ \checkmark. $167=41\cdot4+3$, $4=3+1\Rightarrow1=42\cdot4-167$, so $4^{-1}\equiv42$. $v\equiv9\cdot42=378\equiv44$. Public key $v=44$.
+
+(b) $e\equiv7\cdot44+3=311\equiv144\pmod{167}$.
+
+(c) $b\equiv4\cdot144=576\equiv576-3\cdot167=75$, and indeed $as+tr=63+12=75$ (no wrap-around). $4^{-1}\bmod9=7$ (since $28\equiv1$), so $r\equiv7\cdot75=525\equiv3\pmod9$ \checkmark.
+\end{answer}
+\begin{answer}{5(d)}
+$tv\equiv s$, here $4\cdot44=176=9+1\cdot167$, so $(9,4)=4(44,1)-1(167,0)$. The lattice is $L=\Z(44,1)+\Z(167,0)$, which uses only public data. Its vector $(9,4)$ has length $\sqrt{97}\approx9.8\le\sqrt p\approx12.9$, much shorter than the basis vectors.
+\end{answer}
+\begin{answer}{5(e)}
+$v_1=(44,1)$: $\|v_1\|^2=1937$, $v_1\cdot(167,0)=7348$, ratio $\approx3.79\to4$: $(167,0)-4(44,1)=(-9,-4)$, $\|\cdot\|^2=97$ $\Rightarrow$ swap.
+$v_1=(-9,-4)$, $v_2=(44,1)$: $v_1\cdot v_2=-400$, ratio $\approx-4.12\to-4$: $(44,1)+4(-9,-4)=(8,-15)$, $\|\cdot\|^2=289$.
+$v_1\cdot v_2=-72+60=-12$, ratio $\approx-0.12\to0$: stop. Shortest vector $\pm(9,4)$; check $4\cdot44=176\equiv9\pmod{167}$ \checkmark. Eve has Alice's private key $(9,4)$.
+\end{answer}
+
+%----------------------------------------------------------------------
+\subsection{B.5 Coverage drills: the skills the 2025 paper did not test}
+These are written in the same exam style. Try each before reading its answer.
+
+\subsubsection*{Slot 1 (Chapter 1)}
+\begin{question}{D1.1 Compute the Index of Coincidence of SHESELLSSEASHELLS. Comment on the result.\mk{3}}\end{question}
+\begin{answer}{Answer}
+$t=17$; counts S 6, E 4, L 4, H 2, A 1. $\mathrm{IoC}=\frac{6\cdot5+4\cdot3+4\cdot3+2\cdot1+0}{17\cdot16}=\frac{56}{272}\approx0.206$. Much higher than 0.0656, because a very short string with many repeated letters is not ``typical'' English; IoC benchmarks only apply to long texts.
+\end{answer}
+\begin{question}{D1.2 In a Vigen\`ere ciphertext, repeated trigrams occur at distances 24, 36, 60, 18 and 35. Predict the key length and say how to confirm it.\mk{3}}\end{question}
+\begin{answer}{Answer}
+$24=2^3\cdot3$, $36=2^2\cdot3^2$, $60=2^2\cdot3\cdot5$, $18=2\cdot3^2$ share $\gcd=6$; $35=5\cdot7$ is probably a chance repeat. Predict $n=6$. Confirm by splitting into 6 partial ciphertexts: each should have IoC close to 0.0656.
+\end{answer}
+\begin{question}{D1.3 Two 5-letter messages were encrypted with the same One Time Pad: \ct{XAPCH} and \ct{MKVCW}. The first plaintext is HELLO. Find the second.\mk{4}}\end{question}
+\begin{answer}{Answer}
+$m'_i\equiv c'_i-c_i+m_i$ (the key cancels). M$-$X$+$H $=12-23+7=-4\equiv22=$ W; K$-$A$+$E $=14=$ O; V$-$P$+$L $=17=$ R; C$-$C$+$L $=11=$ L; W$-$H$+$O $=29\equiv3=$ D. Second plaintext \textbf{WORLD}.
+\end{answer}
+
+\subsubsection*{Slot 2 (Chapters 2--3)}
+\begin{question}{D2.1 A simplified Enigma has a 10-letter alphabet, uses 3 rotors chosen in order from 4, exactly 2 plugs and one of 2 reflectors. How many settings are there?\mk{4}}\end{question}
+\begin{answer}{Answer}
+Plugboard: choose 4 letters and pair them: $\binom{10}{4}\cdot3\cdot1=210\cdot3=630$. Rotor order: $4\cdot3\cdot2=24$. Starting positions: $10^3=1000$. Reflectors: 2. Total $=630\cdot24\cdot1000\cdot2=30\,240\,000$.
+\end{answer}
+\begin{question}{D2.2 How many plugboard settings use \emph{up to} 2 plugs on a 6-letter alphabet?\mk{2}}\end{question}
+\begin{answer}{Answer}
+$1+\binom62\cdot1+\binom64\cdot3\cdot1=1+15+45=61$ (0, 1 and 2 plugs).
+\end{answer}
+\begin{question}{D2.3 For taps $\mathbf b=(1,1,1,1)$, find the period of every non-zero fill (use the hint from 2(c)(ii)).\mk{4}}\end{question}
+\begin{answer}{Answer}
+$c_{\mathbf b}=x^4+x^3+x^2+x+1$: $c(0)=1$, $c(1)=1$ (five terms), and $c\ne x^4+x^2+1$, so it is irreducible. Divisors of 15: skip 1, 3; $c\mid x^5+1$ by the hint. So the period is \textbf{5} (not maximal). Example: fill 1001 gives 10010 10010\dots
+\end{answer}
+\begin{question}{D2.4 An LFSR has rule $a_{n+4}=a_{n+1}\oplus a_{n+3}$. Find the periods of fills 1001 and 1000.\mk{3}}\end{question}
+\begin{answer}{Answer}
+$b_0=0$, so after the first bit it behaves like the length-3 LFSR $a_{n+3}=a_n\oplus a_{n+2}$ with fill $(a_1,a_2,a_3)$ (Lemma 3.10). Its polynomial $x^3+x^2+1$ has no roots, so it is irreducible, and $2^3-1=7$ is prime. Fill 1001: reduced fill 001 $\ne0$, period \textbf{7} (s $=1\,0011101\,0011101\dots$). Fill 1000: reduced fill 000, period \textbf{1}.
+\end{answer}
+\begin{question}{D2.5 Write down the companion matrix for taps $(1,1,0)$. Given that its order is 7, what can you say about periods?\mk{3}}\end{question}
+\begin{answer}{Answer}
+$B_{\mathbf b}=\begin{pmatrix}0&0&1\\1&0&1\\0&1&0\end{pmatrix}$ (1s below the diagonal, taps in the last column). Since $b_0=1$, $\Per(\mathbf a_0)\mid\mathrm{ord}(B_{\mathbf b})=7$, so every period is 1 or 7: 1 for the zero fill, 7 otherwise.
+\end{answer}
+
+\subsubsection*{Slot 3 (Chapter 4)}
+\begin{question}{D3.1 Diffie--Hellman with $p=29$, $g=2$, $k_A=9$, $k_B=20$. Find the exchanged values and the shared key.\mk{5}}\end{question}
+\begin{answer}{Answer}
+$2^5\equiv3$, $2^{10}\equiv9$, $2^{20}\equiv81\equiv23$; $2^9=512\equiv19$. So $c_A=19$, $c_B=23$. Alice: $23^9\equiv(-6)^9$: $(-6)^2\equiv7$, $(-6)^4\equiv20$, $(-6)^8\equiv400\equiv23\equiv-6$, so $(-6)^9\equiv36\equiv7$. Bob: $19^{20}\equiv(-10)^{20}$: $(-10)^2\equiv13$, ${}^4\equiv24$, ${}^8\equiv25$, ${}^{16}\equiv16$; $16\cdot24=384\equiv7$. Shared key \textbf{7}.
+\end{answer}
+\begin{question}{D3.2 El-Gamal in $G=(\Z/23\Z)^\times$, $g=5$, private key $k=6$. Find the public key, encrypt $m=10$ with $s=3$, and decrypt.\mk{6}}\end{question}
+\begin{answer}{Answer}
+$5^2\equiv2$, $5^4\equiv4$, $h=5^6\equiv8$: public key $(G,22,5,8)$. $c_1=5^3=125\equiv10$; $h^3=512\equiv6$, $c_2=10\cdot6=60\equiv14$: send $(10,14)$. Decrypt: $c_1^6=10^6$: $10^2\equiv8$, $10^4\equiv64\equiv-5$, $10^6\equiv-40\equiv6$; $6^{-1}\equiv4$; $m=14\cdot4=56\equiv10$ \checkmark.
+\end{answer}
+\begin{question}{D3.3 With the key of D3.2, sign $m_0=9$ using the El-Gamal signature scheme with $s=7$, and verify.\mk{6}}\end{question}
+\begin{answer}{Answer}
+$m_1=5^7\equiv4\cdot2\cdot5=40\equiv17$ (mod 23). $7^{-1}\bmod22=19$. $m_0-km_1=9-102=-93\equiv17\pmod{22}$, so $m_2\equiv17\cdot19=323\equiv15$. Signature $(9,17,15)$. Verify mod 23: $8^{17}\equiv13$ ($8^{16}\equiv16$, times 8), $17^{15}\equiv15$ ($17^2\equiv13$, $17^4\equiv8$, $17^8\equiv18$; $18\cdot8\cdot13\cdot17\equiv15$); $13\cdot15=195\equiv11$; and $5^9=5^8\cdot5\equiv16\cdot5=80\equiv11$ \checkmark.
+\end{answer}
+\begin{question}{D3.4 (unseen) Someone runs El-Gamal in $G=\Z/101\Z$ under \emph{addition}, with $g=7$ and $h=30$. Why is this insecure? Find the private key.\mk{3}}\end{question}
+\begin{answer}{Answer}
+In an additive group ``$g^k$'' means $kg$, so $h\equiv7k\pmod{101}$: the discrete log is a linear congruence, solved with one inverse. $7^{-1}\equiv29$ (Euclid: $1=29\cdot7-2\cdot101$), so $k\equiv30\cdot29=870\equiv62$. Check $7\cdot62=434\equiv30$ \checkmark.
+\end{answer}
+\begin{question}{D3.5 (unseen) Bob reuses the same secret $s$ for two El-Gamal messages to the key $((\Z/31\Z)^\times,30,3,13)$, sending $(19,8)$ and $(19,14)$. Eve knows the first message was 7. Find the second.\mk{3}}\end{question}
+\begin{answer}{Answer}
+Same $c_1$ means the same mask $h^s$: $c_2=mh^s$, $c_2'=m'h^s$, so $m'=c_2'c_2^{-1}m$. $8^{-1}\equiv4$, so $m'\equiv14\cdot4\cdot7=392\equiv20$. No discrete log needed.
+\end{answer}
+\begin{question}{D3.6 (unseen) Every RSA modulus is huge, but messages are at most 30 digits and $e\le\frac1{30}\lfloor\log_{10}N\rfloor$. Why does encryption leak every message?\mk{3}}\end{question}
+\begin{answer}{Answer}
+$m<10^{30}\Rightarrow m^e<10^{30e}\le10^{\lfloor\log_{10}N\rfloor}\le N$, so $c=m^e$ exactly, with no reduction mod $N$. Eve takes the ordinary integer $e$-th root of $c$. No factoring is needed.
+\end{answer}
+
+\subsubsection*{Slot 4 (Chapters 5--6)}
+\begin{question}{D4.1 Use Fermat's method to factor $N=1147$.\mk{3}}\end{question}
+\begin{answer}{Answer}
+$b=1$: 1148, not a square; $b=2$: 1151, no; $b=3$: $1156=34^2$. So $1147=(34-3)(34+3)=31\cdot37$. Quick because the primes are close.
+\end{answer}
+\begin{question}{D4.2 Use Pollard rho ($f(x)=x^2+1$, $x_0=y_0=2$) to factor $N=391$.\mk{5}}\end{question}
+\begin{answer}{Answer}
+Iterates mod 391: $2,5,26,286,78,220,308,243,9$. Pairs $(x_i,y_i=x_{2i})$: $(5,26)$, $(26,78)$, $(286,308)$, $(78,9)$. The gcds $\gcd(x_i\pm y_i,391)$ are all 1 until $i=4$: $\gcd(78-9,391)=\gcd(69,391)=23$. So $391=17\cdot23$.
+\end{answer}
+\begin{question}{D4.3 Use Pollard rho for discrete logs (sheet; start $(a_0,b_0)=(1,1)$) to solve $2^k\equiv5\pmod{29}$.\mk{8}}\end{question}
+\begin{answer}{Answer}
+Regions: $1\le x\le9$: $\times2$; $10\le x\le19$: square; $20\le x\le28$: $\times5$.
+\begin{center}\begin{tabular}{cccl}
+\toprule $i$&$x_i$&$(a_i,b_i)$&how obtained\\\midrule
+0&10&(1,1)&$2\cdot5$\\1&13&(2,2)&$10^2=100\equiv13$\\2&24&(4,4)&$13^2=169\equiv24$\\3&4&(4,5)&$5\cdot24=120\equiv4$\\4&8&(5,5)&$2\cdot4$\\5&16&(6,5)&$2\cdot8$\\6&24&(12,10)&$16^2=256\equiv24=x_2$\\\bottomrule
+\end{tabular}\end{center}
+$(b_2-b_6)k\equiv a_6-a_2$: $-6k\equiv8\pmod{28}$. $\gcd(6,28)=2$ divides 8: divide by 2, $-3k\equiv4\pmod{14}$, so $3k\equiv10$, $k\equiv5\cdot10\equiv8\pmod{14}$. Candidates mod 28: 8, 22. $2^8\equiv24\ne5$; $2^{22}\equiv5$ \checkmark. So $\dlog_2(5)=22+28\Z$.
+\end{answer}
+\begin{question}{D4.4 Use index calculus (sheet) with $B=5$ to find $\dlog_2(29)$ in $(\Z/53\Z)^\times$, using $2^{12}\equiv15$ and $2^{18}\equiv6$.\mk{8}}\end{question}
+\begin{answer}{Answer}
+Mod 52: $2^1=2\Rightarrow d_2=1$; $2^{12}\equiv3\cdot5\Rightarrow d_3+d_5\equiv12$; $2^{18}\equiv2\cdot3\Rightarrow d_2+d_3\equiv18\Rightarrow d_3=17$, so $d_5\equiv-5\equiv47$. Step 2: $29\cdot2=58\equiv5$ ($s=1$), so $\dlog(29)\equiv d_5-1=46$. Check $2^{46}\equiv29\pmod{53}$ \checkmark.
+\end{answer}
+
+\subsubsection*{Slot 5 (Chapter 7)}
+\begin{question}{D5.1 Bob's Knapsack private key is $(1,3,5,11,21,44)$, $M=97$, $w=31$. (a) Check the conditions and find his public key. (b) Decrypt $c=145$. (c) Encrypt 011010.\mk{6}}\end{question}
+\begin{answer}{Answer}
+(a) Superincreasing: $3>1$, $5>4$, $11>9$, $21>20$, $44>41$ \checkmark; $M=97>85$ \checkmark; $\gcd(31,97)=1$ \checkmark. Public key $31a_i\bmod97$: $(31,93,58,50,69,6)$.
+(b) $31^{-1}\bmod97=72$ (Euclid: $1=8\cdot97-25\cdot31$). $c'=72\cdot145=10440\equiv61$. Greedy: $44$ (17 left), $11$ (6 left), $5$ (1 left), $1$ (0). So $x=101101$. Check $31+58+50+6=145$ \checkmark.
+(c) $c=93+58+69=220$ (bits 2, 3, 5). Check: $72\cdot220\equiv29=3+5+21$ \checkmark.
+\end{answer}
+\begin{question}{D5.2 Explain how an instance of the Knapsack Problem can be viewed as a short vector problem.\mk{4}}\end{question}
+\begin{answer}{Answer}
+For public $b_1,\dots,b_n$ and target $s=\sum x_tb_t$, take the rows $r_t=(0,\dots,2,\dots,0,b_t)$ (a 2 in position $t$) and $r_{n+1}=(1,1,\dots,1,s)$. They span a lattice $L$. The vector $\sum x_tr_t-r_{n+1}=(2x_1-1,\dots,2x_n-1,0)$ is in $L$, has every entry $\pm1$ except the last (0), so it has length $\sqrt n$, very short compared with the rows. Finding the shortest vector of $L$ reveals the bits $x_t$. Lattice reduction does this well for practical $n$, so the scheme is insecure.
+\end{answer}
+\begin{question}{D5.3 Apply Gauss reduction to the basis $(5,3),(13,8)$.\mk{4}}\end{question}
+\begin{answer}{Answer}
+$89/34\approx2.62\to3$: $(13,8)-3(5,3)=(-2,-1)$, swap. $(-2,-1)\cdot(5,3)=-13$, $-13/5=-2.6\to-3$: $(5,3)+3(-2,-1)=(-1,0)$, swap. $(-1,0)\cdot(-2,-1)=2$, $2/1\to2$: $(-2,-1)-2(-1,0)=(0,-1)$. Dot product $0$: stop. Reduced basis $(-1,0),(0,-1)$: this is the square lattice $\Z^2$ in disguise (determinant $5\cdot8-3\cdot13=1$).
+\end{answer}
+\begin{question}{D5.4 In the noisy scheme, what goes wrong if $a$ or $r$ is too large?\mk{3}}\end{question}
+\begin{answer}{Answer}
+Decryption relies on $b=as+tr$ \emph{exactly}, which needs $0<as+tr<p$. If $a$ or $r$ is too big, $as+tr$ exceeds $p$, $b$ wraps around mod $p$, and $t^{-1}b\bmod s$ gives the wrong $r$. Also $r<s$ is needed because only $r\bmod s$ is recovered.
+\end{answer}
+
+%----------------------------------------------------------------------
+\subsection{B.6 Unseen-part checklist: weaknesses to have ready}
+\begin{multicols}{2}\small
+\begin{itemize}
+\item OTP or LFSR key reused: $c-c'=m-m'$.
+\item Zero LFSR fill: no encryption.
+\item RSA shared primes: $\gcd(N_1,N_2)$.
+\item RSA shared modulus with coprime $e$'s: $m=c_1^uc_2^v$.
+\item RSA small $e$ and small $m$: integer $e$-th root.
+\item RSA close primes: Fermat's method.
+\item Knowing $\varphi(N)$: $p+q=N-\varphi(N)+1$.
+\item $\gcd(e,\varphi(N))\ne1$: no valid $d$.
+\item Unhashed RSA signatures: anyone forms $(m_1^e,m_1)$.
+\item DH/El-Gamal with $g$ of small order: few possible keys.
+\item El-Gamal in an additive group: dlog by one inverse.
+\item Reused El-Gamal $s$ (encryption or signatures).
+\item Small $p$: BSGS solves the DLP.
+\item Knapsack and noisy scheme: short vectors in small-rank lattices.
+\item Quantum computers: Shor breaks factoring and DLP.
+\end{itemize}
+\end{multicols}
+For each, the answer pattern is: \textbf{name the attack $\to$ say what Eve computes from public data $\to$ say why it is fast $\to$ say what she then recovers.}
