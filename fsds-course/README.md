@@ -7,6 +7,14 @@ skills the course doesn't cover but real projects need** (marked ➕).
 Each day also includes **one mock paper per maths module** (MATH6310, MATH6321, MATH6342):
 see `maths-modules/mock-papers/`.
 
+## ★ Start here (26–31 December 2026)
+
+- **[easy-guide/DS-GenAI-Made-Simple-Guide.pdf](easy-guide/DS-GenAI-Made-Simple-Guide.pdf)**: the new, easier six-day guide
+  (plain-English boxes, worked maths, explained code, ✎ Practice after every section, SQL set-up in §1.2).
+  Answers: [easy-guide/DS-GenAI-Made-Simple-Answers.pdf](easy-guide/DS-GenAI-Made-Simple-Answers.pdf). Sources in `easy-guide/src/`.
+- **[SCHEDULE_26-31_Dec_2026.pdf](SCHEDULE_26-31_Dec_2026.pdf)**: the daily timetable (one guide day per day, plus Mocks 1–3 for each maths module).
+- The older material below (`complete-guide/`, `day01-*`) is still useful as a deeper reference.
+
 ## The pipeline every project follows
 
 ```

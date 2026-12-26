@@ -5,14 +5,15 @@ No real past papers were available (none in the repo, the uploads or Google Driv
 proofs follow the notes' own arguments. If you get real past papers from Moodle, add them to the module's
 `originals/` folder and use them in place of these.
 
-Plan: one paper per module per day, Wed 23–Sun 27 (Mocks 2–6). Tue 22 is a short day: only MATH6310 Mock 1; the MATH6321 and MATH6342 Mock 1s are in the backlog. See `fsds-course/SCHEDULE_22-27_Dec_2026.md`.
+Plan (Sat 26–Thu 31 Dec): Mocks 1–3 for each module, 9 papers in all, at most two a day. See `fsds-course/SCHEDULE_26-31_Dec_2026.md`.
+Each paper also has a PDF with the same name.
 Sit each paper in 2 hours under exam conditions, then mark it against the solutions.
 
-| Day | MATH6310 Metric Spaces & Topology | MATH6321 Cryptography | MATH6342 Linear Systems |
+| Mock | MATH6310 Metric Spaces & Topology | MATH6321 Cryptography | MATH6342 Linear Systems |
 |---|---|---|---|
 | 1 | [paper](MATH6310-mock-1.md) · [solutions](MATH6310-mock-1-solutions.md) | [paper](MATH6321-mock-1.md) · [solutions](MATH6321-mock-1-solutions.md) | [paper](MATH6342-mock-1.md) · [solutions](MATH6342-mock-1-solutions.md) |
 | 2 | [paper](MATH6310-mock-2.md) · [solutions](MATH6310-mock-2-solutions.md) | [paper](MATH6321-mock-2.md) · [solutions](MATH6321-mock-2-solutions.md) | [paper](MATH6342-mock-2.md) · [solutions](MATH6342-mock-2-solutions.md) |
-| 3 | to write | to write | to write |
+| 3 | [paper](MATH6310-mock-3.md) · [solutions](MATH6310-mock-3-solutions.md) | [paper](MATH6321-mock-3.md) · [solutions](MATH6321-mock-3-solutions.md) | [paper](MATH6342-mock-3.md) · [solutions](MATH6342-mock-3-solutions.md) |
 | 4 | to write | to write | to write |
 | 5 | to write | to write | to write |
 | 6 | to write | to write | to write |
