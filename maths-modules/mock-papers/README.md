@@ -5,7 +5,7 @@ No real past papers were available (none in the repo, the uploads or Google Driv
 proofs follow the notes' own arguments. If you get real past papers from Moodle, add them to the module's
 `originals/` folder and use them in place of these.
 
-Plan (Sat 26–Thu 31 Dec): Mocks 1–3 for each module, 9 papers in all, at most two a day. See `fsds-course/SCHEDULE_26-31_Dec_2026.md`.
+Plan (26–31 Dec, 5 study days with Sat 26 or Sun 27 off): Mocks 1–3 for each module, 9 papers in all, two a day (one on the last day). See `fsds-course/SCHEDULE_26-31_Dec_2026.md`.
 Each paper also has a PDF with the same name.
 Sit each paper in 2 hours under exam conditions, then mark it against the solutions.
 

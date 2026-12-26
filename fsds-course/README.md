@@ -12,7 +12,7 @@ see `maths-modules/mock-papers/`.
 - **[easy-guide/DS-GenAI-Made-Simple-Guide.pdf](easy-guide/DS-GenAI-Made-Simple-Guide.pdf)**: the new, easier six-day guide
   (plain-English boxes, worked maths, explained code, ✎ Practice after every section, SQL set-up in §1.2).
   Answers: [easy-guide/DS-GenAI-Made-Simple-Answers.pdf](easy-guide/DS-GenAI-Made-Simple-Answers.pdf). Sources in `easy-guide/src/`.
-- **[SCHEDULE_26-31_Dec_2026.pdf](SCHEDULE_26-31_Dec_2026.pdf)**: the daily timetable (one guide day per day, plus Mocks 1–3 for each maths module).
+- **[SCHEDULE_26-31_Dec_2026.pdf](SCHEDULE_26-31_Dec_2026.pdf)**: the daily timetable: 5 study days (take Sat 26 or Sun 27 off), with Mocks 1–3 for each maths module.
 - The older material below (`complete-guide/`, `day01-*`) is still useful as a deeper reference.
 
 ## The pipeline every project follows
